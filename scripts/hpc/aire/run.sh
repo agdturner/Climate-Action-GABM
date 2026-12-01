@@ -79,9 +79,19 @@
 set -euo pipefail
 
 # Shared vLLM defaults
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    VARIABLES_SH="${SLURM_SUBMIT_DIR}/scripts/hpc/aire/variables.sh"
+else
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    VARIABLES_SH="${SCRIPT_DIR}/variables.sh"
+fi
+if [[ ! -r "${VARIABLES_SH}" ]]; then
+    echo "ERROR: Unable to locate scripts/hpc/aire/variables.sh (looked for ${VARIABLES_SH})" >&2
+    echo "       Submit from the repository root: cd <repo> && sbatch scripts/hpc/aire/run.sh ..." >&2
+    exit 1
+fi
 # shellcheck source=/dev/null
-source "${SCRIPT_DIR}/variables.sh"
+source "${VARIABLES_SH}"
 
 # ---- Server plumbing (rarely changes) ---------------------------------------
 HF_MODEL="${HF_MODEL:-Qwen/Qwen3-14B}"                    # change via:  HF_MODEL=swiss-ai/Apertus-8B-2509 sbatch ...
@@ -234,7 +244,9 @@ echo "[wait] Server is ready at ${BASE_URL}"
 # =============================================================================
 module load miniforge
 eval "$(conda shell.bash hook)"
-conda activate cag
+CONDA_ENV_NAME="${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV:-cag}}"
+echo "[sim] Activating conda env: ${CONDA_ENV_NAME}"
+conda activate "${CONDA_ENV_NAME}"
 echo "[sim] Launching the simulation; all caller flags forwarded:  $*"
 
 PYTHONPATH=src python3 -m cag \
