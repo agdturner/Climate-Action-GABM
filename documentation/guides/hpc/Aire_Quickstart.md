@@ -5,6 +5,8 @@ A repo-specific, copy-pasteable recipe for running Climate-Action-GABM on Leeds'
 For cited Leeds guidance, storage/data constraints, and the CAG launcher
 contract, see [Aire_HPC_repo_primer.md](Aire_HPC_repo_primer.md).
 This quickstart is the recipe; the primer is the reference.
+For observed runtime baselines and scaling examples, see
+[Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md).
 
 **Review scope (2026-11-08).** Commands were checked against the repository
 launcher and local CLI, not executed on Aire. Read the primer's
@@ -398,7 +400,8 @@ sbatch scripts/hpc/aire/run.sh --preset smoke
 # -> Submitted batch job 12345
 ```
 
-Historical runtime estimate: **~5–15 min**, excluding queueing and model setup.
+Historical smoke timings vary with model warm-up and node load. See
+[Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md) for recorded baselines.
 Pre-cache the model (§3.7); scheduled smoke validation is still required.
 
 <details>
