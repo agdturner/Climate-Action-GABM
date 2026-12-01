@@ -8,13 +8,8 @@ This quickstart is the recipe; the primer is the reference.
 For observed runtime baselines and scaling examples, see
 [Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md).
 
-**Review scope (2026-11-08).** Commands were checked against the repository
-launcher and local CLI, not executed on Aire. Read the primer's
-[sources and verification limits](Aire_HPC_repo_primer.md#1-scope-sources-and-verification)
-before using this recipe: Leeds is transitioning its HPC documentation during
-an Aire upgrade. Confirm account access, data suitability, current resources,
-and container/model compatibility with Research IT. Live timing estimates below
-are historical, not guarantees.
+Need policy context or verification caveats? See the primer's
+[scope and verification section](Aire_HPC_repo_primer.md#1-scope-sources-and-verification).
 
 ---
 
@@ -61,27 +56,6 @@ flowchart TD
     end
     ONE --> RUN
 ```
-
-<details>
-<summary><strong>Jargon in 60 seconds</strong></summary>
-
-- **`sbatch`** — submit a job to the Slurm queue; it returns a job id and runs when a GPU is free.
-- **`squeue` / `scancel`** — list / cancel your queued jobs.
-- **Slurm** — the scheduler that hands your job a GPU node.
-- **`$SCRATCH`** — fast scratch storage on Aire (`/mnt/scratch/<user>`); runs are written here, not in your home dir.
-- **SIF / apptainer** — a Singularity/Apptainer container image (`.sif`); we run vLLM inside one for reproducibility.
-- **vLLM** — the server that hosts the LLM on the GPU node and answers the simulation's prompts.
-- **SSH gateway / MFA** — offsite access uses an approved gateway or VPN route;
-  obtain hosts and authentication steps from Leeds's account-specific guidance.
-- **preset** — a named bundle of run settings (`smoke`, `r14_canonical`); `--preset NAME` applies it.
-- **`cag`** — both the conda environment name and the Python package (`python -m cag`).
-</details>
-
-<details>
-<summary><strong>Mac local-dev sidebar</strong> — most steps work locally too</summary>
-
-On a Mac, start `mlx_lm.server --port 8080` with `mlx-community/Qwen3-8B-4bit`, then run `PYTHONPATH=src python -m cag --preset smoke --outdir data/output/smoke`. `SIM_CONFIG` defaults already point at `http://localhost:8080/v1`, so nothing else is needed. The rest of this guide assumes Aire.
-</details>
 
 ---
 
