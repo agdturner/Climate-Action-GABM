@@ -138,7 +138,21 @@ fi
 
 # ---- Output dir + optional resume support ----------------------------------
 RESUME_FLAG=""
+CALLER_OUTDIR="${OUTDIR:-}"
+if [[ -z "${CALLER_OUTDIR}" ]]; then
+    args=("$@")
+    for ((i=0; i<${#args[@]}; i++)); do
+        if [[ "${args[$i]}" == "--outdir" ]] && [[ $((i + 1)) -lt ${#args[@]} ]]; then
+            CALLER_OUTDIR="${args[$((i + 1))]}"
+        elif [[ "${args[$i]}" == --outdir=* ]]; then
+            CALLER_OUTDIR="${args[$i]#--outdir=}"
+        fi
+    done
+fi
 if [[ -n "${RESUME_FROM:-}" ]]; then
+    if [[ -n "${CALLER_OUTDIR}" ]]; then
+        echo "[sim] WARNING: ignoring OUTDIR/--outdir because RESUME_FROM is set."
+    fi
     if [[ ! -d "${RESUME_FROM}/checkpoints" ]]; then
         echo "ERROR: RESUME_FROM='${RESUME_FROM}' but no checkpoints/ subdir exists." >&2
         exit 1
@@ -147,11 +161,15 @@ if [[ -n "${RESUME_FROM:-}" ]]; then
     RESUME_FLAG="--resume"
     echo "[sim] Resuming from ${RESUME_FROM}/checkpoints"
 else
-    # Optional descriptive suffix so runs are easy to find in $SCRATCH:
-    #   RUN_LABEL=split50_freq3v1 sbatch scripts/hpc/aire/run.sh ...
-    # -> run_<jobid>_split50_freq3v1.  Empty/unset RUN_LABEL = no suffix.
-    SUFFIX="${RUN_LABEL:+_${RUN_LABEL}}"
-    OUTDIR="$SCRATCH/cag/runs/run_${SLURM_JOB_ID}${SUFFIX}"
+    if [[ -n "${CALLER_OUTDIR}" ]]; then
+        OUTDIR="${CALLER_OUTDIR}"
+    else
+        # Optional descriptive suffix so runs are easy to find in $SCRATCH:
+        #   RUN_LABEL=split50_freq3v1 sbatch scripts/hpc/aire/run.sh ...
+        # -> run_<jobid>_split50_freq3v1.  Empty/unset RUN_LABEL = no suffix.
+        SUFFIX="${RUN_LABEL:+_${RUN_LABEL}}"
+        OUTDIR="$SCRATCH/cag/runs/run_${SLURM_JOB_ID}${SUFFIX}"
+    fi
 fi
 mkdir -p "$OUTDIR"
 

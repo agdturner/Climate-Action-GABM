@@ -31,6 +31,8 @@ authenticate to GitHub**.
 No Aire job, model download, GPU inference, or environment creation was executed
 for this review. Local CLI checks cannot establish that a container/model pair
 works on the current cluster. Historical timing estimates are not guarantees.
+Observed timing snapshots are tracked separately in
+[Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md).
 
 ## 2. Shared-system use and storage
 
@@ -103,10 +105,11 @@ approved data; do not expose the endpoint publicly. The archived article's Unix
 socket suggestion is not implemented by this launcher or the CAG client.
 
 The launcher injects `--provider`, `--model`, `--base-url`, and `--outdir` before
-forwarding caller arguments. Argparse can accept a later duplicate override:
-**do not pass these plumbing flags through `sbatch`**. Use `HF_MODEL`,
-`PORT`, and `RESUME_FROM` where appropriate. A separate survey model is not
-automatically served by this one-model container.
+forwarding caller arguments. Keep `--provider`, `--model`, and `--base-url`
+under launcher control. `--outdir` is accepted when you need an explicit output
+location; otherwise the launcher default is used. Use `HF_MODEL`, `PORT`,
+`RESUME_FROM`, and optionally `OUTDIR` where appropriate. A separate survey
+model is not automatically served by this one-model container.
 
 New runs write to `$SCRATCH/cag/runs/run_<jobid>[_<label>]`; resume uses exactly
 `RESUME_FROM`. The launcher does not enforce that a supplied resume path is in
