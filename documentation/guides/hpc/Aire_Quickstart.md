@@ -2,6 +2,10 @@
 
 A repo-specific, copy-pasteable recipe for running Climate-Action-GABM on Leeds's [Aire](https://arc.leeds.ac.uk/aire/) HPC: from a fresh account to a completed **smoke** job and a canonical **split50 Run-14**, then results back on your laptop.
 
+For Calder-specific launch commands, use [Calder_Quickstart.md](Calder_Quickstart.md).
+For launcher controls and compatibility rules, use
+[HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
+
 For cited Leeds guidance, storage/data constraints, and the CAG launcher
 contract, see [Aire_HPC_repo_primer.md](Aire_HPC_repo_primer.md).
 This quickstart is the recipe; the primer is the reference.
