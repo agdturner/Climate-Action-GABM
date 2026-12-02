@@ -20,7 +20,7 @@ passed as CLI flags to `python -m cag`.
 
 ### Environment variables (launcher controls)
 
-- `CONDA_ENV_NAME` (preferred; `CAG_ENV_NAME` also supported for compatibility)
+- `CONDA_ENV_NAME`
 - `HF_MODEL`
 - `SIF_IMAGE`
 - `OUTDIR` (optional)
