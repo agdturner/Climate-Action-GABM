@@ -48,6 +48,15 @@ squeue --me                                                                    #
 rsync -avP aire:/mnt/scratch/<user>/cag/runs/ ~/src/aire-runs/                  # §8 — pull results
 ```
 
+Use `CONDA_ENV_NAME` as the conda-environment selector. If your site profile
+restricts environment propagation, pass launcher controls via `--export`, for
+example:
+
+```bash
+sbatch --export=ALL,CONDA_ENV_NAME=cag-aire,SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
+  scripts/hpc/aire/run.sh --preset smoke
+```
+
 ```mermaid
 flowchart TD
     subgraph ONE["One-time setup — once per account"]

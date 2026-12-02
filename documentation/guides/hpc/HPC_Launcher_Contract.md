@@ -25,6 +25,9 @@ passed as CLI flags to `python -m cag`.
 - `SIF_IMAGE`
 - `OUTDIR` (optional)
 
+`CONDA_ENV_NAME` is the only supported conda-environment selector for launcher
+execution.
+
 Cluster-specific optional variable:
 
 - `CAG_WORKING_DIR` (Calder only; default from
