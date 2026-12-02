@@ -78,6 +78,26 @@
 
 set -euo pipefail
 
+# Guard against launcher flags from other scripts/clusters. Aire launcher uses
+# environment variables for these controls.
+UNSUPPORTED_LAUNCHER_FLAGS=()
+for arg in "$@"; do
+    case "$arg" in
+        --conda-env|--conda-env=*|--working-dir|--working-dir=*|--sif|--sif=*|--model|--model=*)
+            UNSUPPORTED_LAUNCHER_FLAGS+=("$arg")
+            ;;
+    esac
+done
+if [[ ${#UNSUPPORTED_LAUNCHER_FLAGS[@]} -gt 0 ]]; then
+    echo "ERROR: unsupported launcher flag(s) for scripts/hpc/aire/run.sh: ${UNSUPPORTED_LAUNCHER_FLAGS[*]}" >&2
+    echo "       Use environment variables instead:" >&2
+    echo "         CONDA_ENV_NAME=<env>   (preferred; CAG_ENV_NAME also supported)" >&2
+    echo "         HF_MODEL=<hf/model>" >&2
+    echo "         SIF_IMAGE=/path/to/<image>.sif" >&2
+    echo "         OUTDIR=/path/to/output  (optional)" >&2
+    exit 2
+fi
+
 # Shared vLLM defaults
 if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
     VARIABLES_SH="${SLURM_SUBMIT_DIR}/scripts/hpc/aire/variables.sh"
@@ -262,7 +282,7 @@ echo "[wait] Server is ready at ${BASE_URL}"
 # =============================================================================
 module load miniforge
 eval "$(conda shell.bash hook)"
-CONDA_ENV_NAME="${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV:-cag}}"
+CONDA_ENV_NAME="${CAG_CONDA_ENV:-${CONDA_ENV_NAME:-${CAG_ENV_NAME:-${DEFAULT_CONDA_ENV:-cag}}}}"
 echo "[sim] Activating conda env: ${CONDA_ENV_NAME}"
 conda activate "${CONDA_ENV_NAME}"
 echo "[sim] Launching the simulation; all caller flags forwarded:  $*"

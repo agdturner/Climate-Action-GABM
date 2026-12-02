@@ -4,10 +4,14 @@ This page is a routing index for HPC execution guidance.
 
 ## Which page should I use?
 
-- **Run recipe (copy/paste path):**
+- **Run recipe (Aire):**
   [Aire_Quickstart.md](Aire_Quickstart.md)
-- **Policy, constraints, and launcher contract:**
+- **Run recipe (Calder):**
+  [Calder_Quickstart.md](Calder_Quickstart.md)
+- **Policy and cluster constraints (Aire):**
   [Aire_HPC_repo_primer.md](Aire_HPC_repo_primer.md)
+- **Shared launcher interface (Aire + Calder):**
+  [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md)
 - **Observed runtime baselines:**
   [Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md)
 

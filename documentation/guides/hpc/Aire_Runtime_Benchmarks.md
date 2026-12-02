@@ -5,6 +5,11 @@ rough planning estimates. These are **observations**, not guarantees.
 
 Queue wait time is excluded unless explicitly noted.
 
+Launcher command shape follows
+[HPC_Launcher_Contract.md](HPC_Launcher_Contract.md): launcher controls are
+environment variables, while simulation controls are CLI flags after the script
+path.
+
 ## How to read these numbers
 
 - **Simulation time** is the model run only (from `run.log` timing block).
@@ -31,9 +36,9 @@ where:
 - Command:
 
 ```bash
-CAG_ENV_NAME=cag-aire \
+CONDA_ENV_NAME=cag-aire \
 SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
-sbatch --export=ALL,HF_TOKEN,CAG_ENV_NAME scripts/hpc/aire/run.sh --preset smoke
+sbatch --export=ALL,HF_TOKEN,CONDA_ENV_NAME scripts/hpc/aire/run.sh --preset smoke
 ```
 
 Timing excerpt from `run.log`:
@@ -53,9 +58,9 @@ Notes:
 - Command:
 
 ```bash
-CAG_ENV_NAME=cag-aire \
+CONDA_ENV_NAME=cag-aire \
 SIF_IMAGE=/mnt/scratch/$USER/gabm/vllm-openai_v0.11.0.sif \
-sbatch --export=ALL,HF_TOKEN,CAG_ENV_NAME --time=06:00:00 --mem=120G \
+sbatch --export=ALL,HF_TOKEN,CONDA_ENV_NAME --time=06:00:00 --mem=120G \
 scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50
 ```
 

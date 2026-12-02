@@ -5,7 +5,7 @@
 - [Operator run ladder](#operator-run-ladder)
 - [Run the Main Program](#run-the-main-program)
 - [Advanced Guides](#advanced-guides)
-- [Running on HPC / Aire](#running-on-hpc--aire)
+- [Running on HPC (Aire/Calder)](#running-on-hpc-airecalder)
 - [Troubleshooting](#troubleshooting)
 - [Additional Resources](#additional-resources)
 
@@ -104,6 +104,8 @@ Use this sequence to get evidence quickly and avoid expensive failed local runs.
 Start HPC work with:
 - [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
 
 Treat local long-duration local-LLM runs as optional diagnostics, not the
 default path for producing research results.
@@ -190,35 +192,19 @@ generated CSV/JSON/plot artefacts and interpret run outcomes.
 ### Runtime expectations (rough guidance)
 
 Wall-clock runtime depends heavily on provider latency, queueing/rate limits,
-and whether responses are local or hosted. As a rough guide:
+and whether responses are local or hosted.
 
-- `--preset smoke --dry-run`: usually seconds (config-only, no LLM calls).
-- `--preset smoke` with hosted OpenAI: often around 10–20 minutes.
-- `--preset r14_canonical` with hosted APIs: typically much longer than smoke;
-  expect tens of minutes to multiple hours depending on model/provider
-  throughput.
+Practical guidance:
+- `--preset smoke --dry-run` is usually seconds (config only, no LLM calls).
+- `--preset smoke` is the preferred first full execution check.
+- `--preset r14_canonical` is substantially longer than smoke.
 
-Recent observed example on this repository/environment:
-- `--preset smoke --provider openai --model gpt-4o-mini` completed in
-  **10.6 minutes total wall-clock** (`simulation=10.5 min`, setup/save ~5s).
-- The run log reported `sim per agent-day: 21.09s` for that run.
-- `--preset smoke --provider local --model qwen3:8b` via Ollama completed in
-  **~19.5 hours total wall-clock** on the tested local setup
-  (`simulation=1170.3 min`, setup/save ~12s), showing local latency can vary
-  substantially by hardware/runtime configuration.
-
-Quick planning estimate:
+Use the run's own timing line (`sim per agent-day`) to estimate similar runs:
 - runtime ≈ `sim_per_agent_day × n_citizens × (days + 1)`.
 - `days + 1` includes Day 0 baseline survey.
 
-Example using 21.09s from the smoke run:
-- `r14_canonical` (`n=50`, `days=5`) → `21.09 × 50 × 6 ≈ 6327s` ≈ **1.75h**
-  simulation time, plus a small save/setup overhead.
-
-Practical advice:
-- For fast validation loops, prefer `--preset smoke --dry-run` first, then a
-  hosted-provider smoke run.
-- Use local Ollama runs when local/privacy constraints matter more than speed.
+For observed Aire baselines and estimator examples, see
+[Aire_Runtime_Benchmarks.md](documentation/guides/hpc/Aire_Runtime_Benchmarks.md).
 
 If you need fast iteration, validate changes with `--preset smoke` first, then
 run `r14_canonical` once configuration is stable.
@@ -228,29 +214,39 @@ run `r14_canonical` once configuration is stable.
 - [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md)
 - [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md)
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
 - [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md)
 
 
-## Running on HPC / Aire
+## Running on HPC (Aire/Calder)
 
 Start with [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 to choose the right cluster path and script set.
 
-For University of Leeds Aire usage, use:
+HPC operational procedures are maintained under
+[documentation/guides/hpc/](documentation/guides/hpc/). Keep this user guide as
+an entrypoint and use the HPC guides as the source of operational detail.
+
+For University of Leeds HPC usage, use:
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) for zero-to-run setup
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) for Calder-specific setup and run commands
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md) for shared launcher controls vs simulation flags
 - [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md) for policies, constraints, and troubleshooting
+- [Aire runtime benchmarks](documentation/guides/hpc/Aire_Runtime_Benchmarks.md) for observed timing baselines
 
 Minimal pattern:
-1. Clone onto Aire storage and install dependencies in a venv.
-2. Submit one run via `sbatch scripts/hpc/aire/run.sh`.
-3. Submit sweeps via `bash scripts/hpc/aire/sweep.sh scripts/hpc/aire/sweeps/<file>.txt`.
+1. Prepare cluster storage and install dependencies.
+2. Set launcher controls with environment variables (`CONDA_ENV_NAME`, `HF_MODEL`, `SIF_IMAGE`, optional `OUTDIR`).
+3. Submit one run via the cluster launcher (`scripts/hpc/aire/run.sh` or `scripts/hpc/calder/run.sh`).
+4. Pass simulation flags after the script path (for example `--preset`, `--days`, `--seed`).
 
 
 ## Troubleshooting
 - Re-run the dry-run check:
   - `PYTHONPATH=src python3 -m cag --preset smoke --dry-run`
 - Confirm Python and dependencies match this guide.
-- For HPC failures, use the Aire guides above first.
+- For HPC failures, use the HPC guides above first.
 - Check [reported issues](https://github.com/compolis/Climate-Action-GABM/issues)
   and [open a new issue](https://github.com/compolis/Climate-Action-GABM/issues/new/choose)
   if needed.

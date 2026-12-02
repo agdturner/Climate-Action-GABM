@@ -2,6 +2,8 @@
 
 This reference explains the cluster assumptions and the current CAG launcher
 contract. For setup and submission commands, use [Aire_Quickstart.md](Aire_Quickstart.md).
+For the concise shared launcher interface used by both Aire and Calder, see
+[HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
 It replaces the generic assistant-facing template; it is not a request to
 generate alternative launchers or change the simulation.
 
@@ -107,9 +109,9 @@ socket suggestion is not implemented by this launcher or the CAG client.
 The launcher injects `--provider`, `--model`, `--base-url`, and `--outdir` before
 forwarding caller arguments. Keep `--provider`, `--model`, and `--base-url`
 under launcher control. `--outdir` is accepted when you need an explicit output
-location; otherwise the launcher default is used. Use `HF_MODEL`, `PORT`,
-`RESUME_FROM`, and optionally `OUTDIR` where appropriate. A separate survey
-model is not automatically served by this one-model container.
+location; otherwise the launcher default is used. Use `CONDA_ENV_NAME`,
+`HF_MODEL`, `PORT`, `RESUME_FROM`, and optionally `OUTDIR` where appropriate.
+A separate survey model is not automatically served by this one-model container.
 
 New runs write to `$SCRATCH/cag/runs/run_<jobid>[_<label>]`; resume uses exactly
 `RESUME_FROM`. The launcher does not enforce that a supplied resume path is in

@@ -12,6 +12,8 @@ For policy, data, and setup guidance, use:
 
 - `documentation/guides/hpc/Running_On_HPC_Systems.md`
 - `documentation/guides/hpc/Aire_Quickstart.md`
+- `documentation/guides/hpc/Calder_Quickstart.md`
+- `documentation/guides/hpc/HPC_Launcher_Contract.md`
 - `documentation/guides/hpc/Aire_HPC_repo_primer.md`
 
 ## Script map
