@@ -132,6 +132,9 @@ HPC references:
 - [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
 - <https://arcdocs.leeds.ac.uk/>
 
+Canonical run-configuration reference:
+- [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md)
+
 Do not treat long local-LLM runs as the default contributor validation loop.
 Use them intentionally when diagnosing local runtime behaviour or privacy-bound
 execution paths.
