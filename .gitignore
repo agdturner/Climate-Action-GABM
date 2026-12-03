@@ -78,7 +78,6 @@ instance/
 docs/_build/
 docs/_autosummary/
 docs/project_readme.md
-docs/Aire_HPC_repo_primer.md
 docs/Aire_Quickstart.md
 docs/Code_Tour.md
 docs/Local_LLM_Setup_Guide.md

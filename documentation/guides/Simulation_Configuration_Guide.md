@@ -14,9 +14,12 @@ The guide is organised so you can stop reading as soon as you have what you need
 - **Section 1** — what a default run actually does, in plain language.
 - **Section 2** — the handful of settings most people change.
 - **Section 3** — the settings to leave alone unless you have a specific reason.
-- **Section 4** — a full plain-language reference for every one of the 33 settings.
+- **Section 4** — a full plain-language reference for every one of the 37 settings.
 - **Sections 5–7** — ready-to-copy examples, what the model rejects, and how resuming works.
 - **Section 8** — companion guides and a short note for developers (code locations).
+
+Defaults described here are validated against `SIM_CONFIG` in
+[src/cag/abm/sim.py](../../src/cag/abm/sim.py).
 
 > **Companion guides.** The exact wording of every prompt and persona is in
 > [Prompts_and_Personas_Guide_v2.md](Prompts_and_Personas_Guide_v2.md). What each output file
@@ -67,7 +70,7 @@ If you run the model with no changes at all, here is what happens.
 9. **Broadcast reach.** By default every citizen in a politician's audience hears every one of that
    politician's broadcasts (no one is dropped).
 
-10. **Peer chat.** Each day, every citizen sends a short message to **3 of their network
+10. **Peer chat.** Each day, every citizen sends a short message to **2 of their network
     neighbours**.
 
 11. **Day plan.** A default run is **2 days long**, and the two politicians take turns going first
@@ -228,12 +231,14 @@ A quick example — a standard run, then the same run with well-connected citize
 
 ```bash
 # Standard run: everyone relays to the same 2 neighbours (this is the default).
-python -m cag --preset r14_canonical --exposure-targets split50 --k-peers 2
+PYTHONPATH=src python3 -m cag --preset r14_canonical --exposure-targets split50 \
+    --k-peers 2 --outdir data/output/experiments/r14_split50_k2
 
 # Influentials: well-connected citizens relay to more people (total peer talk grows),
 # capped so no single hub messages more than 10 neighbours a day.
-python -m cag --preset r14_canonical --exposure-targets split50 \
-    --k-peers 2 --peer-fanout-mode degree --peer-fanout-budget additive --peer-fanout-kmax 10
+PYTHONPATH=src python3 -m cag --preset r14_canonical --exposure-targets split50 \
+    --k-peers 2 --peer-fanout-mode degree --peer-fanout-budget additive --peer-fanout-kmax 10 \
+    --outdir data/output/experiments/r14_split50_degree_fanout
 ```
 
 From the command line the three flags are `--peer-fanout-mode {constant,degree,betweenness}`,
@@ -628,6 +633,10 @@ stores both the raw `memory` value and a fully-expanded `memory_resolved` block 
 ---
 
 ## 5. Ready-to-copy examples
+
+These are Python API examples using `run_simulation(config, nation)`. For
+copy/paste CLI run commands, use [USER_GUIDE.md](../../USER_GUIDE.md) and
+[Aire_Quickstart.md](hpc/Aire_Quickstart.md).
 
 ### 5.1 The standard research run
 

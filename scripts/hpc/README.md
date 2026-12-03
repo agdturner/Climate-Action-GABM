@@ -8,13 +8,13 @@ This folder contains cluster launcher scripts for Climate-Action-GABM.
 - **Calder** scripts in `scripts/hpc/calder/` are provided for portability and
   local cluster adaptation.
 
-For policy, data, and setup guidance, use:
+For guidance by role, use:
 
-- `documentation/guides/hpc/Running_On_HPC_Systems.md`
-- `documentation/guides/hpc/Aire_Quickstart.md`
-- `documentation/guides/hpc/Calder_Quickstart.md`
-- `documentation/guides/hpc/HPC_Launcher_Contract.md`
-- `documentation/guides/hpc/Aire_HPC_repo_primer.md`
+- Routing/index: `documentation/guides/hpc/Running_On_HPC_Systems.md`
+- Run recipes: `documentation/guides/hpc/Aire_Quickstart.md`,
+  `documentation/guides/hpc/Calder_Quickstart.md`
+- Launcher interface contract: `documentation/guides/hpc/HPC_Launcher_Contract.md`
+- Leeds HPC platform docs (Aire/Calder): `https://arcdocs.leeds.ac.uk/`
 
 ## Script map
 

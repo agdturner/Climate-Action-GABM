@@ -30,7 +30,6 @@ Run_Output_Guide.md
 Sample_Output_Snapshots.md
 Running_On_HPC_Systems.md
 Aire_Quickstart.md
-Aire_HPC_repo_primer.md
 SECURITY.md
 CONTACT.md
 ```
@@ -39,7 +38,7 @@ CONTACT.md
 
 ```{toctree}
 :maxdepth: 1
-:caption: Research records and design history
+:caption: Research records, design history, and supplementary working notes
 
 Model_Design.md
 research_notes.md
@@ -47,20 +46,6 @@ result_report.md
 yougov_survey_data.md
 supplementary_docs/Literature_Political_Exposure.md
 supplementary_docs/Climate Policy Research for Agent-Based Model.md
-```
-
----
-
-```{toctree}
-:maxdepth: 1
-:caption: Historical reference (not current guidance)
-
-supplementary_docs/Prompts_and_Personas_Guide.md
-supplementary_docs/old_Code_Tour.md
-supplementary_docs/RunningLLMsOnAire.md
-supplementary_docs/github_issues.md
-supplementary_docs/github_issues_v2.md
-USER_GUIDE_pre_1_0_archive.md
 ```
 
 ---

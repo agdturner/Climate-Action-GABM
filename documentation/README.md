@@ -20,7 +20,7 @@ Pick the doc that matches what you want to do:
 | I want to… | Read |
 |---|---|
 | Understand the model's design and research questions | the paper in [`paper/`](paper/) (see also [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md)) |
-| Configure and launch a simulation | [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) |
+| Configure and launch a simulation | [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) (canonical run-configuration reference) |
 | Understand the files a run produces | [Run_Output_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Run_Output_Guide.md) |
 | See the exact prompts and personas sent to the LLM | [Prompts_and_Personas_Guide_v2.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Prompts_and_Personas_Guide_v2.md) |
 | Find my way around the source code | [Code_Tour.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Code_Tour.md) |
@@ -43,8 +43,9 @@ the repository layout, use this sequence:
 4. [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) — canonical run knobs.
 5. [sample_outputs/README.md](examples/sample_outputs/README.md) — representative
    smoke-run artefacts (OpenAI and Ollama) for quick orientation.
-6. HPC only: [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md), then
-   [Aire_HPC_repo_primer.md](guides/hpc/Aire_HPC_repo_primer.md) for policy/constraints.
+6. HPC only: [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md) for the run recipe,
+   [HPC_Launcher_Contract.md](guides/hpc/HPC_Launcher_Contract.md) for launcher controls,
+   and <https://arcdocs.leeds.ac.uk/> for platform policy/constraints.
 
 ---
 
@@ -63,12 +64,14 @@ the repository layout, use this sequence:
 | [Model_Design.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/research/Model_Design.md) | Append-only design / decision log spanning the project's history. **Partly outdated** — an internal reference for tracking how the model evolved, not an authoritative current spec (see warning above). | You want the historical record of a design decision. |
 | [research_notes.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/research/research_notes.md) | Append-only log of research-direction thinking — framing decisions, what the model is and isn't measuring, where the next sweep is pointed. | You want the strategic/scientific context that spans multiple runs and PRs. |
 | [yougov_survey_data.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/research/yougov_survey_data.md) | Documentation of the YouGov "Ecofascism in the UK" (April 2024) survey that agents are anchored to — sample, design, weighting. | You need to understand the empirical ground truth behind agent opinions. |
+| [Literature_Political_Exposure.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/research/Literature_Political_Exposure.md) | Supplementary working literature note for UK media/political exposure calibration. **Draft status** (scaffold, not a canonical methods spec). | You need literature context for exposure assumptions or future calibration work. |
+| [Climate Policy Research for Agent-Based Model.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/research/Climate%20Policy%20Research%20for%20Agent-Based%20Model.md) | Supplementary working literature note on policy-position parameterisation. **Draft status** (source scaffold, not a maintained run guide). | You need source candidates/background for policy-message framing work. |
 
 ## Configuration & usage
 
 | File | Role | Use it when… |
 |---|---|---|
-| [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) | Two-layer reference for the `SIM_CONFIG` dict — a supervisor brief on the canonical run plus a developer matrix of every key (type, valid values, interactions, profiles). | You're composing or tuning a run. |
+| [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) | Canonical run-configuration reference for the `SIM_CONFIG` dict — a supervisor brief on the canonical run plus a developer matrix of every key (type, valid values, interactions, profiles). | You're composing or tuning a run. |
 | [Prompts_and_Personas_Guide_v2.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Prompts_and_Personas_Guide_v2.md) | Reader-friendly tour of every LLM prompt and the persona text, byte-identical to the code templates (post-v0.5 overhaul). | You want to know exactly what the LLM is asked and how personas are built. |
 | [Run_Output_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Run_Output_Guide.md) | Walk-through of every artefact a run produces — each CSV/JSON/PNG, its columns, and a qualitative-review workflow. | You're reviewing a run directory or analysing outputs. |
 | [Local_LLM_Setup_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Local_LLM_Setup_Guide.md) | How to run an OpenAI-compatible local LLM server (mlx-lm, Ollama, vLLM, etc.) via `provider="local"`. | You want to run models locally instead of via an API. |
@@ -85,14 +88,12 @@ the repository layout, use this sequence:
 | File | Role | Use it when… |
 |---|---|---|
 | [Running_On_HPC_Systems.md](guides/hpc/Running_On_HPC_Systems.md) | HPC entrypoint for route selection and script locations (AIRE primary, Calder secondary). | You want to decide which cluster guide/scripts to use before submitting jobs. |
-| [Aire_HPC_repo_primer.md](guides/hpc/Aire_HPC_repo_primer.md) | CAG launcher reference, cited Leeds guidance, storage/data constraints, and verification limits. | You need to distinguish repository conventions from service policy and unresolved deployment work. |
 | [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md) | Maintained setup/submission/transfer recipe; links to canonical configuration and output references instead of duplicating them. | You want to prepare and validate a CAG job on Aire. |
-| [RunningLLMsOnAire.md](archive/RunningLLMsOnAire.md) | Historical article draft with preserved authorship and distinct multi-node/socket/cache/energy ideas; not a runnable CAG recipe. | You need provenance or context for a future deployment design. |
 
 For framework-level HPC/model-serving patterns and historical Calder/Apertus
 context, see GABM's
-[Running On HPC Systems](https://github.com/compolis/gabm/blob/main/Running_On_HPC_Systems.md)
-and the [CAG portability notes](guides/hpc/Aire_HPC_repo_primer.md#6-related-gabm-guidance-and-calder-portability).
+[Running On HPC Systems](https://github.com/compolis/gabm/blob/main/documentation/guides/hpc/Running_On_HPC_Systems.md)
+and [HPC_Launcher_Contract.md](guides/hpc/HPC_Launcher_Contract.md) for launcher interface alignment.
 
 ## Results
 
@@ -153,4 +154,4 @@ These files build the rendered docs site and are not meant to be read as prose.
 |---|---|
 | [`documentation/research/`](https://github.com/compolis/Climate-Action-GABM/tree/main/documentation/research) | Authored research records, literature drafts, and parameterisation notes; retain provenance and stated verification caveats. |
 | [`documentation/archive/`](https://github.com/compolis/Climate-Action-GABM/tree/main/documentation/archive) | Authored historical guides, older Aire article notes, and issue-planning snapshots. Not current operational guidance. |
-| `supplementary_docs/` | Temporary Sphinx copies of supplementary research/archive sources, retaining historical site paths. |
+| `supplementary_docs/` | Temporary Sphinx copies of selected research sources where legacy staged paths are retained. |

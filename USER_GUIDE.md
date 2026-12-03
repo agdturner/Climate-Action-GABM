@@ -102,10 +102,10 @@ Use this sequence to get evidence quickly and avoid expensive failed local runs.
    - run longer presets and sweeps on Aire first, then Calder as needed.
 
 Start HPC work with:
-- [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
-- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
-- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md)
-- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
+- [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md) (routing/index)
+- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) (recipe)
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) (recipe)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md) (contract)
 
 Treat local long-duration local-LLM runs as optional diagnostics, not the
 default path for producing research results.
@@ -211,12 +211,12 @@ run `r14_canonical` once configuration is stable.
 
 ## Advanced Guides
 
-- [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md)
+- [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md) (canonical run-configuration reference)
 - [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md)
-- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
-- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md)
-- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
-- [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md)
+- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) (recipe)
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) (recipe)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md) (contract)
+- <https://arcdocs.leeds.ac.uk/> (platform reference)
 
 
 ## Running on HPC (Aire/Calder)
@@ -224,15 +224,11 @@ run `r14_canonical` once configuration is stable.
 Start with [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 to choose the right cluster path and script set.
 
-HPC operational procedures are maintained under
-[documentation/guides/hpc/](documentation/guides/hpc/). Keep this user guide as
-an entrypoint and use the HPC guides as the source of operational detail.
-
 For University of Leeds HPC usage, use:
-- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) for zero-to-run setup
-- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) for Calder-specific setup and run commands
-- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md) for shared launcher controls vs simulation flags
-- [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md) for policies, constraints, and troubleshooting
+- [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) (recipe) for zero-to-run setup
+- [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) (recipe) for Calder-specific setup and run commands
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md) (contract) for shared launcher controls vs simulation flags
+- <https://arcdocs.leeds.ac.uk/> (platform reference) for site policies and constraints
 - [Aire runtime benchmarks](documentation/guides/hpc/Aire_Runtime_Benchmarks.md) for observed timing baselines
 
 Minimal pattern:

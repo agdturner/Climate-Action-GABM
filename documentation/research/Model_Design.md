@@ -6,6 +6,15 @@
 > Existing sections are not edited or rewritten; new design decisions are
 > added as new numbered sections at the end of the document so that the
 > historical record of decisions remains intact and reviewable.
+>
+> **Status / scope note:** this is a historical design-and-decision record,
+> not the authoritative current behavior specification.
+>
+> For current behavior and operations, use:
+> - [Simulation_Configuration_Guide.md](../guides/Simulation_Configuration_Guide.md)
+> - [Code_Tour.md](../guides/Code_Tour.md)
+> - [Run_Output_Guide.md](../guides/Run_Output_Guide.md)
+> - [CHANGE_LOG.md](../../CHANGE_LOG.md)
 
 ---
 
@@ -607,7 +616,7 @@ Vary `max_shift` (0.5, 1, 1.5, 2) and compare results to empirical benchmarks fr
 
 ## 15. Implementation Plan
 
-The implementation of this design spec is broken into 10 GitHub issues organised across 5 dependency phases. See [github_issues.md](../archive/github_issues.md) for the full issue breakdown, dependency graph, and acceptance criteria.
+The implementation of this design spec was broken into 10 GitHub issues organised across 5 dependency phases. That planning artefact is now archived and removed from active docs navigation; use [DEVELOPMENT_HISTORY.md](../history/DEVELOPMENT_HISTORY.md) and [CHANGE_LOG.md](../../CHANGE_LOG.md) for the maintained implementation record.
 
 ### v0.2 — MVP Complete
 
@@ -2072,7 +2081,7 @@ New [src/cag/presets.py](../../src/cag/presets.py) defines `RUN_BUNDLE_PRESETS`,
 
 ### 22.4 Walkthrough docs
 
-- [docs/Aire_HPC_repo_primer.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_HPC_repo_primer.md) — cluster fundamentals, storage rules, hard constraints, troubleshooting.
+- [docs/Running_On_HPC_Systems.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Running_On_HPC_Systems.md) — HPC routing, script locations, launcher contract, and authoritative platform references.
 - [docs/Aire_Quickstart.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_Quickstart.md) — copy-pasteable zero-to-Run-14 walkthrough.
 
 
