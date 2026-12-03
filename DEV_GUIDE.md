@@ -335,7 +335,7 @@ build products:
 | [docs/index.md](docs/index.md): site navigation/toctrees | Yes | Yes |
 | [docs/api.rst](docs/api.rst): maintained API directives | Yes | Yes |
 | Intentionally maintained Sphinx templates or site assets, if added | Yes | Yes |
-| Copies staged from the root or `documentation/`, including renamed pages and `supplementary_docs/` pages | No; edit the authoritative source | No |
+| Copies staged from the root or `documentation/`, including renamed pages | No; edit the authoritative source | No |
 | Dependency mirrors generated from the root requirements | No; edit the requirements | No |
 | Newly generated `docs/_autosummary/` stubs | No, not as prose sources | No |
 | Staged presentation assets in `docs/_extra/` | No; edit `documentation/presentations/` | No |
@@ -362,11 +362,12 @@ survey documentation now live in `documentation/research/` and are staged
 under their original page names. Preserve their research provenance and
 historical claims during ownership moves; the design history is not a current
 model specification. Supplementary literature/parameterisation notes also live
-in `documentation/research/`. Superseded prompts/code tours, older Aire article
-notes, and issue-planning snapshots live in `documentation/archive/`.
-Archive placement preserves context; it does not establish that all planned
-items were completed or that older cluster advice remains valid.
-Their existing `supplementary_docs/` site paths are retained by staging.
+in `documentation/research/`; selected files retain staged
+`supplementary_docs/` paths for site compatibility. Superseded prompts/code
+tours, older Aire article notes, and issue-planning snapshots live in
+`documentation/archive/`. Archive placement preserves context; it does not
+establish that all planned items were completed or that older cluster advice
+remains valid.
 The documentation index is authored in `documentation/README.md` and staged as
 `docs/documentation_index.md`. Runtime and developer dependency pages are
 generated from the root requirement manifests and cleaned after the build;

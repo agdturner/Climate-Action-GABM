@@ -50,19 +50,6 @@ supplementary_docs/Climate Policy Research for Agent-Based Model.md
 
 ---
 
-```{toctree}
-:maxdepth: 1
-:caption: Historical reference (not current guidance)
-
-supplementary_docs/Prompts_and_Personas_Guide.md
-supplementary_docs/old_Code_Tour.md
-supplementary_docs/RunningLLMsOnAire.md
-supplementary_docs/github_issues.md
-supplementary_docs/github_issues_v2.md
-```
-
----
-
 <a href="cag_handover_deck.html">Open the standalone code and HPC handover deck</a>.
 
 ```{toctree}

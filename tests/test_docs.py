@@ -120,19 +120,6 @@ def test_research_source_links(target, expected):
     ) == f"[link]({expected})"
 
 
-@pytest.mark.parametrize("target,expected", [
-    ("../research/Model_Design.md#history", "../Model_Design.md#history"),
-    ("../guides/Code_Tour.md", "../Code_Tour.md"),
-    ("github_issues_v2.md", "github_issues_v2.md"),
-    ("../research/Literature_Political_Exposure.md", "Literature_Political_Exposure.md"),
-    ("../../src/cag/abm/agent.py", docs.REPOSITORY_URL + "src/cag/abm/agent.py"),
-])
-def test_nested_staged_archive_links(target, expected):
-    assert docs.update_links(
-        f"[link]({target})", "documentation/archive/github_issues.md",
-    ) == f"[link]({expected})"
-
-
 def _aire_submission_examples():
     root = Path(__file__).resolve().parents[1]
     examples = []

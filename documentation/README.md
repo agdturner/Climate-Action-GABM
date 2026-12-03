@@ -87,7 +87,6 @@ the repository layout, use this sequence:
 |---|---|---|
 | [Running_On_HPC_Systems.md](guides/hpc/Running_On_HPC_Systems.md) | HPC entrypoint for route selection and script locations (AIRE primary, Calder secondary). | You want to decide which cluster guide/scripts to use before submitting jobs. |
 | [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md) | Maintained setup/submission/transfer recipe; links to canonical configuration and output references instead of duplicating them. | You want to prepare and validate a CAG job on Aire. |
-| [RunningLLMsOnAire.md](archive/RunningLLMsOnAire.md) | Historical article draft with preserved authorship and distinct multi-node/socket/cache/energy ideas; not a runnable CAG recipe. | You need provenance or context for a future deployment design. |
 
 For framework-level HPC/model-serving patterns and historical Calder/Apertus
 context, see GABM's
@@ -153,4 +152,4 @@ These files build the rendered docs site and are not meant to be read as prose.
 |---|---|
 | [`documentation/research/`](https://github.com/compolis/Climate-Action-GABM/tree/main/documentation/research) | Authored research records, literature drafts, and parameterisation notes; retain provenance and stated verification caveats. |
 | [`documentation/archive/`](https://github.com/compolis/Climate-Action-GABM/tree/main/documentation/archive) | Authored historical guides, older Aire article notes, and issue-planning snapshots. Not current operational guidance. |
-| `supplementary_docs/` | Temporary Sphinx copies of supplementary research/archive sources, retaining historical site paths. |
+| `supplementary_docs/` | Temporary Sphinx copies of selected research sources where legacy staged paths are retained. |

@@ -45,11 +45,6 @@ DOC_FILES = [
     "documentation/research/yougov_survey_data.md",
     "documentation/research/Climate Policy Research for Agent-Based Model.md",
     "documentation/research/Literature_Political_Exposure.md",
-    "documentation/archive/Prompts_and_Personas_Guide.md",
-    "documentation/archive/RunningLLMsOnAire.md",
-    "documentation/archive/github_issues.md",
-    "documentation/archive/github_issues_v2.md",
-    "documentation/archive/old_Code_Tour.md",
     "documentation/presentations/cag_handover_deck.html",
     "documentation/README.md",
 ]
@@ -83,11 +78,6 @@ STAGED_NAMES = {
     "documentation/research/yougov_survey_data.md": "yougov_survey_data.md",
     "documentation/research/Climate Policy Research for Agent-Based Model.md": "supplementary_docs/Climate Policy Research for Agent-Based Model.md",
     "documentation/research/Literature_Political_Exposure.md": "supplementary_docs/Literature_Political_Exposure.md",
-    "documentation/archive/Prompts_and_Personas_Guide.md": "supplementary_docs/Prompts_and_Personas_Guide.md",
-    "documentation/archive/RunningLLMsOnAire.md": "supplementary_docs/RunningLLMsOnAire.md",
-    "documentation/archive/github_issues.md": "supplementary_docs/github_issues.md",
-    "documentation/archive/github_issues_v2.md": "supplementary_docs/github_issues_v2.md",
-    "documentation/archive/old_Code_Tour.md": "supplementary_docs/old_Code_Tour.md",
     "documentation/presentations/cag_handover_deck.html": "_extra/cag_handover_deck.html",
     "documentation/README.md": "documentation_index.md",
 }
