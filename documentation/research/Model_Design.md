@@ -2072,7 +2072,7 @@ New [src/cag/presets.py](../../src/cag/presets.py) defines `RUN_BUNDLE_PRESETS`,
 
 ### 22.4 Walkthrough docs
 
-- [docs/Aire_HPC_repo_primer.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_HPC_repo_primer.md) — cluster fundamentals, storage rules, hard constraints, troubleshooting.
+- [docs/Running_On_HPC_Systems.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Running_On_HPC_Systems.md) — HPC routing, script locations, launcher contract, and authoritative platform references.
 - [docs/Aire_Quickstart.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_Quickstart.md) — copy-pasteable zero-to-Run-14 walkthrough.
 
 

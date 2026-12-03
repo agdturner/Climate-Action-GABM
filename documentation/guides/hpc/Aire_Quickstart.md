@@ -5,15 +5,12 @@ A repo-specific, copy-pasteable recipe for running Climate-Action-GABM on Leeds'
 For Calder-specific launch commands, use [Calder_Quickstart.md](Calder_Quickstart.md).
 For launcher controls and compatibility rules, use
 [HPC_Launcher_Contract.md](HPC_Launcher_Contract.md).
-
-For cited Leeds guidance, storage/data constraints, and the CAG launcher
-contract, see [Aire_HPC_repo_primer.md](Aire_HPC_repo_primer.md).
-This quickstart is the recipe; the primer is the reference.
+For Leeds platform documentation (Aire/Calder), use
+<https://arcdocs.leeds.ac.uk/>.
 For observed runtime baselines and scaling examples, see
 [Aire_Runtime_Benchmarks.md](Aire_Runtime_Benchmarks.md).
-
-Need policy context or verification caveats? See the primer's
-[scope and verification section](Aire_HPC_repo_primer.md#1-scope-sources-and-verification).
+Need policy context or script routing? See
+[Running_On_HPC_Systems.md](Running_On_HPC_Systems.md).
 
 ---
 
@@ -97,7 +94,7 @@ flowchart TD
 
 | You need | Why | How |
 | --- | --- | --- |
-| An Aire account | To `ssh` and run jobs | Request via the Leeds RSE / ARC team (see [primer §1](Aire_HPC_repo_primer.md)) |
+| An Aire account | To `ssh` and run jobs | Request via the Leeds RSE / ARC team; see Aire docs at <https://arcdocs.leeds.ac.uk/aire/> |
 | GitHub access to the repo | To `git clone` | Account with read access to `compolis/Climate-Action-GABM` |
 | A Hugging Face account | To download the model weights | Free at <https://huggingface.co>; create a **read** token at *Settings → Access Tokens* |
 | An SSH client locally | To reach Aire | macOS/Linux: built-in `ssh`. Windows: WSL or PuTTY. First-time login help in §2 |
@@ -297,8 +294,8 @@ model or future cluster driver. Check compatibility and record the image digest
 or checksum for research runs. Newer model architectures may require a different
 validated image; changing `HF_MODEL` alone does not ensure compatibility.
 
-For Apertus/Calder serving context, see the primer's
-[related GABM guidance](Aire_HPC_repo_primer.md#6-related-gabm-guidance-and-calder-portability).
+For Apertus/Calder serving context, see GABM's
+[Running On HPC Systems](https://github.com/compolis/gabm/blob/main/documentation/guides/hpc/Running_On_HPC_Systems.md).
 Those historical multi-GPU settings are not a drop-in replacement for this
 one-GPU Aire recipe.
 
@@ -612,8 +609,8 @@ srun --jobid=<jobid> --pty nvidia-smi
 ```
 </details>
 
-For resource guidance, see [primer §4](Aire_HPC_repo_primer.md#4-resource-requests-sweeps-and-reproducibility)
-and its official Slurm links. With bare submissions, monitor logs in the
+For resource guidance, see [Running_On_HPC_Systems.md](Running_On_HPC_Systems.md)
+and official Slurm links in <https://arcdocs.leeds.ac.uk/>. With bare submissions, monitor logs in the
 submission directory instead.
 
 ---
@@ -818,7 +815,7 @@ The launcher serves one model: set `HF_MODEL` to select it. Do not pass
 `--model`, `--provider`, `--base-url`, or `--outdir` as caller overrides through
 `sbatch`. A different `--survey-model` is not automatically hosted by this server.
 For ports, image/cache choices, readiness timeouts, labels, and resume, see the
-[launcher contract](Aire_HPC_repo_primer.md#3-current-launcher-contract) and §10.
+[launcher contract](HPC_Launcher_Contract.md) and §10.
 
 ### Worked examples
 

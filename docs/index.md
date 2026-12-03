@@ -30,7 +30,6 @@ Run_Output_Guide.md
 Sample_Output_Snapshots.md
 Running_On_HPC_Systems.md
 Aire_Quickstart.md
-Aire_HPC_repo_primer.md
 SECURITY.md
 CONTACT.md
 ```

@@ -144,7 +144,8 @@ For reproducible evidence and fast iteration, use this order:
 HPC entrypoints:
 - [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
-- [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
+- <https://arcdocs.leeds.ac.uk/>
 
 
 ## Troubleshooting

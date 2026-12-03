@@ -87,7 +87,6 @@ def test_copy_and_cleanup_preserve_authored_sources(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("target,expected", [
-    ("Aire_HPC_repo_primer.md", "Aire_HPC_repo_primer.md"),
     ("../../../DEV_QUICKSTART.md#setup", "DEV_QUICKSTART.md#setup"),
     ("../../../scripts/hpc/aire/run.sh", docs.REPOSITORY_URL + "scripts/hpc/aire/run.sh"),
     ("Code_Tour.md", "Code_Tour.md"),
@@ -137,7 +136,7 @@ def test_nested_staged_archive_links(target, expected):
 def _aire_submission_examples():
     root = Path(__file__).resolve().parents[1]
     examples = []
-    for filename in ("Aire_Quickstart.md", "Aire_HPC_repo_primer.md"):
+    for filename in ("Aire_Quickstart.md",):
         text = (root / "documentation/guides/hpc" / filename).read_text()
         for block in re.findall(r"```bash\n(.*?)```", text, re.DOTALL):
             for line in block.replace("\\\n", " ").splitlines():

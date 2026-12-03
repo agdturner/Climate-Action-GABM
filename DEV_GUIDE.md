@@ -129,7 +129,8 @@ When validating behaviour changes, prefer fast, bounded evidence first:
 HPC references:
 - [Running_On_HPC_Systems.md](documentation/guides/hpc/Running_On_HPC_Systems.md)
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md)
-- [Aire HPC repo primer](documentation/guides/hpc/Aire_HPC_repo_primer.md)
+- [HPC launcher contract](documentation/guides/hpc/HPC_Launcher_Contract.md)
+- <https://arcdocs.leeds.ac.uk/>
 
 Do not treat long local-LLM runs as the default contributor validation loop.
 Use them intentionally when diagnosing local runtime behaviour or privacy-bound

@@ -43,8 +43,9 @@ the repository layout, use this sequence:
 4. [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) — canonical run knobs.
 5. [sample_outputs/README.md](examples/sample_outputs/README.md) — representative
    smoke-run artefacts (OpenAI and Ollama) for quick orientation.
-6. HPC only: [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md), then
-   [Aire_HPC_repo_primer.md](guides/hpc/Aire_HPC_repo_primer.md) for policy/constraints.
+6. HPC only: [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md) for the run recipe,
+   [HPC_Launcher_Contract.md](guides/hpc/HPC_Launcher_Contract.md) for launcher controls,
+   and <https://arcdocs.leeds.ac.uk/> for platform policy/constraints.
 
 ---
 
@@ -85,14 +86,13 @@ the repository layout, use this sequence:
 | File | Role | Use it when… |
 |---|---|---|
 | [Running_On_HPC_Systems.md](guides/hpc/Running_On_HPC_Systems.md) | HPC entrypoint for route selection and script locations (AIRE primary, Calder secondary). | You want to decide which cluster guide/scripts to use before submitting jobs. |
-| [Aire_HPC_repo_primer.md](guides/hpc/Aire_HPC_repo_primer.md) | CAG launcher reference, cited Leeds guidance, storage/data constraints, and verification limits. | You need to distinguish repository conventions from service policy and unresolved deployment work. |
 | [Aire_Quickstart.md](guides/hpc/Aire_Quickstart.md) | Maintained setup/submission/transfer recipe; links to canonical configuration and output references instead of duplicating them. | You want to prepare and validate a CAG job on Aire. |
 | [RunningLLMsOnAire.md](archive/RunningLLMsOnAire.md) | Historical article draft with preserved authorship and distinct multi-node/socket/cache/energy ideas; not a runnable CAG recipe. | You need provenance or context for a future deployment design. |
 
 For framework-level HPC/model-serving patterns and historical Calder/Apertus
 context, see GABM's
-[Running On HPC Systems](https://github.com/compolis/gabm/blob/main/Running_On_HPC_Systems.md)
-and the [CAG portability notes](guides/hpc/Aire_HPC_repo_primer.md#6-related-gabm-guidance-and-calder-portability).
+[Running On HPC Systems](https://github.com/compolis/gabm/blob/main/documentation/guides/hpc/Running_On_HPC_Systems.md)
+and [HPC_Launcher_Contract.md](guides/hpc/HPC_Launcher_Contract.md) for launcher interface alignment.
 
 ## Results
 

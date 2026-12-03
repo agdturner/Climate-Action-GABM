@@ -79,4 +79,4 @@ Where `<cluster>` is `aire` or `calder`.
 For partition, memory, walltime, and site constraints, see:
 
 - [Running_On_HPC_Systems.md](Running_On_HPC_Systems.md)
-- [Aire_HPC_repo_primer.md](Aire_HPC_repo_primer.md)
+- <https://arcdocs.leeds.ac.uk/>
