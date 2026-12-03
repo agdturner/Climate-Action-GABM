@@ -38,7 +38,7 @@ CONTACT.md
 
 ```{toctree}
 :maxdepth: 1
-:caption: Research records and design history
+:caption: Research records, design history, and supplementary working notes
 
 Model_Design.md
 research_notes.md
