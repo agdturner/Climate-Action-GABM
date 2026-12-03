@@ -616,7 +616,7 @@ Vary `max_shift` (0.5, 1, 1.5, 2) and compare results to empirical benchmarks fr
 
 ## 15. Implementation Plan
 
-The implementation of this design spec is broken into 10 GitHub issues organised across 5 dependency phases. See [github_issues.md](../archive/github_issues.md) for the full issue breakdown, dependency graph, and acceptance criteria.
+The implementation of this design spec was broken into 10 GitHub issues organised across 5 dependency phases. That planning artefact is now archived and removed from active docs navigation; use [DEVELOPMENT_HISTORY.md](../history/DEVELOPMENT_HISTORY.md) and [CHANGE_LOG.md](../../CHANGE_LOG.md) for the maintained implementation record.
 
 ### v0.2 — MVP Complete
 
