@@ -4,6 +4,16 @@
 
 ---
 
+> **Audience:** contributors and researchers orienting themselves to `src/cag/`.
+>  
+> **Not this doc for:** cluster operations, submission commands, or platform policy.
+> Use [Running_On_HPC_Systems.md](hpc/Running_On_HPC_Systems.md) (routing),
+> [Aire_Quickstart.md](hpc/Aire_Quickstart.md) / [Calder_Quickstart.md](hpc/Calder_Quickstart.md)
+> (recipes), [HPC_Launcher_Contract.md](hpc/HPC_Launcher_Contract.md) (launcher interface),
+> and <https://arcdocs.leeds.ac.uk/> (authoritative Aire/Calder platform docs).
+
+---
+
 ## How to read this
 
 Every file below is written in two layers:
@@ -172,7 +182,7 @@ and retains its original response Series without registering it. The CLI's
 `build_nation` still owns nation/map setup, positional row iteration, and agent
 registration. Loading/filtering and seeded sampling remain separate.
 
-> **[src/cag/__main__.py](../../src/cag/__main__.py)** *(~631 ln)* — `python -m cag`: flags → config → nation → run → outputs. The headless entry point AIRE calls.
+> **[src/cag/__main__.py](../../src/cag/__main__.py)** *(~631 ln)* — `python -m cag`: flags → config → nation → run → outputs. The headless entry point launcher scripts call.
 >   **Staying?** `build_config` is the precedence rule in one place (defaults ← preset ← CLI); `build_nation` constructs the population; `build_days` expands an integer day-count into the alternating P-A/P-B/C schedule; `_ARG_TO_SIM` covers the few flags whose names don't match their config keys. **Breadcrumb:** read `build_config`, then trace one `--dry-run` to see the fully-resolved config without launching anything.
 
 > **[src/cag/presets.py](../../src/cag/presets.py)** *(~73 ln)* — named flag-bundles. `RUN_BUNDLE_PRESETS` holds `smoke` (10×2) and `r14_canonical` (50×5). A preset is pure convenience — every knob is also a `--flag`, so new experiments never require a code change.
@@ -224,15 +234,15 @@ A reverse index for common tasks.
 
 ---
 
-## 7. Running it on AIRE
+## 7. Running on HPC
 
-The simulator is headless by design, which is exactly what Leeds's **AIRE** cluster needs. The shape of a run:
+This guide is intentionally code-first. For HPC execution details, use:
 
-You submit one Slurm job from the login node: `sbatch aire/run.sh --preset r14_canonical --exposure-targets split50`. That job lands on a **GPU node** and does five things in order: (1) start a **vLLM server** in an Apptainer container serving the model (default Qwen3-8B), (2) wait until it answers `/v1/models` — up to 25 min on a cold model download, (3) `module load` conda and run `python -m cag --provider local --base-url localhost:8000 --outdir $SCRATCH/… "$@"`, forwarding all your flags, (4) write results under `$SCRATCH`, (5) shut the server down. The model server and the simulation run **side by side on the same node**, talking over localhost — so the LLM calls never leave the machine.
-
-Two rules the cluster enforces: **all output goes to `$SCRATCH`** (never `$HOME` or the repo tree), and **modules/conda don't carry over** from the login node, so the job script re-loads them itself. The config still composes three ways — `SIM_CONFIG` defaults ← `--preset` ← individual `--flags` — so `aire/run.sh` stays thin and never hardcodes an experiment.
-
-Pre-flight, once: an HF token file, `conda env create -f environment.yaml`, and `apptainer pull` the vLLM image. After that, every experiment is a new `sbatch` line. The full clone-to-results recipe is in [Aire_Quickstart.md](Aire_Quickstart.md); cluster script routing is in [Running_On_HPC_Systems.md](hpc/Running_On_HPC_Systems.md), and platform rules are at <https://arcdocs.leeds.ac.uk/>.
+- [Running_On_HPC_Systems.md](hpc/Running_On_HPC_Systems.md) for route selection and script locations.
+- [Aire_Quickstart.md](hpc/Aire_Quickstart.md) for the maintained Aire run recipe.
+- [Calder_Quickstart.md](hpc/Calder_Quickstart.md) for Calder-specific run commands.
+- [HPC_Launcher_Contract.md](hpc/HPC_Launcher_Contract.md) for launcher controls vs simulation flags.
+- <https://arcdocs.leeds.ac.uk/> for authoritative Aire/Calder platform policy and constraints.
 
 ---
 

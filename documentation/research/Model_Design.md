@@ -6,6 +6,15 @@
 > Existing sections are not edited or rewritten; new design decisions are
 > added as new numbered sections at the end of the document so that the
 > historical record of decisions remains intact and reviewable.
+>
+> **Status / scope note:** this is a historical design-and-decision record,
+> not the authoritative current behavior specification.
+>
+> For current behavior and operations, use:
+> - [Simulation_Configuration_Guide.md](../guides/Simulation_Configuration_Guide.md)
+> - [Code_Tour.md](../guides/Code_Tour.md)
+> - [Run_Output_Guide.md](../guides/Run_Output_Guide.md)
+> - [CHANGE_LOG.md](../../CHANGE_LOG.md)
 
 ---
 
