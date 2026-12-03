@@ -10,6 +10,9 @@
 
 ## Overview
 This document summarises the development of Climate-Action-GABM, including key decisions, milestones, and collaborative experiences. A summary of changes is provided in the [Change Log](../../CHANGE_LOG.md).
+Pre-1.0 user-path notes are intentionally consolidated into [CHANGE_LOG.md](../../CHANGE_LOG.md),
+this timeline, and [Model_Design.md](../research/Model_Design.md), while
+[USER_GUIDE.md](../../USER_GUIDE.md) remains current-version-only.
 
 
 ## Contributors
