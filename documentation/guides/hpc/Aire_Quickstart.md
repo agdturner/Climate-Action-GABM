@@ -45,7 +45,7 @@ sbatch --output="$SCRATCH/cag/slurm/%x_%j.out" --error="$SCRATCH/cag/slurm/%x_%j
     scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50   # §6
 squeue --me                                                                    # §9 — watch it
 # then, on your LAPTOP:
-rsync -avP aire:/mnt/scratch/<user>/cag/runs/ ~/src/aire-runs/                  # §8 — pull results
+rsync -avP aire:/mnt/scratch/<user>/gabm/cag_runs/ ~/src/aire-runs/                  # §8 — pull results
 ```
 
 Use `CONDA_ENV_NAME` as the conda-environment selector. If your site profile
@@ -403,7 +403,7 @@ Pre-cache the model (§3.7); scheduled smoke validation is still required.
   `python -m cag` using that model/endpoint. `MAX_WAIT_SECONDS` defaults to 1500.
   Caller research flags are forwarded. Do not override the injected
   `--provider`, `--model`, `--base-url`, or `--outdir` through caller flags.
-- Output goes to `$SCRATCH/cag/runs/run_<jobid>/`.
+- Output goes to `${WORKING_DIR}/cag_runs/run_<jobid>[_<label>]/`.
 - With the golden-path `--output`/`--error` overrides, Slurm logs go to
   `$SCRATCH/cag/slurm`. Bare `sbatch` examples use the launcher's default logs
   in the submission directory; apply the same scratch-log overrides to them.
@@ -465,7 +465,7 @@ does not guarantee recoverable state, and exact replay has known limitations.
 
 ## 7. Reading the output
 
-Each run lands in `$SCRATCH/cag/runs/run_<jobid>/`. When a run finishes, check these four first:
+Each run lands in `${WORKING_DIR}/cag_runs/run_<jobid>[_<label>]/`. When a run finishes, check these four first:
 
 1. **`run.log` final TIMING block** — simulation time, per-agent-day cost, no late crashes.
 2. **`config.json`** — the exact resolved configuration (the run's fingerprint). If two runs disagree, diff their `config.json`s — that's the ground truth, not your sbatch line.
@@ -479,7 +479,7 @@ Each run lands in `$SCRATCH/cag/runs/run_<jobid>/`. When a run finishes, check t
 <summary>Core run-directory layout (not an exhaustive manifest)</summary>
 
 ```text
-run_<jobid>/
+run_<jobid>[_<label>]/
 ├── run.log                          # full sim log; final TIMING block is the summary
 ├── vllm_server.log                  # server bring-up; first lines confirm which model loaded
 ├── config.json                      # exact resolved SIM_CONFIG (the run's fingerprint)
@@ -518,7 +518,7 @@ For conditional files and exact schemas, use the maintained
 **Mirror every run in one go** — the command to reuse day to day. `-avP` archives, prints a progress bar, and resumes partial transfers:
 
 ```bash
-rsync -avP aire:/mnt/scratch/<user>/cag/runs/ ~/src/aire-runs/
+rsync -avP aire:/mnt/scratch/<user>/gabm/cag_runs/ ~/src/aire-runs/
 ```
 
 - Replace `<user>` with your Leeds Aire username (run `whoami` on Aire if unsure — e.g. `vbwt265`).
@@ -526,8 +526,8 @@ rsync -avP aire:/mnt/scratch/<user>/cag/runs/ ~/src/aire-runs/
   for `/mnt/scratch/<user>` in laptop commands; the path shown is a documented
   example, not an account lookup.
 - Replace `~/src/aire-runs/` with wherever you keep runs on your laptop; `rsync` creates it if the parent exists.
-- The `aire:` shorthand relies on the SSH-config alias below. Without it, use the full form `<user>@<aire-login-host>:/mnt/scratch/<user>/cag/runs/`.
-- The trailing slash on `runs/` copies its *contents*, so each run lands as `~/src/aire-runs/run_<jobid>/`. Re-running is cheap — `rsync` only transfers what changed.
+- The `aire:` shorthand relies on the SSH-config alias below. Without it, use the full form `<user>@<aire-login-host>:/mnt/scratch/<user>/gabm/cag_runs/`.
+- The trailing slash on `cag_runs/` copies its *contents*, so each run lands as `~/src/aire-runs/run_<jobid>/` (or `run_<jobid>_<label>/` when labeled). Re-running is cheap — `rsync` only transfers what changed.
 
 <details>
 <summary>SSH-config alias — use the approved account connection route</summary>
@@ -553,17 +553,17 @@ Do not assume SSH key login or MFA bypass is supported. SSH connection reuse
 can reduce repeat prompts only where allowed by service policy; it does not
 change authentication requirements.
 
-After saving the config, every command shortens to `aire:/mnt/scratch/<user>/cag/runs/...`.
+After saving the config, every command shortens to `aire:/mnt/scratch/<user>/gabm/cag_runs/...`.
 </details>
 
 <details>
 <summary>Filtered / single-run transfer (CSV / PNG / JSON / logs only), plus caveats</summary>
 
-For a single run, append its folder: `.../cag/runs/run_<jobid>/ ~/src/aire-runs/run_<jobid>/`. To pull only CSVs / PNGs / JSON / logs:
+For a single run, append its folder: `.../gabm/cag_runs/run_<jobid>/ ~/src/aire-runs/run_<jobid>/` (or `run_<jobid>_<label>/` when labeled). To pull only CSVs / PNGs / JSON / logs:
 
 ```bash
 LOCAL_DIR=~/cag_results/run_12345                          # on your laptop
-REMOTE_DIR="aire:/mnt/scratch/<user>/cag/runs/run_12345"
+REMOTE_DIR="aire:/mnt/scratch/<user>/gabm/cag_runs/run_12345"
 
 mkdir -p "$LOCAL_DIR"
 rsync -avh \
@@ -632,7 +632,7 @@ and do not treat a resumed run as scientifically equivalent without an
 appropriate equivalence check.
 
 ```bash
-RESUME_FROM=$SCRATCH/cag/runs/run_<old_jobid> sbatch scripts/hpc/aire/run.sh \
+RESUME_FROM=/mnt/scratch/$USER/gabm/cag_runs/run_<old_jobid> sbatch scripts/hpc/aire/run.sh \
     --preset r14_canonical \
     --exposure-targets split50
 ```
@@ -899,7 +899,7 @@ sbatch --time=06:00:00 scripts/hpc/aire/run.sh \
     --memory '{"persona":{"enabled":true},"day0_anchor":{"enabled":true,"ttl_days":1},"daily_summaries":{"enabled":true},"recent_reflections":{"enabled":true},"own_reasoning":{"enabled":true},"today_so_far":{"enabled":true},"opinion_trajectory":{"enabled":false},"verbatim_window_days":2,"stages":{"peer_message":{},"reflection":{},"survey":{}}}'
 
 # Resume a killed run (same OUTDIR, same hard keys):
-RESUME_FROM=$SCRATCH/cag/runs/run_<old_jobid> sbatch scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50
+RESUME_FROM=/mnt/scratch/$USER/gabm/cag_runs/run_<old_jobid> sbatch scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50
 
 # Multi-job sweep from a one-line-per-job text file:
 bash scripts/hpc/aire/sweep.sh scripts/hpc/aire/sweeps/r14_v2.txt
@@ -910,7 +910,7 @@ tail -f "$SCRATCH/cag/slurm/LLM-cag-run_<jobid>.out"
 sacct -j <jobid> --format=JobID,State,Elapsed,MaxRSS,ExitCode
 
 # Pull results back (on your laptop, NOT inside the Aire ssh session):
-rsync -avP aire:/mnt/scratch/<user>/cag/runs/ ~/src/aire-runs/
+rsync -avP aire:/mnt/scratch/<user>/gabm/cag_runs/ ~/src/aire-runs/
 ```
 
 When in doubt: `--dry-run` first, then commit GPU time.

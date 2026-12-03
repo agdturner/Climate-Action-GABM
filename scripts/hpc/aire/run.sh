@@ -46,7 +46,7 @@
 #       --exposure-targets split50 --reach-a 0.5 --reach-b 1.0
 #
 #   # 6. Resume a killed run (same model + config, same OUTDIR):
-#   RESUME_FROM=$SCRATCH/cag/runs/run_<old_jobid> \
+#   RESUME_FROM=/mnt/scratch/$USER/gabm/cag_runs/run_<old_jobid> \
 #       sbatch scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50
 #
 # ONE-TIME PREP
@@ -116,6 +116,7 @@ source "${VARIABLES_SH}"
 # ---- Server plumbing (rarely changes) ---------------------------------------
 HF_MODEL="${HF_MODEL:-Qwen/Qwen3-14B}"                    # change via:  HF_MODEL=swiss-ai/Apertus-8B-2509 sbatch ...
 SIF_IMAGE="${SIF_IMAGE:-$HOME/${VLLM_SIF}}"
+WORKING_DIR="${WORKING_DIR:-${DEFAULT_WORKING_DIR}}"
 # Per-job unique vLLM port so two jobs sharing a GPU node don't collide on a
 # single fixed port (8000), which crashed node-shared sweep jobs. Derived from
 # the Slurm job id; falls back to 8000 outside Slurm. Override with PORT=... .
@@ -184,11 +185,11 @@ else
     if [[ -n "${CALLER_OUTDIR}" ]]; then
         OUTDIR="${CALLER_OUTDIR}"
     else
-        # Optional descriptive suffix so runs are easy to find in $SCRATCH:
+        # Optional descriptive suffix so runs are easy to find under WORKING_DIR:
         #   RUN_LABEL=split50_freq3v1 sbatch scripts/hpc/aire/run.sh ...
         # -> run_<jobid>_split50_freq3v1.  Empty/unset RUN_LABEL = no suffix.
         SUFFIX="${RUN_LABEL:+_${RUN_LABEL}}"
-        OUTDIR="$SCRATCH/cag/runs/run_${SLURM_JOB_ID}${SUFFIX}"
+        OUTDIR="${WORKING_DIR}/cag_runs/run_${SLURM_JOB_ID}${SUFFIX}"
     fi
 fi
 mkdir -p "$OUTDIR"

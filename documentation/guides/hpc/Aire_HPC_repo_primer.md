@@ -86,6 +86,7 @@ make CAG a distributed or multi-node simulation.
 |---|---|
 | `HF_MODEL` | Default `Qwen/Qwen3-14B`; selects the served model and the client model name. |
 | `SIF_IMAGE` | Default `$HOME/vllm-openai_v0.11.0.sif`; version pin comes from `scripts/hpc/aire/variables.sh` (`VLLM_VERSION=0.11.0`). |
+| `WORKING_DIR` | Default from `scripts/hpc/aire/variables.sh` (`DEFAULT_WORKING_DIR=/mnt/scratch/$USER/gabm`); used for default run output location. |
 | `PORT` | Override if needed; otherwise `10000 + SLURM_JOB_ID % 50000`. Derived ports reduce collisions but do not reserve a free socket. |
 | `MAX_WAIT_SECONDS` | Default `1500`; separate from Slurm's wall-clock limit. |
 | `LOCAL_HF_CACHE` | Default `$SCRATCH/HF_cache`, bound to `/root/.cache/huggingface` inside the container. |
@@ -113,7 +114,7 @@ location; otherwise the launcher default is used. Use `CONDA_ENV_NAME`,
 `HF_MODEL`, `PORT`, `RESUME_FROM`, and optionally `OUTDIR` where appropriate.
 A separate survey model is not automatically served by this one-model container.
 
-New runs write to `$SCRATCH/cag/runs/run_<jobid>[_<label>]`; resume uses exactly
+New runs write to `${WORKING_DIR}/cag_runs/run_<jobid>[_<label>]`; resume uses exactly
 `RESUME_FROM`. The launcher does not enforce that a supplied resume path is in
 scratch. Slurm `.out`/`.err` default to the submission directory, while
 `run.log` and `vllm_server.log` live in the run directory. The quickstart shows
