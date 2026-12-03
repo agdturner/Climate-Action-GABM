@@ -20,7 +20,7 @@ Pick the doc that matches what you want to do:
 | I want to… | Read |
 |---|---|
 | Understand the model's design and research questions | the paper in [`paper/`](paper/) (see also [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md)) |
-| Configure and launch a simulation | [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) |
+| Configure and launch a simulation | [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) (canonical run-configuration reference) |
 | Understand the files a run produces | [Run_Output_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Run_Output_Guide.md) |
 | See the exact prompts and personas sent to the LLM | [Prompts_and_Personas_Guide_v2.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Prompts_and_Personas_Guide_v2.md) |
 | Find my way around the source code | [Code_Tour.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Code_Tour.md) |
@@ -69,7 +69,7 @@ the repository layout, use this sequence:
 
 | File | Role | Use it when… |
 |---|---|---|
-| [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) | Two-layer reference for the `SIM_CONFIG` dict — a supervisor brief on the canonical run plus a developer matrix of every key (type, valid values, interactions, profiles). | You're composing or tuning a run. |
+| [Simulation_Configuration_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Simulation_Configuration_Guide.md) | Canonical run-configuration reference for the `SIM_CONFIG` dict — a supervisor brief on the canonical run plus a developer matrix of every key (type, valid values, interactions, profiles). | You're composing or tuning a run. |
 | [Prompts_and_Personas_Guide_v2.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Prompts_and_Personas_Guide_v2.md) | Reader-friendly tour of every LLM prompt and the persona text, byte-identical to the code templates (post-v0.5 overhaul). | You want to know exactly what the LLM is asked and how personas are built. |
 | [Run_Output_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Run_Output_Guide.md) | Walk-through of every artefact a run produces — each CSV/JSON/PNG, its columns, and a qualitative-review workflow. | You're reviewing a run directory or analysing outputs. |
 | [Local_LLM_Setup_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/Local_LLM_Setup_Guide.md) | How to run an OpenAI-compatible local LLM server (mlx-lm, Ollama, vLLM, etc.) via `provider="local"`. | You want to run models locally instead of via an API. |

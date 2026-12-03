@@ -211,7 +211,7 @@ run `r14_canonical` once configuration is stable.
 
 ## Advanced Guides
 
-- [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md)
+- [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md) (canonical run-configuration reference)
 - [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md)
 - [Aire quickstart](documentation/guides/hpc/Aire_Quickstart.md) (recipe)
 - [Calder quickstart](documentation/guides/hpc/Calder_Quickstart.md) (recipe)
