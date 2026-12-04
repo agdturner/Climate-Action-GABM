@@ -9,8 +9,10 @@ from gabm.abm.survey import execute_two_stage_question
 
 from cag.abm.attributes.opinion import RESPONSE_LABELS, RESPONSE_SCALE
 
+# Mapping from numeric opinion values to survey letters and phrases.
 NUMERIC_TO_LETTER = {-3: "A", -2: "B", -1: "C", 0: "D", 1: "E", 2: "F", 3: "G"}
 
+# Mapping from numeric opinion values to human-readable phrases.
 _NUMERIC_TO_PHRASE = {
     numeric: label.lower()
     for letter, label in RESPONSE_LABELS.items()
