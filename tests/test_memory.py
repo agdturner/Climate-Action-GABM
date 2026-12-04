@@ -9,7 +9,8 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from cag.abm.agent import SurveyedCitizen, NUMERIC_TO_LETTER
+from cag.abm.agent import SurveyedCitizen
+from cag.abm.survey import NUMERIC_TO_LETTER
 from cag.abm.attributes.opinion import (
     ClimatePolicyID,
     PACKAGE_SCOPE,
