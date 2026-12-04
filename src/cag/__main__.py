@@ -44,13 +44,6 @@ All run artefacts (CSVs, PNGs, config snapshot, run log) are written
 under ``--outdir``; nothing is written into the repository tree, so the
 output directory can point at ``$SCRATCH`` on a cluster.
 """
-__author__ = [
-    "Andy Turner <agdturner@gmail.com>",
-    "Ajaykumar Manivannan <ashwamanivannan@gmail.com>",
-    "Charlie Pilgrim <pilgrimcharlie2@gmail.com>",
-]
-__version__ = "0.9.1"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 import argparse
 import json
@@ -89,11 +82,9 @@ from cag.abm.attributes.narratives import (
 from cag.abm.sim import run_simulation, save_results, save_result_plots, make_phases
 from cag.presets import RUN_BUNDLE_PRESETS, list_presets
 
-
 # Only the survey CSV gets a hard default — every other knob has either
 # a SIM_CONFIG default (sim.py) or must come from a preset / CLI flag.
 DEFAULT_SURVEY_CSV = "data/yougov_survey_data/YouGovProcessedData.csv"
-
 
 # Map argparse ``dest`` names → SIM_CONFIG keys. Only flags whose dest
 # differs from the SIM_CONFIG key need an entry; everything else is
@@ -119,7 +110,6 @@ _NON_SIM_DESTS = frozenset({
     "checkpoint_every_day", "resume", "allow_legacy_checkpoint",
 })
 
-
 # ── Argparse type helpers ─────────────────────────────────────────
 def _maybe_json(value):
     """Either a JSON object literal (must start with ``{``) or a string.
@@ -135,7 +125,6 @@ def _maybe_json(value):
             raise argparse.ArgumentTypeError(f"Invalid JSON: {exc}")
     return value
 
-
 def _json_dict(value):
     """Strict JSON object → dict (no preset-name fallback)."""
     try:
@@ -148,7 +137,6 @@ def _json_dict(value):
         )
     return d
 
-
 def _int_or_none(value):
     """Accept ``none`` / ``null`` / empty as ``None``, else an int."""
     if value is None:
@@ -157,7 +145,6 @@ def _int_or_none(value):
     if s in ("", "none", "null"):
         return None
     return int(value)
-
 
 def _package_policies_arg(value):
     """``all`` → every climate policy; else comma-separated policy IDs."""
@@ -171,7 +158,6 @@ def _package_policies_arg(value):
             f"--package-policies expects 'all' or comma-separated ints, "
             f"got {value!r}: {exc}"
         )
-
 
 # ── Day plan + nation builders ───────────────────────────────────
 def build_days(n_days, broadcasts_a=1, broadcasts_b=1, interleave=True):
@@ -206,7 +192,6 @@ def build_days(n_days, broadcasts_a=1, broadcasts_b=1, interleave=True):
         })
     return plan
 
-
 def _sample_survey_data(data, n_citizens, seed, source):
     """Validate the eligible respondent count, then preserve seeded sampling."""
     if data is None:
@@ -228,7 +213,6 @@ def _sample_survey_data(data, n_citizens, seed, source):
         raise SystemExit(1)
 
     return data.sample(n=n_citizens, random_state=seed).reset_index(drop=True)
-
 
 def build_nation(data, year=2026):
     """Create a SurveyedNation and populate it with citizens."""
@@ -262,7 +246,6 @@ def build_nation(data, year=2026):
 
     return sn
 
-
 # ── Config assembly ───────────────────────────────────────────────
 def _args_to_sim_dict(args):
     """Project argparse Namespace into SIM_CONFIG keyspace.
@@ -278,7 +261,6 @@ def _args_to_sim_dict(args):
         key = _ARG_TO_SIM.get(dest, dest)
         out[key] = value
     return out
-
 
 def build_config(preset_dict, cli_dict):
     """Merge preset + CLI into a SIM_CONFIG-compatible override dict.
@@ -317,7 +299,6 @@ def build_config(preset_dict, cli_dict):
         )
 
     return merged
-
 
 # ── Argparse ──────────────────────────────────────────────────────
 def parse_args(argv=None):
@@ -583,7 +564,6 @@ def parse_args(argv=None):
     )
     return p.parse_args(argv)
 
-
 # ── Entry point ──────────────────────────────────────────────────
 def _resolve_config(args):
     """Build the final SIM_CONFIG override dict from preset + CLI."""
@@ -593,7 +573,6 @@ def _resolve_config(args):
     cli_dict = _args_to_sim_dict(args)
     return build_config(preset_dict, cli_dict)
 
-
 def _validate_required(config):
     """Run-sizing must come from either the preset or the CLI."""
     missing = [k for k in ("n_citizens", "days") if k not in config]
@@ -602,7 +581,6 @@ def _validate_required(config):
             f"error: missing required config key(s): {missing}. "
             f"Pass --n-citizens / --days, or select a --preset that supplies them."
         )
-
 
 def _jsonable(v):
     """Best-effort coerce nested values to JSON-printable form for --dry-run."""
@@ -616,7 +594,6 @@ def _jsonable(v):
         except Exception:
             return repr(v)
     return v
-
 
 def main(argv=None):
     overall_t0 = time.perf_counter()
@@ -751,7 +728,6 @@ def main(argv=None):
         t_sim / agent_days, t_load + t_build,
     )
     logging.info("================================================")
-
 
 if __name__ == "__main__":
     main()

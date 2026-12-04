@@ -1,10 +1,6 @@
 """
 Brexit module for Climate-Action-GABM.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.9.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import logging
@@ -15,7 +11,6 @@ from gabm.abm.democracy.election import VoteID
 from gabm.abm.attributes import GABMAttributeMap
 from gabm.abm.democracy.election import ElectionID
 from gabm.abm.democracy.elections.uk import UKReferendum, UKReferendumVote
-
 
 class BrexitVoteID(VoteID):
     """

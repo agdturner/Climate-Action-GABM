@@ -25,11 +25,6 @@ Determinism:
     same data files produce the same sequence of messages.
 """
 
-# Metadata
-__author__ = ["Ajaykumar Manivannan <ashwamanivannan@gmail.com>"]
-__version__ = "0.9.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
-
 # Standard library imports
 import csv
 import hashlib
@@ -61,10 +56,8 @@ REQUIRED_SOURCE_COLUMNS = (
     "citation_url", "quote_text", "manifesto_or_hansard_ref", "notes",
 )
 
-
 class MessagePoolError(RuntimeError):
     """Raised when the offline message pool cannot satisfy a request."""
-
 
 @dataclass
 class MessageRecord:
@@ -79,7 +72,6 @@ class MessageRecord:
     length_words: int
     version: str
     notes: str
-
 
 @dataclass
 class SourceRecord:
@@ -96,7 +88,6 @@ class SourceRecord:
     quote_text: str
     manifesto_or_hansard_ref: str
     notes: str
-
 
 @dataclass
 class MessagePool:
@@ -281,7 +272,6 @@ class MessagePool:
             f"got {type(policy_key).__name__}: {policy_key!r}"
         )
 
-
 # ----------------------------------------------------------------------------
 # Loader
 # ----------------------------------------------------------------------------
@@ -298,7 +288,6 @@ def _resolve_paths(
     msgs = Path(messages_path) if messages_path is not None else root / f"messages_{set_id}.csv"
     srcs = Path(sources_path) if sources_path is not None else root / f"sources_{set_id}.csv"
     return msgs, srcs
-
 
 def _read_csv(path: Path, required_columns: tuple[str, ...]) -> list[dict[str, str]]:
     if not path.exists():
@@ -318,12 +307,10 @@ def _read_csv(path: Path, required_columns: tuple[str, ...]) -> list[dict[str, s
         raise MessagePoolError(f"CSV {path} has a header but no data rows.")
     return rows
 
-
 def _parse_provenance(raw: str) -> tuple[str, ...]:
     if not raw:
         return ()
     return tuple(part.strip() for part in raw.split(";") if part.strip())
-
 
 def _build_message_records(rows: list[dict[str, str]]) -> list[MessageRecord]:
     records: list[MessageRecord] = []
@@ -381,7 +368,6 @@ def _build_message_records(rows: list[dict[str, str]]) -> list[MessageRecord]:
         ))
     return records
 
-
 def _build_source_records(rows: list[dict[str, str]]) -> dict[str, SourceRecord]:
     out: dict[str, SourceRecord] = {}
     for i, row in enumerate(rows, start=2):
@@ -412,7 +398,6 @@ def _build_source_records(rows: list[dict[str, str]]) -> dict[str, SourceRecord]
         )
     return out
 
-
 def _validate_provenance(
     records: list[MessageRecord],
     sources: dict[str, SourceRecord],
@@ -424,7 +409,6 @@ def _validate_provenance(
                     f"Message {rec.message_id!r} references unknown source_id "
                     f"{ref!r}. Available source_ids: {sorted(sources)[:8]}..."
                 )
-
 
 def _shuffle_cells(
     records: list[MessageRecord],
@@ -448,7 +432,6 @@ def _shuffle_cells(
         rng.shuffle(bucket_sorted)
         out[key] = bucket_sorted
     return out
-
 
 def load_message_pool(
     set_id: str = "default_v1",

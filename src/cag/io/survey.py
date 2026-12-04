@@ -1,10 +1,6 @@
 """
 Loader for loading survey data for the Climate-Action-GABM application.
 """
-# Metadata
-__author__ = ["Ajaykumar Manivannan <ashwamanivannan@gmail.com>", "Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.9.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import logging
@@ -45,7 +41,6 @@ _DEFAULT_REQUIRED_COLUMNS = (
     "page5posttreatment6_11",
     "ProClimatePolSupp",
 )
-
 
 def load(file_path: str | Path, required_columns: list[str] = None) -> 'pd.DataFrame | None':
     """

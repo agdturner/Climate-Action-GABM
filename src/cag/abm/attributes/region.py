@@ -1,10 +1,6 @@
 """
 Region module for Climate-Action-GABM.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.9.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import logging
@@ -12,13 +8,11 @@ import logging
 from gabm.abm.attributes.region import Region
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
 
-
 class RegionID(GABMAttributeID):
     """Identifier for CAG's survey UK regions, not GABM's generic regions."""
 
     def __init__(self, region_id: int):
         super().__init__(region_id)
-
 
 RegionID.UNKNOWN = RegionID(0)
 RegionID.NORTH_EAST = RegionID(1)

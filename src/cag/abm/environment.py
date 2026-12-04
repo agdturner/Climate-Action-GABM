@@ -1,10 +1,6 @@
 """
 Environment module for Climate-Action-GABM.
 """
-# Metadata
-__author__ = ["Ajaykumar Manivannan <ashwamanivannan@gmail.com>", "Andy Turner <agdturner@gmail.com>", "Charlie Pilgrim <pilgrimcharlie2@gmail.com>"]
-__version__ = "0.9.1"
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
 
 # Standard library imports
 import logging
@@ -52,13 +48,11 @@ from cag.abm.config.exposure import (  # noqa: F401  (re-exported for back-compa
     _resolve_weights,
 )
 
-
 # Tier-P persona-ablation conditions. ``real`` = each agent keeps its own
 # persona; ``shuffled`` = each agent is given another agent's whole persona
 # (a coherent real person, GT unchanged); ``neutral`` = every agent gets the
 # generic NEUTRAL_PERSONA_TEXT. See SurveyedNation.apply_persona_mode().
 VALID_PERSONA_MODES = ("real", "shuffled", "neutral")
-
 
 # -----------------------------------------------------------------------------
 # Political-exposure assignment: affinity scoring.
@@ -109,7 +103,6 @@ _DEGREE_IDS = {
     EducationID.UNIVERSITY_OR_CNAA_HIGHER_DEGREE,
 }
 
-
 def _safe_int(attr_id):
     """Read the ordinal from a GABM *_ID attribute; 0 = UNKNOWN / missing.
 
@@ -139,20 +132,17 @@ def _safe_int(attr_id):
     except (TypeError, ValueError):
         return 0
 
-
 def _scale_1_n_high(v, n):
     """Map ordinal 1..n to [0, 1] (higher = stronger). v=0 (UNKNOWN) → 0."""
     if v < 1 or v > n:
         return 0.0
     return (v - 1) / (n - 1)
 
-
 def _scale_1_n_low(v, n):
     """Map ordinal 1..n to [0, 1] inverted (lower = stronger). v=0 → 0."""
     if v < 1 or v > n:
         return 0.0
     return 1.0 - (v - 1) / (n - 1)
-
 
 def _age_band_green(age):
     """Green side age signal: young = 1, middle = 0.5, old = 0."""
@@ -164,7 +154,6 @@ def _age_band_green(age):
         return 0.5
     return 0.0
 
-
 def _age_band_reform(age):
     """Reform side age signal: old = 1, middle = 0.5, young = 0."""
     if age is None or age <= 0:
@@ -174,7 +163,6 @@ def _age_band_reform(age):
     if age >= 35:
         return 0.5
     return 0.0
-
 
 def _politics_signal_green(politics_id):
     """Politics 1-7 → green-leaning signal in [0, 1].
@@ -187,14 +175,12 @@ def _politics_signal_green(politics_id):
         return 0.0
     return max(0.0, min(1.0, (7 - pid) / 6))
 
-
 def _politics_signal_reform(politics_id):
     """Politics 1-7 → reform-leaning signal in [0, 1]. Mirror of green."""
     pid = _safe_int(politics_id)
     if pid < 1 or pid > 7:
         return 0.0
     return max(0.0, min(1.0, (pid - 1) / 6))
-
 
 def _green_affinity_score(citizen, year, weights=None):
     """Weighted sum of pro-green signals.
@@ -236,7 +222,6 @@ def _green_affinity_score(citizen, year, weights=None):
     s += w["vote_bonus"] * _GREEN_VOTE_BONUS.get(citizen.ukge2019_vote_id, 0.0)
     return s
 
-
 def _reform_affinity_score(citizen, year, weights=None):
     """Mirror of ``_green_affinity_score`` with flipped value/demographic
     signs and the reform-side vote-bonus table.
@@ -265,14 +250,12 @@ def _reform_affinity_score(citizen, year, weights=None):
     s += w["vote_bonus"] * _REFORM_VOTE_BONUS.get(citizen.ukge2019_vote_id, 0.0)
     return s
 
-
 def _affinity_score(citizen, side, year, weights=None):
     if side == "A":
         return _green_affinity_score(citizen, year, weights)
     if side == "B":
         return _reform_affinity_score(citizen, year, weights)
     raise ValueError(f"side must be 'A' or 'B', got {side!r}")
-
 
 class SurveyedNation(Nation):
     """
@@ -505,7 +488,6 @@ class SurveyedNation(Nation):
         logging.info(f"Shift distribution:\n{shift_counts.to_string()}")
 
         return df
-
 
     def assign_political_exposure(
         self,

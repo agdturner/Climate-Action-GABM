@@ -4,9 +4,6 @@ from __future__ import annotations
 """
 Agent module for Climate-Action-GABM.
 """
-__author__ = ["Andy Turner <agdturner@gmail.com>","Ajaykumar Manivannan <ashwamanivannan@gmail.com>", "Charlie Pilgrim <pilgrimcharlie2@gmail.com>", "Viktoria Spaiser <viktoria.sp81@gmail.com>"]
-__version__ = "0.9.1"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 from copy import deepcopy
 from datetime import date
@@ -76,13 +73,11 @@ _DEBIAS_STEP2_TEMPLATE = (
     "based on the reasoning you provided above."
 )
 
-
 # Deliberately information-free persona used by the Tier-P "neutral" persona
 # ablation: it strips every demographic and value signal, so an agent's Day-0
 # opinion becomes a function of the policy question alone. Kept intentionally
 # generic (no age, region, politics, or values) — see apply_persona_mode().
 NEUTRAL_PERSONA_TEXT = "I am an adult living in the United Kingdom."
-
 
 def _format_policy_package(policy_ids) -> str:
     return "\n".join(
@@ -457,7 +452,6 @@ class SurveyedCitizen():
         return render_recent_reflections(
             self.reflections, day=day, policy_id=policy_id, window=window,
         )
-
 
     def _section_day0_anchor(self, target_policy_id):
         """Target-scoped Day-0 anchor block: the agent's verbatim Day-0
@@ -958,7 +952,6 @@ class SurveyedCitizen():
         })
         return reflection_text
 
-
 _DEFAULT_PRO_CLIMATE_PROMPT = """
 You are a political agent campaigning for ambitious climate action and a fair, green transition. You view the climate crisis and the cost-of-living crisis as inseparable — both caused by a system that prioritises corporate profit over people and planet.
 
@@ -996,7 +989,6 @@ You are a political agent campaigning against Net Zero and current climate polic
 """.strip()
 
 _VALID_SIDES = {"pro_climate", "anti_climate"}
-
 
 class PoliticalAgent:
 

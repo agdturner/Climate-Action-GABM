@@ -4,11 +4,6 @@ Opinion module for Climate-Action-GABM.
 Defines the 6 climate policy survey questions, A-G response scale,
 numeric mapping, and opinion shift clamping function.
 """
-# Metadata
-__author__ = ["Ajaykumar Manivannan <ashwamanivannan@gmail.com>", "Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.9.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
-
 # Standard library imports
 import logging
 # Local imports

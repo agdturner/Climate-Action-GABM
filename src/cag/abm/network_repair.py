@@ -19,14 +19,10 @@ Extracted from ``cag.abm.sim`` in the 2026-06-22 refactor; all names are
 re-exported from ``cag.abm.sim`` for backwards compatibility.
 """
 
-__author__ = ["Climate-Action-GABM contributors"]
-__version__ = "0.9.1"
-
 import logging
 import math
 
 from gabm.abm.networks import connect_components
-
 
 def _resolve_network_params(cfg):
     """Build the params dict for the network factory.
@@ -44,7 +40,6 @@ def _resolve_network_params(cfg):
                 if val is not None:
                     params[legacy_key] = val
     return params
-
 
 def _adjust_network_params_for_small_n(cfg, n_agents):
     """Layer 1: bump network params to reduce disjoint-graph risk on small n.
@@ -121,7 +116,6 @@ def _adjust_network_params_for_small_n(cfg, n_agents):
                 params["p"] = target
                 cfg["network_params"] = params
 
-
 def _auto_connect_components(nation, seed):
     """Layer 2: if the network is disjoint, add the minimum bridging edges.
 
@@ -159,7 +153,6 @@ def _auto_connect_components(nation, seed):
         n_components, largest_component_size, G.number_of_nodes(), n_added, seed,
     )
 
-
 def _log_network_summary(nation):
     """Layer 3: one-line stdout summary after network setup is final."""
     import networkx as nx
@@ -177,7 +170,6 @@ def _log_network_summary(nation):
         "mean_degree=%.2f, auto_connected_edges=%d",
         n_nodes, n_edges, n_comp, mean_deg, auto_added,
     )
-
 
 def _safe_network_diagnostics(nation, config):
     """Compute network diagnostics, swallowing any error so a long
@@ -227,7 +219,6 @@ def _safe_network_diagnostics(nation, config):
             ),
             "error": str(e),
         }
-
 
 def _safe_network_snapshot(nation):
     """Serialise the peer graph to a JSON-friendly node/edge list.

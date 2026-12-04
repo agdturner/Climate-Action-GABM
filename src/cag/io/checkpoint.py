@@ -8,7 +8,6 @@ and the agent-state hydrator. Extracted from ``cag.abm.sim`` in the
 backwards compatibility.
 """
 
-__version__ = "0.9.0"
 
 import hashlib
 import json
