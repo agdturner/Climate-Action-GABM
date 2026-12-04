@@ -1,6 +1,8 @@
 """
 Politics module for Climate-Action-GABM.
 """
+from typing import Dict
+
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 
