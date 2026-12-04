@@ -41,6 +41,14 @@ opt-in prompt history, and atomic checkpoint generations are merged in CAG.
   original integration golden fixture unless an intentional behaviour change
   is explicitly approved. Broad notebook maintenance remains deferred;
   do not run notebooks with live LLM calls without prior discussion.
+- **Bounded next slice (survey-module boundary):** create
+  `src/cag/abm/survey.py` to hold CAG runtime survey helpers currently mixed
+  into `agent.py` (for example numeric/letter mapping and response
+  normalization). Keep `src/cag/io/survey.py` scoped to ingestion. Treat this
+  as a behaviour-preserving internal refactor with no approved runtime-policy
+  change; keep the original integration golden fixture unchanged unless a
+  deliberate behaviour change is explicitly approved. After the boundary is
+  in place, reassess which helpers are truly generic enough to move into GABM.
 
 The following 2026-11-15 checkpoint is retained as historical evidence; its
 branch status and pending-work statements are superseded by the handoff above.

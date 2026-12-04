@@ -3,6 +3,7 @@
 import os
 import sys
 from unittest import mock
+from types import SimpleNamespace
 
 import pytest
 
@@ -148,6 +149,22 @@ class TestAdministerSurvey:
             letter, numeric = citizen.administer_survey(ClimatePolicyID.RENEWABLE_ENERGY)
             assert letter == letter_input
             assert numeric == expected_numeric
+
+    @mock.patch("cag.abm.agent.run_two_stage_question")
+    def test_two_stage_result_maps_to_numeric_and_updates_history(self, mock_two_stage):
+        citizen = _make_citizen_with_env()
+        mock_two_stage.return_value = SimpleNamespace(answer="F")
+
+        letter, numeric = citizen.administer_survey(
+            ClimatePolicyID.BAN_FOSSIL_FUEL, day=2
+        )
+
+        assert (letter, numeric) == ("F", 2)
+        assert citizen.opinion_history[ClimatePolicyID.BAN_FOSSIL_FUEL][-1] == (2, 2)
+        assert mock_two_stage.call_count == 1
+        answer_prompt = mock_two_stage.call_args.kwargs["answer_prompt"]
+        assert "Strongly oppose" in answer_prompt
+        assert "Strongly support" in answer_prompt
 
 
 # ===================================================================

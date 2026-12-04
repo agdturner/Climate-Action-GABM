@@ -42,6 +42,12 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
   framework extraction only where a clear reusable boundary exists.
 - Review existing GABM LLM services before adapting CAG transport. Preserve
   prompt roles, request options, cache policy, and explicit failure behaviour.
+- Isolate runtime survey helpers from `agent.py` into a CAG-owned
+  `src/cag/abm/survey.py` module as a behaviour-preserving refactor.
+  Keep `src/cag/io/survey.py` focused on survey-data ingestion, and treat
+  generic runtime helpers (for example response normalization/mapping) as
+  potential future GABM extraction candidates only after this boundary is
+  validated.
 - Evaluate reusable memory, checkpoint, and experiment infrastructure only
   after the preceding bounded slices demonstrate a useful API boundary.
 - Checkpoint continuation now persists offline message-pool cursors and
