@@ -11,8 +11,6 @@ __copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University
 from copy import deepcopy
 from datetime import date
 
-from gabm.abm.survey import execute_two_stage_question
-
 from cag.io.llm import send_chat, parse_letter_response
 from cag.abm.memory import (
     build_daily_memory_input,
@@ -35,14 +33,12 @@ from cag.abm.config.memory import (
     summary_upper_exclusive,
     compression_target_day,
 )
-
-NUMERIC_TO_LETTER = {-3: "A", -2: "B", -1: "C", 0: "D", 1: "E", 2: "F", 3: "G"}
-
-# Inverse of RESPONSE_SCALE for the within-day "today so far" section.
-_NUMERIC_TO_PHRASE = {
-    num: label.lower() for letter, label in RESPONSE_LABELS.items()
-    for num in [RESPONSE_SCALE[letter]]
-}
+from cag.abm.survey import (
+    numeric_to_letter,
+    numeric_to_phrase,
+    response_options_block,
+    run_two_stage_question,
+)
 
 # ── Debias prompt templates (Condition B from NB 13) ────────────────────────
 
@@ -530,7 +526,7 @@ class SurveyedCitizen():
         for d, numeric in history:
             if d > day:
                 continue
-            phrase = _NUMERIC_TO_PHRASE.get(numeric, str(numeric))
+            phrase = numeric_to_phrase(numeric)
             lines.append(f"- Day {d}: {phrase}")
         if not lines:
             return ""
@@ -560,7 +556,7 @@ class SurveyedCitizen():
             if not today_numerics:
                 continue
             numeric = today_numerics[-1]
-            phrase = _NUMERIC_TO_PHRASE.get(numeric, str(numeric))
+            phrase = numeric_to_phrase(numeric)
             label = SURVEY_SHORT_LABELS.get(pid, str(pid))
             todays_reasoning = [
                 t for d, t in self.survey_reasoning.get(pid, []) if d == day
@@ -675,14 +671,12 @@ class SurveyedCitizen():
         def build_answer_system(system, reasoning):
             return system + "\n\nYour reasoning about this policy:\n" + reasoning
 
-        response_options = "\n".join(
-            f"{letter}. {label}" for letter, label in RESPONSE_LABELS.items()
-        )
+        response_options = response_options_block()
         step2_prompt = _DEBIAS_STEP2_TEMPLATE.format(
             policy_question=policy_question,
             response_options=response_options,
         )
-        result = execute_two_stage_question(
+        result = run_two_stage_question(
             system_prompt=system_prompt,
             reasoning_prompt=step1_prompt,
             answer_prompt=step2_prompt,
@@ -841,7 +835,7 @@ class SurveyedCitizen():
         so Day 1 memory can reference it.
         """
         gt_value = self.seed_opinion_from_ground_truth(policy_id, day=day)
-        letter = NUMERIC_TO_LETTER[gt_value]
+        letter = numeric_to_letter(gt_value)
         response_label = RESPONSE_LABELS[letter]
         policy_question = SURVEY_QUESTIONS.get(policy_id)
 
