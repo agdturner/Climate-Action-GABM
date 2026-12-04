@@ -1,20 +1,14 @@
 """
 Ethnicity module for Climate-Action-GABM.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.9.1"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-
 
 class EthnicityID(GABMAttributeID):
     """Identifier for the survey's ethnicity categories."""
 
     def __init__(self, ethnicity_id: int):
         super().__init__(ethnicity_id)
-
 
 class Ethnicity(GABMAttribute):
     """An ethnicity category and its persona description."""

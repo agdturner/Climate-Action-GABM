@@ -44,9 +44,8 @@ git checkout my_feature
 ```
 
 - Make changes:
-  - For each Python file edited, please adjust the Metadata at the top of the file by:
-    - Adding your details to the `__author__` list
-    - Incrementing the `__version__`
+  - Do not add per-file metadata headers (`# Metadata`, `__author__`, per-file `__version__`, `__copyright__`) in Python modules.
+  - Keep package-level version metadata in [`src/cag/__init__.py`](/home/geoagdt/src/gabm/Climate-Action-GABM/src/cag/__init__.py) as the runtime source of truth.
   - Update the [Change Log](CHANGE_LOG.md) with a summary of your changes.
 - Commit changes with a clear message. For example:
 

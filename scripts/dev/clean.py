@@ -5,10 +5,6 @@ and all .pyc files. This helps ensure that the project is in a clean state befor
 documentation or running tests, and prevents issues caused by stale build artifacts or cache 
 files.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

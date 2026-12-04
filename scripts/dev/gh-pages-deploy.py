@@ -1,10 +1,6 @@
 """
 Script to build and deploy documentation to GitHub Pages.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import os
@@ -29,7 +25,6 @@ formatter = logging.Formatter('%(asctime)s %(levelname)s %(message)s')
 handler.setFormatter(formatter)
 if not logger.hasHandlers():
     logger.addHandler(handler)
-
 
 # Check for existing gh-pages worktree in /tmp and remove it if found
 import glob

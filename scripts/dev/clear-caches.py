@@ -5,10 +5,6 @@ allowing you to start fresh with new API calls and model queries.
 Use this when you want to reset the state of your LLM interactions 
 or if you encounter issues with stale cache data.
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import os

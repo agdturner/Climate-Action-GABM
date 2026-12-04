@@ -1,10 +1,6 @@
 """CAG-specific inputs for GABM's generic network utilities."""
 from __future__ import annotations
 
-__version__ = "0.9.1"
-__author__ = ["Climate-Action-GABM contributors"]
-__copyright__ = "Copyright (c) 2026 GABM contributors, University of Leeds"
-
 from typing import Any, Dict, Iterable, Sequence
 
 import networkx as nx
@@ -15,13 +11,11 @@ from gabm.abm.networks import (
     compute_diagnostics as _compute_diagnostics,
 )
 
-
 DEFAULT_HOMOPHILY_ATTRIBUTES = (
     "ukge2019_vote_id",
     "brexit_vote_id",
     "region_id",
 )
-
 
 def build_network(
     network_type: str,
@@ -92,7 +86,6 @@ def build_network(
         block_order=(0, 1) if network_type == "stochastic_block" else None,
         similarity_inputs=similarity_inputs,
     )
-
 
 def compute_diagnostics(
     graph: nx.Graph,

@@ -7,10 +7,6 @@ Platform-agnostic build and test install script for Climate-Action-GABM.
 - Imports gabm to verify install
 - (Optional) Runs 'python -m cag --help' to check entry point
 """
-# Metadata
-__author__ = ["Andy Turner <agdturner@gmail.com>"]
-__version__ = "0.1.0"
-__copyright__ = "Copyright (c) 2026 Climate-Action-GABM contributors, University of Leeds"
 
 # Standard library imports
 import os
