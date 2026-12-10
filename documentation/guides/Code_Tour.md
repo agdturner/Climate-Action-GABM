@@ -214,7 +214,6 @@ The default `communication_mode="package"` means all six policies are broadcast 
 The most valuable thing this doc can tell you is what to *ignore*:
 
 - **`clamp_opinion_shift` is dead.** It's defined in [opinion.py](../../src/cag/abm/attributes/opinion.py) but called nowhere. Opinions shift freely — the model moves each citizen as far as its own answer implies. (The earlier design clamped to ±1/day; that's gone.)
-- **`attributes/opinion_suggested_edit.py` is a scratch copy** of opinion.py — not imported, not used. Ignore it.
 - **`environment.py` is secretly two files** — the nation *and* the affinity-scoring/exposure machinery. When it feels like two unrelated things, that's because it is.
 - **`day0_anchor` (the SIM_CONFIG key) ≠ the §2 anchor section.** The config key chooses how Day 0 is *seeded* (`llm_survey` / `ground_truth` / `ground_truth_with_rationale`); §2 in `assemble_context` is the text that seeding produces. Same word, two jobs.
 - **Peer messaging is simultaneous** — all messages are generated, *then* delivered — so don't look for a within-phase ordering effect; there isn't one.
