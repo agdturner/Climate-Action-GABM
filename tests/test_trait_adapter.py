@@ -18,13 +18,13 @@ from cag.abm.attributes.trait import (
     MODERATE,
     UNKNOWN,
     build_trait_profile,
-    narrative_level_to_trait,
+    level_to_trait,
     SelftranscMap,
 )
 
 
-def test_narrative_level_to_trait_maps_value_and_description():
-    trait = narrative_level_to_trait(
+def test_level_to_trait_maps_value_and_description():
+    trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=HIGH,
         level_map=SelftranscMap,
@@ -35,8 +35,8 @@ def test_narrative_level_to_trait_maps_value_and_description():
     assert trait.get_description() == SelftranscMap.get(HIGH).description
 
 
-def test_narrative_level_to_trait_falls_back_to_unknown_for_unmapped_level():
-    trait = narrative_level_to_trait(
+def test_level_to_trait_falls_back_to_unknown_for_unmapped_level():
+    trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=999,
         level_map=SelftranscMap,
