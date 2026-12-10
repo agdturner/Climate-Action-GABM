@@ -2,7 +2,7 @@
 
 from gabm.abm.attributes.trait import Trait, TraitTopicID
 
-from cag.abm.attributes.narratives import (
+from cag.abm.attributes.trait import (
     CONFORMTRAD_TRAIT_TOPIC_ID,
     EDO_TRAIT_TOPIC_ID,
     OPENNESS_TRAIT_TOPIC_ID,

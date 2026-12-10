@@ -38,6 +38,11 @@ Attributes Modules
    :undoc-members:
    :show-inheritance:
 
+.. automodule:: cag.abm.attributes.trait
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 .. automodule:: cag.abm.attributes.narratives
    :members:
    :undoc-members:

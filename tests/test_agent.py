@@ -21,7 +21,26 @@ from cag.abm.attributes.politics import PoliticsID
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.region import RegionID
 from cag.abm.attributes.family import FamilyID
-from cag.abm.attributes.narratives import SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap, SDOMap, EDOMap, RWAMap, NarrativeAttributeID, UNKNOWN, HIGH, LOW, MODERATE
+from cag.abm.attributes.trait import (
+    SelftranscMap,
+    SelfenhMap,
+    OpennessMap,
+    ConformTradMap,
+    SDOMap,
+    EDOMap,
+    RWAMap,
+    HIGH,
+    LOW,
+    MODERATE,
+    SELFTRANSC_TRAIT_TOPIC_ID,
+    SELFENH_TRAIT_TOPIC_ID,
+    OPENNESS_TRAIT_TOPIC_ID,
+    CONFORMTRAD_TRAIT_TOPIC_ID,
+    SDO_TRAIT_TOPIC_ID,
+    EDO_TRAIT_TOPIC_ID,
+    RWA_TRAIT_TOPIC_ID,
+)
+from gabm.abm.attributes.trait import Trait, TraitTopicID
 
 class TestSurveyedCitizen(unittest.TestCase):
     def setUp(self):
@@ -123,6 +142,45 @@ class TestSurveyedCitizen(unittest.TestCase):
             self.fail("SurveyedCitizen.__str__ or get_persona() raised TypeError on None vote IDs")
         self.assertIn("Unknown", s)
         self.assertIn("Unknown", persona)
+
+    def test_get_narrative_trait_profile_exports_gabm_trait_shape(self):
+        agent = SurveyedCitizen(
+            agent_id=3,
+            environment=self.env,
+            year_of_birth=2000,
+            gender_id=GenderID.FEMALE,
+            region_id=RegionID.LONDON,
+            ethnicity_id=EthnicityID.WHITE,
+            income_id=IncomeID.BETWEEN_40000_AND_44999,
+            education_id=EducationID.NO_FORMAL_QUALIFICATIONS,
+            politics_id=PoliticsID.CENTRE,
+            family_id=FamilyID.NOT_PARENT,
+            ukge2019_vote_id=UKGE2019VoteID.CONSERVATIVE,
+            brexit_vote_id=BrexitVoteID.LEAVE,
+            selftransc_id=LOW,
+            selfenh_id=HIGH,
+            openness_id=MODERATE,
+            conformtrad_id=LOW,
+            sdo_id=HIGH,
+            edo_id=MODERATE,
+            rwa_id=LOW,
+        )
+        profile = agent.get_narrative_trait_profile()
+        assert set(profile.keys()) == {
+            SELFTRANSC_TRAIT_TOPIC_ID,
+            SELFENH_TRAIT_TOPIC_ID,
+            OPENNESS_TRAIT_TOPIC_ID,
+            CONFORMTRAD_TRAIT_TOPIC_ID,
+            SDO_TRAIT_TOPIC_ID,
+            EDO_TRAIT_TOPIC_ID,
+            RWA_TRAIT_TOPIC_ID,
+        }
+        for topic_id, trait in profile.items():
+            assert isinstance(topic_id, TraitTopicID)
+            assert isinstance(trait, Trait)
+            assert trait.id == topic_id
+        assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
+        assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
 
 
 class TestDebiasedSurvey(unittest.TestCase):

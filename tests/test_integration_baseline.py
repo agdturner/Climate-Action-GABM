@@ -23,7 +23,7 @@ from cag.abm.attributes.education import EducationID, SurveyEducationMap
 from cag.abm.attributes.ethnicity import EthnicityID, SurveyEthnicityMap
 from cag.abm.attributes.family import FamilyID, SurveyFamilyMap
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
-from cag.abm.attributes.narratives import (
+from cag.abm.attributes.trait import (
     HIGH, LOW, MODERATE, ConformTradMap, EDOMap, OpennessMap, RWAMap,
     SDOMap, SelfenhMap, SelftranscMap,
 )
