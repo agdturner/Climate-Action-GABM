@@ -36,6 +36,7 @@ from cag.abm.survey import (
     response_options_block,
     run_two_stage_question,
 )
+from cag.abm.attributes.trait import build_trait_profile
 
 # ── Debias prompt templates (Condition B from NB 13) ────────────────────────
 
@@ -327,6 +328,18 @@ class SurveyedCitizen():
         if not descriptions:
             return ""
         return "When it comes to my core values and worldview: " + " ".join(descriptions)
+
+    def get_narrative_trait_profile(self):
+        """Return this agent's narratives as a GABM-style trait profile."""
+        return build_trait_profile(
+            selftransc_id=self.selftransc_id,
+            selfenh_id=self.selfenh_id,
+            openness_id=self.openness_id,
+            conformtrad_id=self.conformtrad_id,
+            sdo_id=self.sdo_id,
+            edo_id=self.edo_id,
+            rwa_id=self.rwa_id,
+        )
     
     def get_system_prompt(self, day=0, policy_id=None, target_policy_id=None, stage="survey") -> str:
         """Delegates to assemble_context.

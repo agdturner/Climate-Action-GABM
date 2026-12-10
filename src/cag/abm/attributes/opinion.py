@@ -7,11 +7,10 @@ numeric mapping, and opinion shift clamping function.
 # Standard library imports
 import logging
 # Local imports
-from gabm.abm.attribute import GABMAttributeID
-from gabm.abm.attributes.opinion import OpinionTopicID, OpinionTopic, OpinionValue, OpinionValueMap, Opinion
+from gabm.abm.attributes.opinion import OpinionTopicID
 
 
-class ClimatePolicyID(GABMAttributeID):
+class ClimatePolicyID(OpinionTopicID):
     """
     Identifier for the 6 climate policies tracked in the simulation.
     Each maps to a specific YouGov survey column.

@@ -25,7 +25,7 @@ from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import SurveyFamilyMap
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteMap
-from cag.abm.attributes.narratives import SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap, SDOMap, EDOMap, RWAMap
+from cag.abm.attributes.trait import SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap, SDOMap, EDOMap, RWAMap
 from cag.abm.attributes.opinion import PACKAGE_SCOPE, ordinal_score
 # Political-exposure vocabularies (target marginals + affinity weights) and
 # their resolvers now live in cag.abm.config.exposure. They are imported

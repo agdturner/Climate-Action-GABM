@@ -10,7 +10,7 @@ from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.ethnicity import EthnicityID
 from cag.abm.attributes.family import FamilyID
 from cag.abm.attributes.income import IncomeID
-from cag.abm.attributes.narratives import rescale_1_6, rescale_1_7
+from cag.abm.attributes.trait import rescale_1_6, rescale_1_7
 from cag.abm.attributes.politics import PoliticsID
 from cag.abm.attributes.region import RegionID
 from cag.abm.democracy.elections.brexit import BrexitVoteID

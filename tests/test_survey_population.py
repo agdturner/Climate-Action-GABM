@@ -7,7 +7,7 @@ import pytest
 
 from cag import __main__ as cli
 from cag.abm.population import citizen_from_survey_row
-from cag.abm.attributes.narratives import HIGH, LOW, MODERATE, UNKNOWN
+from cag.abm.attributes.trait import HIGH, LOW, MODERATE, UNKNOWN
 from cag.abm.attributes.opinion import (
     ClimatePolicyID, PRO_CLIMATE_INDEX_COLUMN, SURVEY_COLUMN_MAP,
 )
