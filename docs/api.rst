@@ -43,6 +43,10 @@ Attributes Modules
    :undoc-members:
    :show-inheritance:
 
+.. note::
+   ``cag.abm.attributes.narratives`` is retained as a compatibility shim
+   re-exporting ``cag.abm.attributes.trait`` during migration.
+
 .. automodule:: cag.abm.attributes.narratives
    :members:
    :undoc-members:

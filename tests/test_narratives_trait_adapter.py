@@ -1,6 +1,9 @@
-"""Tests for the CAG narratives -> GABM trait adapter."""
+"""Tests for the CAG trait vocabulary and compatibility shim."""
 
 from gabm.abm.attributes.trait import Trait, TraitTopicID
+
+import cag.abm.attributes.narratives as narratives_shim
+import cag.abm.attributes.trait as trait_module
 
 from cag.abm.attributes.trait import (
     CONFORMTRAD_TRAIT_TOPIC_ID,
@@ -14,7 +17,7 @@ from cag.abm.attributes.trait import (
     LOW,
     MODERATE,
     UNKNOWN,
-    build_narrative_trait_profile,
+    build_trait_profile,
     narrative_level_to_trait,
     SelftranscMap,
 )
@@ -42,8 +45,8 @@ def test_narrative_level_to_trait_falls_back_to_unknown_for_unmapped_level():
     assert trait.get_description() == SelftranscMap.get(UNKNOWN).description
 
 
-def test_build_narrative_trait_profile_emits_all_expected_topics():
-    profile = build_narrative_trait_profile(
+def test_build_trait_profile_emits_all_expected_topics():
+    profile = build_trait_profile(
         selftransc_id=LOW,
         selfenh_id=HIGH,
         openness_id=MODERATE,
@@ -65,3 +68,8 @@ def test_build_narrative_trait_profile_emits_all_expected_topics():
         assert isinstance(topic_id, TraitTopicID)
         assert isinstance(trait, Trait)
         assert trait.id == topic_id
+
+
+def test_narratives_shim_reexports_trait_symbols():
+    assert narratives_shim.build_trait_profile is trait_module.build_trait_profile
+    assert narratives_shim.SelftranscMap is trait_module.SelftranscMap
