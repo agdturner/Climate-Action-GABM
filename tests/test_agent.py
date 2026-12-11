@@ -181,12 +181,6 @@ class TestSurveyedCitizen(unittest.TestCase):
             assert trait.id == topic_id
         assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
         assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
-        alias_profile = agent.get_narrative_trait_profile()
-        assert set(alias_profile.keys()) == set(profile.keys())
-        for topic_id in profile:
-            assert alias_profile[topic_id].id == profile[topic_id].id
-            assert alias_profile[topic_id].value == profile[topic_id].value
-            assert alias_profile[topic_id].get_description() == profile[topic_id].get_description()
 
 
 class TestDebiasedSurvey(unittest.TestCase):

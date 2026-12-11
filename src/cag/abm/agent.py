@@ -341,10 +341,6 @@ class SurveyedCitizen():
             rwa_id=self.rwa_id,
         )
 
-    def get_narrative_trait_profile(self):
-        """Deprecated compatibility alias for :meth:`get_trait_profile`."""
-        return self.get_trait_profile()
-    
     def get_system_prompt(self, day=0, policy_id=None, target_policy_id=None, stage="survey") -> str:
         """Delegates to assemble_context.
 
