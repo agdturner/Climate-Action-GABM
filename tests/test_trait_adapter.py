@@ -1,4 +1,4 @@
-"""Tests for the CAG narratives -> GABM trait adapter."""
+"""Tests for the CAG trait vocabulary adapter."""
 
 from gabm.abm.attributes.trait import Trait, TraitTopicID
 
@@ -14,36 +14,36 @@ from cag.abm.attributes.trait import (
     LOW,
     MODERATE,
     UNKNOWN,
-    build_narrative_trait_profile,
-    narrative_level_to_trait,
-    SelftranscMap,
+    build_trait_profile,
+    level_to_trait,
+    SelfTranscMap,
 )
 
 
-def test_narrative_level_to_trait_maps_value_and_description():
-    trait = narrative_level_to_trait(
+def test_level_to_trait_maps_value_and_description():
+    trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=HIGH,
-        level_map=SelftranscMap,
+        level_map=SelfTranscMap,
     )
     assert isinstance(trait, Trait)
     assert trait.id == SELFTRANSC_TRAIT_TOPIC_ID
     assert trait.value == HIGH.id
-    assert trait.get_description() == SelftranscMap.get(HIGH).description
+    assert trait.get_description() == SelfTranscMap.get(HIGH).description
 
 
-def test_narrative_level_to_trait_falls_back_to_unknown_for_unmapped_level():
-    trait = narrative_level_to_trait(
+def test_level_to_trait_falls_back_to_unknown_for_unmapped_level():
+    trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=999,
-        level_map=SelftranscMap,
+        level_map=SelfTranscMap,
     )
     assert trait.value == 999
-    assert trait.get_description() == SelftranscMap.get(UNKNOWN).description
+    assert trait.get_description() == SelfTranscMap.get(UNKNOWN).description
 
 
-def test_build_narrative_trait_profile_emits_all_expected_topics():
-    profile = build_narrative_trait_profile(
+def test_build_trait_profile_emits_all_expected_topics():
+    profile = build_trait_profile(
         selftransc_id=LOW,
         selfenh_id=HIGH,
         openness_id=MODERATE,

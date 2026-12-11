@@ -43,11 +43,6 @@ Attributes Modules
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: cag.abm.attributes.narratives
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
 .. automodule:: cag.abm.attributes.opinion
    :members:
    :undoc-members:

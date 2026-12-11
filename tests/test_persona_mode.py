@@ -33,7 +33,7 @@ from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.region import RegionID
 from cag.abm.attributes.family import FamilyID
 from cag.abm.attributes.trait import (
-    SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap,
+    SelfTranscMap, SelfEnhMap, OpennessMap, ConformTradMap,
     SDOMap, EDOMap, RWAMap, HIGH, LOW,
 )
 
@@ -70,8 +70,8 @@ def _make_env():
         family_map=SurveyFamilyMap(),
         ukge2019_vote_map=UKGE2019VoteMap(0),
         brexit_vote_map=BrexitVoteMap(1),
-        selftransc_map=SelftranscMap,
-        selfenh_map=SelfenhMap,
+        selftransc_map=SelfTranscMap,
+        selfenh_map=SelfEnhMap,
         openness_map=OpennessMap,
         conformtrad_map=ConformTradMap,
         sdo_map=SDOMap,

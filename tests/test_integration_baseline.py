@@ -25,7 +25,7 @@ from cag.abm.attributes.family import FamilyID, SurveyFamilyMap
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.trait import (
     HIGH, LOW, MODERATE, ConformTradMap, EDOMap, OpennessMap, RWAMap,
-    SDOMap, SelfenhMap, SelftranscMap,
+    SDOMap, SelfEnhMap, SelfTranscMap,
 )
 from cag.abm.attributes.opinion import (
     ALL_CLIMATE_POLICIES, ClimatePolicyID, SURVEY_COLUMN_MAP,
@@ -69,7 +69,7 @@ def _make_nation():
         income_map=SurveyIncomeMap(), politics_map=SurveyPoliticsMap(),
         family_map=SurveyFamilyMap(),
         ukge2019_vote_map=UKGE2019VoteMap(0), brexit_vote_map=BrexitVoteMap(1),
-        selftransc_map=SelftranscMap, selfenh_map=SelfenhMap,
+        selftransc_map=SelfTranscMap, selfenh_map=SelfEnhMap,
         openness_map=OpennessMap, conformtrad_map=ConformTradMap,
         sdo_map=SDOMap, edo_map=EDOMap, rwa_map=RWAMap,
     )

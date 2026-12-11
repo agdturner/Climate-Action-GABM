@@ -4,53 +4,53 @@
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
 
-class NarrativeAttributeID(GABMAttributeID):
+class TraitLevelID(GABMAttributeID):
     """
-    Identifier for narrative attributes.
+    Identifier for trait-level attributes.
 
     Attributes:
         id (int):
             The unique identifier.
     """
-    def __init__(self, narrative_id: int):
+    def __init__(self, trait_level_id: int):
         """
         Initialize.
 
         Args:
-            narrative_id:
-                The unique identifier for the narrative attribute.
+            trait_level_id:
+                The unique identifier for the trait level.
         """
-        super().__init__(narrative_id)
+        super().__init__(trait_level_id)
 
-# Define specific NarrativeAttributeID instances for the survey data.
-UNKNOWN = NarrativeAttributeID(0)
-LOW = NarrativeAttributeID(1)
-MODERATE = NarrativeAttributeID(2)
-HIGH = NarrativeAttributeID(3)
+# Define specific TraitLevelID instances for the survey data.
+UNKNOWN = TraitLevelID(0)
+LOW = TraitLevelID(1)
+MODERATE = TraitLevelID(2)
+HIGH = TraitLevelID(3)
 
-class NarrativeAttribute(GABMAttribute):
+class TraitLevel(GABMAttribute):
     """
-    For representing narrative attributes.
+    Represents one trait-level descriptor.
     
     Attributes:
-        id (NarrativeAttributeID):
-            The unique identifier for the narrative attribute.
+        id (TraitLevelID):
+            The unique identifier for the trait level.
         description (str):
-            A description of the narrative attribute.
+            A description of the trait level.
     """
-    def __init__(self, narrative_id: NarrativeAttributeID, description: str):
+    def __init__(self, trait_level_id: TraitLevelID, description: str):
         """
         Initialize.
 
         Args:
-            narrative_id:
-                The unique identifier for the narrative attribute.
+            trait_level_id:
+                The unique identifier for the trait level.
             description:
-                A description of the narrative attribute.
+                A description of the trait level.
         """
-        super().__init__(narrative_id, description)
+        super().__init__(trait_level_id, description)
 
-class NarrativeAttributeMap(GABMAttributeMap):
+class TraitLevelMap(GABMAttributeMap):
     def __init__(self, items):
         super().__init__(items)
 
@@ -62,8 +62,8 @@ SELFTRANSC = [
     (HIGH, "I am deeply committed to caring for nature, protecting the environment, and responding to the needs of others. I strongly believe in global harmony, equal opportunities for everyone, and actively helping those around me.")
 ]
 
-selftransc_val_items = {id: NarrativeAttribute(id, desc) for id, desc in SELFTRANSC}
-SelftranscMap = NarrativeAttributeMap(selftransc_val_items)
+selftransc_val_items = {id: TraitLevel(id, desc) for id, desc in SELFTRANSC}
+SelfTranscMap = TraitLevelMap(selftransc_val_items)
 
 # Selfenh
 SELFENH = [
@@ -73,8 +73,8 @@ SELFENH = [
     (HIGH, "I am highly motivated by personal success, getting ahead in life, and impressing others. I strongly desire to be in charge, be the primary decision-maker, and have people follow my lead.")
 ]
 
-selfenh_values_items = {id: NarrativeAttribute(id, desc) for id, desc in SELFENH}
-SelfenhMap = NarrativeAttributeMap(selfenh_values_items)
+selfenh_values_items = {id: TraitLevel(id, desc) for id, desc in SELFENH}
+SelfEnhMap = TraitLevelMap(selfenh_values_items)
 
 # Openness
 OPENNESS = [
@@ -84,8 +84,8 @@ OPENNESS = [
     (HIGH, "I am highly curious, adventurous, and love trying out new things. I value creativity, originality, and taking risks to fully understand the world around me.")
 ]
 
-openness_items = {id: NarrativeAttribute(id, desc) for id, desc in OPENNESS}
-OpennessMap = NarrativeAttributeMap(openness_items)
+openness_items = {id: TraitLevel(id, desc) for id, desc in OPENNESS}
+OpennessMap = TraitLevelMap(openness_items)
 
 # ConformTrad
 CONFORMTRAD = [
@@ -95,8 +95,8 @@ CONFORMTRAD = [
     (HIGH, "I place a high value on obedience, showing deep respect for parents and older people. I strongly believe in maintaining traditional ways of thinking, keeping up customs, and always behaving properly according to expectations.")
 ]
 
-ConformTrad_items = {id: NarrativeAttribute(id, desc) for id, desc in CONFORMTRAD}
-ConformTradMap = NarrativeAttributeMap(ConformTrad_items)
+ConformTrad_items = {id: TraitLevel(id, desc) for id, desc in CONFORMTRAD}
+ConformTradMap = TraitLevelMap(ConformTrad_items)
 
 # SDO
 SDO = [
@@ -106,8 +106,8 @@ SDO = [
     (HIGH, "I believe that an ideal society requires some groups to be on top and others on the bottom. I view certain groups as inherently inferior and oppose efforts to make all groups equal, feeling that equality should not be a primary goal.")
 ]
 
-SDO_items = {id: NarrativeAttribute(id, desc) for id, desc in SDO}
-SDOMap = NarrativeAttributeMap(SDO_items)
+SDO_items = {id: TraitLevel(id, desc) for id, desc in SDO}
+SDOMap = TraitLevelMap(SDO_items)
 
 # EDO
 EDO = [
@@ -117,8 +117,8 @@ EDO = [
     (HIGH, "I believe humans are inherently superior to other lifeforms and that humanity must sometimes put itself ahead of nature to progress. I firmly support the idea that humans should dominate the natural world.")
 ]
 
-EDO_items = {id: NarrativeAttribute(id, desc) for id, desc in EDO}
-EDOMap = NarrativeAttributeMap(EDO_items)
+EDO_items = {id: TraitLevel(id, desc) for id, desc in EDO}
+EDOMap = TraitLevelMap(EDO_items)
 
 # RWA
 RWA = [
@@ -128,10 +128,10 @@ RWA = [
     (HIGH, "I believe leaders generally know what is best and tell the truth, and that traditions are the foundation of a healthy society. I view people who challenge traditions as dangerous and strongly support using strong force against threatening groups.")
 ]
 
-RWA_items = {id: NarrativeAttribute(id, desc) for id, desc in RWA}
-RWAMap = NarrativeAttributeMap(RWA_items)
+RWA_items = {id: TraitLevel(id, desc) for id, desc in RWA}
+RWAMap = TraitLevelMap(RWA_items)
 
-# Phase-1 adapter IDs for bridging CAG narrative levels to GABM Trait objects.
+# Phase-1 adapter IDs for bridging CAG trait levels to GABM Trait objects.
 # Deliberately separate from GABM Big Five IDs (0-4) to avoid accidental
 # semantic overlap when both vocabularies coexist.
 SELFTRANSC_TRAIT_TOPIC_ID = TraitTopicID(101)
@@ -143,8 +143,8 @@ EDO_TRAIT_TOPIC_ID = TraitTopicID(106)
 RWA_TRAIT_TOPIC_ID = TraitTopicID(107)
 
 
-def _level_as_int(level_id: NarrativeAttributeID | int | None) -> int:
-    """Convert a narrative level ID to a stable integer score."""
+def _level_as_int(level_id: TraitLevelID | int | None) -> int:
+    """Convert a trait level ID to a stable integer score."""
     if level_id is None:
         return UNKNOWN.id
     value = getattr(level_id, "id", level_id)
@@ -154,15 +154,15 @@ def _level_as_int(level_id: NarrativeAttributeID | int | None) -> int:
         return UNKNOWN.id
 
 
-def narrative_level_to_trait(
+def level_to_trait(
     *,
     trait_topic_id: TraitTopicID,
-    level_id: NarrativeAttributeID | int | None,
-    level_map: NarrativeAttributeMap,
+    level_id: TraitLevelID | int | None,
+    level_map: TraitLevelMap,
 ) -> Trait:
-    """Adapt one CAG narrative level to a GABM Trait object."""
+    """Adapt one CAG trait level to a GABM Trait object."""
     value = _level_as_int(level_id)
-    level_key = NarrativeAttributeID(value)
+    level_key = TraitLevelID(value)
     level_attr = level_map.get(level_key) or level_map.get(UNKNOWN)
     description = level_attr.description if level_attr is not None else "unknown"
     trait_value = TraitValue(trait_topic_id, value, description)
@@ -173,56 +173,56 @@ def narrative_level_to_trait(
     )
 
 
-def build_narrative_trait_profile(
+def build_trait_profile(
     *,
-    selftransc_id: NarrativeAttributeID | int | None = UNKNOWN,
-    selfenh_id: NarrativeAttributeID | int | None = UNKNOWN,
-    openness_id: NarrativeAttributeID | int | None = UNKNOWN,
-    conformtrad_id: NarrativeAttributeID | int | None = UNKNOWN,
-    sdo_id: NarrativeAttributeID | int | None = UNKNOWN,
-    edo_id: NarrativeAttributeID | int | None = UNKNOWN,
-    rwa_id: NarrativeAttributeID | int | None = UNKNOWN,
+    selftransc_id: TraitLevelID | int | None = UNKNOWN,
+    selfenh_id: TraitLevelID | int | None = UNKNOWN,
+    openness_id: TraitLevelID | int | None = UNKNOWN,
+    conformtrad_id: TraitLevelID | int | None = UNKNOWN,
+    sdo_id: TraitLevelID | int | None = UNKNOWN,
+    edo_id: TraitLevelID | int | None = UNKNOWN,
+    rwa_id: TraitLevelID | int | None = UNKNOWN,
 ) -> dict[TraitTopicID, Trait]:
-    """Build a GABM-style Trait profile from existing CAG narrative levels."""
+    """Build a GABM-style Trait profile from existing CAG trait levels."""
     return {
-        SELFTRANSC_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        SELFTRANSC_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
             level_id=selftransc_id,
-            level_map=SelftranscMap,
+            level_map=SelfTranscMap,
         ),
-        SELFENH_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        SELFENH_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFENH_TRAIT_TOPIC_ID,
             level_id=selfenh_id,
-            level_map=SelfenhMap,
+            level_map=SelfEnhMap,
         ),
-        OPENNESS_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        OPENNESS_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=OPENNESS_TRAIT_TOPIC_ID,
             level_id=openness_id,
             level_map=OpennessMap,
         ),
-        CONFORMTRAD_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        CONFORMTRAD_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=CONFORMTRAD_TRAIT_TOPIC_ID,
             level_id=conformtrad_id,
             level_map=ConformTradMap,
         ),
-        SDO_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        SDO_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SDO_TRAIT_TOPIC_ID,
             level_id=sdo_id,
             level_map=SDOMap,
         ),
-        EDO_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        EDO_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=EDO_TRAIT_TOPIC_ID,
             level_id=edo_id,
             level_map=EDOMap,
         ),
-        RWA_TRAIT_TOPIC_ID: narrative_level_to_trait(
+        RWA_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=RWA_TRAIT_TOPIC_ID,
             level_id=rwa_id,
             level_map=RWAMap,
         ),
     }
 
-def rescale_1_6(val : int) -> NarrativeAttributeID: 
+def rescale_1_6(val : int) -> TraitLevelID: 
     """
     Utility function to rescale 1-6 to 1-3 (1-2 -> 1, 3-4 -> 2, 5-6 -> 3)
 
@@ -230,7 +230,7 @@ def rescale_1_6(val : int) -> NarrativeAttributeID:
         val (int): The value to rescale, expected to be in the range 1-6.
 
     Returns:
-        NarrativeAttributeID: The rescaled value in the range 1-3, or 0 if the input is outside the expected range.
+        TraitLevelID: The rescaled value in the range 1-3, or 0 if the input is outside the expected range.
     """
     if val in [1, 2]:
         return LOW
@@ -241,7 +241,7 @@ def rescale_1_6(val : int) -> NarrativeAttributeID:
     else:
         return UNKNOWN
 
-def rescale_1_7(val : int) -> NarrativeAttributeID:
+def rescale_1_7(val : int) -> TraitLevelID:
     """
     Utility function to rescale 1-7 to 1-3 (1-3 -> 1, 4-5 -> 2, 6-7 -> 3)
 
@@ -249,7 +249,7 @@ def rescale_1_7(val : int) -> NarrativeAttributeID:
         val (int): The value to rescale, expected to be in the range 1-7.
 
     Returns:
-        NarrativeAttributeID: The rescaled value in the range 1-3, or NarrativeAttributeID.UNKNOWN if the input is outside the expected range.
+        TraitLevelID: The rescaled value in the range 1-3, or ``UNKNOWN`` if the input is outside the expected range.
     """
     if val in [1, 2, 3]:
         return LOW
@@ -261,9 +261,12 @@ def rescale_1_7(val : int) -> NarrativeAttributeID:
         return UNKNOWN
 
 
-# Canonical trait-oriented aliases (preferred for new imports).
-TraitLevelID = NarrativeAttributeID
-TraitLevel = NarrativeAttribute
-TraitLevelMap = NarrativeAttributeMap
-level_to_trait = narrative_level_to_trait
-build_trait_profile = build_narrative_trait_profile
+# Backward-compatible narrative-oriented aliases (deprecated; import canonical
+# names from this module directly in new code).
+SelftranscMap = SelfTranscMap
+SelfenhMap = SelfEnhMap
+NarrativeAttributeID = TraitLevelID
+NarrativeAttribute = TraitLevel
+NarrativeAttributeMap = TraitLevelMap
+narrative_level_to_trait = level_to_trait
+build_narrative_trait_profile = build_trait_profile
