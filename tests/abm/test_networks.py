@@ -5,7 +5,7 @@ import json
 import os
 import sys
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src')))
 
@@ -470,6 +470,39 @@ class TestNetworkDiagnosticsAutoConnectedField(unittest.TestCase):
 
         diag = _safe_network_diagnostics(nation, config={})
         self.assertEqual(diag["auto_connected_edges"], 3)
+
+    def test_fallback_shape_when_diagnostics_raise(self):
+        from cag.abm.sim import _safe_network_diagnostics
+
+        nation = MagicMock()
+        nation.network = nx.path_graph(5)
+        nation.agents_active = {}
+        nation._auto_connected_edges = 2
+        nation.network_type = "stochastic_block"
+        nation.network_params = {"p_intra": 0.2, "p_inter": 0.05}
+
+        with patch("cag.abm.networks.compute_diagnostics", side_effect=RuntimeError("boom")):
+            diag = _safe_network_diagnostics(nation, config={})
+
+        self.assertIsNotNone(diag)
+        self.assertEqual(diag["network_type"], "stochastic_block")
+        self.assertEqual(diag["network_params"], {"p_intra": 0.2, "p_inter": 0.05})
+        self.assertEqual(diag["auto_connected_edges"], 2)
+        self.assertEqual(diag["timed_out"], False)
+        self.assertEqual(diag["error"], "boom")
+        for key in (
+            "n_nodes",
+            "n_edges",
+            "density",
+            "mean_degree",
+            "median_degree",
+            "max_degree",
+            "degree_histogram",
+            "n_connected_components",
+            "largest_component_size",
+            "assortativity_political_exposure",
+        ):
+            self.assertIn(key, diag)
 
 
 if __name__ == "__main__":
