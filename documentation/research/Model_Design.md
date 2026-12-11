@@ -689,7 +689,7 @@ A checkpoint is the same set of CSVs that `save_results()` writes (`opinion_traj
 
 **Caveat for stochastic models.** Resume restores world state but not the LLM's internal RNG. With `llm_temperature > 0` the post-resume daily trajectory will not be bitwise identical to a from-scratch run with the same seed; it is a statistically equivalent continuation, not a deterministic replay. For exact reproducibility, run end-to-end without checkpointing.
 
-**Validation.** Thirteen unit tests in `tests/test_checkpoint.py` cover round-trip equality, day-numbering continuation, Day-0 skip on resume, hard-fail and warn-only config diffs, missing-checkpoint errors, agent-set mismatch rejection, no `.tmp` leftovers, parameter-validation error paths (e.g. `resume=True` without `checkpoint_dir`), days-schedule prefix-mismatch and shorter-than-checkpoint rejection, and a two-cycle package-mode resume that asserts no literal `'nan'` strings appear in any string column of `messages.csv` after the second checkpoint. `notebooks/18_checkpoint_resume_smoke_test.ipynb` is the end-to-end smoke test: it runs with `checkpoint_every_day=True`, supports a manual kernel interrupt, inspects the partial checkpoint, exercises the negative-test path, then resumes from a fresh nation and asserts full day coverage `0..N_DAYS`.
+**Validation.** Thirteen unit tests in `tests/abm/test_checkpoint.py` cover round-trip equality, day-numbering continuation, Day-0 skip on resume, hard-fail and warn-only config diffs, missing-checkpoint errors, agent-set mismatch rejection, no `.tmp` leftovers, parameter-validation error paths (e.g. `resume=True` without `checkpoint_dir`), days-schedule prefix-mismatch and shorter-than-checkpoint rejection, and a two-cycle package-mode resume that asserts no literal `'nan'` strings appear in any string column of `messages.csv` after the second checkpoint. `notebooks/18_checkpoint_resume_smoke_test.ipynb` is the end-to-end smoke test: it runs with `checkpoint_every_day=True`, supports a manual kernel interrupt, inspects the partial checkpoint, exercises the negative-test path, then resumes from a fresh nation and asserts full day coverage `0..N_DAYS`.
 
 **Tests.** 328 passing (up from 315).
 
@@ -719,7 +719,7 @@ All three are added to `_RESUME_SOFT_KEYS`: changing them mid-experiment (e.g. s
 
 **Mixed providers.** Because `survey_provider` / `survey_model` are independent of `llm_provider` / `llm_model`, a run can use, for example, a local Qwen3 for messaging and reflections while routing surveys to GPT-4o-mini in the cloud, or vice versa. `configure_local()` is invoked when either provider is `"local"`.
 
-**Validation.** [tests/test_llm_local.py](../../tests/test_llm_local.py) adds 26 unit tests (mocked `openai.OpenAI`, no live server required) covering: dispatcher routing, base-URL / timeout resolution priority chain, registry substring matching across all five registered families, registry sampling and `max_tokens` injection (with caller and user-`extra_body` precedence rules), Qwen3 thinking on/off behaviour, empty-thinking retry trigger and non-trigger, `load_api_key("local")` short-circuit, and unsupported-provider error message coverage. The full suite is **365 passing, 1 skipped, 0 failures** (up from 339).
+**Validation.** [tests/abm/test_llm_local.py](../../tests/abm/test_llm_local.py) adds 26 unit tests (mocked `openai.OpenAI`, no live server required) covering: dispatcher routing, base-URL / timeout resolution priority chain, registry substring matching across all five registered families, registry sampling and `max_tokens` injection (with caller and user-`extra_body` precedence rules), Qwen3 thinking on/off behaviour, empty-thinking retry trigger and non-trigger, `load_api_key("local")` short-circuit, and unsupported-provider error message coverage. The full suite is **365 passing, 1 skipped, 0 failures** (up from 339).
 
 **End-to-end parity.** [notebooks/25_local_llm_integrated_smoke.ipynb](../../notebooks/25_local_llm_integrated_smoke.ipynb) re-runs NB 24's exact configuration (10 agents × 1 day Ban Petrol Cars, Qwen3 8B 4-bit, `debias=True`, `thinking=True`, seed 42) through the integrated provider. Headline metrics match NB 24 bit-for-bit (Day-0 bias +0.50, Day-1 ρ +0.76, reflections median 135.5 tokens, 59 % mention rate, 0 errors, 0 thinking-empty retries) — see [result_report.md](result_report.md) for the full comparison table.
 
@@ -913,7 +913,7 @@ across a resume aborts.
   `_safe_network_diagnostics()`; `_collect_results` attaches the
   diagnostics dict to the results, and `save_results` writes
   `network_diagnostics.json` next to `config.json`.
-- **`tests/test_networks.py`** — 17 new tests covering every builder,
+- **`tests/abm/test_networks.py`** — 17 new tests covering every builder,
   invalid-parameter paths, seed reproducibility, perfect-homophily
   separation, dispatch through `SurveyedNation`, legacy-kwargs
   back-compat, and the diagnostics surface (basic keys, assortativity,
@@ -1422,7 +1422,7 @@ Implications for the headline 100-replication run:
 | `src/cag/abm/exposure.py` (NEW) | All three rule implementations + Phase B helper. Pure functions, no LLM calls. Public entry: `assign_exposure(nation, rule, targets, n_agents, count_regime, seed) -> exposure_diagnostics`. |
 | `src/cag/abm/environment.py` | `SurveyedNation.assign_political_exposure(rule="rule_signal_count", targets=None, ...)` becomes a thin dispatcher to `cag.abm.exposure.assign_exposure`. Existing call sites that pass no arguments default to `rule_signal_count`. |
 | `src/cag/abm/sim.py` | Four new SIM_CONFIG keys (§18.8); `_resolve_runtime` reads them and dispatches. `_collect_results()` writes `exposure_diagnostics` into the results dict; `save_results()` persists it as `exposure_diagnostics.json`. |
-| `tests/test_exposure.py` (NEW) | Per rule: byte-for-byte equivalence of `rule_priority_chain` against the current implementation; cell-count accuracy of `rule_signal_count` on a synthetic fixture; statistical validity of `rule_random` (targets hit in expectation); largest-remainder rounding sums to `n_agents`; pool-exhaustion raises under Phase B; Phase B invariance — every retained citizen's cell label is unchanged by resampling. |
+| `tests/abm/test_exposure.py` (NEW) | Per rule: byte-for-byte equivalence of `rule_priority_chain` against the current implementation; cell-count accuracy of `rule_signal_count` on a synthetic fixture; statistical validity of `rule_random` (targets hit in expectation); largest-remainder rounding sums to `n_agents`; pool-exhaustion raises under Phase B; Phase B invariance — every retained citizen's cell label is unchanged by resampling. |
 | `notebooks/27_exposure_assignment_demo.ipynb` (NEW) | Side-by-side demo of all three rules on the YouGov pool; Phase B calibration before/after; cell-count distribution across 100 replications under fixed vs multinomial regimes. |
 
 ### 18.12 Open questions for team discussion
@@ -1627,10 +1627,10 @@ the weight knob is doing anything.
 
 The fix is small (`getattr(attr_id, "id", None)` first, then `.value`,
 then `int()`, then `0`) but the **unit-test gap was the real lesson**:
-the existing `tests/test_exposure.py` fixtures passed raw `int`
+the existing `tests/abm/test_exposure.py` fixtures passed raw `int`
 ordinals via a synthetic `_make_citizen` helper, so `int(v)` worked
 inside the helper and the bug never reached the assertions. The new
-`TestSafeInt` regression class in `tests/test_exposure.py` closes the
+`TestSafeInt` regression class in `tests/abm/test_exposure.py` closes the
 gap with both unit-level tests on real `PoliticsID` instances and an
 integration-level guard (`test_psych_scales_contribute_to_score`) that
 builds two otherwise-identical citizens differing only on
@@ -1723,7 +1723,7 @@ Three behaviours are intentional and fixed in tests:
 
 ### 19.4 Tests
 
-21 new unit tests in `tests/test_sim.py` across three classes:
+21 new unit tests in `tests/abm/test_sim.py` across three classes:
 `TestMakePhases` (helper output and validation), `TestResolveDayPhases`
 (precedence and error paths), `TestPerDayPhaseSugarInRunSimulation`
 (end-to-end through `run_simulation`). Full suite: 403 passing,
@@ -1821,9 +1821,9 @@ network construction, simulation loop, output, or LLM provider.
 
 ### 20.3 Tests
 
-Five existing assertions in `tests/test_agent.py`,
-`tests/test_baseline.py`, `tests/test_endofday.py`, and
-`tests/test_memory.py` updated to track the new wording and the
+Five existing assertions in `tests/abm/test_agent.py`,
+`tests/test_baseline.py`, `tests/abm/test_endofday.py`, and
+`tests/abm/test_memory.py` updated to track the new wording and the
 merged-persona semantics. No new tests added (changes are
 text-level; existing structural coverage is sufficient). Full suite:
 **403 passing, 1 skipped** (unchanged from §19.4).
@@ -1951,7 +1951,7 @@ of the package form the agent saw earlier in the day. The
 peer/reflection call sites are unchanged; they simply start receiving
 the anchor.
 
-**Tests.** `tests/test_memory.py::TestDay0AnchorSection` — the former
+**Tests.** `tests/abm/test_memory.py::TestDay0AnchorSection` — the former
 `test_anchor_omitted_when_target_is_package_scope` is replaced by
 `test_package_anchor_lists_all_policies_when_no_single_target` and
 `test_package_anchor_present_on_peer_reflection_path` (the
@@ -2203,7 +2203,7 @@ Records `nation._auto_connected_edges` (count).
 
 ### 25.6 Validation
 
-NB 32 ([notebooks/32_v06_outputs_smoke.ipynb](../../notebooks/32_v06_outputs_smoke.ipynb)) doubles as the live demo: at n=10, Layer 1 fires (`p_inter` 0.05 → 0.10) and Layer 2 fires (5 components → 1 with 4 bridging edges). `network_snapshot.json` and `network_diagnostics.json` both reflect the auto-repaired graph. 13 new tests in [tests/test_networks.py](../../tests/test_networks.py) cover Layer 1 (`TestAdjustNetworkParamsForSmallN`, 7 tests), Layer 2 (`TestAutoConnectComponents`, 4 tests), and Layer 3 (`TestNetworkDiagnosticsAutoConnectedField`, 2 tests).
+NB 32 ([notebooks/32_v06_outputs_smoke.ipynb](../../notebooks/32_v06_outputs_smoke.ipynb)) doubles as the live demo: at n=10, Layer 1 fires (`p_inter` 0.05 → 0.10) and Layer 2 fires (5 components → 1 with 4 bridging edges). `network_snapshot.json` and `network_diagnostics.json` both reflect the auto-repaired graph. 13 new tests in [tests/abm/test_networks.py](../../tests/abm/test_networks.py) cover Layer 1 (`TestAdjustNetworkParamsForSmallN`, 7 tests), Layer 2 (`TestAutoConnectComponents`, 4 tests), and Layer 3 (`TestNetworkDiagnosticsAutoConnectedField`, 2 tests).
 
 
 ## 26. v0.7 operational defaults (2026-06-22)
@@ -2313,7 +2313,7 @@ The pre-v2 architecture had `compress_day0_anchor()` re-summarise the Day-0 rati
 
 ### 28.5 Test coverage and ordering invariants
 
-[tests/test_memory.py](../../tests/test_memory.py) covers:
+[tests/abm/test_memory.py](../../tests/abm/test_memory.py) covers:
 
 - `TestSectionOrder` — every legal combination of populated sections renders the six in the canonical order; missing sections are skipped (no blank lines, no orphan headers).
 - `TestDay0AnchorSection` — §2 is always sourced from `survey_reasoning[target_policy_id][0]` (the Day-0 entry), is target-scoped (one policy's anchor, not all six), and is verbatim.
@@ -2336,7 +2336,7 @@ A small cluster of operational cleanups landed in the same v0.8 cycle as the ref
 
 ### 29.1 Dead `SIM_CONFIG["output_dir"]` removed
 
-The key was never consumed. [src/cag/__main__.py](../../src/cag/__main__.py) reads `--outdir` (default `data/output/experiments`) and passes it directly to `save_results(output_dir=…)`. Removed from `SIM_CONFIG` in [src/cag/abm/sim.py](../../src/cag/abm/sim.py), from `_base_config()` in [tests/test_checkpoint.py](../../tests/test_checkpoint.py), and from [notebooks/32_v06_outputs_smoke.ipynb](../../notebooks/32_v06_outputs_smoke.ipynb) (which has a `set(config) == set(SIM_CONFIG)` parity assertion). `SIM_CONFIG` now has 33 keys (was 34). Not in `_RESUME_HARD_KEYS` or `_RESUME_SOFT_KEYS`, so resume contracts are unaffected.
+The key was never consumed. [src/cag/__main__.py](../../src/cag/__main__.py) reads `--outdir` (default `data/output/experiments`) and passes it directly to `save_results(output_dir=…)`. Removed from `SIM_CONFIG` in [src/cag/abm/sim.py](../../src/cag/abm/sim.py), from `_base_config()` in [tests/abm/test_checkpoint.py](../../tests/abm/test_checkpoint.py), and from [notebooks/32_v06_outputs_smoke.ipynb](../../notebooks/32_v06_outputs_smoke.ipynb) (which has a `set(config) == set(SIM_CONFIG)` parity assertion). `SIM_CONFIG` now has 33 keys (was 34). Not in `_RESUME_HARD_KEYS` or `_RESUME_SOFT_KEYS`, so resume contracts are unaffected.
 
 ### 29.2 Network-type-aware `[peer]` config-log line
 
@@ -2380,7 +2380,7 @@ The doc is model-agnostic; it does not assume the reader will use any particular
 
 ### 30.1 Motivation
 
-§28 hard-wired the six-section context order and a fixed 2-day verbatim window. Runs plateau after Day 1: agents lock in and stop moving (see [result_report.md](result_report.md) — a Day-0→Day-1 jump then a flat trajectory). The suspected drivers are all *memory* mechanisms — the Day-0 anchor never leaves (§2 is re-stated at every step as a persistent identity tether), and §5 re-injects the agent's own prior survey reasoning (a self-consistency cue). To test which mechanism causes the lock-in, a researcher needs to ablate the sections **one at a time** — remove the anchor, retire it after N days, shrink or widen the verbatim window — without editing `agent.py`. This section lifts the hard-wired pipeline into a single declarative config so social scientists can run these ablations from `SIM_CONFIG` or the CLI. **The default config reproduces the §28 behaviour bit-for-bit** (guarded by the existing [tests/test_memory.py](../../tests/test_memory.py), which becomes the golden suite).
+§28 hard-wired the six-section context order and a fixed 2-day verbatim window. Runs plateau after Day 1: agents lock in and stop moving (see [result_report.md](result_report.md) — a Day-0→Day-1 jump then a flat trajectory). The suspected drivers are all *memory* mechanisms — the Day-0 anchor never leaves (§2 is re-stated at every step as a persistent identity tether), and §5 re-injects the agent's own prior survey reasoning (a self-consistency cue). To test which mechanism causes the lock-in, a researcher needs to ablate the sections **one at a time** — remove the anchor, retire it after N days, shrink or widen the verbatim window — without editing `agent.py`. This section lifts the hard-wired pipeline into a single declarative config so social scientists can run these ablations from `SIM_CONFIG` or the CLI. **The default config reproduces the §28 behaviour bit-for-bit** (guarded by the existing [tests/abm/test_memory.py](../../tests/abm/test_memory.py), which becomes the golden suite).
 
 ### 30.2 A dedicated `config/` subpackage (org decision)
 
@@ -2469,9 +2469,9 @@ Exposing four independent per-section windows would be a footgun. Instead there 
 
 ### 30.8 Test coverage
 
-- [tests/test_memory_config.py](../../tests/test_memory_config.py) (new) — schema/preset resolution, deep-merge, validation rejections, per-stage resolution, and the window helpers incl. the partition property test.
-- [tests/test_memory.py](../../tests/test_memory.py) `TestMemoryConfigToggles` (new) — every non-default toggle: persona/anchor/own-reasoning disabled, `anchor_ttl2` retirement, `short_memory`/`wide_memory` windows, `manage_memory` respecting W, `no_compression`, `opinion_trajectory` on/off, and a per-stage override. The rest of `test_memory.py` (unchanged) is the golden suite proving the default reproduces §28.
-- [tests/test_sim.py](../../tests/test_sim.py) / [tests/test_cli.py](../../tests/test_cli.py) — `memory` resolution in `_resolve_runtime`, invalid-preset failure, `"memory"` in `_RESUME_HARD_KEYS`, and the `--memory` flag (preset name + JSON dict + absent-when-unset).
+- [tests/abm/test_memory_config.py](../../tests/abm/test_memory_config.py) (new) — schema/preset resolution, deep-merge, validation rejections, per-stage resolution, and the window helpers incl. the partition property test.
+- [tests/abm/test_memory.py](../../tests/abm/test_memory.py) `TestMemoryConfigToggles` (new) — every non-default toggle: persona/anchor/own-reasoning disabled, `anchor_ttl2` retirement, `short_memory`/`wide_memory` windows, `manage_memory` respecting W, `no_compression`, `opinion_trajectory` on/off, and a per-stage override. The rest of `test_memory.py` (unchanged) is the golden suite proving the default reproduces §28.
+- [tests/abm/test_sim.py](../../tests/abm/test_sim.py) / [tests/abm/test_cli.py](../../tests/abm/test_cli.py) — `memory` resolution in `_resolve_runtime`, invalid-preset failure, `"memory"` in `_RESUME_HARD_KEYS`, and the `--memory` flag (preset name + JSON dict + absent-when-unset).
 
 Test suite: **610 passed, 1 skipped** (was 552 at the start of this cycle).
 
@@ -2515,7 +2515,7 @@ The override lives on the agent. [src/cag/abm/agent.py](../../src/cag/abm/agent.
 
 ### 31.6 Test coverage
 
-New [tests/test_persona_mode.py](../../tests/test_persona_mode.py) (20 tests): the `persona_override` hook (set / clear / precedence over `get_persona`), all three modes, the derangement property (no fixed point for `n > 1`), the ground-truth-untouched invariant, the persona-map shape and sentinel values, and the CLI + resume plumbing. Suite: **638 passed, 1 skipped** after this stage (was 610 at the end of v0.8). The persona-null demo notebook is deferred until AIRE `tierP` run directories return.
+New [tests/abm/test_persona_mode.py](../../tests/abm/test_persona_mode.py) (20 tests): the `persona_override` hook (set / clear / precedence over `get_persona`), all three modes, the derangement property (no fixed point for `n > 1`), the ground-truth-untouched invariant, the persona-map shape and sentinel values, and the CLI + resume plumbing. Suite: **638 passed, 1 skipped** after this stage (was 610 at the end of v0.8). The persona-null demo notebook is deferred until AIRE `tierP` run directories return.
 
 ---
 
@@ -2546,7 +2546,7 @@ Peer chat (`C`) is always appended by `make_phases(peer=True)`; disable it with 
 
 ### 32.4 Test coverage
 
-New `TestBroadcastFrequency` in [tests/test_cli.py](../../tests/test_cli.py) (9 tests): symmetric-default unchanged, interleave-irrelevant-when-symmetric, asymmetric block vs interleave expansion, `build_config` popping the knobs, default symmetric, flag parsing, absent-when-unset, and a live dry-run over an asymmetric schedule.
+New `TestBroadcastFrequency` in [tests/abm/test_cli.py](../../tests/abm/test_cli.py) (9 tests): symmetric-default unchanged, interleave-irrelevant-when-symmetric, asymmetric block vs interleave expansion, `build_config` popping the knobs, default symmetric, flag parsing, absent-when-unset, and a live dry-run over an asymmetric schedule.
 
 ---
 
