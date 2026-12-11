@@ -260,13 +260,3 @@ def rescale_1_7(val : int) -> TraitLevelID:
     else:
         return UNKNOWN
 
-
-# Backward-compatible narrative-oriented aliases (deprecated; import canonical
-# names from this module directly in new code).
-SelftranscMap = SelfTranscMap
-SelfenhMap = SelfEnhMap
-NarrativeAttributeID = TraitLevelID
-NarrativeAttribute = TraitLevel
-NarrativeAttributeMap = TraitLevelMap
-narrative_level_to_trait = level_to_trait
-build_narrative_trait_profile = build_trait_profile

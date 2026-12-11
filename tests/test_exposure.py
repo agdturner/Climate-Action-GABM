@@ -374,7 +374,7 @@ class TestPresetResolution(unittest.TestCase):
 
 # ---------------------------------------------------------------------------
 # _safe_int: regression test for the GABM-attribute extraction bug
-# (silently returned 0 for every NarrativeAttributeID / PoliticsID because
+# (silently returned 0 for every TraitLevelID / PoliticsID because
 #  int(GABMAttributeID(n)) raises TypeError, killing all psych-scale and
 #  politics signals in the affinity scorer).
 # ---------------------------------------------------------------------------
