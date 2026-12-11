@@ -42,7 +42,7 @@ from cag.io.results import _serialise_config, save_results
 
 
 GOLDEN_PATH = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[2]
     / "data" / "fixtures" / "cag_integration_baseline.json"
 )
 AGENT_IDS = list(range(8))
