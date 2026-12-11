@@ -177,6 +177,15 @@ class TestSafeNetworkSnapshot(unittest.TestCase):
             self.assertIsInstance(u, str)
             self.assertIsInstance(v, str)
 
+    def test_returns_none_when_serialisation_raises(self):
+        class BadGraph:
+            def nodes(self):
+                raise RuntimeError("bad graph")
+
+        nation = _make_nation([(1.0, "A-only")], with_network=False)
+        nation.network = BadGraph()
+        self.assertIsNone(_safe_network_snapshot(nation))
+
 
 # ── timeline sample resolution ──────────────────────────────────
 
