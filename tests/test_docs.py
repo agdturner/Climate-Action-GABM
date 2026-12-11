@@ -20,7 +20,7 @@ from docs_assets import DOC_FILES, GITHUB_DOC_FILES, STAGED_NAMES, GENERATED_DOC
     ("documentation/guides/Code_Tour.md", "Code_Tour.md"),
     ("documentation/guides/hpc/Aire_Quickstart.md", "Aire_Quickstart.md"),
     ("src/cag/abm/attributes/politics.py", docs.REPOSITORY_URL + "src/cag/abm/attributes/politics.py"),
-    ("tests/test_gabm_compatibility.py", docs.REPOSITORY_URL + "tests/test_gabm_compatibility.py"),
+    ("tests/abm/test_gabm_compatibility.py", docs.REPOSITORY_URL + "tests/abm/test_gabm_compatibility.py"),
     ("requirements-dev.txt", "requirements-dev.txt"),
     ("#overview", "#overview"),
     ("https://example.org/README.md", "https://example.org/README.md"),

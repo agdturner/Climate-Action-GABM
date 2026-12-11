@@ -1,8 +1,8 @@
 """
 Tests for cag.abm.sim checkpoint + resume functionality.
 
-Reuses the mock-nation fixtures from tests/test_sim.py.
-Run with: python -m pytest tests/test_checkpoint.py -v
+Reuses the mock-nation fixtures from tests/abm/test_sim.py.
+Run with: python -m pytest tests/abm/test_checkpoint.py -v
 """
 import json
 import os
@@ -20,7 +20,7 @@ import pytest
 
 import cag.io.checkpoint as checkpoint
 import cag.io.results as results
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from cag.abm.attributes.opinion import ClimatePolicyID

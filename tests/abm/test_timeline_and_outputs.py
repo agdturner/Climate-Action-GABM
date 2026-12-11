@@ -9,7 +9,7 @@ Tests for the v0.6 output additions:
 * ``_write_all_csvs(is_checkpoint=...)`` skip-key semantics
 * ``save_results`` emits ``network_snapshot.json``
 
-Run with: pytest -q tests/test_timeline_and_outputs.py
+Run with: pytest -q tests/abm/test_timeline_and_outputs.py
 """
 import json
 import os
@@ -21,7 +21,7 @@ from unittest.mock import MagicMock
 
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
 from cag.abm.attributes.opinion import ClimatePolicyID
 from cag.abm.sim import (

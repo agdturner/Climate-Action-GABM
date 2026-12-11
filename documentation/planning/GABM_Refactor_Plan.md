@@ -151,7 +151,7 @@ then-pending merge/release statements are superseded by the latest handoff.
 ### Context-section rendering review (2026-11-10)
 
 Reviewed `assemble_context` and the seven section renderers against existing
-memory/configuration tests. Added `tests/test_context_rendering.py` with exact
+memory/configuration tests. Added `tests/abm/test_context_rendering.py` with exact
 whole-context assertions, stage-override and non-mutation checks, package
 anchor ordering, and the empty-persona separator contract.
 
@@ -244,7 +244,7 @@ memory store, day-window scheduler, or compression pipeline. The LLM utilities
 are transport/model-management utilities, not a memory abstraction. Replacing
 CAG's pipeline with those APIs is not an equivalent reuse opportunity.
 
-Added four tests to `tests/test_memory.py` for exact package compression
+Added four tests to `tests/abm/test_memory.py` for exact package compression
 input/prompt/options/call order/raw-result/event recording, transport failure,
 no-input behavior, and lack of skipped-day backfill. Existing tests already
 cover context sections, scope, toggles, TTL, and bounded/unbounded windows.
@@ -631,7 +631,7 @@ Validation used the published PyPI wheel in the isolated test environment:
 - Independent developer validation (2026-11-08): installation succeeded in the
   `cag` environment; `make test` reported **693 passed, 1 skipped, 2 expected
   failures, 6 warnings in 11.95s**, matching the isolated-environment result.
-- [Compatibility contracts](../../tests/test_gabm_compatibility.py) and integration
+- [Compatibility contracts](../../tests/abm/test_gabm_compatibility.py) and integration
   baseline together: **13 passed, 2 expected failures**.
 - Package and single-policy scenarios match the original 0.2.18 golden
   reference without refreshing any fingerprints, including a run with
@@ -1011,7 +1011,7 @@ The temporary environment was removed after validation.
 on CAG `bf5b241`, including the unreleased survey adapter. No runtime changes,
 new framework API, dependency changes, or respondent data are introduced.
 Synthetic characterization lives in
-[`tests/test_survey_population.py`](../../tests/test_survey_population.py).
+[`tests/abm/test_survey_population.py`](../../tests/abm/test_survey_population.py).
 
 ##### Existing path and observed contracts
 
