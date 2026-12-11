@@ -1,8 +1,5 @@
 
-import sys
-import os
 import unittest
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../src')))
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019Vote, UKGE2019VoteMap
 from gabm.abm.democracy.election import ElectionID
 

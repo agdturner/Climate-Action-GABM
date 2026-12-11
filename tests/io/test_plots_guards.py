@@ -1,12 +1,9 @@
 """Guard-path tests for plot helpers with incomplete result payloads."""
 
-import os
-import sys
 
 import pandas as pd
 import pytest
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
 from cag.io.plots import (
     plot_calibration_before_after,

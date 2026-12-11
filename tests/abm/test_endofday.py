@@ -1,13 +1,10 @@
 """Tests for Issue 8: end-of-day survey (without clamping)."""
 
-import os
-import sys
 from unittest import mock
 
 import pytest
 import pandas as pd
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.opinion import (

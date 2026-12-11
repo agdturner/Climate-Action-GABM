@@ -1,12 +1,9 @@
 """
 Tests for the PoliticalAgent class (Issue 4).
 """
-import os
-import sys
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src')))
 
 from cag.abm.agent import PoliticalAgent, _DEFAULT_PRO_CLIMATE_PROMPT, _DEFAULT_ANTI_CLIMATE_PROMPT
 from cag.abm.attributes.opinion import ClimatePolicyID, SURVEY_QUESTIONS

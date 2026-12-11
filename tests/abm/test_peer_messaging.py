@@ -1,11 +1,8 @@
 """Tests for Issue 7: Peer Messaging Phase (C)."""
 
-import os
-import sys
 import unittest
 from unittest.mock import patch, MagicMock, call
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src')))
 
 from cag.abm.agent import SurveyedCitizen, PoliticalAgent
 from cag.abm.environment import SurveyedNation

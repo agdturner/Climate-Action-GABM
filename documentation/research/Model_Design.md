@@ -1822,7 +1822,7 @@ network construction, simulation loop, output, or LLM provider.
 ### 20.3 Tests
 
 Five existing assertions in `tests/abm/test_agent.py`,
-`tests/test_baseline.py`, `tests/abm/test_endofday.py`, and
+`tests/integration/test_baseline.py`, `tests/abm/test_endofday.py`, and
 `tests/abm/test_memory.py` updated to track the new wording and the
 merged-persona semantics. No new tests added (changes are
 text-level; existing structural coverage is sufficient). Full suite:

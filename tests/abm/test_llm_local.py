@@ -5,13 +5,10 @@ These tests do not require a live local server: the OpenAI SDK call inside
 resolution, retry logic, api-key short-circuit) is exercised end-to-end.
 """
 
-import os
-import sys
 from unittest import mock
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.io import llm as llm_module
 from cag.io.llm import (
