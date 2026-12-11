@@ -143,7 +143,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.assertIn("Unknown", s)
         self.assertIn("Unknown", persona)
 
-    def test_get_narrative_trait_profile_exports_gabm_trait_shape(self):
+    def test_get_trait_profile_exports_gabm_trait_shape(self):
         agent = SurveyedCitizen(
             agent_id=3,
             environment=self.env,
@@ -165,7 +165,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             edo_id=MODERATE,
             rwa_id=LOW,
         )
-        profile = agent.get_narrative_trait_profile()
+        profile = agent.get_trait_profile()
         assert set(profile.keys()) == {
             SELFTRANSC_TRAIT_TOPIC_ID,
             SELFENH_TRAIT_TOPIC_ID,
@@ -181,6 +181,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             assert trait.id == topic_id
         assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
         assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
+        assert agent.get_narrative_trait_profile() == profile
 
 
 class TestDebiasedSurvey(unittest.TestCase):

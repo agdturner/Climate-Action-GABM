@@ -329,8 +329,8 @@ class SurveyedCitizen():
             return ""
         return "When it comes to my core values and worldview: " + " ".join(descriptions)
 
-    def get_narrative_trait_profile(self):
-        """Return this agent's narratives as a GABM-style trait profile."""
+    def get_trait_profile(self):
+        """Return this agent's value-profile as GABM-style traits."""
         return build_trait_profile(
             selftransc_id=self.selftransc_id,
             selfenh_id=self.selfenh_id,
@@ -340,6 +340,10 @@ class SurveyedCitizen():
             edo_id=self.edo_id,
             rwa_id=self.rwa_id,
         )
+
+    def get_narrative_trait_profile(self):
+        """Compatibility alias for :meth:`get_trait_profile`."""
+        return self.get_trait_profile()
     
     def get_system_prompt(self, day=0, policy_id=None, target_policy_id=None, stage="survey") -> str:
         """Delegates to assemble_context.
