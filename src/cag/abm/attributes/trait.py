@@ -6,7 +6,7 @@ from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, T
 
 class TraitLevelID(GABMAttributeID):
     """
-    Identifier for narrative attributes.
+    Identifier for trait-level attributes.
 
     Attributes:
         id (int):
@@ -30,7 +30,7 @@ HIGH = TraitLevelID(3)
 
 class TraitLevel(GABMAttribute):
     """
-    For representing narrative attributes.
+    Represents one trait-level descriptor.
     
     Attributes:
         id (TraitLevelID):
@@ -131,7 +131,7 @@ RWA = [
 RWA_items = {id: TraitLevel(id, desc) for id, desc in RWA}
 RWAMap = TraitLevelMap(RWA_items)
 
-# Phase-1 adapter IDs for bridging CAG narrative levels to GABM Trait objects.
+# Phase-1 adapter IDs for bridging CAG trait levels to GABM Trait objects.
 # Deliberately separate from GABM Big Five IDs (0-4) to avoid accidental
 # semantic overlap when both vocabularies coexist.
 SELFTRANSC_TRAIT_TOPIC_ID = TraitTopicID(101)
@@ -261,7 +261,8 @@ def rescale_1_7(val : int) -> TraitLevelID:
         return UNKNOWN
 
 
-# Backward-compatible narrative-oriented aliases.
+# Backward-compatible narrative-oriented aliases (deprecated; import canonical
+# names from this module directly in new code).
 SelftranscMap = SelfTranscMap
 SelfenhMap = SelfEnhMap
 NarrativeAttributeID = TraitLevelID

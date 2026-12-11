@@ -45,7 +45,8 @@ Attributes Modules
 
 .. note::
    ``cag.abm.attributes.narratives`` is retained as a compatibility shim
-   re-exporting ``cag.abm.attributes.trait`` during migration.
+   re-exporting ``cag.abm.attributes.trait`` during migration. Prefer
+   importing from ``cag.abm.attributes.trait`` in new code.
 
 .. automodule:: cag.abm.attributes.narratives
    :members:
