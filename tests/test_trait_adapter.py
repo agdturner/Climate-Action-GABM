@@ -1,9 +1,6 @@
-"""Tests for the CAG trait vocabulary and compatibility shim."""
+"""Tests for the CAG trait vocabulary adapter."""
 
 from gabm.abm.attributes.trait import Trait, TraitTopicID
-
-import cag.abm.attributes.narratives as narratives_shim
-import cag.abm.attributes.trait as trait_module
 
 from cag.abm.attributes.trait import (
     CONFORMTRAD_TRAIT_TOPIC_ID,
@@ -68,9 +65,3 @@ def test_build_trait_profile_emits_all_expected_topics():
         assert isinstance(topic_id, TraitTopicID)
         assert isinstance(trait, Trait)
         assert trait.id == topic_id
-
-
-def test_narratives_shim_reexports_trait_symbols():
-    assert narratives_shim.build_trait_profile is trait_module.build_trait_profile
-    assert narratives_shim.SelfTranscMap is trait_module.SelfTranscMap
-    assert narratives_shim.SelftranscMap is trait_module.SelftranscMap
