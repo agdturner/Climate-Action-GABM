@@ -20,8 +20,6 @@ import pytest
 
 import cag.io.checkpoint as checkpoint
 import cag.io.results as results
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
-sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from cag.abm.attributes.opinion import ClimatePolicyID
 from cag.io.checkpoint import _checkpoint_random_state, _resolve_checkpoint_dir
@@ -34,7 +32,7 @@ from cag.abm.sim import (
     run_simulation,
 )
 
-from test_sim import _make_mock_agent, _make_mock_nation
+from .test_sim import _make_mock_agent, _make_mock_nation
 
 
 def _base_config(tmp_dir):
@@ -156,8 +154,8 @@ from unittest.mock import patch
 import cag.io.checkpoint as checkpoint
 import cag.io.results as results
 from cag.abm.sim import run_simulation
-from test_checkpoint import _base_config
-from test_sim import _make_mock_nation
+from tests.abm.test_checkpoint import _base_config
+from tests.abm.test_sim import _make_mock_nation
 root = Path(sys.argv[1])
 cut = sys.argv[2]
 cfg = _base_config(root)
@@ -180,8 +178,10 @@ with patch("cag.abm.sim.load_api_key", return_value="mock-key"), \\
                    resume=True, checkpoint_every_day=True)
 """
         env = dict(os.environ)
+        repo_root = Path(__file__).resolve().parents[2]
         env["PYTHONPATH"] = os.pathsep.join([
-            str(Path(__file__).parent), str(Path(__file__).parent.parent / "src"),
+            str(repo_root),
+            str(repo_root / "src"),
             env.get("PYTHONPATH", ""),
         ])
         process = subprocess.run([sys.executable, "-c", script, str(tmp_path), cut],
