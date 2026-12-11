@@ -247,7 +247,7 @@ development stage, not necessarily the current code or a verified public tag.
   counts with 6 warnings in 11.95s.
 
 - **Real-nation refactor baseline (2026-11-08).** Added
-  [tests/test_integration_baseline.py](tests/test_integration_baseline.py) and
+  [tests/integration/test_integration_baseline.py](tests/integration/test_integration_baseline.py) and
   [versioned golden data](data/fixtures/cag_integration_baseline.json) for
   repeatable package/single-policy runs with real citizens, real nation logic,
   and deterministic mocked LLM transport. Covers prompts, seeded/repaired

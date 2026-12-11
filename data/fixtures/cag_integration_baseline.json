@@ -9,7 +9,7 @@
     "pandas": "3.0.1",
     "networkx": "3.6.1",
     "scipy": "1.17.1",
-    "inputs": "Eight synthetic survey rows constructed in tests/test_integration_baseline.py; real offline political message set v1.",
+    "inputs": "Eight synthetic survey rows constructed in tests/integration/test_integration_baseline.py; real offline political message set v1.",
     "transport": "SHA-256 of canonical JSON containing exact system/user prompts and options; A-G by first eight hex digits modulo seven for survey answers, otherwise Synthetic response followed by first sixteen hex digits.",
     "clock": "cag.abm.agent.date.today fixed to 2026-11-08",
     "rng": "Python random seeded to 42; previous process state restored after each scenario",

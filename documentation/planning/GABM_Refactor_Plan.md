@@ -506,7 +506,7 @@ credentials, private survey records, or large generated run directories.
 
 #### Baseline implementation and evidence (2026-11-08)
 
-[tests/test_integration_baseline.py](../../tests/test_integration_baseline.py) now runs
+[tests/integration/test_integration_baseline.py](../../tests/integration/test_integration_baseline.py) now runs
 eight real synthetic citizens in a real nation for three days, in both
 six-policy package mode and single-policy carbon-tax mode. The scenarios use
 the real offline political-message set, all four exposure buckets, asymmetric
@@ -537,7 +537,7 @@ normalized.
 Run in an environment installed from the pinned runtime requirements:
 
 ```bash
-PYTHONPATH=src:scripts MPLBACKEND=Agg python -m pytest -q tests/test_integration_baseline.py
+PYTHONPATH=src:scripts MPLBACKEND=Agg python -m pytest -q tests/integration/test_integration_baseline.py
 PYTHONPATH=src:scripts MPLBACKEND=Agg python -m pytest -q
 ```
 
