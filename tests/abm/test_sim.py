@@ -6,14 +6,11 @@ without an API key. They DO require the gabm package (Python 3.12+).
 Run with: python -m pytest tests/abm/test_sim.py -v
 """
 import json
-import os
-import sys
 import tempfile
 import unittest
 from itertools import permutations
 from unittest.mock import MagicMock, patch
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
 from cag.abm.attributes.opinion import (
     ALL_CLIMATE_POLICIES,

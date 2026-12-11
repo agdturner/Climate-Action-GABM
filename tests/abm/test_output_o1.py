@@ -3,14 +3,11 @@
 - reached-audience flags + build_bucket_summary / build_targeting_diagnostics.
 """
 
-import os
-import sys
 import unittest
 from unittest.mock import patch
 
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation

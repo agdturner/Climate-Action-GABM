@@ -9,11 +9,8 @@ Ground truth is read from ``original_survey_data`` and must never be
 touched by any persona mode; several tests assert this explicitly.
 """
 
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src')))
 
 from cag.abm.agent import SurveyedCitizen, NEUTRAL_PERSONA_TEXT
 from cag.abm.environment import SurveyedNation, VALID_PERSONA_MODES

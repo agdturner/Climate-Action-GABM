@@ -6,8 +6,6 @@ from unittest import mock
 
 import pytest
 
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.io.llm import load_api_key, parse_letter_response, send_chat
 

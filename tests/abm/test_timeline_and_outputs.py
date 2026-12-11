@@ -12,8 +12,6 @@ Tests for the v0.6 output additions:
 Run with: pytest -q tests/abm/test_timeline_and_outputs.py
 """
 import json
-import os
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +19,6 @@ from unittest.mock import MagicMock
 
 import pandas as pd
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../src")))
 
 from cag.abm.attributes.opinion import ClimatePolicyID
 from cag.abm.sim import (

@@ -1,8 +1,6 @@
 """Quick test: load one row of survey data, build an agent, print persona and narrative."""
 
-import os
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.__main__ import main
 

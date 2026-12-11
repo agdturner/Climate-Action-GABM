@@ -1,13 +1,10 @@
 """Tests for the v2 tiered-memory system (assemble_context + Day-0 anchor
 + unified daily summaries + target-scoped own-reasoning + today-so-far)."""
 
-import os
-import sys
 from unittest import mock
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.survey import NUMERIC_TO_LETTER

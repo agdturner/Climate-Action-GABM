@@ -1,13 +1,10 @@
 """Tests for Issue 3: baseline survey, opinion_history, and real survey responses."""
 
-import os
-import sys
 from unittest import mock
 from types import SimpleNamespace
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.opinion import (
