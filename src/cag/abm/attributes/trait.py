@@ -63,7 +63,7 @@ SELFTRANSC = [
 ]
 
 selftransc_val_items = {id: TraitLevel(id, desc) for id, desc in SELFTRANSC}
-SelftranscMap = TraitLevelMap(selftransc_val_items)
+SelfTranscMap = TraitLevelMap(selftransc_val_items)
 
 # Selfenh
 SELFENH = [
@@ -74,7 +74,7 @@ SELFENH = [
 ]
 
 selfenh_values_items = {id: TraitLevel(id, desc) for id, desc in SELFENH}
-SelfenhMap = TraitLevelMap(selfenh_values_items)
+SelfEnhMap = TraitLevelMap(selfenh_values_items)
 
 # Openness
 OPENNESS = [
@@ -188,12 +188,12 @@ def build_trait_profile(
         SELFTRANSC_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
             level_id=selftransc_id,
-            level_map=SelftranscMap,
+            level_map=SelfTranscMap,
         ),
         SELFENH_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFENH_TRAIT_TOPIC_ID,
             level_id=selfenh_id,
-            level_map=SelfenhMap,
+            level_map=SelfEnhMap,
         ),
         OPENNESS_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=OPENNESS_TRAIT_TOPIC_ID,
@@ -262,6 +262,8 @@ def rescale_1_7(val : int) -> TraitLevelID:
 
 
 # Backward-compatible narrative-oriented aliases.
+SelftranscMap = SelfTranscMap
+SelfenhMap = SelfEnhMap
 NarrativeAttributeID = TraitLevelID
 NarrativeAttribute = TraitLevel
 NarrativeAttributeMap = TraitLevelMap

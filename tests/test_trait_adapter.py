@@ -19,7 +19,7 @@ from cag.abm.attributes.trait import (
     UNKNOWN,
     build_trait_profile,
     level_to_trait,
-    SelftranscMap,
+    SelfTranscMap,
 )
 
 
@@ -27,22 +27,22 @@ def test_level_to_trait_maps_value_and_description():
     trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=HIGH,
-        level_map=SelftranscMap,
+        level_map=SelfTranscMap,
     )
     assert isinstance(trait, Trait)
     assert trait.id == SELFTRANSC_TRAIT_TOPIC_ID
     assert trait.value == HIGH.id
-    assert trait.get_description() == SelftranscMap.get(HIGH).description
+    assert trait.get_description() == SelfTranscMap.get(HIGH).description
 
 
 def test_level_to_trait_falls_back_to_unknown_for_unmapped_level():
     trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=999,
-        level_map=SelftranscMap,
+        level_map=SelfTranscMap,
     )
     assert trait.value == 999
-    assert trait.get_description() == SelftranscMap.get(UNKNOWN).description
+    assert trait.get_description() == SelfTranscMap.get(UNKNOWN).description
 
 
 def test_build_trait_profile_emits_all_expected_topics():
@@ -72,4 +72,5 @@ def test_build_trait_profile_emits_all_expected_topics():
 
 def test_narratives_shim_reexports_trait_symbols():
     assert narratives_shim.build_trait_profile is trait_module.build_trait_profile
+    assert narratives_shim.SelfTranscMap is trait_module.SelfTranscMap
     assert narratives_shim.SelftranscMap is trait_module.SelftranscMap

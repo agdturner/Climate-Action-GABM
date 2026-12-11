@@ -76,7 +76,7 @@ from cag.abm.attributes.family import SurveyFamilyMap, FamilyID
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap, UKGE2019VoteID
 from cag.abm.democracy.elections.brexit import BrexitVoteMap, BrexitVoteID
 from cag.abm.attributes.trait import (
-    SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap,
+    SelfTranscMap, SelfEnhMap, OpennessMap, ConformTradMap,
     SDOMap, EDOMap, RWAMap, rescale_1_6, rescale_1_7,
 )
 from cag.abm.sim import run_simulation, save_results, save_result_plots, make_phases
@@ -230,8 +230,8 @@ def build_nation(data, year=2026):
         family_map=SurveyFamilyMap(),
         ukge2019_vote_map=UKGE2019VoteMap(UKGE2019_ELECTION_ID),
         brexit_vote_map=BrexitVoteMap(BREXIT_REFERENDUM_ID),
-        selftransc_map=SelftranscMap,
-        selfenh_map=SelfenhMap,
+        selftransc_map=SelfTranscMap,
+        selfenh_map=SelfEnhMap,
         openness_map=OpennessMap,
         conformtrad_map=ConformTradMap,
         sdo_map=SDOMap,

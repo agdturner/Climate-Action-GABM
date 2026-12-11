@@ -22,8 +22,8 @@ from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.region import RegionID
 from cag.abm.attributes.family import FamilyID
 from cag.abm.attributes.trait import (
-    SelftranscMap,
-    SelfenhMap,
+    SelfTranscMap,
+    SelfEnhMap,
     OpennessMap,
     ConformTradMap,
     SDOMap,
@@ -53,8 +53,8 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.family_map = SurveyFamilyMap()
         self.ukge2019_vote_map = UKGE2019VoteMap(0)
         self.brexit_vote_map = BrexitVoteMap(1)
-        self.selftransc_map = SelftranscMap
-        self.selfenh_map = SelfenhMap
+        self.selftransc_map = SelfTranscMap
+        self.selfenh_map = SelfEnhMap
         self.openness_map = OpennessMap
         self.conformtrad_map = ConformTradMap
         self.sdo_map = SDOMap
@@ -181,7 +181,12 @@ class TestSurveyedCitizen(unittest.TestCase):
             assert trait.id == topic_id
         assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
         assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
-        assert agent.get_narrative_trait_profile() == profile
+        alias_profile = agent.get_narrative_trait_profile()
+        assert set(alias_profile.keys()) == set(profile.keys())
+        for topic_id in profile:
+            assert alias_profile[topic_id].id == profile[topic_id].id
+            assert alias_profile[topic_id].value == profile[topic_id].value
+            assert alias_profile[topic_id].get_description() == profile[topic_id].get_description()
 
 
 class TestDebiasedSurvey(unittest.TestCase):

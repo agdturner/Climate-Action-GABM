@@ -25,7 +25,7 @@ from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import SurveyFamilyMap
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteMap
-from cag.abm.attributes.trait import SelftranscMap, SelfenhMap, OpennessMap, ConformTradMap, SDOMap, EDOMap, RWAMap
+from cag.abm.attributes.trait import TraitLevelMap
 from cag.abm.attributes.opinion import PACKAGE_SCOPE, ordinal_score
 # Political-exposure vocabularies (target marginals + affinity weights) and
 # their resolvers now live in cag.abm.config.exposure. They are imported
@@ -281,20 +281,20 @@ class SurveyedNation(Nation):
             A UKGE2019VoteMap instance for UK General Election 2019 vote attribute lookups.
         brexit_vote_map (BrexitVoteMap):
             A BrexitVoteMap instance for Brexit referendum vote attribute lookups.
-        selftransc_map (SelftranscMap):
-            A SelftranscMap instance for self-transcendence value attribute lookups.
-        selfenh_map (SelfenhMap):
-            A SelfenhMap instance for self-enhancement value attribute lookups.
-        openness_map (OpennessMap):
-            An OpennessMap instance for openness attribute lookups.
-        conformtrad_map (ConformTradMap):
-            A ConformTradMap instance for conformity-tradition attribute lookups.
-        sdo_map (SDOMap):
-            An SDOMap instance for social dominance orientation attribute lookups.
-        edo_map (EDOMap):
-            An EDOMap instance for environmental dominance orientation attribute lookups.
-        rwa_map (RWAMap):
-            An RWAMap instance for right-wing authoritarianism attribute lookups.
+        selftransc_map (TraitLevelMap):
+            A trait-level map for self-transcendence value lookups.
+        selfenh_map (TraitLevelMap):
+            A trait-level map for self-enhancement value lookups.
+        openness_map (TraitLevelMap):
+            A trait-level map for openness lookups.
+        conformtrad_map (TraitLevelMap):
+            A trait-level map for conformity-tradition lookups.
+        sdo_map (TraitLevelMap):
+            A trait-level map for social dominance orientation lookups.
+        edo_map (TraitLevelMap):
+            A trait-level map for environmental dominance orientation lookups.
+        rwa_map (TraitLevelMap):
+            A trait-level map for right-wing authoritarianism lookups.
     """
     def __init__(self, year: int = 2026, place: str = "UK", 
         gender_map: GenderMap = None,
@@ -307,13 +307,13 @@ class SurveyedNation(Nation):
         family_map: SurveyFamilyMap = None,
         ukge2019_vote_map: UKGE2019VoteMap = None,
         brexit_vote_map: BrexitVoteMap = None,
-        selftransc_map: SelftranscMap = None,
-        selfenh_map: SelfenhMap = None,
-        openness_map: OpennessMap = None,
-        conformtrad_map: ConformTradMap = None,
-        sdo_map: SDOMap = None,
-        edo_map: EDOMap = None,
-        rwa_map: RWAMap = None):
+        selftransc_map: TraitLevelMap = None,
+        selfenh_map: TraitLevelMap = None,
+        openness_map: TraitLevelMap = None,
+        conformtrad_map: TraitLevelMap = None,
+        sdo_map: TraitLevelMap = None,
+        edo_map: TraitLevelMap = None,
+        rwa_map: TraitLevelMap = None):
         """
         Initialize.
         Args:
@@ -342,20 +342,20 @@ class SurveyedNation(Nation):
                 A UKGE2019VoteMap instance for UK General Election 2019 vote attribute lookups.
             brexit_vote_map (BrexitVoteMap):
                 A BrexitVoteMap instance for Brexit referendum vote attribute lookups.
-            selftransc_map (SelftranscMap):
-                A SelftranscMap instance for self-transcendence value attribute lookups.
-            selfenh_map (SelfenhMap):
-                A SelfenhMap instance for self-enhancement value attribute lookups.
-            openness_map (OpennessMap):
-                An OpennessMap instance for openness attribute lookups.
-            conformtrad_map (ConformTradMap):
-                A ConformTradMap instance for conformity-tradition attribute lookups.
-            sdo_map (SDOMap):
-                An SDOMap instance for social dominance orientation attribute lookups.
-            edo_map (EDOMap):
-                An EDOMap instance for environmental dominance orientation attribute lookups.
-            rwa_map (RWAMap):
-                An RWAMap instance for right-wing authoritarianism attribute lookups.
+            selftransc_map (TraitLevelMap):
+                A trait-level map for self-transcendence value lookups.
+            selfenh_map (TraitLevelMap):
+                A trait-level map for self-enhancement value lookups.
+            openness_map (TraitLevelMap):
+                A trait-level map for openness lookups.
+            conformtrad_map (TraitLevelMap):
+                A trait-level map for conformity-tradition lookups.
+            sdo_map (TraitLevelMap):
+                A trait-level map for social dominance orientation lookups.
+            edo_map (TraitLevelMap):
+                A trait-level map for environmental dominance orientation lookups.
+            rwa_map (TraitLevelMap):
+                A trait-level map for right-wing authoritarianism lookups.
         """
         super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
             region_map=region_map, education_map=education_map,
