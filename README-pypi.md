@@ -1,3 +1,16 @@
+<!-- Badges -->
+<p align="left">
+  <a href="https://github.com/agdturner/Climate-Action-GABM/blob/main/LICENSE" title="License">
+    <img src="https://img.shields.io/github/license/agdturner/Climate-Action-GABM" alt="License" />
+  </a>
+  <a href="https://www.python.org/downloads/release/python-31212/" title="Python Version">
+    <img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python Version" />
+  </a>
+  <a href="https://compolis.github.io/Climate-Action-GABM/" title="Documentation">
+    <img src="https://img.shields.io/badge/docs-Sphinx-green" alt="Documentation" />
+  </a>
+</p>
+
 # Climate-Action-GABM
 
 **Climate-Action-GABM** is built on the [GABM](https://github.com/compolis/GABM/) framework. It was developed to explore contemporary UK climate-policy opinion dynamics. The models simulate opinions about 6 stated policies on renewable energy, fossil-fuel extraction, fossil-fuelled cars, green housing, carbon taxation, and climate compensation. The models have two competing committed minorities that have fixed and opposing views about the stated policies, and a relatively large majority comprising individuals that may change their opinions about the stated policies.
@@ -14,12 +27,20 @@ Whilst the aim is to generate reproducible results, this is complicated by the f
 
 The committed-minority agents are loosely modelled on **Reform UK** (climate-sceptic) and the **Green Party** (pro-climate), and they broadcast messages drawn from a fixed, curated pool of messages. The messages are synthetic but each is grounded in each party's real online climate communications (manifestos, parliamentary speeches, press statements).
 
-## Installation
-Install from source with project requirements:
+## Features
+- Survey-grounded citizen personas and opinion trajectories.
+- Multi-day simulation of climate-policy support dynamics.
+- Integration with hosted or local OpenAI-compatible LLM runtimes.
+- Built-in diagnostics, outputs, and plotting workflows for analysis.
 
+## Installation
 ```bash
-pip install -r requirements.txt
+pip install climate-action-gabm
 ```
+
+## API Keys
+Create `data/api_key.csv` to run LLM-backed simulations. Keep keys private and never commit them.
+See [API_KEYS.md](https://github.com/agdturner/Climate-Action-GABM/blob/main/API_KEYS.md) for provider-specific setup.
 
 ## Quick start
 ```bash
@@ -30,3 +51,8 @@ python3 -m cag --preset smoke --outdir data/output/experiments
 ## Project links
 - Repository: https://github.com/agdturner/Climate-Action-GABM
 - Documentation: https://compolis.github.io/Climate-Action-GABM/
+
+## Acknowledgements
+This project was developed with significant assistance from [GitHub Copilot](https://github.com/features/copilot) for code generation, refactoring, and documentation improvements.
+
+We gratefully acknowledge support from the [University of Leeds](https://www.leeds.ac.uk/). Funding for this project comes from a UKRI Future Leaders Fellowship awarded to [Professor Viktoria Spaiser](https://essl.leeds.ac.uk/politics/staff/102/professor-viktoria-spaiser) (grant reference: [UKRI2043](https://gtr.ukri.org/projects?ref=UKRI2043)).
