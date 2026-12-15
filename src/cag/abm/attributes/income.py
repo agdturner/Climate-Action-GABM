@@ -4,6 +4,7 @@ Income module for Climate-Action-GABM.
 
 # Standard library imports
 import logging
+from typing import Dict
 # Local imports
 from gabm.abm.attributes.income import Income
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
