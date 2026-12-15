@@ -27,7 +27,7 @@ development stage, not necessarily the current code or a verified public tag.
 
 ## [Unreleased]
 
-## [0.10]
+## [0.10.0]
 
 - **PyPI release automation parity with GABM.** Added
   Makefile-driven packaging preparation via `make pypi-prep`, wired
