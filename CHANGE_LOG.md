@@ -4,6 +4,7 @@
 ## Table of Contents
 - [Overview](#overview)
 - [Unreleased](#unreleased)
+- [0.10](#10)
 - [0.9](#09)
 - [0.8](#08)
 - [0.7](#07)
@@ -25,6 +26,30 @@ development stage, not necessarily the current code or a verified public tag.
 
 
 ## [Unreleased]
+
+## [0.10]
+
+- **PyPI release automation parity with GABM.** Added
+  Makefile-driven packaging preparation via `make pypi-prep`, wired
+  `make build` to run prep first, and introduced packaging metadata files
+  ([pyproject.toml](pyproject.toml), [setup.cfg](setup.cfg),
+  [README-pypi.md](README-pypi.md)). Added helper scripts
+  [sync_requirements_for_pypi.py](scripts/dev/sync_requirements_for_pypi.py)
+  and [generate_pypi_readme.py](scripts/dev/generate_pypi_readme.py) so PyPI
+  metadata is regenerated from repository sources before build/upload.
+
+- **CAG→GABM attribute compatibility adapters.** Added explicit
+  mapping helpers in [src/cag/abm/attributes/mapping.py](src/cag/abm/attributes/mapping.py)
+  for education, income, and region survey IDs to coarse GABM IDs, with
+  unknown/out-of-range inputs mapping to `UNKNOWN`. Added contract coverage in
+  [tests/abm/attributes/test_attribute_compat_contracts.py](tests/abm/attributes/test_attribute_compat_contracts.py)
+  and API reference exposure in [docs/api.rst](docs/api.rst).
+
+- **PyPI README enrichment.** The generated
+  [README-pypi.md](README-pypi.md) now includes badges, feature bullets,
+  API-key setup signposting, and acknowledgements, and uses package
+  installation (`pip install climate-action-gabm`) rather than source
+  requirements installation.
 
 - **Atomic checkpoint generations.** Publish a complete per-day generation
   through one atomic pointer switch, retaining the previous committed
@@ -66,37 +91,37 @@ development stage, not necessarily the current code or a verified public tag.
   with 824 passed, 1 skipped, 6 warnings, and 50 subtests; the integration
   golden fixture is unchanged. This is not an HPC reproducibility test.
 
-- **Recent-memory rendering separation (2026-11-10).** Recent reflections
+- **Recent-memory rendering separation.** Recent reflections
   and target-policy reasoning now render through pure helpers in
   `cag.abm.memory`. Agent section methods remain compatibility wrappers;
   context assembly, window rules, policy scope, and exact text are unchanged.
 
-- **Daily memory input separation (2026-11-10).** Extracted pure selection
+- **Daily memory input separation.** Extracted pure selection
   and formatting of compression input into `cag.abm.memory`. Agent methods
   retain transport, raw summary storage, event recording, and scheduling.
   Policy scope, entry ordering, whitespace, and compression prompts are
   unchanged; no new GABM dependency or memory framework is introduced.
 
-- **Survey codebook isolation (2026-11-10).** Region, education, and income
+- **Survey codebook isolation.** Region, education, and income
   IDs are now CAG-local types using GABM's base ID and existing attribute/map
   machinery. Importing CAG no longer overwrites shared GABM region constants
   or adds survey constants to generic codebooks. Survey codes, descriptions,
   order, and persona text are unchanged. Callers must import survey IDs from
   `cag.abm.attributes`; generic GABM IDs are intentionally distinct.
 
-- **Survey-ingestion reliability (2026-11-10).** Custom loader column lists
+- **Survey-ingestion reliability.** Custom loader column lists
   must include all mandatory eligibility-filter fields. Filter failures now
   log and return a clear load failure rather than reaching an unassigned
   dataframe; CLI load failures and undersized eligible populations are
   reported before sampling. The successful seeded sampling path is unchanged.
 
-- **Survey population organisation (2026-11-09).** Extracted CAG's
+- **Survey population organisation.** Extracted CAG's
   `citizen_from_survey_row` factory from the CLI into `cag.abm.population`.
   Loading, sampling, conversion defaults, respondent IDs, and registration
   behaviour are unchanged. Added synthetic population characterization and
   direct factory tests; no generic GABM population API is introduced.
 
-- **Two-stage survey adapter (2026-11-09).** Survey execution
+- **Two-stage survey adapter.** Survey execution
   delegates to the new GABM executor while CAG retains exact prompts,
   transport, context selection, audit/event ordering, parsing, and histories.
   Runtime, development, and Conda dependencies now pin published GABM 0.5.0,
@@ -104,14 +129,14 @@ development stage, not necessarily the current code or a verified public tag.
   Published-wheel validation: 771 passed, 1 skipped, 50 subtests, with the
   original integration golden fixture unchanged.
 
-- **Offline checkpoint rotation (2026-11-09).** Checkpoints now save and
+- **Offline checkpoint rotation.** Checkpoints now save and
   restore message-pool cursors, validating the set, seed, and ordered message
   content before restoring. Older offline checkpoints without rotation state
   are rejected explicitly; LLM-only checkpoints remain compatible. Both
   offline continuation equivalence tests now pass without expected-failure
   markers. Python random-state persistence remains a separate limitation.
 
-- **Generic network extraction (2026-11-09).** CAG now supplies node IDs,
+- **Generic network extraction.** CAG now supplies node IDs,
   political-exposure blocks, and survey-derived similarity inputs to the
   generic builders and diagnostics in `gabm.abm.networks`; component repair
   also delegates to GABM. The CAG research defaults and public adapter remain
@@ -120,12 +145,12 @@ development stage, not necessarily the current code or a verified public tag.
   GABM source override; the seeded integration fixture is unchanged.
   CAG retains explicit NetworkX requirements for its direct imports.
 
-- **Network follow-up (2026-11-09).** The connectivity-threshold analysis now
+- **Network follow-up.** The connectivity-threshold analysis now
   uses GABM's seeded SBM builder. Seeded graph equivalence and reduced-sweep
   output tests preserve the analysis behaviour; importing the script no longer
   launches the sweep or writes output.
 
-- **Aire content review (2026-11-08).** Replaced the generic assistant template
+- **Aire content review.** Replaced the generic assistant template
   with a CAG launcher reference, separating repository conventions from cited
   Leeds policy and explicit unverified/deployment limits. Consolidated duplicated
   CLI/default tables into the maintained configuration guide and current CLI.
@@ -140,13 +165,13 @@ development stage, not necessarily the current code or a verified public tag.
   recording the inspected checkout and distinguishing its historical multi-GPU
   serving settings from CAG's Aire recipe; no Calder support is implied.
 
-- **Handover presentation ownership (2026-11-08).** Moved the HTML deck to
+- **Handover presentation ownership.** Moved the HTML deck to
   `documentation/presentations/`. Stage and publish it verbatim as a standalone
   HTML page through Sphinx's extra-file mechanism, linked from site navigation.
   Cleanup removes its staged copy without changing the authored presentation.
   Presentation content and external font dependencies are retained.
 
-- **Documentation index and dependency mirrors (2026-11-08).** Move the
+- **Documentation index and dependency mirrors.** Move the
   authored index to `documentation/README.md`, stage it under a separate page
   name, and generate both dependency pages from root manifests. Remove the
   tracked stale mirrors, preserve manifest content inside valid code fences,
@@ -156,7 +181,7 @@ development stage, not necessarily the current code or a verified public tag.
   build succeeds with **221 warnings**. Published deck bytes match the original
   exactly; authored index, dependency mirror content, and cleanup were verified.
 
-- **Supplementary-source ownership (2026-11-08).** Moved two literature/
+- **Supplementary-source ownership.** Moved two literature/
   parameterisation drafts into `documentation/research/` and five historical
   guides, Aire article notes, and planning snapshots into
   `documentation/archive/`. Retained historical bodies and original
@@ -171,7 +196,7 @@ development stage, not necessarily the current code or a verified public tag.
   6 warnings, including 29 documentation regression tests. A parallel build
   also preserves all authored sources and removes nested staged copies.
 
-- **Research-record ownership (2026-11-08).** Moved the design history,
+- **Research-record ownership.** Moved the design history,
   research notes, experiment results report, and survey documentation to
   `documentation/research/`. Preserved historical prose and numerical
   evidence, updating relocation-related links and write-up location references.
@@ -188,7 +213,7 @@ development stage, not necessarily the current code or a verified public tag.
   This is a separate build observation, not a directly comparable fresh-build
   warning count.
 
-- **Maintained guide ownership (2026-11-08).** Moved the code tour, local LLM
+- **Maintained guide ownership.** Moved the code tour, local LLM
   setup, prompts/personas V2, run output, and simulation configuration guides
   to `documentation/guides/`. Retained their Sphinx page names and registered
   staging/cleanup plus navigation. Updated source-relative links, root entry
@@ -202,7 +227,7 @@ development stage, not necessarily the current code or a verified public tag.
   preservation were checked. Guide prose and notebook code/outputs/metadata
   were verified unchanged except link relocation and one explanatory sentence.
 
-- **Aire authored-source ownership (2026-11-08).** Moved the quickstart and
+- **Aire authored-source ownership.** Moved the quickstart and
   HPC primer to `documentation/guides/`, preserving content apart from
   relocation-related links. Registered their copies and cleanup in the shared
   Sphinx manifest, retained page names, and added them to site navigation.
@@ -218,7 +243,7 @@ development stage, not necessarily the current code or a verified public tag.
   6 warnings. A repeated parallel documentation build also passes and removes
   the staged Aire copies without removing their sources.
 
-- **Documentation staging safety (2026-11-08).** Stage the project README
+- **Documentation staging safety.** Stage the project README
   under a separate filename so building and cleanup preserve the authored
   documentation index. Make cleanup depend on a successful build even with
   parallel Make, preserve existing autosummary stubs, and ignore new generated
@@ -231,7 +256,7 @@ development stage, not necessarily the current code or a verified public tag.
   and tracked API stubs. Full suite after building: **703 passed, 1 skipped,
   2 expected failures**, with the same 6 warnings.
 
-- **Published GABM 0.3.0 compatibility (2026-11-08).** Updated runtime,
+- **Published GABM 0.3.0 compatibility.** Updated runtime,
   development, and Conda dependency pins. Survey politics/ethnicity/family
   types now use GABM's generic attribute bases in their existing CAG modules,
   preserving identifiers, labels, and representations. Updated source/test/
@@ -246,7 +271,7 @@ development stage, not necessarily the current code or a verified public tag.
   Independent developer installation and `make test` confirmed the same
   counts with 6 warnings in 11.95s.
 
-- **Real-nation refactor baseline (2026-11-08).** Added
+- **Real-nation refactor baseline.** Added
   [tests/integration/test_integration_baseline.py](tests/integration/test_integration_baseline.py) and
   [versioned golden data](data/fixtures/cag_integration_baseline.json) for
   repeatable package/single-policy runs with real citizens, real nation logic,
@@ -258,7 +283,7 @@ development stage, not necessarily the current code or a verified public tag.
   Runtime code and dependency pins are unchanged; detailed evidence and
   checkpoint limitations are in [GABM_Refactor_Plan.md](documentation/planning/GABM_Refactor_Plan.md).
 
-- **CAG to GABM refactor plan (2026-11-08).** Added
+- **CAG to GABM refactor plan.** Added
   [GABM_Refactor_Plan.md](documentation/planning/GABM_Refactor_Plan.md) with the published
   dependency audit, generic/domain ownership boundaries, phased extraction
   sequence, and behaviour-preservation gates. Linked it from the roadmap,
@@ -271,7 +296,7 @@ development stage, not necessarily the current code or a verified public tag.
 - Distinguished the forward-looking roadmap, release-oriented change log,
   dated development history, and detailed implementation plans in the developer
   guide.
-- **Roadmap/history consolidation (2026-11-08).** Replaced historical release
+- **Roadmap/history consolidation.** Replaced historical release
   tables in [ROADMAP.md](documentation/planning/ROADMAP.md) with forward-looking refactor priorities,
   documentation/data organisation, consolidated validation backlog, and
   longer-term goals. Existing release entries below already cover most of the
