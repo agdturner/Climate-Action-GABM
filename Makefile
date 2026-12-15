@@ -26,7 +26,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in scripts/dev/) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean gh-pages-deploy clean git-clean git-prune-local git-prune-origin clear-caches sync sync-feature release delete-release build build-test pypi-release testpypi-release bump-version
+.PHONY: help test docs docs-clean gh-pages-deploy clean git-clean git-prune-local git-prune-origin clear-caches sync sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
 
 # Show available Makefile commands
 help:
@@ -45,6 +45,7 @@ help:
 	@echo "  release          - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)"
 	@echo "  delete-release   - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)"
 	@echo "  build            - Build a distribution package for PyPI (python -m build)"
+	@echo "  pypi-prep        - Sync requirements and generate README-pypi.md before build"
 	@echo "  build-test       - Build and test install the package in a fresh venv"
 	@echo "  pypi-release     - Upload the built package to PyPI (twine upload dist/*)"
 	@echo "  testpypi-release - Upload the built package to TestPyPI (twine upload --repository testpypi dist/*)"
@@ -193,11 +194,18 @@ delete-release:
 	git push upstream :refs/tags/v$(VERSION)
 	@echo "...done deleting release tag version $(VERSION) locally and on remotes."
 
-# Build a distribution package for PyPI
-build: clean
+# Build a distribution package for PyPI (auto-sync README and requirements)
+build: clean pypi-prep
 	@echo "Building a distribution package for PyPI..."
 	python3 -m build
 	@echo "...done building a distribution package for PyPI. Output in dist/"
+
+# Prepare PyPI packaging: sync requirements and generate README
+pypi-prep:
+	@echo "Syncing requirements and generating PyPI README..."
+	python3 scripts/dev/sync_requirements_for_pypi.py
+	python3 scripts/dev/generate_pypi_readme.py
+	@echo "...done prepping for PyPI packaging."
 
 # Build and test install the package in a fresh venv
 build-test: build
