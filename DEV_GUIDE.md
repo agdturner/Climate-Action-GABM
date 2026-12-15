@@ -284,7 +284,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
 | `make release VERSION=x.y.z BRANCH=release/x.y.z` | Tag and push a release (platform-agnostic)     |
 | `make delete-release VERSION=x.y.z` | Delete a release tag locally and on remotes (origin, upstream) |
-| `make build`    | Build a distribution package for PyPI (python -m build)                            |
+| `make build`    | Prepare packaging metadata and build a distribution package for PyPI (`python -m build`) |
+| `make pypi-prep` | Sync dependency metadata and regenerate `README-pypi.md` |
 | `make build-test` | Build and test install the package in a fresh venv                               |
 | `make pypi-release` | Upload the built package to PyPI (twine upload dist/*)                         |
 | `make testpypi-release` | Upload the built package to TestPyPI (twine upload --repository testpypi dist/*) |
@@ -579,12 +580,12 @@ This section is aimed at developers that are maintainers. Developers that are no
 ### PyPI Release Process
 To release a new version of Climate-Action-GABM to [PyPI](https://pypi.org/), follow these steps:
 
-1. **Update Version**: Run `make bump-version` to update the version everywhere (including setup.cfg, pyproject.toml, src/cag/__init__.py, requirements-dev.txt, and all occurrences in [User Guide](USER_GUIDE.md)). Use `make bump-version part=minor` or `part=major` for non-patch bumps. Commit and push the changes before continuing.
+1. **Update Version**: Run `make bump-version` to update the version everywhere (including [setup.cfg](setup.cfg), [pyproject.toml](pyproject.toml), and [src/cag/__init__.py](src/cag/__init__.py)). Use `make bump-version part=minor` or `part=major` for non-patch bumps. Commit and push the changes before continuing.
 2. **Build the Package**:
 	```sh
 	make build
 	```
-	This creates .tar.gz and .whl files in the dist/ directory.
+	This runs `make pypi-prep` (sync requirements metadata + regenerate [README-pypi.md](README-pypi.md)) and then creates `.tar.gz` and `.whl` files in `dist/`.
 3. **Test the Build**:
 	```sh
 	make build-test
@@ -596,7 +597,7 @@ To release a new version of Climate-Action-GABM to [PyPI](https://pypi.org/), fo
 	```
 	This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:
 	```sh
-	pip install --index-url https://test.pypi.org/simple/ gabm
+	pip install --index-url https://test.pypi.org/simple/ climate-action-gabm
 	```
 	You will need to have an account on https://test.pypi.org and have created an API key for this to work.
 5. **Upload to PyPI:**
