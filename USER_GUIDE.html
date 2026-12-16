@@ -1,0 +1,437 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Developer Guide" href="DEV_GUIDE.html" />
+    <link rel="prev" title="Contributors" href="CONTRIBUTORS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#getting-started">Getting Started</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initial-set-up">Initial set up</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#using-conda">Using Conda</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-python-venv-pip">Using Python (venv + pip)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#optional-llm-server-setup">Optional: LLM Server Setup</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#set-up-api-keys">Set up API keys</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#operator-run-ladder">Operator run ladder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-main-program">Run the Main Program</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run-from-the-command-line">Run from the command line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-using-the-makefile">Run using the Makefile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-to-check-after-a-run">What to check after a run</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure-and-interpret-runs">Configure and interpret runs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#runtime-expectations-rough-guidance">Runtime expectations (rough guidance)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-guides">Advanced Guides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-on-hpc-aire-calder">Running on HPC (Aire/Calder)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-resources">Additional Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/USER_GUIDE.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-guide">
+<h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading"></a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#getting-started">Getting Started</a></p></li>
+<li><p><a class="reference internal" href="#operator-run-ladder">Operator run ladder</a></p></li>
+<li><p><a class="reference internal" href="#run-the-main-program">Run the Main Program</a></p></li>
+<li><p><a class="reference internal" href="#advanced-guides">Advanced Guides</a></p></li>
+<li><p><a class="reference internal" href="#running-on-hpc-aire-calder">Running on HPC (Aire/Calder)</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting">Troubleshooting</a></p></li>
+<li><p><a class="reference internal" href="#additional-resources">Additional Resources</a></p></li>
+</ul>
+</section>
+<section id="getting-started">
+<h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
+<section id="prerequisites">
+<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<p>You will either need a local installation of <a class="reference external" href="https://conda.org/">Conda</a>, or <a class="reference external" href="https://www.python.org/">Python</a> at or above version 3.12. To check your default Python version run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
+</pre></div>
+</div>
+</section>
+<section id="initial-set-up">
+<h3>Initial set up<a class="headerlink" href="#initial-set-up" title="Link to this heading"></a></h3>
+<p>There are two main ways: Using Conda, and using Python (venv + pip):</p>
+<section id="using-conda">
+<h4>Using Conda<a class="headerlink" href="#using-conda" title="Link to this heading"></a></h4>
+<p><a class="reference external" href="https://conda.org/">Conda</a> is distributed with <a class="reference external" href="https://www.anaconda.com/">Anaconda</a>, <a class="reference external" href="https://docs.conda.io/en/latest/miniconda.html">Miniconda</a>, or <a class="reference external" href="https://github.com/conda-forge/miniforge">Miniforge</a>. Once Conda is installed, you can set up Climate-Action-GABM in a new environment called cag as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>cag<span class="w"> </span>-y
+conda<span class="w"> </span>activate<span class="w"> </span>cag
+conda<span class="w"> </span>install<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/compolis/Climate-Action-GABM.git
+<span class="nb">cd</span><span class="w"> </span>Climate-Action-GABM
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>You can then check all installed dependencies and create your own requirements file with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>list<span class="w"> </span>-e<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</section>
+<section id="using-python-venv-pip">
+<span id="using-python-venv--pip"></span><h4>Using Python (venv + pip)<a class="headerlink" href="#using-python-venv-pip" title="Link to this heading"></a></h4>
+<p>As an alternative to using Conda, you can create a new Python environment called cag-venv and install from the source files as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>cag-venv
+<span class="nb">source</span><span class="w"> </span>cag-venv/bin/activate<span class="w">  </span><span class="c1"># On Windows: gabm-venv\\Scripts\\activate</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/compolis/Climate-Action-GABM.git
+<span class="nb">cd</span><span class="w"> </span>Climate-Action-GABM
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>Once installed you can check installed dependencies and create a requirements file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</section>
+<section id="optional-llm-server-setup">
+<h4>Optional: LLM Server Setup<a class="headerlink" href="#optional-llm-server-setup" title="Link to this heading"></a></h4>
+<p>The default runtime path uses <code class="docutils literal notranslate"><span class="pre">provider=local</span></code>, which expects an
+OpenAI-compatible local server at <code class="docutils literal notranslate"><span class="pre">http://localhost:8080/v1</span></code>.
+If using Ollama, pass <code class="docutils literal notranslate"><span class="pre">--base-url</span> <span class="pre">http://127.0.0.1:11434/v1</span></code>.</p>
+<p>To run simulations locally, start an OpenAI-compatible local LLM
+server. To set one up, see
+<a class="reference internal" href="Local_LLM_Setup_Guide.html"><span class="std std-doc">Local_LLM_Setup_Guide.md</span></a>.</p>
+<p>Recommended default by environment:</p>
+<ul class="simple">
+<li><p><strong>Local laptop/workstation (single user):</strong> <strong>Ollama</strong>
+(<a class="reference external" href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a>)</p></li>
+<li><p><strong>HPC/shared GPU (multi-user throughput):</strong> <strong>vLLM</strong>
+(<a class="reference external" href="https://github.com/vllm-project/vllm">https://github.com/vllm-project/vllm</a>)</p></li>
+</ul>
+<p>Both work with <code class="docutils literal notranslate"><span class="pre">provider=local</span></code> and a matching <code class="docutils literal notranslate"><span class="pre">--base-url</span></code>.</p>
+<p>Typical profiles:</p>
+<ul class="simple">
+<li><p>Local: <code class="docutils literal notranslate"><span class="pre">--provider</span> <span class="pre">local</span> <span class="pre">--model</span> <span class="pre">qwen3:8b</span> <span class="pre">--base-url</span> <span class="pre">http://127.0.0.1:11434/v1</span></code></p></li>
+<li><p>HPC: <code class="docutils literal notranslate"><span class="pre">--provider</span> <span class="pre">local</span> <span class="pre">--base-url</span> <span class="pre">http://localhost:8000/v1</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="set-up-api-keys">
+<h3>Set up API keys<a class="headerlink" href="#set-up-api-keys" title="Link to this heading"></a></h3>
+<p>Create <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> with your API keys. For all supported LLM providers (including PublicAI/Apertus), see <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a> for up-to-date details and instructions.</p>
+</section>
+</section>
+<section id="operator-run-ladder">
+<h2>Operator run ladder<a class="headerlink" href="#operator-run-ladder" title="Link to this heading"></a></h2>
+<p>Use this sequence to get evidence quickly and avoid expensive failed local runs.</p>
+<ol class="arabic simple">
+<li><p><strong>Config canary (local, no provider calls):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PYTHONPATH=src</span> <span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">cag</span> <span class="pre">--preset</span> <span class="pre">smoke</span> <span class="pre">--dry-run</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Short smoke run (local hosted-provider path preferred):</strong></p>
+<ul class="simple">
+<li><p>use <code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">smoke</span></code> and verify output bundle/structure.</p></li>
+</ul>
+</li>
+<li><p><strong>Substantive experiments (HPC):</strong></p>
+<ul class="simple">
+<li><p>run longer presets and sweeps on Aire first, then Calder as needed.</p></li>
+</ul>
+</li>
+</ol>
+<p>Start HPC work with:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="Running_On_HPC_Systems.html"><span class="std std-doc">Running_On_HPC_Systems.md</span></a> (routing/index)</p></li>
+<li><p><a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire quickstart</span></a> (recipe)</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Calder_Quickstart.md">Calder quickstart</a> (recipe)</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/HPC_Launcher_Contract.md">HPC launcher contract</a> (contract)</p></li>
+</ul>
+<p>Treat local long-duration local-LLM runs as optional diagnostics, not the
+default path for producing research results.</p>
+</section>
+<section id="run-the-main-program">
+<h2>Run the Main Program<a class="headerlink" href="#run-the-main-program" title="Link to this heading"></a></h2>
+<section id="run-from-the-command-line">
+<h3>Run from the command line<a class="headerlink" href="#run-from-the-command-line" title="Link to this heading"></a></h3>
+<p>Validate configuration first (no provider calls):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>cag<span class="w"> </span>--preset<span class="w"> </span>smoke<span class="w"> </span>--dry-run
+</pre></div>
+</div>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>The command exits successfully and prints resolved configuration JSON
+(including keys such as <code class="docutils literal notranslate"><span class="pre">days</span></code>, <code class="docutils literal notranslate"><span class="pre">k_peers_per_day</span></code>, and <code class="docutils literal notranslate"><span class="pre">n_citizens</span></code>).</p></li>
+</ul>
+<p>Run the canonical baseline:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>cag<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>r14_canonical<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exposure-targets<span class="w"> </span>split50<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>qwen3:8b<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--base-url<span class="w"> </span>http://127.0.0.1:11434/v1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--outdir<span class="w"> </span><span class="s2">"data/output/experiments/</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d_%H%M%S<span class="k">)</span><span class="s2">_r14_canonical"</span>
+</pre></div>
+</div>
+<p>Expected result:</p>
+<ul class="simple">
+<li><p>A new run directory is created at the <code class="docutils literal notranslate"><span class="pre">--outdir</span></code> path you provide.</p></li>
+<li><p>The run writes CSV/JSON artefacts and plots for analysis.</p></li>
+<li><p>Exact files vary by configuration; see
+<a class="reference internal" href="Run_Output_Guide.html"><span class="std std-doc">Run_Output_Guide.md</span></a> for the
+expected bundle.</p></li>
+</ul>
+<p>If you see an error like:
+<code class="docutils literal notranslate"><span class="pre">Local</span> <span class="pre">LLM</span> <span class="pre">server</span> <span class="pre">not</span> <span class="pre">reachable</span> <span class="pre">at</span> <span class="pre">http://localhost:8080/v1/models</span></code>,
+start a local server first (see
+<a class="reference internal" href="Local_LLM_Setup_Guide.html"><span class="std std-doc">Local_LLM_Setup_Guide.md</span></a>), or
+set a hosted provider explicitly with CLI flags and API keys.</p>
+<p>Example (hosted OpenAI path):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>cag<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--preset<span class="w"> </span>r14_canonical<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--provider<span class="w"> </span>openai<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model<span class="w"> </span>gpt-4o-mini<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--outdir<span class="w"> </span><span class="s2">"data/output/experiments/</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d_%H%M%S<span class="k">)</span><span class="s2">_r14_openai"</span>
+</pre></div>
+</div>
+</section>
+<section id="run-using-the-makefile">
+<h3>Run using the Makefile<a class="headerlink" href="#run-using-the-makefile" title="Link to this heading"></a></h3>
+<p>From the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run-local
+</pre></div>
+</div>
+<p>This launches <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">cag</span></code> with output rooted at
+<code class="docutils literal notranslate"><span class="pre">data/output/experiments/</span></code>.</p>
+<p>For direct CLI runs (without <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code>), include <code class="docutils literal notranslate"><span class="pre">--outdir</span></code> on any
+non-inspection run.</p>
+</section>
+<section id="what-to-check-after-a-run">
+<h3>What to check after a run<a class="headerlink" href="#what-to-check-after-a-run" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Confirm a new timestamped folder exists under <code class="docutils literal notranslate"><span class="pre">data/output/experiments/</span></code>.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">config.json</span></code> in that run folder to verify the resolved settings used.</p></li>
+<li><p>Review key outputs using
+<a class="reference internal" href="Run_Output_Guide.html"><span class="std std-doc">Run_Output_Guide.md</span></a>.</p></li>
+</ol>
+</section>
+<section id="configure-and-interpret-runs">
+<h3>Configure and interpret runs<a class="headerlink" href="#configure-and-interpret-runs" title="Link to this heading"></a></h3>
+<p>Use <a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">Simulation_Configuration_Guide.md</span></a>
+as the canonical source of truth for active configuration options and
+interactions.</p>
+<p>Use <a class="reference internal" href="Run_Output_Guide.html"><span class="std std-doc">Run_Output_Guide.md</span></a> to inspect
+generated CSV/JSON/plot artefacts and interpret run outcomes.</p>
+</section>
+<section id="runtime-expectations-rough-guidance">
+<h3>Runtime expectations (rough guidance)<a class="headerlink" href="#runtime-expectations-rough-guidance" title="Link to this heading"></a></h3>
+<p>Wall-clock runtime depends heavily on provider latency, queueing/rate limits,
+and whether responses are local or hosted.</p>
+<p>Practical guidance:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">smoke</span> <span class="pre">--dry-run</span></code> is usually seconds (config only, no LLM calls).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">smoke</span></code> is the preferred first full execution check.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">r14_canonical</span></code> is substantially longer than smoke.</p></li>
+</ul>
+<p>Use the run’s own timing line (<code class="docutils literal notranslate"><span class="pre">sim</span> <span class="pre">per</span> <span class="pre">agent-day</span></code>) to estimate similar runs:</p>
+<ul class="simple">
+<li><p>runtime ≈ <code class="docutils literal notranslate"><span class="pre">sim_per_agent_day</span> <span class="pre">×</span> <span class="pre">n_citizens</span> <span class="pre">×</span> <span class="pre">(days</span> <span class="pre">+</span> <span class="pre">1)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">days</span> <span class="pre">+</span> <span class="pre">1</span></code> includes Day 0 baseline survey.</p></li>
+</ul>
+<p>For observed Aire baselines and estimator examples, see
+<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_Runtime_Benchmarks.md">Aire_Runtime_Benchmarks.md</a>.</p>
+<p>If you need fast iteration, validate changes with <code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">smoke</span></code> first, then
+run <code class="docutils literal notranslate"><span class="pre">r14_canonical</span></code> once configuration is stable.</p>
+</section>
+</section>
+<section id="advanced-guides">
+<h2>Advanced Guides<a class="headerlink" href="#advanced-guides" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">Simulation_Configuration_Guide.md</span></a> (canonical run-configuration reference)</p></li>
+<li><p><a class="reference internal" href="Run_Output_Guide.html"><span class="std std-doc">Run_Output_Guide.md</span></a></p></li>
+<li><p><a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire quickstart</span></a> (recipe)</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Calder_Quickstart.md">Calder quickstart</a> (recipe)</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/HPC_Launcher_Contract.md">HPC launcher contract</a> (contract)</p></li>
+<li><p><a class="reference external" href="https://arcdocs.leeds.ac.uk/">https://arcdocs.leeds.ac.uk/</a> (platform reference)</p></li>
+</ul>
+</section>
+<section id="running-on-hpc-aire-calder">
+<span id="running-on-hpc-airecalder"></span><h2>Running on HPC (Aire/Calder)<a class="headerlink" href="#running-on-hpc-aire-calder" title="Link to this heading"></a></h2>
+<p>Start with <a class="reference internal" href="Running_On_HPC_Systems.html"><span class="std std-doc">Running_On_HPC_Systems.md</span></a>
+to choose the right cluster path and script set.</p>
+<p>For University of Leeds HPC usage, use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire quickstart</span></a> (recipe) for zero-to-run setup</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Calder_Quickstart.md">Calder quickstart</a> (recipe) for Calder-specific setup and run commands</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/HPC_Launcher_Contract.md">HPC launcher contract</a> (contract) for shared launcher controls vs simulation flags</p></li>
+<li><p><a class="reference external" href="https://arcdocs.leeds.ac.uk/">https://arcdocs.leeds.ac.uk/</a> (platform reference) for site policies and constraints</p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_Runtime_Benchmarks.md">Aire runtime benchmarks</a> for observed timing baselines</p></li>
+</ul>
+<p>Minimal pattern:</p>
+<ol class="arabic simple">
+<li><p>Prepare cluster storage and install dependencies.</p></li>
+<li><p>Set launcher controls with environment variables (<code class="docutils literal notranslate"><span class="pre">CONDA_ENV_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">HF_MODEL</span></code>, <code class="docutils literal notranslate"><span class="pre">SIF_IMAGE</span></code>, optional <code class="docutils literal notranslate"><span class="pre">OUTDIR</span></code>).</p></li>
+<li><p>Submit one run via the cluster launcher (<code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run.sh</span></code> or <code class="docutils literal notranslate"><span class="pre">scripts/hpc/calder/run.sh</span></code>).</p></li>
+<li><p>Pass simulation flags after the script path (for example <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">--days</span></code>, <code class="docutils literal notranslate"><span class="pre">--seed</span></code>).</p></li>
+</ol>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Re-run the dry-run check:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PYTHONPATH=src</span> <span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">cag</span> <span class="pre">--preset</span> <span class="pre">smoke</span> <span class="pre">--dry-run</span></code></p></li>
+</ul>
+</li>
+<li><p>Confirm Python and dependencies match this guide.</p></li>
+<li><p>For HPC failures, use the HPC guides above first.</p></li>
+<li><p>Check <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/issues">reported issues</a>
+and <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/issues/new/choose">open a new issue</a>
+if needed.</p></li>
+</ul>
+</section>
+<section id="additional-resources">
+<h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="project_readme.html"><span class="std std-doc">README.md</span></a></p></li>
+<li><p><a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a></p></li>
+<li><p><a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">Simulation_Configuration_Guide.md</span></a></p></li>
+<li><p><a class="reference internal" href="Run_Output_Guide.html"><span class="std std-doc">Run_Output_Guide.md</span></a></p></li>
+<li><p><a class="reference internal" href="Sample_Output_Snapshots.html"><span class="std std-doc">Sample output snapshots</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/history">documentation/history/</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="CONTRIBUTORS.html" class="btn btn-neutral float-left" title="Contributors" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="DEV_GUIDE.html" class="btn btn-neutral float-right" title="Developer Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

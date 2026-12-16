@@ -1,0 +1,924 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Guide &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Developer Quickstart" href="DEV_QUICKSTART.html" />
+    <link rel="prev" title="User Guide" href="USER_GUIDE.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#contributing-and-communicating">Contributing and Communicating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#project-directories">Project Directories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-tests">Running Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-tests">Adding Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#test-workflow">Test Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#operator-run-ladder">Operator Run Ladder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cross-repository-refactoring">Cross-Repository Refactoring</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#local-development-loop">Local development loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reproducible-integration-outside-the-workspace">Reproducible integration outside the workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#packaging-milestones-and-batched-releases">Packaging milestones and batched releases</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#python-package-entry-point">Python Package Entry Point</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#makefile-targets">Makefile Targets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#target-chaining-dry-and-consistency">Target Chaining, DRY, and Consistency</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#developing-documentation">Developing Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authored-sources-and-sphinx-staging">Authored sources and Sphinx staging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-belongs-in-docs">What belongs in <code class="docutils literal notranslate"><span class="pre">docs/</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#staging-authored-content-into-the-site">Staging authored content into the site</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#root-documents">Root documents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sphinx-documentation">Sphinx Documentation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#sphinx-api-documentation-and-autosummary">Sphinx API Documentation and Autosummary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#packaging-and-deployment">Packaging and Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#branch-protection">Branch Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#maintainer-guide">Maintainer Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pypi-release-process">PyPI Release Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#branch-and-documentation-deployment">Branch and Documentation Deployment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#github-copilot">GitHub Copilot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#managing-logs-and-caches">Managing Logs and Caches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#files-and-directories-excluded-from-version-control">Files and Directories Excluded from Version Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Developer Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/DEV_GUIDE.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="developer-guide">
+<h1>Developer Guide<a class="headerlink" href="#developer-guide" title="Link to this heading"></a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview">Overview</a></p></li>
+<li><p><a class="reference internal" href="#contributing-and-communicating">Contributing and Communicating</a></p></li>
+<li><p><a class="reference internal" href="#project-directories">Project Directories</a></p></li>
+<li><p><a class="reference internal" href="#testing">Testing</a></p></li>
+<li><p><a class="reference internal" href="#operator-run-ladder">Operator Run Ladder</a></p></li>
+<li><p><a class="reference internal" href="#cross-repository-refactoring">Cross-Repository Refactoring</a></p></li>
+<li><p><a class="reference internal" href="#python-package-entry-point">Python Package Entry Point</a></p></li>
+<li><p><a class="reference internal" href="#makefile-targets">Makefile Targets</a></p></li>
+<li><p><a class="reference internal" href="#developing-documentation">Developing Documentation</a></p></li>
+<li><p><a class="reference internal" href="#packaging-and-deployment">Packaging and Deployment</a></p></li>
+<li><p><a class="reference internal" href="#branch-protection">Branch Protection</a></p></li>
+<li><p><a class="reference internal" href="#maintainer-guide">Maintainer Guide</a></p></li>
+<li><p><a class="reference internal" href="#branch-and-documentation-deployment">Branch and Documentation Deployment</a></p></li>
+<li><p><a class="reference internal" href="#github-copilot">GitHub Copilot</a></p></li>
+<li><p><a class="reference internal" href="#managing-logs-and-caches">Managing Logs and Caches</a></p></li>
+<li><p><a class="reference internal" href="#files-and-directories-excluded-from-version-control">Files and Directories Excluded from Version Control</a></p></li>
+</ul>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The Climate-Action-GABM developer guide provides guidance for developers some of which are also maintainers.</p>
+<p>Please follow the <a class="reference internal" href="DEV_QUICKSTART.html"><span class="std std-doc">Developer Quick Start Guide</span></a> to get set up to contribute as a developer.</p>
+<p>In the rest of the document “you” means you as a Climate-Action-GABM developer.</p>
+</section>
+<section id="contributing-and-communicating">
+<h2>Contributing and Communicating<a class="headerlink" href="#contributing-and-communicating" title="Link to this heading"></a></h2>
+<p>Please follow the <a class="reference internal" href="CODE_OF_CONDUCT.html"><span class="std std-doc">CODE_OF_CONDUCT.md</span></a>.</p>
+<p>For the time being, please communicate by commenting on or raising new <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/issues">Climate-Action-GABM Repository Issues</a>.</p>
+<p>You should have forked the <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM">Climate-Action-GABM Repository</a> to your own GitHub account.</p>
+<p>The general workflow for contributing is to:</p>
+<ul class="simple">
+<li><p>Create and check out a new local branch:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>my_feature
+git<span class="w"> </span>checkout<span class="w"> </span>my_feature
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Do not commit directly to <code class="docutils literal notranslate"><span class="pre">main</span></code>. Create or switch to a feature branch for
+all changes and merge via PR to keep <code class="docutils literal notranslate"><span class="pre">main</span></code> stable.</p></li>
+<li><p>If you accidentally commit locally on <code class="docutils literal notranslate"><span class="pre">main</span></code>, move the commit to a feature
+branch before pushing and reset <code class="docutils literal notranslate"><span class="pre">main</span></code> back to the previous commit.</p></li>
+<li><p>Make changes:</p>
+<ul>
+<li><p>Do not add per-file metadata headers (<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">Metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">__author__</span></code>, per-file <code class="docutils literal notranslate"><span class="pre">__version__</span></code>, <code class="docutils literal notranslate"><span class="pre">__copyright__</span></code>) in Python modules.</p></li>
+<li><p>Keep package-level version metadata in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__init__.py"><code class="docutils literal notranslate"><span class="pre">src/cag/__init__.py</span></code></a> as the runtime source of truth.</p></li>
+<li><p>Update the <a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">Change Log</span></a> with a summary of your changes.</p></li>
+</ul>
+</li>
+<li><p>Commit changes with a clear message. For example:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Clear message that explains changes."</span><span class="w"> </span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Ensure tests pass and documentation builds before submitting a PR:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
+make<span class="w"> </span>docs
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Push to your Fork, For example:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>my_feature
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Open a PR on GitHub to merge your <code class="docutils literal notranslate"><span class="pre">my_feature</span></code> branch into the the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch of the upstream Climate-Action-GABM Repository.</p>
+<ul>
+<li><p>Please refer to any related issues in the PR comments.</p></li>
+</ul>
+</li>
+<li><p>The PR will be reviewed and once the review is complete, the changes will be merged.</p></li>
+</ul>
+</section>
+<section id="project-directories">
+<h2>Project Directories<a class="headerlink" href="#project-directories" title="Link to this heading"></a></h2>
+<p>The root project directory contains documentation and files needed for building and deploying. The sub-diretories include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/</span></code>: For data including log files</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dist/</span></code>: Output directory for built distributions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/</span></code>: Authoritative long-form documentation: maintained guides,
+research material, archives, and presentations. Start at
+<a class="reference internal" href="documentation_index.html"><span class="std std-doc">documentation/README.md</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code>: Sphinx configuration/navigation plus temporary staged content and
+generated site output. Do not author new usage guides here; see
+<a class="reference internal" href="#developing-documentation">Developing Documentation</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/</span></code>: Utility scripts organised by purpose:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/dev/</span></code>: developer workflow helpers used by Makefile targets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/</span></code>: cluster launch/ops scripts (Aire and Calder profiles).</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/</span></code>: Python source code</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/</span></code>: Test suite for src</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">venv-build-test/</span></code>: For temporary virtual environments created for testing.</p></li>
+</ul>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<p>Climate-Action-GABM uses <a class="reference external" href="https://docs.pytest.org/">pytest</a> for unit and integration tests. The unit test suite is located in the <code class="docutils literal notranslate"><span class="pre">tests/</span></code> directory, mirroring the module structure.</p>
+<section id="running-tests">
+<h3>Running Tests<a class="headerlink" href="#running-tests" title="Link to this heading"></a></h3>
+<p>Run most tests with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+</div>
+<p>or:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest
+</pre></div>
+</div>
+</section>
+<section id="adding-tests">
+<h3>Adding Tests<a class="headerlink" href="#adding-tests" title="Link to this heading"></a></h3>
+<p>Please add or update tests when modifying or adding features. Aim for high test coverage to catch regressions and ensure code reliability.</p>
+</section>
+<section id="test-workflow">
+<h3>Test Workflow<a class="headerlink" href="#test-workflow" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>PRs should pass the test workflow before being merged.</p></li>
+<li><p>See <code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> for Continuous Integration (CI) details.</p></li>
+</ul>
+</section>
+</section>
+<section id="operator-run-ladder">
+<h2>Operator Run Ladder<a class="headerlink" href="#operator-run-ladder" title="Link to this heading"></a></h2>
+<p>When validating behaviour changes, prefer fast, bounded evidence first:</p>
+<ol class="arabic simple">
+<li><p><strong>Config canary (local, no provider calls)</strong><br />
+<code class="docutils literal notranslate"><span class="pre">PYTHONPATH=src</span> <span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">cag</span> <span class="pre">--preset</span> <span class="pre">smoke</span> <span class="pre">--dry-run</span></code></p></li>
+<li><p><strong>Short smoke run</strong><br />
+Validate run output shape and logs before scaling duration/population.</p></li>
+<li><p><strong>Substantive runs on HPC</strong><br />
+Use Aire as the primary path; use Calder where needed for portability checks.</p></li>
+</ol>
+<p>HPC references:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="Running_On_HPC_Systems.html"><span class="std std-doc">Running_On_HPC_Systems.md</span></a></p></li>
+<li><p><a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire quickstart</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/HPC_Launcher_Contract.md">HPC launcher contract</a></p></li>
+<li><p><a class="reference external" href="https://arcdocs.leeds.ac.uk/">https://arcdocs.leeds.ac.uk/</a></p></li>
+</ul>
+<p>Canonical run-configuration reference:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">Simulation_Configuration_Guide.md</span></a></p></li>
+</ul>
+<p>Do not treat long local-LLM runs as the default contributor validation loop.
+Use them intentionally when diagnosing local runtime behaviour or privacy-bound
+execution paths.</p>
+</section>
+<section id="cross-repository-refactoring">
+<h2>Cross-Repository Refactoring<a class="headerlink" href="#cross-repository-refactoring" title="Link to this heading"></a></h2>
+<p>For work that moves reusable CAG capabilities into GABM, follow the
+<a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">CAG to GABM Refactor Plan</span></a>. It records the published
+dependency audit, ownership boundaries, implementation sequence, and validation
+gates; the <a class="reference internal" href="ROADMAP.html#cag-to-gabm-refactor-track"><span class="std std-ref">roadmap</span></a> records the strategic
+goal.</p>
+<p>Establish deterministic integration evidence before runtime edits. Develop
+generic APIs and tests in GABM, retain CAG-specific research logic and tests
+here, and wire one bounded extraction at a time. Separate the fast development
+loop from packaging validation and release: a small extraction does not require
+an immediate PyPI release.
+Do not change prompts, random-number usage, cache policy, output schemas, or
+checkpoint/resume behaviour incidentally during extraction.</p>
+<section id="local-development-loop">
+<h3>Local development loop<a class="headerlink" href="#local-development-loop" title="Link to this heading"></a></h3>
+<p>Use adjacent CAG and GABM checkouts on focused feature branches. From the CAG
+repository root, create a dedicated integration environment so the normal <code class="docutils literal notranslate"><span class="pre">cag</span></code>
+environment can retain the published dependency:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>cag-integration<span class="w"> </span>--clone<span class="w"> </span>cag
+conda<span class="w"> </span>activate<span class="w"> </span>cag-integration
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>../GABM
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src:scripts<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+</pre></div>
+</div>
+<p>The relative path assumes the framework checkout is named <code class="docutils literal notranslate"><span class="pre">GABM</span></code> beside CAG;
+adjust it for your workspace. Install CAG’s requirements <strong>before</strong> the editable
+framework: rerunning them afterward can replace it with the published pin.
+An editable installation exposes Python source edits immediately. Reinstall
+after dependency or packaging changes; rebuild any compiled components.</p>
+<p>Check which framework is actually imported:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import gabm; print(gabm.__file__)"</span>
+git<span class="w"> </span>-C<span class="w"> </span>../GABM<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+git<span class="w"> </span>-C<span class="w"> </span>../GABM<span class="w"> </span>status<span class="w"> </span>--short
+</pre></div>
+</div>
+<p>Record both repository commits and any uncommitted changes with test evidence.
+Package version metadata alone does not distinguish an unreleased checkout
+from the published artifact carrying the same version.
+Run focused tests during each change, then relevant full suites before review.
+Keep small commits/PRs; do not combine population construction, survey execution,
+transport, memory, and inheritance changes into one refactor.</p>
+</section>
+<section id="reproducible-integration-outside-the-workspace">
+<h3>Reproducible integration outside the workspace<a class="headerlink" href="#reproducible-integration-outside-the-workspace" title="Link to this heading"></a></h3>
+<p>For CI, collaborators, or HPC, use an exact committed GABM revision instead of
+a moving branch or a developer’s editable directory. For example, after
+replacing <code class="docutils literal notranslate"><span class="pre">FULL_COMMIT_SHA</span></code> with the full commit hash:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"gabm @ git+https://github.com/compolis/gabm.git@FULL_COMMIT_SHA"</span>
+</pre></div>
+</div>
+<p>Use the repository or fork containing that commit and an approved authentication
+method; never put credentials in requirements or documentation. This needs Git
+and access to that repository. As with the editable installation, apply the
+override after CAG’s normal dependencies and verify the imported package.
+For automated installs, a separate integration requirements input may replace
+the published GABM entry with this direct reference. Do not combine incompatible
+PyPI and Git requirements for <code class="docutils literal notranslate"><span class="pre">gabm</span></code> in the same resolver invocation.</p>
+<p>A commit reference captures committed code, not local edits, and does not lock
+the entire environment. Record Python/dependency versions and run configuration
+as well. Test the same deterministic CAG reference run; live LLM smoke tests are
+supplementary evidence, not exact equivalence gates.</p>
+</section>
+<section id="packaging-milestones-and-batched-releases">
+<h3>Packaging milestones and batched releases<a class="headerlink" href="#packaging-milestones-and-batched-releases" title="Link to this heading"></a></h3>
+<p>Merge stable, backward-compatible GABM additions after review without requiring
+a release for every PR. Keep dependent CAG work on a feature/integration branch
+while several related slices mature. CAG <code class="docutils literal notranslate"><span class="pre">main</span></code> must remain installable using
+its declared dependencies: do not merge code requiring an unpublished API while
+its manifests still pin a release that lacks it.</p>
+<p>At meaningful milestones, build a GABM wheel and install it in a separate
+validation environment <strong>instead of</strong> the editable/Git dependency. Run CAG
+without GABM’s source directory on <code class="docutils literal notranslate"><span class="pre">PYTHONPATH</span></code> and verify the import comes from
+the installed wheel. This tests packaging without publishing. Do not upload a
+development wheel under an already published version.</p>
+<p>Publish when a coherent, validated capability is ready, not after every small
+change. Then update all CAG production manifests, validate the actual PyPI
+artifact without source overrides, and merge the dependent CAG integration.
+Keep the original golden fixtures unless an intentional behaviour change is
+separately approved.</p>
+<p>Update the <a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">refactor plan</span></a> after each slice with commits,
+test/comparison evidence, and whether validation used editable source, an exact
+Git revision, a local wheel, or a published artifact. These are distinct gates;
+development success is not published-package acceptance.</p>
+</section>
+</section>
+<section id="python-package-entry-point">
+<h2>Python Package Entry Point<a class="headerlink" href="#python-package-entry-point" title="Link to this heading"></a></h2>
+<p>The main entry point for the Climate-Action-GABM package is <code class="docutils literal notranslate"><span class="pre">src/cag/__main__.py</span></code>. This allows the application to be run using:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>python3 -m cag
+</pre></div>
+</div>
+<p>This approach is preferred over directly running a script (like <code class="docutils literal notranslate"><span class="pre">run.py</span></code>) as:</p>
+<ul class="simple">
+<li><p>It enables Python to treat <code class="docutils literal notranslate"><span class="pre">cag</span></code> as a package, ensuring imports work correctly.</p></li>
+<li><p>It is the standard way to provide a command-line entry point for Python packages.</p></li>
+<li><p>It makes the project ready for distribution and installation.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">__main__.py</span></code> file is executed when you run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">cag</span></code> from the project root (with <code class="docutils literal notranslate"><span class="pre">src</span></code> on the Python path). If you need to add or change the main application logic, edit <code class="docutils literal notranslate"><span class="pre">src/cag/__main__.py</span></code>.</p>
+<p>Please see the <a class="reference external" href="https://docs.python.org/3/library/__main__.html">Python Packaging documentation</a> for information about Python packaging.</p>
+</section>
+<section id="makefile-targets">
+<h2>Makefile Targets<a class="headerlink" href="#makefile-targets" title="Link to this heading"></a></h2>
+<p>The root directory contains a <a class="reference external" href="https://www.gnu.org/software/make/manual/make.html#Introduction">Makefile</a>. This is set up to automate tasks using <a class="reference external" href="https://www.gnu.org/software/make">GNU Make</a>. This section explains the rules or targets in the Makefile. Please ensure any changes to the Makefile are platform agnostic.</p>
+<section id="target-chaining-dry-and-consistency">
+<h3>Target Chaining, DRY, and Consistency<a class="headerlink" href="#target-chaining-dry-and-consistency" title="Link to this heading"></a></h3>
+<p>For maintainability, all Makefile targets that depend on other build steps should use Make’s built-in dependency chaining (e.g., <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy:</span> <span class="pre">docs</span></code>) rather than manually invoking <code class="docutils literal notranslate"><span class="pre">$(MAKE)</span></code> or shelling out to <code class="docutils literal notranslate"><span class="pre">make</span></code> within a target. This ensures:</p>
+<ul class="simple">
+<li><p>Each target is only responsible for its own logic.</p></li>
+<li><p>Consistency: all targets use the same build steps, and changes to one target (like <code class="docutils literal notranslate"><span class="pre">docs</span></code>) automatically propagate to dependents (like <code class="docutils literal notranslate"><span class="pre">gh-pages-deploy</span></code>). The following is a presentation of the Makefile rules/targets:</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>Usage/Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code></p></td>
+<td><p>Show available Makefile commands</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code></p></td>
+<td><p>Run all tests (pytest)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code></p></td>
+<td><p>Build documentation (Sphinx) and clean auto-copied docs assets</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-make</span></code></p></td>
+<td><p>Build documentation (Sphinx)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code></p></td>
+<td><p>Remove auto-copied documentation files from docs/</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code></p></td>
+<td><p>Build and deploy documentation to GitHub Pages (runs <code class="docutils literal notranslate"><span class="pre">scripts/dev/gh-pages-deploy.py</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code></p></td>
+<td><p>Remove build/test artifacts and Python caches</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clear-caches</span></code></p></td>
+<td><p>Delete all LLM caches and model lists (for a clean slate)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-clean</span></code></p></td>
+<td><p>Clean up merged local branches and prune deleted remotes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local-preview</span></code></p></td>
+<td><p>Preview local branches merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> that would be deleted</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin-preview</span></code></p></td>
+<td><p>Preview <code class="docutils literal notranslate"><span class="pre">origin</span></code> branches merged into <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> that would be deleted</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local</span></code></p></td>
+<td><p>Delete local branches merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> (except <code class="docutils literal notranslate"><span class="pre">main</span></code>/<code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin</span></code></p></td>
+<td><p>Delete <code class="docutils literal notranslate"><span class="pre">origin</span></code> branches merged into <code class="docutils literal notranslate"><span class="pre">origin/main</span></code> (except <code class="docutils literal notranslate"><span class="pre">main</span></code>/<code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync</span></code></p></td>
+<td><p>Sync main branch with upstream</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">sync-feature</span> <span class="pre">BRANCH=release/0.2.0</span></code></p></td>
+<td><p>Sync and rebase a feature/release branch onto main</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">release</span> <span class="pre">VERSION=x.y.z</span> <span class="pre">BRANCH=release/x.y.z</span></code></p></td>
+<td><p>Tag and push a release (platform-agnostic)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span> <span class="pre">VERSION=x.y.z</span></code></p></td>
+<td><p>Delete a release tag locally and on remotes (origin, upstream)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build</span></code></p></td>
+<td><p>Prepare packaging metadata and build a distribution package for PyPI (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">build</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-prep</span></code></p></td>
+<td><p>Sync dependency metadata and regenerate <code class="docutils literal notranslate"><span class="pre">README-pypi.md</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code></p></td>
+<td><p>Build and test install the package in a fresh venv</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code></p></td>
+<td><p>Upload the built package to PyPI (twine upload dist/*)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code></p></td>
+<td><p>Upload the built package to TestPyPI (twine upload –repository testpypi dist/*)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code></p></td>
+<td><p>Bump the project version everywhere (patch by default; use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for other bumps). Uses bump2version and updates all relevant files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-local</span></code></p></td>
+<td><p>Run cag using local source (PYTHONPATH=src)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run-installed</span></code></p></td>
+<td><p>Run cag using installed package</p></td>
+</tr>
+</tbody>
+</table>
+<p>Makefile-target helper scripts live under <code class="docutils literal notranslate"><span class="pre">scripts/dev/</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">delete-release</span></code> target automates deleting a release tag locally and on both remotes (origin, upstream).</p>
+<p>For branch cleanup, run the preview targets first (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local-preview</span></code>
+and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin-preview</span></code>) to inspect candidates before running the
+destructive prune targets.</p>
+<p>Please refer to the Makefile for full details.</p>
+</section>
+</section>
+<section id="developing-documentation">
+<h2>Developing Documentation<a class="headerlink" href="#developing-documentation" title="Link to this heading"></a></h2>
+<section id="authored-sources-and-sphinx-staging">
+<h3>Authored sources and Sphinx staging<a class="headerlink" href="#authored-sources-and-sphinx-staging" title="Link to this heading"></a></h3>
+<p>Create and maintain prose documentation outside <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Keep project
+entry points, contributor guides, the roadmap, and change history in the
+repository root. Longer-form authored material belongs in <code class="docutils literal notranslate"><span class="pre">documentation/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/guides/</span></code>: maintained usage, code, configuration, and HPC guides.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/research/</span></code>: design history, research notes, result reports,
+survey documentation, and literature notes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/archive/</span></code>: superseded guides and historical planning snapshots.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">documentation/presentations/</span></code>: authored presentation assets such as the
+standalone HTML handover deck.</p></li>
+</ul>
+<p>These categories already contain authored sources. Use
+<a class="reference internal" href="documentation_index.html"><span class="std std-doc">documentation/README.md</span></a> as the reader-facing index.
+Keep project entry points, contribution instructions, release history, and
+maintained project plans in the root as described under
+<a class="reference internal" href="#root-documents">Root documents</a>. Do not duplicate those documents under
+<code class="docutils literal notranslate"><span class="pre">documentation/</span></code>.</p>
+</section>
+<section id="what-belongs-in-docs">
+<h3>What belongs in <code class="docutils literal notranslate"><span class="pre">docs/</span></code><a class="headerlink" href="#what-belongs-in-docs" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">docs/</span></code> is the Sphinx site workspace, not a second source tree for prose.
+It contains a deliberate mixture of maintained build inputs and disposable
+build products:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Content</p></th>
+<th class="head"><p>Edit directly?</p></th>
+<th class="head"><p>Commit?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py">docs/conf.py</a>: Sphinx configuration</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="index.html"><span class="std std-doc">docs/index.md</span></a>: site navigation/toctrees</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api.html"><span class="std std-doc">docs/api.rst</span></a>: maintained API directives</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Intentionally maintained Sphinx templates or site assets, if added</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Copies staged from the root or <code class="docutils literal notranslate"><span class="pre">documentation/</span></code>, including renamed pages</p></td>
+<td><p>No; edit the authoritative source</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dependency mirrors generated from the root requirements</p></td>
+<td><p>No; edit the requirements</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Newly generated <code class="docutils literal notranslate"><span class="pre">docs/_autosummary/</span></code> stubs</p></td>
+<td><p>No, not as prose sources</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Staged presentation assets in <code class="docutils literal notranslate"><span class="pre">docs/_extra/</span></code></p></td>
+<td><p>No; edit <code class="docutils literal notranslate"><span class="pre">documentation/presentations/</span></code></p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Rendered HTML and other build output in <code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code></p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+</tbody>
+</table>
+<p>Some autosummary stubs are tracked legacy generated files. Leave unrelated
+changes to them out of commits; deliberately update/remove tracked stubs only
+when changing their API/navigation ownership. The historical
+<a class="reference internal" href="index.html"><span class="std std-doc">docs/index.rst</span></a> is excluded from the build and is not the active
+site index.</p>
+<p><strong>Practical rule:</strong> to change instructions, research prose, or a presentation,
+edit its root or <code class="docutils literal notranslate"><span class="pre">documentation/</span></code> source. To change how the site is built or
+navigated, edit the maintained Sphinx inputs in <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Never copy a guide
+there manually and treat both copies as editable sources.</p>
+</section>
+<section id="staging-authored-content-into-the-site">
+<h3>Staging authored content into the site<a class="headerlink" href="#staging-authored-content-into-the-site" title="Link to this heading"></a></h3>
+<p>The Aire guides, code tour, local LLM setup, prompts/personas V2, output guide,
+and configuration guide now have authoritative sources in
+<code class="docutils literal notranslate"><span class="pre">documentation/guides/</span></code>. Their original filenames under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> are temporary
+staging copies only. The design history, research notes, results report, and
+survey documentation now live in <code class="docutils literal notranslate"><span class="pre">documentation/research/</span></code> and are staged
+under their original page names. Preserve their research provenance and
+historical claims during ownership moves; the design history is not a current
+model specification. Supplementary literature/parameterisation notes also live
+in <code class="docutils literal notranslate"><span class="pre">documentation/research/</span></code>; selected files retain staged
+<code class="docutils literal notranslate"><span class="pre">supplementary_docs/</span></code> paths for site compatibility. Superseded prompts/code
+tours, older Aire article notes, and issue-planning snapshots live in
+<code class="docutils literal notranslate"><span class="pre">documentation/archive/</span></code>. Archive placement preserves context; it does not
+establish that all planned items were completed or that older cluster advice
+remains valid.
+The documentation index is authored in <code class="docutils literal notranslate"><span class="pre">documentation/README.md</span></code> and staged as
+<code class="docutils literal notranslate"><span class="pre">docs/documentation_index.md</span></code>. Runtime and developer dependency pages are
+generated from the root requirement manifests and cleaned after the build;
+never edit or commit those mirrors.</p>
+<p>The handover deck lives in <code class="docutils literal notranslate"><span class="pre">documentation/presentations/</span></code>. Staging copies its
+HTML bytes to <code class="docutils literal notranslate"><span class="pre">docs/_extra/</span></code>; Sphinx’s <code class="docutils literal notranslate"><span class="pre">html_extra_path</span></code> publishes it at
+<code class="docutils literal notranslate"><span class="pre">cag_handover_deck.html</span></code> beside the built index. Cleanup removes the staged
+asset, not its authored source or published output. It is a standalone
+presentation, not a generated API page; its external Google Fonts dependency
+is retained.</p>
+<p>For a new authored Markdown document intended for the Sphinx site:</p>
+<ol class="arabic simple">
+<li><p>Create the authoritative file in its agreed source location and link it from an
+appropriate entry-point document.</p></li>
+<li><p>Add its repository-relative path to <code class="docutils literal notranslate"><span class="pre">DOC_FILES</span></code> in
+<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/dev/docs_assets.py">scripts/dev/docs_assets.py</a>, the shared copy/cleanup
+manifest. Do not register an authored file that exists only in <code class="docutils literal notranslate"><span class="pre">docs/</span></code>:
+cleanup would delete it. For a nested source, add a <code class="docutils literal notranslate"><span class="pre">STAGED_NAMES</span></code> entry
+mapping its source path to the desired filename under <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Keep staged
+filenames unique. The Aire guides demonstrate this mapping while retaining
+their existing Sphinx page names.
+Staged paths may include subdirectories; staging creates their parents,
+link rewriting resolves relative to the staged document, and cleanup
+removes only registered files, never authored directories.</p></li>
+<li><p>Add the staged filename to the Project Documents toctree in
+<a class="reference internal" href="index.html"><span class="std std-doc">docs/index.md</span></a>.</p></li>
+<li><p>Check links in both the authored source and the rendered site. Paths valid
+at the repository root may need adjustment during staging.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code> in the development environment. Confirm the source remains
+intact and cleanup removes its staged copy after a successful build.</p></li>
+</ol>
+<p>Only authoritative sources and intentional Sphinx inputs should be committed,
+not generated copies or <code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code>.</p>
+<p>The project README is staged as <code class="docutils literal notranslate"><span class="pre">docs/project_readme.md</span></code>, using <code class="docutils literal notranslate"><span class="pre">STAGED_NAMES</span></code>
+in the shared manifest. The separate authored documentation index lives in
+<code class="docutils literal notranslate"><span class="pre">documentation/README.md</span></code>. Sphinx uses <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>;
+the historical <code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code> placeholder is excluded from the build.</p>
+<p>Staging resolves links relative to each authored source, including nested
+guides. Links to other staged documents
+stay local, links to existing guides under <code class="docutils literal notranslate"><span class="pre">docs/</span></code> lose that prefix, and links
+to repository code, tests, or data point to the upstream GitHub <code class="docutils literal notranslate"><span class="pre">main</span></code> branch.
+Unresolved paths remain unchanged so Sphinx can report them. These repository
+links describe the current branch on GitHub, not a versioned documentation snapshot.
+Markdown heading anchors are enabled for local section links.</p>
+<p>When an unmigrated legacy guide in <code class="docutils literal notranslate"><span class="pre">docs/</span></code> references a migrated source, use
+its upstream repository URL until that guide is migrated too. This keeps the
+link usable both on GitHub and in Sphinx without creating a second authored
+copy. Links from migrated sources should be relative to those sources and
+are rewritten for Sphinx during staging. The Aire reference now records cited public Leeds guidance and the current
+launcher contract. Repository/CLI validation is not an on-cluster deployment
+test; account-specific access, image/model compatibility, and scheduled smoke
+validation remain required.</p>
+<p>Autosummary does not overwrite existing stubs during ordinary builds. New
+generated stubs are ignored by Git; explicit API directives in <code class="docutils literal notranslate"><span class="pre">docs/api.rst</span></code>
+remain the maintained API reference. Some stubs are still tracked legacy
+generated files; avoid incidental changes to them and migrate their ownership
+deliberately. Requirement mirrors are temporary generated files.</p>
+<p>Default pytest discovery is limited to <code class="docutils literal notranslate"><span class="pre">tests/</span></code> by <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>. This prevents
+Python test examples downloaded into Sphinx’s HTML output from being collected
+as a second test suite after a documentation build.</p>
+</section>
+<section id="root-documents">
+<h3>Root documents<a class="headerlink" href="#root-documents" title="Link to this heading"></a></h3>
+<p>Keep planning and history separate:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="ROADMAP.html"><span class="std std-doc">ROADMAP.md</span></a> is forward-looking: priorities, intended outcomes,
+unfinished work, and dependencies. It is not a release log. When work lands,
+remove or update the relevant planned item and record the delivered change
+in the change log. Keep inherited tasks with uncertain completion explicitly
+marked for evidence reconciliation, rather than silently dropping them or
+treating them as confirmed open work.</p></li>
+<li><p><a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a> records delivered changes by release, with an
+Unreleased section for changes awaiting release. Preserve unique historical
+details when moving material from the roadmap; do not duplicate entries.</p></li>
+<li><p><a class="reference internal" href="DEVELOPMENT_HISTORY.html"><span class="std std-doc">DEVELOPMENT_HISTORY.md</span></a> records dated milestones,
+development context, and reflections, rather than duplicating the release
+log or acting as the current plan.</p></li>
+<li><p>Detailed implementation plans, such as
+<a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">GABM_Refactor_Plan.md</span></a>, hold scope, acceptance gates,
+and progress evidence. Link them from the roadmap instead of repeating them.</p></li>
+</ul>
+<p>Markdown files in the root directory, each serving a specific purpose:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="project_readme.html"><span class="std std-doc">README.md</span></a>: A general <a class="reference external" href="https://en.wikipedia.org/wiki/README">README</a> that links to much of the documentation outlined below including the developer and user guides. It is included in the Sphinx documentation and forms the basis for the main Sphinx documentation page.</p></li>
+<li><p><a class="reference internal" href="CODE_OF_CONDUCT.html"><span class="std std-doc">CODE_OF_CONDUCT.md</span></a>: Provides details on expected behavior of developers and reporting procedures.</p></li>
+<li><p><a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">USER_GUIDE.md</span></a>: Provides step-by-step instructions for users to get set, and should provide guidance for using GABM.</p></li>
+<li><p><a class="reference internal" href="DEV_QUICKSTART.html"><span class="std std-doc">DEV_QUICKSTART.md</span></a> Provides step-by-step instructions for developers to get set up for contributing to GABM development.</p></li>
+<li><p><a class="reference internal" href="#"><span class="std std-doc">DEV_GUIDE.md</span></a>: Explains how to contribute to GABM as a developer. It provides details about project structure, and workflow guidance.</p></li>
+<li><p><a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a>: Explains how to create a file containing API keys for communicating with LLMs.</p></li>
+<li><p><a class="reference internal" href="ROADMAP.html"><span class="std std-doc">ROADMAP.md</span></a>: Forward-looking priorities, planned features, and unfinished development goals.</p></li>
+<li><p><a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">GABM_Refactor_Plan.md</span></a>: Maintained plan and acceptance gates for extracting reusable CAG capabilities into GABM.</p></li>
+<li><p><a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a>: Delivered changes and updates organised by release.</p></li>
+<li><p><a class="reference internal" href="DEVELOPMENT_HISTORY.html"><span class="std std-doc">DEVELOPMENT_HISTORY.md</span></a>: Dated development milestones, context, and reflections.</p></li>
+<li><p>Add API docs via <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> or <code class="docutils literal notranslate"><span class="pre">docs/api.rst</span></code>.</p></li>
+</ul>
+</section>
+<section id="sphinx-documentation">
+<h3>Sphinx Documentation<a class="headerlink" href="#sphinx-documentation" title="Link to this heading"></a></h3>
+<p>To build run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>docs
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This runs <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/dev/docs.py">scripts/dev/docs.py</a> to stage registered sources from
+the repository root and <code class="docutils literal notranslate"><span class="pre">documentation/</span></code> into <code class="docutils literal notranslate"><span class="pre">docs/</span></code>, rewrite links and
+generate dependency pages, then build the site. After a successful build,
+cleanup removes registered staging files, not their authored sources or
+the rendered output in <code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code>. A failed build can leave staged
+files behind; use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code> after inspecting the failure.</p></li>
+</ul>
+<p><strong>Note on Sphinx/MyST Documentation Warnings:</strong></p>
+<p>When building the documentation with <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="reference external" href="https://mystmd.org/">MyST</a>, you may see warnings like:</p>
+<p>Document headings start at H2, not H1 [myst.header]
+document isn’t included in any toctree [toc.not_included]
+duplicate object description … use :no-index: for one of them
+WARNING: Field list ends without a blank line; unexpected unindent. [docutils]
+‘myst’ cross-reference target not found: … [myst.xref_missing]</p>
+<p>Warnings do not necessarily stop HTML generation, but a successful build is
+not a warning-clean validation. In particular, <code class="docutils literal notranslate"><span class="pre">myst.xref_missing</span></code> means a
+link or cross-reference could not be resolved and may be broken in the site.
+Fix warnings introduced by a change and record remaining historical warnings
+as explicit follow-up work; do not suppress them globally or assume that all
+are harmless.</p>
+<p>For a complete warning audit, rather than an incremental build, stage the
+sources and force Sphinx to reread all documents:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>docs-make
+sphinx-build<span class="w"> </span>-E<span class="w"> </span>-a<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs<span class="w"> </span>docs/_build/html<span class="w"> </span>&gt;<span class="w"> </span>/tmp/cag-docs-build.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+make<span class="w"> </span>docs-clean
+</pre></div>
+</div>
+<p>Check the Sphinx command’s exit status and log before cleanup; cleanup success
+does not prove that the build succeeded. Normal <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code> runs cleanup only
+after a successful build, including with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-j</span></code>.</p>
+<p>Preview the Sphinx documentation by opening <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a <a class="reference external" href="https://en.wikipedia.org/wiki/Web_browser">Web browser</a>.</p>
+<p>To deploy the Sphinx Documentation run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>gh-pages-deploy
+</pre></div>
+</div>
+<p>This should deploy/update the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch on your origin Fork. If your Fork uses the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch for <a class="reference external" href="https://docs.github.com/en/pages">GitHub Pages</a>, then the documentation should update there.</p>
+<p>If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.</p>
+<section id="sphinx-api-documentation-and-autosummary">
+<h4>Sphinx API Documentation and Autosummary<a class="headerlink" href="#sphinx-api-documentation-and-autosummary" title="Link to this heading"></a></h4>
+<p>Climate-Action-GABM uses Sphinx with the autosummary extension to generate API documentation for all major modules. To document new modules:</p>
+<ul class="simple">
+<li><p>Import the new module in the appropriate <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file so Sphinx can discover it (e.g., add <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.my_module</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p></li>
+<li><p>Add the module to the API Reference toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> (as an <code class="docutils literal notranslate"><span class="pre">_autosummary/</span></code> entry) to ensure it appears in the documentation navigation.</p></li>
+<li><p>You do not need to manually maintain individual <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files for each module; autosummary will generate them automatically during <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>.</p></li>
+<li><p>If you remove or rename modules, update both the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> imports and the API Reference list in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
+<li><p>You may delete stale <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files in <code class="docutils literal notranslate"><span class="pre">_autosummary</span></code> if they are no longer referenced.</p></li>
+</ul>
+<p>Preview the Sphinx documentation by opening <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a web browser.</p>
+</section>
+</section>
+</section>
+<section id="packaging-and-deployment">
+<h2>Packaging and Deployment<a class="headerlink" href="#packaging-and-deployment" title="Link to this heading"></a></h2>
+<p>The following files and directories are essential for building, testing, and distributing the Climate-Action-GABM package:</p>
+<ul class="simple">
+<li><p><strong>pyproject.toml</strong>: Declares build system requirements and project metadata. Required for modern Python packaging (PEP 517/518).</p></li>
+<li><p><strong>setup.cfg</strong>: Contains static package metadata and configuration for setuptools, such as:</p>
+<ul>
+<li><p>Package name, version, author, and description</p></li>
+<li><p>Python version requirements</p></li>
+<li><p>Entry points (e.g., console_scripts)</p></li>
+<li><p>Classifiers and other options
+This file is preferred over setup.py for static, declarative configuration.</p></li>
+</ul>
+</li>
+<li><p><strong>MANIFEST.in</strong>: Informs setuptools which additional files (beyond Python modules) to include in the source distribution (sdist). This should be updated so users who install from source get all necessary files.</p></li>
+<li><p><strong>requirements.txt</strong>: Lists pinned dependencies for end users (used by pip install -r requirements.txt).</p></li>
+<li><p><strong>requirements-dev.txt</strong>: Lists development dependencies (testing, linting, docs) with version ranges for contributors.</p></li>
+<li><p><strong>requirements-local.txt</strong>: Optional dependencies for the <code class="docutils literal notranslate"><span class="pre">provider=&quot;local&quot;</span></code> LLM backend (e.g. <code class="docutils literal notranslate"><span class="pre">mlx-lm</span></code> on Apple Silicon). Not required for cloud-only runs; see <a class="reference internal" href="Local_LLM_Setup_Guide.html"><span class="std std-doc">docs/Local_LLM_Setup_Guide.md</span></a>.</p></li>
+<li><p><strong>dist/</strong>: Output directory for built distributions (.tar.gz and .whl files) after running the build process.</p></li>
+<li><p><strong>src/cag.egg-info/</strong>: Metadata directory created by setuptools during build. Contains information about the package (version, dependencies, etc.). Safe to delete; will be recreated as needed.</p></li>
+<li><p><strong>venv-build-test/</strong>: Temporary virtual environment created by <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code> for testing the built package in isolation. This can be safely deleted after testing.</p></li>
+</ul>
+</section>
+<section id="branch-protection">
+<h2>Branch Protection<a class="headerlink" href="#branch-protection" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://github.com/features/actions">GitHub Actions</a> workflows are used to help manage Pull Requests (PRs):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/test.yml</span></code> automatically runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code> on PRs to the main branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/gh-pages-deploy.yml</span></code> builds documentation for the gh-pages branch and is for automated docs deployment.</p></li>
+</ul>
+<p>PRs to the <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/tree/main">Climate-Action-GAB Repository main branch</a> must pass the test workflow before merging.</p>
+<p>The gh-pages branch is protected from deletion.</p>
+</section>
+<section id="maintainer-guide">
+<h2>Maintainer Guide<a class="headerlink" href="#maintainer-guide" title="Link to this heading"></a></h2>
+<p>This section is aimed at developers that are maintainers. Developers that are not maintainers are requested to refrain from publishing releases to PyPI so maintainers can ensure project integrity and security.</p>
+<section id="pypi-release-process">
+<h3>PyPI Release Process<a class="headerlink" href="#pypi-release-process" title="Link to this heading"></a></h3>
+<p>To release a new version of Climate-Action-GABM to <a class="reference external" href="https://pypi.org/">PyPI</a>, follow these steps:</p>
+<ol class="arabic">
+<li><p><strong>Update Version</strong>: Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> to update the version everywhere (including <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/setup.cfg">setup.cfg</a>, <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/pyproject.toml">pyproject.toml</a>, and <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__init__.py">src/cag/<strong>init</strong>.py</a>). Use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for non-patch bumps. Commit and push the changes before continuing.</p></li>
+<li><p><strong>Build the Package</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build
+</pre></div>
+</div>
+<p>This runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-prep</span></code> (sync requirements metadata + regenerate <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/README-pypi.md">README-pypi.md</a>) and then creates <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> and <code class="docutils literal notranslate"><span class="pre">.whl</span></code> files in <code class="docutils literal notranslate"><span class="pre">dist/</span></code>.</p>
+</li>
+<li><p><strong>Test the Build</strong>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build-test
+</pre></div>
+</div>
+<p>This installs the built package in a clean environment and runs the test suite.</p>
+</li>
+<li><p><strong>Upload to TestPyPI (optional but recommended):</strong></p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>testpypi-release
+</pre></div>
+</div>
+<p>This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>climate-action-gabm
+</pre></div>
+</div>
+<p>You will need to have an account on https://test.pypi.org and have created an API key for this to work.</p>
+</li>
+<li><p><strong>Upload to PyPI:</strong></p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>pypi-release
+</pre></div>
+</div>
+<p>This uploads the package to the official PyPI repository.
+You will need to have an account on https://pypi.org and have created an API key for this to work.</p>
+</li>
+<li><p><strong>Verify Release:</strong></p>
+<ul class="simple">
+<li><p>Check the PyPI page and test installation as a user ensuring the instructions in the <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a> work.</p></li>
+</ul>
+</li>
+</ol>
+<p>For more details, see the <a class="reference external" href="https://packaging.python.org/">Python Packaging User Guide</a>.</p>
+</section>
+<section id="branch-and-documentation-deployment">
+<h3>Branch and Documentation Deployment<a class="headerlink" href="#branch-and-documentation-deployment" title="Link to this heading"></a></h3>
+<p>Sphinx documentation is built and deployed using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>. If the upstream <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch is out of sync or needs to be replaced, use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force</span> <span class="pre">upstream</span> <span class="pre">gh-pages</span></code> to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.</p>
+<p>When deploying documentation with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gh-pages-deploy</span></code>, you may encounter an error like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fatal</span><span class="p">:</span> <span class="s1">'gh-pages'</span> <span class="ow">is</span> <span class="n">already</span> <span class="n">used</span> <span class="n">by</span> <span class="n">worktree</span> <span class="n">at</span> <span class="s1">'/tmp/gh-pages-xxxx...'</span>
+</pre></div>
+</div>
+<p>This occurs if a previous deployment left a lingering worktree directory for the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch. The deployment script should automatically check for and removes any existing worktree before adding a new one. If you encounter this error, manually remove the worktree:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">worktree</span> <span class="n">remove</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">gh</span><span class="o">-</span><span class="n">pages</span><span class="o">-</span><span class="n">xxxx</span><span class="o">...</span>
+</pre></div>
+</div>
+<p>For more details, see the comments in the Makefile and the deployment script.</p>
+</section>
+</section>
+<section id="github-copilot">
+<h2>GitHub Copilot<a class="headerlink" href="#github-copilot" title="Link to this heading"></a></h2>
+<p>Using <a class="reference external" href="https://github.com/features/copilot">GitHub Copilot</a>) for <a class="reference external" href="https://en.wikipedia.org/wiki/Vibe_coding">vibe coding</a>, can help with understanding workflows and developing documentation, code and tests.</p>
+<p>GitHub Copilot uses limited context and the chat context does not currently persist between sessions. As a result, it is good to develop/update documentation along with changes. GitHub Copilot can be asked to read the <a class="reference internal" href="project_readme.html"><span class="std std-doc">README</span></a> and <a class="reference internal" href="#"><span class="std std-doc">Developer Guide</span></a> at the start of a session so as to be more context aware and provide better support.</p>
+</section>
+<section id="managing-logs-and-caches">
+<h2>Managing Logs and Caches<a class="headerlink" href="#managing-logs-and-caches" title="Link to this heading"></a></h2>
+<p>Logs and caches (including prompt/response caches for LLM services) are generated during development and use. These files can become large. Typically they are not committed to the repository.</p>
+<p>Project Python scripts use Python logging and write logs to:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>data/logs/docs/
+</pre></div>
+</div>
+<p>Each Python script has its own log file to help:</p>
+<ul class="simple">
+<li><p>Debug issues with documentation builds or asset copying</p></li>
+<li><p>Review script actions and errors</p></li>
+</ul>
+<p>Logging levels can be adjusted as needed.</p>
+<p>If you encounter problems, please check relevant log files for details.</p>
+</section>
+<section id="files-and-directories-excluded-from-version-control">
+<h2>Files and Directories Excluded from Version Control<a class="headerlink" href="#files-and-directories-excluded-from-version-control" title="Link to this heading"></a></h2>
+<p>Certain files and directories are intentionally excluded from the repository via <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> to keep the project clean and secure:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data/logs/</span></code> — All log files generated by scripts and modules (can be large and environment-specific)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/io/llm/*/prompt_response_cache.pkl</span></code> — LLM response cache files</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> — API keys (never commit secrets)</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="USER_GUIDE.html" class="btn btn-neutral float-left" title="User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="DEV_QUICKSTART.html" class="btn btn-neutral float-right" title="Developer Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

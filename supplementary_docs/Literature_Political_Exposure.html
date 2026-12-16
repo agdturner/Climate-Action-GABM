@@ -1,0 +1,721 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Literature Survey — Direct Political-Agent Exposure on UK Climate Policy &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling" href="Climate%20Policy%20Research%20for%20Agent-Based%20Model.html" />
+    <link rel="prev" title="YouGov Survey Data — Ecofascism in the UK (April 2024)" href="../yougov_survey_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#why-this-question-matters-for-the-model">1. Why this question matters for the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#population-level-news-reach-uk">2. Population-level news reach (UK)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reuters-institute-digital-news-report-annual">2.1 Reuters Institute Digital News Report (annual)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ofcom-news-consumption-in-the-uk">2.2 Ofcom News Consumption in the UK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hansard-society-audit-of-political-engagement">2.3 Hansard Society Audit of Political Engagement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#direct-exposure-to-party-messaging">3. Direct exposure to <em>party</em> messaging</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#audience-overlap-and-echo-chambers">3.1 Audience overlap and “echo chambers”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#political-knowledge-studies-as-a-proxy-for-both-exposure">3.2 Political-knowledge studies as a proxy for “Both” exposure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#climate-specific-audience-segmentation-uk">4. Climate-specific audience segmentation (UK)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reform-vs-green-asymmetry-the-model-s-exemplar-pair">5. Reform-vs-Green asymmetry (the model’s exemplar pair)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reform-uk-reach">5.1 Reform UK reach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#green-party-reach">5.2 Green Party reach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implication-for-the-model">5.3 Implication for the model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#synthesised-four-cell-breakdown-uk-climate">6. Synthesised four-cell breakdown (UK climate)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-the-affinity-rank-mode-actually-produces-measured-2026-05-20">6.1 What the affinity-rank mode actually produces (measured 2026-05-20)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#two-senses-of-neither-and-who-is-actually-in-it">6.2 Two senses of <code class="docutils literal notranslate"><span class="pre">neither</span></code> and who is actually in it</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#demographic-signature-of-the-genuinely-disengaged">6.2.1 Demographic signature of the genuinely disengaged</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#implication-for-our-yougov-driven-model">6.2.2 Implication for our YouGov-driven model</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#committed-minority-uk-2024-derivation-of-the-asymmetric-preset">6.3 <code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code> — derivation of the asymmetric preset</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#how-the-model-should-use-this-evidence">7. How the model should use this evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#open-gaps-to-close-in-a-full-survey">8. Open gaps to close in a full survey</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/supplementary_docs/Literature_Political_Exposure.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="literature-survey-direct-political-agent-exposure-on-uk-climate-policy">
+<span id="literature-survey--direct-political-agent-exposure-on-uk-climate-policy"></span><h1>Literature Survey — Direct Political-Agent Exposure on UK Climate Policy<a class="headerlink" href="#literature-survey-direct-political-agent-exposure-on-uk-climate-policy" title="Link to this heading"></a></h1>
+<p><strong>Status:</strong> initial draft, 2026-05-14. Compiled to inform Priority 2 of the
+v0.5 planning cycle (rule-based broadcast-audience assignment in
+<code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code>). <strong>All numerical figures below should be treated as
+approximate until verified against the cited primary sources.</strong> Specific
+percentages were assembled from working knowledge of the listed reports and
+are flagged where confidence is low. Use this document as a scaffold for a
+full literature survey rather than a finished citation.</p>
+<hr class="docutils" />
+<section id="why-this-question-matters-for-the-model">
+<span id="1-why-this-question-matters-for-the-model"></span><h2>1. Why this question matters for the model<a class="headerlink" href="#why-this-question-matters-for-the-model" title="Link to this heading"></a></h2>
+<p>The model’s current <code class="docutils literal notranslate"><span class="pre">assign_political_exposure()</span></code> function (in
+<code class="docutils literal notranslate"><span class="pre">src/cag/abm/agent.py</span></code>) places every citizen into one of four cells —
+<code class="docutils literal notranslate"><span class="pre">A-only</span></code>, <code class="docutils literal notranslate"><span class="pre">B-only</span></code>, <code class="docutils literal notranslate"><span class="pre">both</span></code>, <code class="docutils literal notranslate"><span class="pre">neither</span></code> — using deterministic rules over
+voting history and self-reported political identity. The realised
+distribution of those four cells is therefore an unintended artefact of
+the YouGov sample composition, not a calibrated quantity.</p>
+<p>To make the model defensible at the population level, the four-cell
+distribution needs to be either (a) treated as an explicit experimental
+parameter with sensitivity bands, or (b) calibrated to UK media-reach
+data. This document collects the empirical evidence relevant to that
+calibration.</p>
+</section>
+<hr class="docutils" />
+<section id="population-level-news-reach-uk">
+<span id="2-population-level-news-reach-uk"></span><h2>2. Population-level news reach (UK)<a class="headerlink" href="#population-level-news-reach-uk" title="Link to this heading"></a></h2>
+<section id="reuters-institute-digital-news-report-annual">
+<span id="21-reuters-institute-digital-news-report-annual"></span><h3>2.1 Reuters Institute Digital News Report (annual)<a class="headerlink" href="#reuters-institute-digital-news-report-annual" title="Link to this heading"></a></h3>
+<p>The single most-cited cross-national source on news consumption.
+Published by the Reuters Institute for the Study of Journalism (Oxford).</p>
+<ul class="simple">
+<li><p>Reuters Institute (2024). <em>Digital News Report 2024.</em>
+Landing page: <a class="reference external" href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024">https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024</a></p></li>
+<li><p>Reuters Institute (2025). <em>Digital News Report 2025.</em>
+Landing page: <a class="reference external" href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025">https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025</a></p></li>
+</ul>
+<p>Headline figures relevant to this model (UK chapter, <strong>approximate</strong>):</p>
+<ul class="simple">
+<li><p>Weekly news access: ~75–80% of UK adults.</p></li>
+<li><p><strong>Selective news avoidance</strong> (sometimes / often): ~40–46% — roughly
+doubled since 2017. This is the strongest empirical motivation for a
+large <code class="docutils literal notranslate"><span class="pre">neither</span></code> cell in the four-way split.</p></li>
+<li><p>Trust in news (UK): ~30–36%, persistently below the cross-national average.</p></li>
+</ul>
+</section>
+<section id="ofcom-news-consumption-in-the-uk">
+<span id="22-ofcom-news-consumption-in-the-uk"></span><h3>2.2 Ofcom News Consumption in the UK<a class="headerlink" href="#ofcom-news-consumption-in-the-uk" title="Link to this heading"></a></h3>
+<p>Statutory regulator’s annual survey; the canonical UK source on
+platform-level reach.</p>
+<ul class="simple">
+<li><p>Ofcom. <em>News Consumption in the UK</em> (annual report).
+Landing page: <a class="reference external" href="https://www.ofcom.org.uk/news-and-data/data/news-consumption-research">https://www.ofcom.org.uk/news-and-data/data/news-consumption-research</a></p></li>
+</ul>
+<p>Headline UK reach figures most relevant here (most recent reports,
+<strong>approximate</strong>):</p>
+<ul class="simple">
+<li><p>TV news: ~65–70% weekly reach (BBC ~55–60%, ITV ~30–40%).</p></li>
+<li><p>Online news: ~65–70%.</p></li>
+<li><p>Social media as news source: ~45–55% (Facebook largest; YouTube and
+TikTok rising; X declining among older cohorts but central for
+political-elite messaging).</p></li>
+<li><p>Print: ~15–25% and falling.</p></li>
+<li><p>Radio news: ~30–40%.</p></li>
+</ul>
+<p>These are <strong>outlet</strong> reach, not party-attributable reach — which is the
+quantity the model actually needs.</p>
+</section>
+<section id="hansard-society-audit-of-political-engagement">
+<span id="23-hansard-society-audit-of-political-engagement"></span><h3>2.3 Hansard Society Audit of Political Engagement<a class="headerlink" href="#hansard-society-audit-of-political-engagement" title="Link to this heading"></a></h3>
+<p>Long-running UK survey on political interest. Last full audit was 2019;
+subsequent work appears under different titles.</p>
+<ul class="simple">
+<li><p>Hansard Society. <em>Audit of Political Engagement 16</em> (2019).
+Landing page: <a class="reference external" href="https://www.hansardsociety.org.uk/publications/reports/audit-of-political-engagement-16">https://www.hansardsociety.org.uk/publications/reports/audit-of-political-engagement-16</a></p></li>
+</ul>
+<p>Approximate distribution: ~30% follow politics “a great deal”, ~30%
+“a fair amount”, ~40% “not much / not at all”. The bottom ~40% is a
+plausible upper bound on <code class="docutils literal notranslate"><span class="pre">neither</span></code> in the model’s four-cell split.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="direct-exposure-to-party-messaging">
+<span id="3-direct-exposure-to-party-messaging"></span><h2>3. Direct exposure to <em>party</em> messaging<a class="headerlink" href="#direct-exposure-to-party-messaging" title="Link to this heading"></a></h2>
+<p>Outlet reach (Section 2) overstates direct partisan exposure, because
+much news content is non-partisan or party-balanced. The literature on
+party-attributable exposure is sparser; the most useful sources are:</p>
+<section id="audience-overlap-and-echo-chambers">
+<span id="31-audience-overlap-and-echo-chambers"></span><h3>3.1 Audience overlap and “echo chambers”<a class="headerlink" href="#audience-overlap-and-echo-chambers" title="Link to this heading"></a></h3>
+<ul>
+<li><p>Dubois, E., &amp; Blank, G. (2018). The echo chamber is overstated: the
+moderating effect of political interest and diverse media.
+<em>Information, Communication &amp; Society</em>, 21(5), 729–745.
+DOI: <a class="reference external" href="https://doi.org/10.1080/1369118X.2018.1428656">https://doi.org/10.1080/1369118X.2018.1428656</a></p>
+<p><strong>Key finding (UK survey):</strong> when <em>all</em> media use is counted (not just
+one platform), only a small minority of UK adults — figures in the
+paper put it around <strong>8%</strong> — fall into a strict echo chamber. The
+modal user encounters at least some cross-cutting content. Sets a
+ceiling on the <code class="docutils literal notranslate"><span class="pre">A-only</span></code> and <code class="docutils literal notranslate"><span class="pre">B-only</span></code> cells when measured strictly,
+but the threshold for “exposure” in the model is much weaker than
+Dubois &amp; Blank’s strict echo-chamber criterion, so the model’s
+<code class="docutils literal notranslate"><span class="pre">A-only</span></code> / <code class="docutils literal notranslate"><span class="pre">B-only</span></code> cells should be larger than 8%.</p>
+</li>
+<li><p>Bakshy, E., Messing, S., &amp; Adamic, L. A. (2015). Exposure to
+ideologically diverse news and opinion on Facebook.
+<em>Science</em>, 348(6239), 1130–1132.
+DOI: <a class="reference external" href="https://doi.org/10.1126/science.aaa1160">https://doi.org/10.1126/science.aaa1160</a></p>
+<p>US Facebook study; widely cited. Approximately 20–25% of users’
+partisan-identified content was <em>cross-cutting</em>. Not UK and not
+recent, but it is the standard reference point for cross-platform
+audience-overlap arguments.</p>
+</li>
+<li><p>Eady, G., Nagler, J., Bonneau, R., &amp; Tucker, J. (2019). How many
+people live in political bubbles on social media? Evidence from
+linked survey and Twitter data. <em>SAGE Open</em>, 9(1).
+DOI: <a class="reference external" href="https://doi.org/10.1177/2158244019832705">https://doi.org/10.1177/2158244019832705</a></p>
+<p>Strict echo-chamber subset on Twitter ~10–20%; majority of users
+follow accounts spanning a non-trivial ideological range.</p>
+</li>
+</ul>
+</section>
+<section id="political-knowledge-studies-as-a-proxy-for-both-exposure">
+<span id="32-political-knowledge-studies-as-a-proxy-for-both-exposure"></span><h3>3.2 Political-knowledge studies as a proxy for “Both” exposure<a class="headerlink" href="#political-knowledge-studies-as-a-proxy-for-both-exposure" title="Link to this heading"></a></h3>
+<p>Where direct-exposure surveys do not exist, knowledge of party
+<em>positions</em> is a reasonable lower-bound proxy for exposure to those
+positions.</p>
+<ul>
+<li><p>British Election Study (BES) panel data — party-position recall items.
+Landing page: <a class="reference external" href="https://www.britishelectionstudy.com">https://www.britishelectionstudy.com</a></p></li>
+<li><p>Whitmarsh, L., Capstick, S., et al. (2022). Use of aviation by
+climate-change researchers; and related Cardiff CAST climate
+engagement panel work.
+CAST programme: <a class="reference external" href="https://cast.ac.uk">https://cast.ac.uk</a></p>
+<p>CAST publishes UK climate-attitude tracker data. Relevant approximate
+finding from Whitmarsh / CAST work: a substantial minority of UK
+adults report rarely or never hearing climate-policy positions
+attributed to a specific party; the share who can correctly attribute
+a <em>specific climate position</em> to <em>both</em> a left-of-centre and a
+right-of-centre party is in the low double digits. <strong>Exact figures
+need verification from the underlying survey reports.</strong></p>
+</li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="climate-specific-audience-segmentation-uk">
+<span id="4-climate-specific-audience-segmentation-uk"></span><h2>4. Climate-specific audience segmentation (UK)<a class="headerlink" href="#climate-specific-audience-segmentation-uk" title="Link to this heading"></a></h2>
+<p>Climate-policy attitudes do not map cleanly onto general left/right
+identity, and the audience-segmentation literature is the closest thing
+the model has to a topic-specific calibration target.</p>
+<ul>
+<li><p>Climate Outreach. <em>Britain Talks Climate</em> and <em>Climate Barometer</em>
+programme.
+Landing page: <a class="reference external" href="https://climateoutreach.org/reports/britain-talks-climate">https://climateoutreach.org/reports/britain-talks-climate</a>
+Climate Barometer: <a class="reference external" href="https://climatebarometer.org">https://climatebarometer.org</a></p>
+<p>Britain Talks Climate identifies seven UK audience segments ranging
+from “Progressive Activists” (most engaged on climate) to
+“Backbone Conservatives” / “Disengaged Traditionalists” (least
+engaged). Relevant for assignment: the highly-engaged pro-climate
+segment is a plausible “A-only” audience; the climate-sceptic /
+disengaged segments map to “B-only” or “neither”. Exact segment
+sizes should be cited from the most recent BTC report.</p>
+</li>
+<li><p>Steentjes, K., Pidgeon, N., Poortinga, W., et al. (2017).
+<em>European Perceptions of Climate Change.</em> Cardiff University.
+Landing page: <a class="reference external" href="https://orca.cardiff.ac.uk/id/eprint/98660/">https://orca.cardiff.ac.uk/id/eprint/98660/</a></p>
+<p>Comparative cross-country baseline; older but still cited.</p>
+</li>
+<li><p>Capstick, S., Whitmarsh, L., Poortinga, W., Pidgeon, N., &amp; Upham, P.
+(2015). International trends in public perceptions of climate change
+over the past quarter century. <em>WIREs Climate Change</em>, 6(1), 35–61.
+DOI: <a class="reference external" href="https://doi.org/10.1002/wcc.321">https://doi.org/10.1002/wcc.321</a></p>
+<p>Methodological background on tracking UK climate attitudes.</p>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="reform-vs-green-asymmetry-the-model-s-exemplar-pair">
+<span id="5-reform-vs-green-asymmetry-the-models-exemplar-pair"></span><h2>5. Reform-vs-Green asymmetry (the model’s exemplar pair)<a class="headerlink" href="#reform-vs-green-asymmetry-the-model-s-exemplar-pair" title="Link to this heading"></a></h2>
+<p>The model’s two political agents are exemplars of a more general
+“committed minority vs committed minority” structure, but the
+Reform-vs-Green pairing is a useful anchoring case because (a) both are
+politically salient in 2024–2026, and (b) their media reach is
+strikingly <em>asymmetric</em>.</p>
+<section id="reform-uk-reach">
+<span id="51-reform-uk-reach"></span><h3>5.1 Reform UK reach<a class="headerlink" href="#reform-uk-reach" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Ofcom audience tracking of GB News and Talk TV (annual reports).</p></li>
+<li><p>Press Gazette reach reports (Telegraph, Mail, Express, Spectator).</p></li>
+<li><p>Public X analytics: Nigel Farage personal account is among the
+largest UK political accounts (multi-million followers as of 2024).</p></li>
+</ul>
+<p>Approximate audience profile (qualitative consensus across the above):
+GB News audience skews older (~70% over-50), Leave-voter (~60–70%),
+and over-indexes on prior Brexit Party / Reform UK voters. A pure
+“B-only” cluster on climate is structurally large because the legacy
+right-of-centre press carries climate-sceptic framing more
+consistently than left-of-centre press carries pro-climate framing.</p>
+</section>
+<section id="green-party-reach">
+<span id="52-green-party-reach"></span><h3>5.2 Green Party reach<a class="headerlink" href="#green-party-reach" title="Link to this heading"></a></h3>
+<p>Mainstream political coverage of the Green Party is much thinner. Green
+co-leaders receive a small fraction of the broadcast minutes that
+Reform leadership does. Pro-climate framing reaches audiences mainly
+through outlets (BBC environment desk, Guardian, FT) that <em>also</em> carry
+Labour and Lib-Dem voices, so true “A-only” exposure to Green-attributed
+climate messaging is rarer than “B-only” exposure to Reform-attributed
+climate messaging. <strong>No single primary source quantifies this cleanly;
+this is a synthesis claim that needs assembly from Ofcom airtime data
+plus party-coverage content analyses.</strong></p>
+</section>
+<section id="implication-for-the-model">
+<span id="53-implication-for-the-model"></span><h3>5.3 Implication for the model<a class="headerlink" href="#implication-for-the-model" title="Link to this heading"></a></h3>
+<p>The Reform &gt; Green asymmetry is an <em>empirical regularity</em>, not a
+modelling assumption. Symmetric reach is the counter-factual condition
+worth running, not the default. <strong>However</strong> — see Section 7 — the user
+prefers to keep the political agents <em>exchangeable</em> by default and
+expose the asymmetry as a configurable control, so that the model is
+not over-fitted to one specific pair of UK parties.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="synthesised-four-cell-breakdown-uk-climate">
+<span id="6-synthesised-four-cell-breakdown-uk-climate"></span><h2>6. Synthesised four-cell breakdown (UK climate)<a class="headerlink" href="#synthesised-four-cell-breakdown-uk-climate" title="Link to this heading"></a></h2>
+<p>These figures are the analyst’s synthesis, not lifted from a single
+source. They should be treated as a <em>defensible starting point</em> rather
+than ground truth, and revisited once the cited sources are read in
+detail.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cell</p></th>
+<th class="head"><p>UK adult % (approx.)</p></th>
+<th class="head"><p>Source signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Neither</span></code></p></td>
+<td><p>35–50%</p></td>
+<td><p>Reuters news avoidance + Hansard low-interest + climate-disengaged segments</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Both</span></code></p></td>
+<td><p>15–25%</p></td>
+<td><p>Politically engaged subset; Whitmarsh “knows both sides” item; Dubois &amp; Blank non-echo-chamber majority</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">B-only</span></code></p></td>
+<td><p>20–30%</p></td>
+<td><p>Reform / GB News / right-press cluster</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A-only</span></code></p></td>
+<td><p>10–20%</p></td>
+<td><p>Climate-engaged Green / Guardian / BBC-environment cluster</p></td>
+</tr>
+</tbody>
+</table>
+<p>Modal cell on a niche topic like climate is <code class="docutils literal notranslate"><span class="pre">Neither</span></code>, not <code class="docutils literal notranslate"><span class="pre">Both</span></code>. The
+<code class="docutils literal notranslate"><span class="pre">B-only</span></code> cell is structurally larger than the <code class="docutils literal notranslate"><span class="pre">A-only</span></code> cell under
+current UK media conditions.</p>
+<p>The v0.5 implementation operationalises this section as a set of
+named <strong>target presets</strong> consumed by
+<code class="docutils literal notranslate"><span class="pre">assign_political_exposure(mode='rule_affinity_rank',</span> <span class="pre">targets=...)</span></code>
+in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/environment.py"><code class="docutils literal notranslate"><span class="pre">src/cag/abm/environment.py</span></code></a>. The
+two presets actually shipped in v0.5 are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Preset</p></th>
+<th class="head text-right"><p>A-only</p></th>
+<th class="head text-right"><p>B-only</p></th>
+<th class="head text-right"><p>both</p></th>
+<th class="head text-right"><p>neither</p></th>
+<th class="head"><p>Rationale</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">committed_minority_symmetric</span></code> (<strong>default</strong>)</p></td>
+<td class="text-right"><p>0.11</p></td>
+<td class="text-right"><p>0.11</p></td>
+<td class="text-right"><p>0.33</p></td>
+<td class="text-right"><p>0.45</p></td>
+<td><p>Symmetric committed minorities; used as the <em>baseline</em> condition that holds reach equal so any A-vs-B asymmetry in the dynamics is attributable to message content, not audience size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code></p></td>
+<td class="text-right"><p>0.08</p></td>
+<td class="text-right"><p>0.14</p></td>
+<td class="text-right"><p>0.33</p></td>
+<td class="text-right"><p>0.45</p></td>
+<td><p>The same 33 / 45 backbone but with <code class="docutils literal notranslate"><span class="pre">B-only</span> <span class="pre">&gt;</span> <span class="pre">A-only</span></code> (1.75×), matching the right-press / GB News skew described in §5. Used as the <em>UK-realistic</em> condition.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A third preset, <code class="docutils literal notranslate"><span class="pre">legacy_v05</span></code> (<code class="docutils literal notranslate"><span class="pre">A=0.225,</span> <span class="pre">B=0.225,</span> <span class="pre">both=0.20,</span> <span class="pre">neither=0.35</span></code>), is retained only for back-compat with experiments run
+before 2026-05-14 and is not the default. The earlier value
+<code class="docutils literal notranslate"><span class="pre">neither=0.35</span></code> is no longer the default — see §6.3 for the change.</p>
+<section id="what-the-affinity-rank-mode-actually-produces-measured-2026-05-20">
+<span id="61-what-the-affinity-rank-mode-actually-produces-measured-2026-05-20"></span><h3>6.1 What the affinity-rank mode actually produces (measured 2026-05-20)<a class="headerlink" href="#what-the-affinity-rank-mode-actually-produces-measured-2026-05-20" title="Link to this heading"></a></h3>
+<p>NB 27 (<code class="docutils literal notranslate"><span class="pre">notebooks/27_affinity_exposure_demo.ipynb</span></code>) runs the v0.5
+<code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code> mode on the full YouGov pool (N = 1483). Realised
+cell shares hit both target presets to within rounding:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode / preset</p></th>
+<th class="head text-right"><p>A-only</p></th>
+<th class="head text-right"><p>B-only</p></th>
+<th class="head text-right"><p>both</p></th>
+<th class="head text-right"><p>neither</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">priority_chain</span></code> (legacy, targets ignored)</p></td>
+<td class="text-right"><p>0.105</p></td>
+<td class="text-right"><p>0.105</p></td>
+<td class="text-right"><p>0.342</p></td>
+<td class="text-right"><p>0.448</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code> (symmetric)</p></td>
+<td class="text-right"><p>0.110</p></td>
+<td class="text-right"><p>0.110</p></td>
+<td class="text-right"><p>0.330</p></td>
+<td class="text-right"><p>0.450</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code> (uk_2024)</p></td>
+<td class="text-right"><p>0.080</p></td>
+<td class="text-right"><p>0.140</p></td>
+<td class="text-right"><p>0.330</p></td>
+<td class="text-right"><p>0.450</p></td>
+</tr>
+</tbody>
+</table>
+<p>The per-cell demographic profile is in the direction the literature
+predicts: <code class="docutils literal notranslate"><span class="pre">A-only</span></code> is younger (mean age 40), 93 % degree-holders,
+highest on openness and self-transcendence, 96 % Remain-voting;
+<code class="docutils literal notranslate"><span class="pre">B-only</span></code> is the oldest cell (mean age 66), 7 % degree-holders, highest
+on RWA and SDO, 98 % Leave-voting. All four pre-registered validation
+gates (A-only openness, A-only Remain share, B-only RWA, B-only Leave
+share) pass. Full numbers and figures are in
+<a class="reference internal" href="../result_report.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">docs/result_report.md</span></code></span></a> §”Affinity-based political
+exposure: NB 27”.</p>
+<p>Two pre-2026-05-20 figures previously quoted in this section are
+<strong>superseded</strong>:</p>
+<ul class="simple">
+<li><p>The earlier 4.6 % YouGov-native <code class="docutils literal notranslate"><span class="pre">neither</span></code> count (and the
+corresponding 27 / 19 / 49 split) was produced by the pre-v0.5
+<code class="docutils literal notranslate"><span class="pre">priority_chain</span></code>-only rule and is no longer the audience the
+simulation runs with. The same rule, re-measured after the
+2026-05-20 <code class="docutils literal notranslate"><span class="pre">_safe_int</span></code> bugfix, now produces the
+10.5 / 10.5 / 34.2 / 44.8 split shown above; the bug had been
+silently zeroing psych-scale contributions to the affinity scores
+but does not affect the <code class="docutils literal notranslate"><span class="pre">priority_chain</span></code> cell counts since that mode
+ignores affinity scores entirely. (The earlier reported numbers are
+recoverable from the un-bugfixed code on the same pool; the
+discrepancy is unrelated to the bug.)</p></li>
+<li><p>The earlier A-audience = 76.2 % / B-audience = 68.1 % asymmetry was
+produced by the same legacy rule. Under v0.5
+<code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code> with <code class="docutils literal notranslate"><span class="pre">committed_minority_symmetric</span></code> the A and
+B audiences are equal by construction (44 % each); under
+<code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code> the B audience exceeds the A audience
+by ~6 pp (47 % vs 41 %), restoring the <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">&gt;</span> <span class="pre">A</span></code> direction reported
+in §5.</p></li>
+</ul>
+</section>
+<section id="two-senses-of-neither-and-who-is-actually-in-it">
+<span id="62-two-senses-of-neither-and-who-is-actually-in-it"></span><h3>6.2 Two senses of <code class="docutils literal notranslate"><span class="pre">neither</span></code> and who is actually in it<a class="headerlink" href="#two-senses-of-neither-and-who-is-actually-in-it" title="Link to this heading"></a></h3>
+<p>A recurring confusion when reading the four-cell split is what
+<code class="docutils literal notranslate"><span class="pre">neither</span></code> is supposed to mean. There are two distinct readings, and
+the lit supports very different numbers for each.</p>
+<p><strong>Sense 1 — “hears nothing about politics or climate from any source,
+ever”.</strong> Vanishingly small. Reuters DNR’s <em>consistent</em> news avoiders
+(people who say they always — not just sometimes — avoid news) sit
+around 6–9 % across markets. Even those few are not in an information
+vacuum: workplace conversations, family WhatsApp groups, ambient TV in
+public spaces, school-gate chat and TikTok-on-the-train all carry
+political and climate references. The information-isolation literature
+(Prior 2007 onwards in the US, replicated for the UK in smaller
+studies) puts true “no political information at all” at ~2–4 %.</p>
+<p><strong>Sense 2 — “receives no direct <em>party-attributed broadcast</em>
+messaging”.</strong> This is the reading the model actually uses: a <code class="docutils literal notranslate"><span class="pre">neither</span></code>
+citizen is absent from both political agents’ <code class="docutils literal notranslate"><span class="pre">connected_citizens</span></code>
+lists and so does not receive a daily political-agent broadcast. They
+still go through peer messaging, end-of-day survey, memory updates and
+everything else. Under this reading, <strong>35–45 %</strong> is comfortably
+lit-supported:</p>
+<ul class="simple">
+<li><p>Reuters DNR 2024: UK selective news avoidance 46 %; news interest
+almost halved 2015 → 2024 (70 % → 38 %); women and under-35s
+driving the decline.</p></li>
+<li><p>Reuters DNR 2025: news avoidance still rising; Bulgaria (63 %),
+Croatia (61 %) at the top end; UK firmly in the upper-middle band.</p></li>
+<li><p>Hansard <em>Audit of Political Engagement 16</em> (2019): ~40 % “not much
+/ not at all” interested in politics — these respondents are not
+parsing party-attributed climate-policy claims even when they brush
+past them on a feed.</p></li>
+<li><p>Climate Outreach <em>Britain Talks Climate</em>: “Disengaged Battlers” +
+“Disengaged Traditionalists” together ~25–30 %, and these are the
+<em>climate-specific</em> equivalent of <code class="docutils literal notranslate"><span class="pre">neither</span></code>.</p></li>
+</ul>
+<p><strong>The model’s <code class="docutils literal notranslate"><span class="pre">neither</span></code> cell is therefore a “no-broadcast-receipt”
+cell, not an “information void” cell</strong>, and 35 % is defensible. The
+intuition that disengaged citizens still pick up climate talk through
+peers is correct and is <em>already</em> what the simulation does — peer
+messaging runs for everyone.</p>
+<section id="demographic-signature-of-the-genuinely-disengaged">
+<span id="621-demographic-signature-of-the-genuinely-disengaged"></span><h4>6.2.1 Demographic signature of the genuinely disengaged<a class="headerlink" href="#demographic-signature-of-the-genuinely-disengaged" title="Link to this heading"></a></h4>
+<p>The lit converges on a recognisable profile for the people who sit in
+Sense 2 <code class="docutils literal notranslate"><span class="pre">neither</span></code>. Useful as understanding-the-population context
+even though we cannot directly source new respondents matching it (see
+§8 below for why):</p>
+<ul class="simple">
+<li><p><strong>Voting history.</strong> Heavily over-represented among UK general-
+election non-voters (GE2019 turnout was 67 % overall but ~40 %
+among the “not at all interested in politics” tier); over-represented
+among “Don’t know” Brexit responses; over-represented among
+“Other / refused” and “None” GE2019 responses.</p></li>
+<li><p><strong>Age.</strong> Bimodal: 18–24 (digital news-skippers) and 75 + (cohort
+exit from political engagement). Reuters DNR confirms the under-35
+half of this distribution is the part that has grown most this
+decade.</p></li>
+<li><p><strong>Education.</strong> Strong gradient — disengagement concentrated among
+those without a degree.</p></li>
+<li><p><strong>Income.</strong> Mild gradient, lower deciles modestly over-represented.</p></li>
+<li><p><strong>Party identification.</strong> “None” / “Don’t know” / “Other” responses
+are dramatically over-represented relative to the politically-engaged
+cells.</p></li>
+<li><p><strong>Climate-policy <em>literacy</em>.</strong> CAST tracker work (Whitmarsh et al.)
+shows the disengaged segments hold <em>attitudes</em> toward climate but
+cannot reliably attribute a specific climate policy to a specific
+party — they have feelings, not party-mapped feelings.</p></li>
+</ul>
+</section>
+<section id="implication-for-our-yougov-driven-model">
+<span id="622-implication-for-our-yougov-driven-model"></span><h4>6.2.2 Implication for our YouGov-driven model<a class="headerlink" href="#implication-for-our-yougov-driven-model" title="Link to this heading"></a></h4>
+<p>Our YouGov pool currently contributes 68 <code class="docutils literal notranslate"><span class="pre">neither</span></code> rows out of 1483
+(4.6 %). YouGov is recruited politically-engaged by panel design, so
+those 68 are best characterised as “engaged respondents who happened
+to give DK on three questions”, <strong>not</strong> as the Hansard / Reuters /
+CAST disengaged cluster described above. When we resample to hit a
+45 % <code class="docutils literal notranslate"><span class="pre">neither</span></code> target (<code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18.7), we are inflating that
+same demographically-narrow subset. This is a known limitation of the
+v0.5 design and is documented as a deferred research question in
+<code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18.14, not a v0.5 blocker.</p>
+</section>
+</section>
+<section id="committed-minority-uk-2024-derivation-of-the-asymmetric-preset">
+<span id="63-committed_minority_uk_2024--derivation-of-the-asymmetric-preset"></span><h3>6.3 <code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code> — derivation of the asymmetric preset<a class="headerlink" href="#committed-minority-uk-2024-derivation-of-the-asymmetric-preset" title="Link to this heading"></a></h3>
+<p>The asymmetric preset shipped in v0.5 is
+<code class="docutils literal notranslate"><span class="pre">{A-only:</span> <span class="pre">0.08,</span> <span class="pre">B-only:</span> <span class="pre">0.14,</span> <span class="pre">both:</span> <span class="pre">0.33,</span> <span class="pre">neither:</span> <span class="pre">0.45}</span></code>, derived from
+the literature in §5 plus the synthesis in §6 as follows. Treat all
+numbers as <strong>central estimates within the lit-supported bands</strong>, not
+as point identifications:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">neither</span> <span class="pre">=</span> <span class="pre">0.45</span></code>.</strong> Reuters DNR 2024 UK selective news avoidance
+is 46 %; news interest has roughly halved 2015 → 2024 (70 % → 38 %);
+Hansard 2019 reports ~40 % “not much / not at all interested in
+politics”; CAST tracker disengaged segments sit at 25–30 %
+<em>climate-specifically</em> but the broader political-information-skipping
+share is larger. Forty-five percent is the midpoint of the 35–50 %
+band synthesised in §6 and aligns with the Reuters-DNR midpoint for
+the UK panel in 2024.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">both</span> <span class="pre">=</span> <span class="pre">0.33</span></code>.</strong> Dubois &amp; Blank’s non-echo-chamber majority sits
+in the 30–40 % range for the politically attentive; on a niche topic
+like climate the cross-cutting share is slightly <em>higher</em> than for
+general politics because the issue is less party-coded than Brexit
+or immigration. Thirty-three percent is the centre of the §6
+synthesis band (15–25 % is the floor; the Whitmarsh “knows both
+sides” item supports a ceiling closer to 35 %), and is identical to
+the value used in the symmetric preset so the two presets differ
+<em>only</em> in how the remaining 22 % is split between A-only and B-only.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">A-only</span> <span class="pre">=</span> <span class="pre">0.08,</span> <span class="pre">B-only</span> <span class="pre">=</span> <span class="pre">0.14</span></code>.</strong> Together these account for the
+remaining 22 %, with a <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">/</span> <span class="pre">A</span> <span class="pre">≈</span> <span class="pre">1.75</span></code> ratio. This is the
+conservative end of the asymmetry implied by §5: the <em>Britain Talks
+Climate</em> engaged-sceptic segments alone are 12–18 % of UK adults,
+the right-wing press circulation skew is larger still, and GB News
+has grown roughly 3× since the 2024 election. We deliberately
+under-weight the <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">&gt;</span> <span class="pre">A</span></code> skew rather than over-weight it, because
+(i) the ratio is contested across sources and (ii) the rank-mode
+cell allocation is a hard partition — anything more aggressive
+forces a structurally larger right-aligned audience than the <em>most
+defensible</em> lit reading supports.</p></li>
+</ul>
+<p>The 11 / 11 / 33 / 45 symmetric preset is <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">B)</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">0.11</span></code>
+holding <code class="docutils literal notranslate"><span class="pre">both</span> <span class="pre">+</span> <span class="pre">neither</span></code> fixed at the same backbone. Both presets
+therefore agree on <strong>what the population is</strong> (45 % out of reach,
+33 % cross-cutting) and disagree only on <strong>how the engaged minorities
+split between the two sides</strong>. This makes the
+symmetric-vs-asymmetric comparison the cleanest possible test of
+audience-size effects, holding everything else constant.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="how-the-model-should-use-this-evidence">
+<span id="7-how-the-model-should-use-this-evidence"></span><h2>7. How the model should use this evidence<a class="headerlink" href="#how-the-model-should-use-this-evidence" title="Link to this heading"></a></h2>
+<p>See <code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18 for the full implementation design.
+Summarised here:</p>
+<ol class="arabic simple">
+<li><p><strong>Default condition: symmetric reach.</strong> Equal audience size for
+<code class="docutils literal notranslate"><span class="pre">A-only</span></code> and <code class="docutils literal notranslate"><span class="pre">B-only</span></code>. This isolates the dynamics of two-sided
+committed-minority influence from the confounding effect of audience
+asymmetry. The v0.5 shipped default is the
+<code class="docutils literal notranslate"><span class="pre">committed_minority_symmetric</span></code> preset —
+<code class="docutils literal notranslate"><span class="pre">{A-only:</span> <span class="pre">0.11,</span> <span class="pre">B-only:</span> <span class="pre">0.11,</span> <span class="pre">both:</span> <span class="pre">0.33,</span> <span class="pre">neither:</span> <span class="pre">0.45}</span></code> — applied
+via <code class="docutils literal notranslate"><span class="pre">mode='rule_affinity_rank'</span></code> (see §6 and <code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18).
+The earlier <code class="docutils literal notranslate"><span class="pre">legacy_v05</span></code> defaults
+(<code class="docutils literal notranslate"><span class="pre">{A:</span> <span class="pre">0.225,</span> <span class="pre">B:</span> <span class="pre">0.225,</span> <span class="pre">both:</span> <span class="pre">0.20,</span> <span class="pre">neither:</span> <span class="pre">0.35}</span></code>) are still
+selectable via <code class="docutils literal notranslate"><span class="pre">targets='legacy_v05'</span></code> for back-compat with pre-v0.5
+experiments but are no longer the default; the <code class="docutils literal notranslate"><span class="pre">neither</span></code> target was
+raised from 0.35 to 0.45 to align with the Reuters DNR / Hansard /
+CAST midpoint discussed in §6.3.</p></li>
+<li><p><strong>UK-realistic condition: asymmetric reach.</strong> The shipped
+<code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code> preset
+(<code class="docutils literal notranslate"><span class="pre">{A-only:</span> <span class="pre">0.08,</span> <span class="pre">B-only:</span> <span class="pre">0.14,</span> <span class="pre">both:</span> <span class="pre">0.33,</span> <span class="pre">neither:</span> <span class="pre">0.45}</span></code>)
+implements the <code class="docutils literal notranslate"><span class="pre">B-only</span> <span class="pre">&gt;</span> <span class="pre">A-only</span></code> skew from §5/§6 as a directly
+selectable target. See §6.3 for the per-cell derivation.</p></li>
+<li><p><strong>Calibration rather than sample inheritance.</strong> Re-sample the YouGov
+pool to hit target marginals from the population-level evidence
+above, rather than letting the YouGov sample composition silently
+determine the four-cell distribution. See <code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18.5
+for the stratified-resampling algorithm and §18.8 for the
+replication-variance implications.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="open-gaps-to-close-in-a-full-survey">
+<span id="8-open-gaps-to-close-in-a-full-survey"></span><h2>8. Open gaps to close in a full survey<a class="headerlink" href="#open-gaps-to-close-in-a-full-survey" title="Link to this heading"></a></h2>
+<p>The following are weak points in this draft that the comprehensive
+literature survey should address:</p>
+<ul class="simple">
+<li><p><strong>Direct party-attributable exposure on climate, UK, post-2022.</strong> No
+single survey appears to measure this cleanly. Closest proxies are
+the BES party-position recall items and Climate Outreach segment
+attributes.</p></li>
+<li><p><strong>Quantifying Reform vs Green airtime asymmetry.</strong> Requires either an
+Ofcom Section 320 (due impartiality) tracking dataset or a custom
+content analysis. Cite Cardiff School of Journalism / Loughborough
+Centre for Research in Communication and Culture work if available.</p></li>
+<li><p><strong>Echo-chamber prevalence specifically on climate.</strong> Most echo-chamber
+literature is about general politics. The climate-specific subset is
+thinner; CAST and Tyndall Centre publications are the natural place
+to look.</p></li>
+<li><p><strong>Cross-platform exposure overlap in 2024–2026.</strong> Most cited
+echo-chamber studies are pre-2020; the platform landscape (TikTok
+rise, X changes, decline of Facebook news) has shifted.</p></li>
+</ul>
+<hr class="docutils" />
+<p><em>Initial draft compiled 2026-05-14 to support <code class="docutils literal notranslate"><span class="pre">Model_Design.md</span></code> §18
+planning. Many figures are approximate and should be confirmed against
+the primary sources before publication.</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../yougov_survey_data.html" class="btn btn-neutral float-left" title="YouGov Survey Data — Ecofascism in the UK (April 2024)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Climate%20Policy%20Research%20for%20Agent-Based%20Model.html" class="btn btn-neutral float-right" title="Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

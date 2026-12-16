@@ -1,0 +1,13 @@
+﻿cag.io.survey
+=============
+
+.. automodule:: cag.io.survey
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_narrative
+      load
+   

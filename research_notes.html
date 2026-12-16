@@ -1,0 +1,1109 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Notes &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Experiment Result Report" href="result_report.html" />
+    <link rel="prev" title="Generative Agent-Based Model of Climate Policy Opinion Dynamics" href="Model_Design.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Research Notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#research-aim">Research aim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rulebook-for-this-document">Rulebook for this document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#metric-contract-for-the-paper-keep-every-main-text-number-legible-to-a-general-nature-sub-audience">2026-07-09 — Metric contract for the paper: keep every main-text number legible to a general (Nature-sub) audience</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results-section-research-framework-for-the-draft-45-reach-asymmetry-paper-craft-of-research-spine">2026-07-09 — Results-section research framework for the draft-45 reach-asymmetry paper (Craft-of-Research spine)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-3-model-arm-the-finding-survives-a-second-ai-model-even-one-that-s-bad-at-the-simulation">2026-07-07 — Tier 3 (model arm): the finding survives a <em>second AI model</em> — even one that’s bad at the simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-3-network-arm-the-reach-asymmetry-isn-t-an-artefact-of-the-social-graph">2026-07-05 — Tier 3 (network arm): the reach-asymmetry isn’t an artefact of the social graph</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-2-the-sceptic-tilt-was-the-ruler-not-the-people-and-bias-invariance-is-restored">2026-07-05 — Tier 2: the sceptic-tilt was the ruler, not the people (and bias-invariance is restored)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-1-in-plain-language-the-aim-and-the-full-implications-explainer">2026-07-04 — Tier 1 in plain language: the aim and the full implications (explainer)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#what-tier-1-was-trying-to-find-out">What Tier 1 was trying to find out</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-we-found-and-what-it-means">What we found — and what it means</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-bottom-line">The bottom line</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-1-the-difference-engine-works-headline-robust-updated-2026-07-05-the-raw-scale-sceptic-tilt-below-was-a-scale-artefact-see-the-tier-2-note-above">2026-07-04 — Tier 1: the difference-engine works (headline robust) — [updated 2026-07-05: the raw-scale “sceptic-tilt” below was a scale artefact; see the Tier-2 note above]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calibration-the-raw-model-is-inflated-in-level-but-faithful-in-rank-the-empirical-licence-for-anchoring">2026-07-04 — Calibration: the raw model is inflated in <em>level</em> but faithful in <em>rank</em> — the empirical licence for anchoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tier-p-cleared-the-model-is-genuinely-reading-personas-foundation-gate-go">2026-07-04 — Tier P cleared: the model is genuinely reading personas (foundation gate = GO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validation-strategy-what-the-four-tiers-aim-to-do-plain-language-overview">2026-07-03 — Validation strategy: what the four tiers aim to do (plain-language overview)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#handling-the-systematic-pro-climate-bias-treat-the-model-as-a-difference-engine-not-a-level-predictor">2026-07-03 — Handling the systematic pro-climate bias: treat the model as a “difference engine,” not a “level predictor”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-a-human-sees-vs-what-the-llm-needs-two-prompt-element-categories">2026-06-23 — “What a human sees” vs “what the LLM needs”: two prompt-element categories</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Research Notes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/research_notes.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="research-notes">
+<h1>Research Notes<a class="headerlink" href="#research-notes" title="Link to this heading"></a></h1>
+<p>Append-only log of research-direction thinking, framing decisions, and
+strategic questions that don’t belong in code comments or a CHANGE_LOG.
+Topics here are intentionally broader than any single PR: prompt-design
+philosophy, what the model <em>is and isn’t</em> measuring, where the next
+production sweep is pointed, lessons that span multiple runs.</p>
+<hr class="docutils" />
+<section id="research-aim">
+<h2>Research aim<a class="headerlink" href="#research-aim" title="Link to this heading"></a></h2>
+<p>This is a generative-AI agent-based model (GABM) of <strong>UK climate-policy
+opinion dynamics under competing committed-minority broadcasts</strong>. Each
+citizen agent is anchored to a real respondent in a representative
+<strong>YouGov survey (April 2024)</strong> — the simulation starts from observed
+opinions, not synthetic priors. Two <strong>committed-minority political
+agents</strong> broadcast persuasive messages drawn from real online communication
+by Reform UK and the Green Party of England and Wales (loosely modelled on
+those parties; the model is institution-agnostic and party names are not
+hard-coded in agent prompts). Citizens sit on a stochastic-block social
+network and exchange peer messages alongside the political broadcasts.</p>
+<p><strong>Ultimate research question.</strong> How do opinion dynamics shift when the two
+committed minorities have <strong>different resources</strong> — that is, when one side
+can reach a larger share of citizens and/or release persuasive messages
+more frequently than the other? Two planned asymmetry tests:</p>
+<ol class="arabic simple">
+<li><p><strong>Reach asymmetry.</strong> Vary <code class="docutils literal notranslate"><span class="pre">reach_a</span></code> / <code class="docutils literal notranslate"><span class="pre">reach_b</span></code> (the fraction of each
+committed minority’s dedicated audience that a single broadcast actually
+reaches) holding broadcast frequency constant.</p></li>
+<li><p><strong>Frequency asymmetry.</strong> Vary the number of broadcast phases per day
+per side, holding reach constant.</p></li>
+</ol>
+<p>Both tests sweep over the same six climate policies in package mode and
+read out the resulting bucket-level opinion trajectories.</p>
+<p><strong>Exposure structure (canonical <code class="docutils literal notranslate"><span class="pre">committed_minority_symmetric</span></code> preset).</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bucket</p></th>
+<th class="head text-right"><p>Share</p></th>
+<th class="head"><p>Sees</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A-only</p></td>
+<td class="text-right"><p><strong>5%</strong></p></td>
+<td><p>Pro-climate broadcasts only (Green-style)</p></td>
+</tr>
+<tr class="row-odd"><td><p>B-only</p></td>
+<td class="text-right"><p><strong>5%</strong></p></td>
+<td><p>Anti-climate broadcasts only (Reform-style)</p></td>
+</tr>
+<tr class="row-even"><td><p>both</p></td>
+<td class="text-right"><p><strong>60%</strong></p></td>
+<td><p>Both broadcast streams</p></td>
+</tr>
+<tr class="row-odd"><td><p>neither</p></td>
+<td class="text-right"><p><strong>30%</strong></p></td>
+<td><p>No political broadcasts (peers only)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The small A-only and B-only cells are the <strong>dedicated audiences</strong> of each
+minority party — the citizens whose values align strongly enough with one
+side that they’d opt into that broadcast stream. The 5% figure reflects
+real-world political-attention research: dedicated minority-party audiences
+are small. The <code class="docutils literal notranslate"><span class="pre">both</span></code> cell at 50% reflects the cross-cutting broadcast
+exposure most citizens get in a mass-media environment. The <code class="docutils literal notranslate"><span class="pre">neither</span></code> cell
+at 40% is the matched no-broadcast baseline used for persuasion-subtraction
+analysis. The asymmetric <code class="docutils literal notranslate"><span class="pre">committed_minority_uk_2024</span></code> preset and the
+<code class="docutils literal notranslate"><span class="pre">split50</span></code> / <code class="docutils literal notranslate"><span class="pre">neither</span></code> / <code class="docutils literal notranslate"><span class="pre">legacy_v05</span></code> presets are also available — see
+<a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">USER_GUIDE.md</span></a>.</p>
+<p><strong>What is measured.</strong> Per-citizen, per-policy, per-day support score on
+the YouGov 7-point scale (-3 strongly oppose → +3 strongly support), plus
+the aggregated 6-policy package index. Calibration against ground truth
+(the citizen’s actual Day-0 YouGov response) is tracked per <code class="docutils literal notranslate"><span class="pre">(policy,</span> <span class="pre">day)</span></code>.
+Cross-bucket gap-widening on the package index is the primary persuasion
+signal (see <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> for the +0.667 Day-5 v0.7
+post-fix headline).</p>
+<p><strong>What is NOT measured (current scope).</strong> Long-term attitude change beyond
+the simulated horizon, behavioural intentions beyond stated policy support,
+real-world political mobilisation, second-order network effects beyond the
+direct peer messaging captured in the simulation.</p>
+<p><strong>Where this is going.</strong> The production sweep target is <strong>n=100 citizens,
+30 days, reach asymmetry as the primary lever</strong>, run on the AIRE HPC with
+a local LLM (Qwen3 family or larger if compute permits). Frequency
+asymmetry follows once reach is well-characterised. Model selection is
+itself an open question — the Qwen3-8B “non-persuasive” finding under
+package-mode is contaminated by the pre-v0.7 survey-context bug and needs
+re-measurement under the patched code before any model claim is final.</p>
+</section>
+<hr class="docutils" />
+<section id="rulebook-for-this-document">
+<h2>Rulebook for this document<a class="headerlink" href="#rulebook-for-this-document" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Append-only.</strong> Existing notes are not edited or rewritten; corrections
+go in a new note that supersedes the old one. The historical record of
+thinking is itself valuable.</p></li>
+<li><p><strong>Newest at the top.</strong> New notes go directly under the “## Notes” heading
+below. Date each note <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code> in the heading.</p></li>
+<li><p><strong>One topic per note.</strong> Don’t bundle. A note on prompt design and a note
+on calibration are two notes.</p></li>
+<li><p><strong>Cite, don’t summarise.</strong> Where a point connects to a result, link to
+the run directory or notebook with a <code class="docutils literal notranslate"><span class="pre">[brief</span> <span class="pre">label](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/relative/path)</span></code>.
+Don’t restate findings in full — that’s <code class="docutils literal notranslate"><span class="pre">result_report.md</span></code>’s job.</p></li>
+<li><p><strong>Explain like you’d want it explained — verbose over dense.</strong> This
+document is read by collaborators who are smart but not necessarily
+steeped in the statistics or ML jargon. Every technical term (e.g.
+Spearman ρ, difference-in-differences, ANCOVA, effect size, regression-
+to-mean) gets a plain-language definition — and, where it helps, an
+everyday analogy — the <em>first</em> time it appears in a note. Prefer a
+longer paragraph a non-specialist can follow over a compressed expert
+synthesis; if you catch yourself using a term of art without unpacking
+it, unpack it. Spelling things out here is a feature, not clutter: the
+precise numbers live in <code class="docutils literal notranslate"><span class="pre">result_report.md</span></code>, so this file has room to be
+generous with explanation. This rule exists so the “can you explain what
+that means?” question never has to be asked twice.</p></li>
+<li><p><strong>Framing here, numbers there.</strong> This file holds research <em>framing</em>,
+strategy, goals, and next steps. Concrete result tables and exact
+statistics belong in <code class="docutils literal notranslate"><span class="pre">result_report.md</span></code>; link to the relevant section
+and quote at most a headline figure in prose.</p></li>
+<li><p><strong>Mark superseded notes inline.</strong> If a later note overrides an earlier
+one, prepend the older note with <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">**SUPERSEDED</span> <span class="pre">YYYY-MM-DD:**</span> <span class="pre">see</span> <span class="pre">[note</span> <span class="pre">title](#anchor).</span></code> — do not delete it.</p></li>
+<li><p><strong>Out of scope here.</strong> This file is NOT for: bug write-ups, code-change
+rationale, version-bump records, or anything that belongs in
+<code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code>, <code class="docutils literal notranslate"><span class="pre">DEVELOPMENT_HISTORY.md</span></code>, or <code class="docutils literal notranslate"><span class="pre">result_report.md</span></code>. Cross-
+reference those documents instead.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<section id="metric-contract-for-the-paper-keep-every-main-text-number-legible-to-a-general-nature-sub-audience">
+<span id="2026-07-09--metric-contract-for-the-paper-keep-every-main-text-number-legible-to-a-general-nature-sub-audience"></span><h3>2026-07-09 — Metric contract for the paper: keep every main-text number legible to a general (Nature-sub) audience<a class="headerlink" href="#metric-contract-for-the-paper-keep-every-main-text-number-legible-to-a-general-nature-sub-audience" title="Link to this heading"></a></h3>
+<p>Companion to the Results-section framework note below. The test we are holding ourselves to:
+<em>if a metric needs overexplaining to a quantitative social scientist, it has failed.</em> The target
+venue is a general high-impact journal (Nature-family), so the main text must use only measures a
+Likert-literate reader already owns. Our internal analysis harness stays fully rigorous
+(difference-in-differences, Cohen’s dz, ANCOVA, ceiling-robust rulers) — but the paper <em>translates</em>
+every one of those into a scale-point difference, a percentage, or a rank correlation. Nothing exotic
+survives into the main text. This note fixes the vocabulary so every bite write-up is consistent.</p>
+<p><strong>Primary outcome (LOCKED): the mean package index on the −3…+3 scale.</strong> Plain definition: each
+citizen answers six climate-policy questions on the −3 (strongly oppose) to +3 (strongly support)
+scale; the package index is simply the <em>average of those six answers</em>, and the population figure is
+the mean across citizens. One-sentence explainer, no jargon. Companion display: <strong>support / oppose
+shares (%)</strong> — the fraction supporting (index &gt; 0) vs opposing (index &lt; 0) — used in figures because
+it is the single most legible view. The index is the headline number; shares are the intuitive picture.</p>
+<p><strong>Effect measure (LOCKED): a within-person difference in final opinion, in scale points, with a 95%
+confidence interval.</strong> The elegant simplification we will lean on: because Day 0 is pinned to the same
+real survey value in every condition (<code class="docutils literal notranslate"><span class="pre">ground_truth_with_rationale</span></code>), each citizen’s starting point is
+identical across conditions. So the difference-in-differences (“change in condition A minus change in
+condition B”) reduces <em>exactly</em> to “endpoint in A minus endpoint in B for the same person.” We
+therefore report the hero number in plain words:</p>
+<blockquote>
+<div><p>“The same person ends up X points more pro-climate when the Green side is louder than when the
+Reform side is louder (−3 to +3 scale, 95% CI …).”</p>
+</div></blockquote>
+<p>No DiD machinery in the main text — it is just a paired difference in final opinion, the same simple
+number for every bite (frequency, targeting, iso). The formal DiD equivalence is stated once in
+Methods/SI for the reviewer who wants it (same number, reassuring rather than confusing). A 95%
+<em>confidence interval</em> is the range the true average is very likely to sit in; we lead with it instead
+of a bare p-value.</p>
+<p><strong>Three jargon fixes (main text → plain; technical name → SI only).</strong></p>
+<ul class="simple">
+<li><p><em>Difference-in-differences</em> as a named method → drop from main text; present as the paired
+within-person difference above. Formal name lives in Methods/SI.</p></li>
+<li><p><em>“Both-bucket TOT” / “treatment on the treated”</em> → say <strong>“among the majority who hear both sides”</strong>
+(the ~60% exposed to both broadcast streams — the genuinely contested audience). The concept is a
+standard subgroup analysis; only the acronym was the problem.</p></li>
+<li><p><em>Cohen’s dz</em> (standardised paired effect size) → <strong>SI only</strong>. Lead with raw scale points, which are
+concrete on a familiar 7-point scale and sidestep the paired-d interpretation debates. Keep a
+standardised effect in SI for completeness.</p></li>
+</ul>
+<p><strong>Validation section uses only two legible numbers.</strong> Rank fidelity = <strong>Spearman ρ</strong> (a rank
+correlation, 1.0 = perfect ordering, 0 = none: “do we keep people in the same order as the real
+survey?”); and <strong>signed bias in scale points</strong> (“how much higher the model reads than the real
+answer”). One plain sentence each. Everything else technical in the validation battery — ANCOVA
+homogeneity-of-slopes, the ceiling-robust rulers (headroom / logit), the bias-invariance regression
+slope — is robustness scaffolding for reviewers and lives in the SI, not the main text.</p>
+<p><strong>Reliability reporting stays plain.</strong> All three seeds are shown, and the reliability statement is the
+plain-English “same sign in every seed” rather than any meta-analysis vocabulary.</p>
+<p><strong>One pre-empt on the composite.</strong> The package index averages six ordinal Likert items into one
+continuous score. That is standard practice and general-audience-safe, and it is <em>back-stopped</em> by the
+rank-based (Spearman) checks — so if a quantitative reviewer raises the ordinal-vs-interval point, the
+answer is already on record. We keep the index as-is rather than complicating it.</p>
+<p><strong>Net main-text vocabulary (the whole contract in one line):</strong> mean package index (−3…+3);
+support/oppose shares (%); within-person difference in scale points with 95% CI; Spearman ρ and signed
+bias for validation; “same sign in every seed” for reliability. Nothing else.</p>
+</section>
+<section id="results-section-research-framework-for-the-draft-45-reach-asymmetry-paper-craft-of-research-spine">
+<span id="2026-07-09--results-section-research-framework-for-the-draft-45-reach-asymmetry-paper-craft-of-research-spine"></span><h3>2026-07-09 — Results-section research framework for the draft-45 reach-asymmetry paper (Craft-of-Research spine)<a class="headerlink" href="#results-section-research-framework-for-the-draft-45-reach-asymmetry-paper-craft-of-research-spine" title="Link to this heading"></a></h3>
+<p>This note fixes the framing of the paper’s Results section before we touch the new
+draft-45 experiment data. It is a <em>framing</em> note (per this document’s remit); the exact
+numbers live in <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> and the run directories cited below.
+The spine follows Booth et al., <em>The Craft of Research</em>: Context -&gt; Problem -&gt; Question -&gt;
+Claim -&gt; Reasons -&gt; Evidence -&gt; Warrants -&gt; Acknowledgment/Response. The Results section
+replaces the old N=30 / 4-day / GPT-5-mini reach probe with the draft-45 program (N=100,
+Qwen3-14B, 7-day, package mode, four “bites” x 3 seeds), fronted by a fit-for-purpose
+evaluation.</p>
+<p><strong>0. What the model <em>is</em> (the honest identity — governs every sentence).</strong>
+A generative in-silico laboratory for competing committed-minority dynamics. It supports
+trustworthy <em>relative, within-model, directional</em> comparisons. It makes <em>no claim</em> that
+absolute opinions or trajectories mirror the real UK public. Our evidence establishes
+<em>internal validity</em> (the causal contrast within the study is real and not an artefact) and
+<em>algorithmic fidelity</em> (the machinery does what we intend), not <em>external validity</em> (that it
+generalises to the real world) — and external validity for GABMs is, we argue, an open problem
+the field has not solved. We deliberately avoid the phrase “validated GABM”, which smuggles in
+a real-world-replication claim we do not make.</p>
+<p>Plain-language definitions used here, first-appearance:</p>
+<ul class="simple">
+<li><p><em>Internal validity</em>: is the difference we measure between two conditions really caused by the
+lever we changed, and not by some artefact? (Campbell &amp; Stanley.)</p></li>
+<li><p><em>External validity</em>: would the same result hold in the real world outside the model?</p></li>
+<li><p><em>Construct validity</em>: does the instrument actually measure what we feed it — e.g. does the
+survey path read the persona it is handed?</p></li>
+<li><p><em>Algorithmic fidelity</em>: does the simulation machinery behave as designed (verification: “did we
+build the model right”), as distinct from validation (“did we build the right model”)?</p></li>
+<li><p><em>Difference-in-differences (DiD)</em>: compare the <em>change</em> in one condition to the <em>change</em> in
+another, so any common-mode offset (like the model’s pro-climate bias) cancels out.</p></li>
+<li><p><em>Placebo</em>: a silent no-broadcast condition that should move ~0; if it does, movement in the
+treated conditions is not an artefact of the passage of simulated time.</p></li>
+</ul>
+<p>Positioning sentence (most-conservative register, locked):
+“We make no claim that the model reproduces real-world opinion dynamics. Our evaluation targets
+internal validity and algorithmic fidelity: the framework reads the personas it is given,
+responds to the manipulated levers, and does so robustly across social graphs and language
+models. Whether its dynamics correspond to real populations is beyond what our evidence — or, we
+would argue, any current GABM’s — can establish.”</p>
+<p>This disclaimer appears three times, escalating: one sentence in the Introduction, a framing line
+at the Results opening, and the strongest statement in Limitations.</p>
+<p><strong>A. The problem frame (opens the Results argument).</strong></p>
+<ul class="simple">
+<li><p>Stable context (what readers accept): a single committed minority can move a majority (Centola,
+Granovetter, Galam); but real minorities rarely act alone, and rarely with equal resources.</p></li>
+<li><p>Destabilising gap: with <em>two competing</em> minorities, we do not know how a resource <em>asymmetry</em>
+decides who moves the majority — nor whether the <em>form</em> of the advantage (reach vs frequency vs
+targeting) matters, or only total persuasion volume.</p></li>
+<li><p>Cost / so-what: real advocacy budgets buy <em>different things</em> (ad reach, posting frequency,
+micro-targeting). If these are not interchangeable, “who has more resources” is the wrong
+question; “what the resources buy” is the right one.</p></li>
+<li><p>Overarching research question: when two committed minorities compete with unequal resources,
+does the <em>form</em> of the advantage determine which side shifts the majority — and are the forms
+interchangeable?</p></li>
+</ul>
+<p><strong>B. Main claim + the four bites as reasons.</strong>
+Main claim (hypothesis): a resource advantage produces a directional majority shift toward that
+side; the <em>form</em> of the advantage shapes its size; reach and frequency are <em>not</em> freely
+interchangeable.</p>
+<p>Each bite is a <em>reason</em> answering one sub-question — and each doubles as a <em>capability proof</em>.
+Classical committed-minority models collapse reach, frequency, targeting, and message content
+into one abstract influence weight; a GABM holds them apart because agents process natural-language
+messages against personas. That separability is itself the methodological payoff.</p>
+<ul class="simple">
+<li><p>Bite 1 — Reach (SBM; queued, use Tier-1 reach runs as a labelled placeholder until the 18 runs
+land). Sub-question: reach <em>more</em> people? Claim: wider reach gap -&gt; larger pro-side shift;
+symmetric ~ 0; placebo ~ 0. Evidence form: monotone dose-response in package-index DiD across
+the reach ladder. Warrant: more exposure -&gt; more net movement.</p></li>
+<li><p>Bite 2 — Frequency (SBM). Sub-question: speak <em>more often</em>? Claim: frequency asymmetry -&gt;
+same-signed shift. Evidence form: DiD across 2:1 / 3:1 / 1:2 / 1:3. Warrant: repetition
+accumulates persuasion without new audience.</p></li>
+<li><p>Bite 3 — Targeting (BA, hub network). Sub-question: at fixed reach, <em>whom</em>? Claim: persuadable
+/ degree targeting &gt; random. Evidence form: DiD random vs persuadable vs degree. Warrant: not
+all contacts are equal; needs persona-conditioned receptivity, which only a GABM has.</p></li>
+<li><p>Bite 4 — Iso-impression (SBM). Sub-question: are reach and frequency interchangeable? Claim: if
+breadth = depth, the matched-impression arms coincide; if not, the distribution matters.
+Evidence form: DiD for reach 0.5 x 2 broadcasts vs reach 0.25 x 4 broadcasts (equal total
+impressions). Warrant: total exposure may or may not be the sufficient statistic — this tests it.</p></li>
+</ul>
+<p>Bites 1-2 are the two “more resources” levers; Bite 3 asks whether <em>placement</em> substitutes for
+volume; Bite 4 is the control that ties them together.</p>
+<p><strong>C. Fit-for-purpose evaluation — the <em>first</em> Results subsection.</strong>
+This is the relabelled Tier P/1/2/3 battery. It does double duty: internally it defends the shared
+warrant (“a shift inside the GABM = a real directional persuasion effect, not an artefact”);
+externally it <em>is</em> the act of vetting a new modelling approach. The protocol itself is an explicit,
+reusable contribution: paired within-agent DiD + silent placebo + persona-signal permutation test +
+scale-ceiling check + cross-topology and cross-model replication.</p>
+<ul class="simple">
+<li><p>Tier P — construct validity / input fidelity. Instrument question: does it <em>read</em> what we feed
+it? Evidence: NB 36/37 persona-null + calibration; Spearman ~0.62.</p></li>
+<li><p>Tier 1 — sensitivity. Does it <em>respond</em> to the lever? Evidence: 12 Tier-1 runs, Qwen3-14B, N=100;
+DiD positive and significant.</p></li>
+<li><p>Tier 2 — artefact control. Real, not a scale-ceiling artefact? Evidence: scale-aware
+re-measurement; the ceiling was the culprit.</p></li>
+<li><p>Tier 3 — reliability / robustness. Stable across graph and LLM? Evidence: network arm
+(<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/41_tier3_network_robustness.ipynb">NB 41</a>, 27-run 3-topology seed sweep: pooled
+DiD SBM +0.42 / BA +0.34 / WS +0.36, all p&lt;1e-10) plus the Llama-3.1-8B model arm (paired
+DiD +1.477).</p></li>
+</ul>
+<p>Key framing line: the difference-engine design is credible <em>precisely because</em> the effect survives
+a model that gets absolute opinions wrong (Llama deflates, rank rho ~0.46) — the paired DiD recovers
+the treatment response even when levels and rank are off.</p>
+<p><strong>D. Acknowledgment &amp; Response (limits, stated up front, not buried).</strong></p>
+<ul class="simple">
+<li><p>Pro-climate LLM bias -&gt; answered by within-agent paired DiD (common-mode bias cancels) + silent
+placebo; never an absolute-level claim.</p></li>
+<li><p>Single-seed arms (Bites 3/4, Llama) -&gt; direction + within-sample significance only, not
+cross-draw magnitude.</p></li>
+<li><p>Package vs single-policy -&gt; package index primary; per-policy to SI.</p></li>
+<li><p>N=100, 7 days -&gt; medium cohort, short horizon; not a tipping claim.</p></li>
+<li><p>LLM stochasticity -&gt; three seeds where available; sign-stability reported alongside the pooled
+effect.</p></li>
+<li><p>External validity unestablished -&gt; bounds every substantive reading of the bites.</p></li>
+</ul>
+<p><strong>E. The exact result shapes we go looking for (fill with numbers on analysis).</strong></p>
+<ol class="arabic simple">
+<li><p>Bite 1: monotone DiD ordering across the reach ladder; symmetric and placebo ~ 0; all seeds
+same sign.</p></li>
+<li><p>Bite 2: DiD sign follows the louder side; compare magnitude-per-“dominance-unit” against Bite 1.</p></li>
+<li><p>Bite 3: DiD(persuadable), DiD(degree) &gt; DiD(random) at identical reach.</p></li>
+<li><p>Bite 4: overlap vs separation of the two matched-impression arms -&gt; total-impressions
+sufficiency test.</p></li>
+</ol>
+<p><strong>How this threads into the rest of the paper.</strong></p>
+<ul class="simple">
+<li><p>Introduction: dual contribution stated — (a) a GABM framework + fit-for-purpose evaluation
+protocol for competing committed minorities; (b) a first demonstration that the <em>form</em> of
+resource asymmetry matters, a question the framework uniquely enables. Sharpen the existing
+“classical models use binary states / fixed rules” line into the explicit “levers collapse in
+classical models, separate in a GABM” claim. One-sentence external-validity disclaimer.</p></li>
+<li><p>Results: opens with the fit-for-purpose evaluation (C), then Bites 1-4 (B), each carrying its
+one-line “only-in-GABM” note.</p></li>
+<li><p>Discussion: the honest methods “so what” — what the instrument now licenses, what it still
+cannot (bias on cost-framed policies, single-seed magnitude, short horizon, external validity),
+GABM as complementary/enabling (not superior; a head-to-head vs classical ABM is explicitly out
+of scope), and the 30-day / tipping roadmap as the next thing the instrument enables.</p></li>
+</ul>
+<p><strong>Locked decisions.</strong></p>
+<ol class="arabic simple">
+<li><p>Results organised by bite (maps 1:1 to the sweep files). 2. Fit-for-purpose evaluation is the
+first Results subsection. 3. Bite 1 = labelled placeholder (Tier-1 reach runs) until the 18 runs
+land. 4. Methods-primary, explicit-but-bounded lean-in. 5. Evaluation protocol named as an
+explicit contribution. 6. GABM framed as complementary, no bake-off. 7. No “validated GABM”
+language — internal validity / algorithmic fidelity only, most-conservative register.</p></li>
+</ol>
+</section>
+<section id="tier-3-model-arm-the-finding-survives-a-second-ai-model-even-one-that-s-bad-at-the-simulation">
+<span id="2026-07-07--tier-3-model-arm-the-finding-survives-a-second-ai-model--even-one-thats-bad-at-the-simulation"></span><h3>2026-07-07 — Tier 3 (model arm): the finding survives a <em>second AI model</em> — even one that’s bad at the simulation<a class="headerlink" href="#tier-3-model-arm-the-finding-survives-a-second-ai-model-even-one-that-s-bad-at-the-simulation" title="Link to this heading"></a></h3>
+<p>This closes the last open gate of Tier 3. The network arm (below) already showed the reach-asymmetry
+isn’t an artefact of the social graph; this note shows it isn’t an artefact of the particular AI model
+either. We re-ran the exact same experiment — same 100 people, same real opinions, same broadcasts, same
+network, same seed — swapping <strong>only the AI</strong> from our primary model (Qwen3-14B) to a different family,
+<strong>Llama-3.1-8B</strong>. Three conditions: a symmetric baseline, a “Green side louder” run, and a “Reform side
+louder” run. See <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (2026-07-07 Tier-3 model-arm section) for the
+tables; this is the plain reading. With this passed, <strong>Tier 3 is done</strong>.</p>
+<p><strong>A reminder of what the headline number is.</strong> The core result is a <em>difference-in-differences</em> (DiD):
+we measure how much each person moved when the Green side was loud, subtract how much the <em>same person</em>
+moved when the Reform side was loud, and average that per-person difference across everyone. Because it
+compares a person to themselves, it cancels out anything about that person that stays fixed between the
+two runs — including, crucially, any systematic quirk in how the AI portrays them.</p>
+<p><strong>Finding 1 — the effect reproduces, and it’s big.</strong> On Llama the DiD is <strong>+1.48</strong> on the package-opinion
+scale (95% CI +1.18 to +1.77, p ≈ 10⁻¹⁶) — a louder Green side beats a louder Reform side by a wide,
+clearly-significant margin, in the same direction as Qwen. Both halves behave: turning the Green side up
+pushes opinion <strong>up</strong> (+0.70), turning the Reform side up pushes it <strong>down</strong> (−0.78). Among the ~60% who
+hear <em>both</em> broadcast streams — the genuinely contested audience — the gap is even larger (+2.24). So the
+reach-asymmetry is not something only Qwen produces.</p>
+<p><strong>Finding 2 — and this is the interesting part — Llama is <em>bad</em> at the simulation, yet the result still
+holds.</strong> For a model to be a trustworthy “difference engine” we’ve been asking it to keep people in the
+right <em>order</em> relative to the real survey — the greenest real person should stay among the greenest
+simulated people (we measure this with Spearman ρ, a rank-agreement score where +1 = perfect ordering).
+Qwen does this well (ρ ≈ 0.8). <strong>Llama largely doesn’t</strong>: once its Day-0 memory anchor expires, the
+ordering falls apart (ρ ≈ 0.46, and as low as 0.20 in the Reform-loud run), and its overall opinion
+levels <em>drift the wrong way</em> (Llama makes people slightly <em>more sceptical</em> on average, the mirror image
+of Qwen’s pro-climate lean). By our usual bar, Llama is a <strong>poor simulator of individuals</strong>.</p>
+<p>So why does the headline still come out clean? <strong>Because the DiD is built to survive exactly this.</strong> All
+of Llama’s problems — wrong average level, scrambled ordering — are things that are <em>the same in the
+Green-loud run and the Reform-loud run</em>, so they cancel when we subtract one from the other. What’s left
+is only the part that <em>differs between the two conditions</em>: the response to which side was louder. This
+is the clearest demonstration yet of <em>why</em> the difference-engine design matters — the effect we care
+about is recoverable even from a model that gets the absolute opinions wrong, as long as it responds to
+the treatment in a sensible direction. The right way to read this arm is <strong>“does the <em>contrast</em>
+replicate?” — yes</strong>, not “is Llama a good simulator?” — no.</p>
+<p><strong>Finding 3 — the housekeeping checks pass too.</strong> Llama followed the survey format almost perfectly
+(99.5–99.7% of answers were clean single-letter responses), its reasoning was coherent and in-character
+(the same person argued the Green case in one run and the sceptic case in the other, appropriately), and
+because we reused the same seed the underlying social network was identical to Qwen’s (same size, same
+structure) — so the model really was the only thing that changed. The one blemish is that the
+Reform-loud run was a bit jumpier day-to-day (12% of people made a large single jump vs ~6% elsewhere),
+which fits the picture of Llama being noisier but not broken.</p>
+<p><strong>The one honest caveat.</strong> This is a <strong>single random draw</strong> (one seed). As with the network <em>pilot</em>, we
+read the <em>direction</em> and <em>significance</em> within that draw, not a precise claim about the effect’s <em>size</em>
+across many draws. A Llama seed sweep (three seeds, as we did for the network arm) would be needed before
+quoting +1.48 as a stable magnitude — but the <em>replication</em> claim (the effect exists on another model,
+correctly signed) doesn’t need it.</p>
+<p><strong>Where this leaves the whole validation programme.</strong> Both arms of Tier 3 have now passed: the finding is
+robust to the <strong>social network</strong> (network arm, seed-replicated) <em>and</em> to the <strong>AI model</strong> (this note).
+Combined with Tier P (the model reads personas), Tier 1 (the effect exists), and Tier 2 (it’s not a
+scale-ceiling artefact), the reach-asymmetry result is now validated end-to-end. The remaining Tier-3
+item — Apertus as a <em>third</em> model family — is a nice-to-have breadth check, not a gate: two model
+families agreeing is already replication.</p>
+<p>This is the follow-up to the 2026-07-05 network note below. That earlier note ran on a <strong>single random
+seed</strong> and flagged two loose ends: (1) it could only speak to the <em>direction</em> of the effect, not its
+<em>size</em>, and (2) the stochastic-block network (SBM) looked a touch stronger than the others, which we
+called “a hint, not a result.” We have now closed both by re-running the whole thing on <strong>three seeds
+(42, 43, 44)</strong> — a full 3 networks × 3 conditions × 3 seeds = <strong>27 runs</strong>. See
+<a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (2026-07-06 Tier-3 seed-sweep section) for the tables; this is the
+plain reading. (The model arm — Apertus, Llama — is still a separate, pending gate.)</p>
+<p><strong>What a “seed” is, and why three of them matters.</strong> The seed is the random draw that decides which 100
+people we simulate and how the graph gets wired. One seed is one roll of the dice: a result that looks
+clean on a single roll might just be luck. Running the same experiment on three independent seeds and
+combining them (300 matched people per network instead of 100) tells us whether the effect is real or a
+fluke of one draw. Because the people are re-drawn each seed, we always compare a person to <em>themselves</em>
+within the same seed, then pool the three — never mixing people across seeds.</p>
+<p><strong>Finding 1 — the headline is now seed-replicated.</strong> A louder Green side beats a louder Reform side on
+<strong>every one of the nine</strong> network-by-seed combinations, and the pooled effect is strong and clearly
+significant on all three networks: SBM <strong>+0.42</strong>, Barabási–Albert <strong>+0.34</strong>, Watts–Strogatz <strong>+0.36</strong>
+(package-index points; all p well below 0.001). So the reach-asymmetry isn’t just robust to network
+<em>shape</em> — it’s robust to the random draw too. This upgrades the earlier note from “directionally true on
+one seed” to “replicated.”</p>
+<p><strong>Finding 2 — the SBM “edge” was a lucky seed, and it’s now retracted.</strong> On the single pilot seed the SBM
+came out at +0.53 versus +0.32 and +0.36 for the other two, which is why we hedged about it. With three
+seeds the story is clear: SBM’s per-seed values are <strong>0.53, 0.42, 0.31</strong> — the pilot happened to catch
+its <em>highest</em> draw. Averaged out it lands at +0.42, and its confidence interval now overlaps the other
+two networks completely. In other words, the three networks are <strong>indistinguishable in effect size</strong>;
+there is no special amplification from the stochastic-block graph. This sits comfortably with Finding 2
+of the old note (the SBM was never actually an echo chamber — its exposure-sorting score is ≈ 0), so
+there was never a mechanism for it to be genuinely stronger. Watts–Strogatz, for what it’s worth, was
+astonishingly steady across seeds (0.363 / 0.360 / 0.357).</p>
+<p><strong>Finding 3 — pooling tightened a loose thread.</strong> On the single pilot seed, one of the two “halves” of
+the asymmetry — the <em>Green amplifies people upward</em> half — was not statistically clean on the
+Barabási–Albert graph (it was a bit noisy). With three seeds it firms up and becomes significant, so we
+can now say <strong>both</strong> halves contribute on <strong>all three</strong> networks: turning the Green side up pushes
+opinion up, and turning the Reform side up pushes it down. The extra data removed the wobble rather than
+moving the conclusion.</p>
+<p><strong>Everything else still holds.</strong> Rank fidelity — the model keeping people in the right order relative to
+the real survey — stays high (Spearman ρ ≈ 0.78–0.87) on every network and condition, so Qwen keeps the
+persona signal when we rewire the graph. And in the genuinely contested audience (the ~60% who hear
+<em>both</em> sides), the three networks agree tightly (effect 0.44–0.50), so the small whole-population
+differences are about how the message <em>spills over</em> to people who weren’t directly targeted, not about
+the persuasion itself.</p>
+<p><strong>Where this leaves Tier 3.</strong> The network arm is now fully passed <em>and</em> seed-replicated: the finding
+reproduces on scale-free and small-world graphs, at the same size, correctly-signed, rank-faithful, and
+bias-invariant. The one caveat the old note left open — a possible SBM size advantage — is closed and
+retracted. The only remaining Tier-3 gate is the <strong>model arm</strong>: does the same hold on a different AI
+model family?</p>
+</section>
+<section id="tier-3-network-arm-the-reach-asymmetry-isn-t-an-artefact-of-the-social-graph">
+<span id="2026-07-05--tier-3-network-arm-the-reach-asymmetry-isnt-an-artefact-of-the-social-graph"></span><h3>2026-07-05 — Tier 3 (network arm): the reach-asymmetry isn’t an artefact of the social graph<a class="headerlink" href="#tier-3-network-arm-the-reach-asymmetry-isn-t-an-artefact-of-the-social-graph" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>Update (2026-07-06):</strong> the single-seed caveat below has since been closed by a three-seed sweep —
+see the 2026-07-06 note above. The headline replicated; the tentative “SBM is a touch stronger” hint
+in Finding 1 did <strong>not</strong> survive the extra seeds and is retracted. The rest of this note still stands.</p>
+</div></blockquote>
+<p>Tier 3 is the “does it replicate?” gate. It has two independent arms: swap the <strong>AI model</strong> (does the
+finding survive on other model families?) and swap the <strong>social network</strong> (does it survive a different
+peer-messaging graph?). This note covers the <strong>network arm</strong> only; the model arm (Apertus, Llama) is
+separate and still running. See <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (2026-07-05 Tier-3 network
+section) for the tables — this is the plain reading.</p>
+<p><strong>Why the network could matter.</strong> Citizens don’t only hear the political broadcasts; they also pass
+messages to their neighbours on a social network, so <em>who is wired to whom</em> can amplify or dampen a
+persuasion effect. Our default network is a <strong>stochastic-block model (SBM)</strong> — two communities with
+dense ties inside and sparse ties across. Crucially, those two blocks are built from each citizen’s
+<strong>exposure bucket</strong> (the A-only crowd in one block, the B-only crowd in the other). That raised a
+fair worry: maybe the reach-asymmetry only shows up because the graph <em>itself</em> is organised around
+who hears which side — a built-in echo chamber doing the work, not the messages. To test that, we
+re-ran the exact same experiment on two networks that are <strong>blind to exposure</strong>: a <strong>Barabási–Albert</strong>
+graph (a “scale-free” network with a few very highly-connected hubs, like a handful of influencers)
+and a <strong>Watts–Strogatz</strong> graph (a “small-world” network — mostly local, tight-knit clusters with a
+few long-range shortcuts). All three were tuned to the same average number of connections per person
+(~10), so we change the <em>shape</em> of the wiring, not its overall density.</p>
+<p><strong>The clean part of the design.</strong> Because we fixed the random seed, all three networks contain the
+<em>same 100 people</em>, with the same real opinions, the same exposure assignment, and the same
+broadcasts — the <em>only</em> thing that changes is the wiring. So any difference in the result is due to
+network shape and nothing else. (Caveat: this is a single random draw, so we read the <em>direction</em> and
+<em>significance</em> within that draw, not a claim about the effect’s exact <em>size</em> across many draws — a
+seed sweep is the deferred next step.)</p>
+<p><strong>Finding 1 — the headline survives on every network.</strong> A louder Green side still beats a louder
+Reform side on all three graphs, correctly signed and statistically clear in each. The effect is a
+touch larger on the SBM, but the confidence intervals overlap, so we treat “SBM is stronger” as a
+hint, not a result. The reach-asymmetry is <strong>not</strong> an artefact of the stochastic-block graph — it is
+safe to move away from SBM.</p>
+<p><strong>Finding 2 — and it corrects our going-in worry — the SBM is not actually an echo chamber.</strong> We
+measured how strongly the network sorts people by exposure — a number called <em>assortativity</em> (+1 =
+perfectly sorted into like-with-like, 0 = no sorting at all). For the SBM it came out ≈ 0. The reason
+is our exposure design: ~90% of citizens are in the <code class="docutils literal notranslate"><span class="pre">both</span></code> or <code class="docutils literal notranslate"><span class="pre">neither</span></code> buckets, and those get split
+evenly across the two SBM blocks; only the ~10% dedicated-audience citizens are actually sorted by
+side. So the SBM was never the treatment-aligned echo chamber we feared, which means its slightly
+larger effect <em>can’t</em> be attributed to homophily. A nice example of the data correcting an
+assumption we walked in with.</p>
+<p><strong>Finding 3 — the model still keeps people in the right order, off-SBM too.</strong> The whole
+difference-engine argument needs the simulation to preserve <em>who is greener than whom</em> relative to the
+real survey (measured by Spearman ρ, a rank-order correlation where near +1 means the ordering is
+faithfully kept). That held comfortably (ρ ≈ 0.82–0.90) on every network — Qwen doesn’t lose the
+persona signal when we rewire the graph. (This is the same test on which the smaller Llama-3.1-8B
+model fell apart at ρ ≈ 0.46, which is why Qwen-14B stays our primary model.)</p>
+<p><strong>Where this leaves Tier 3.</strong> The network arm passes: the finding reproduces on scale-free and
+small-world graphs, correctly-signed, rank-faithful, and bias-invariant. The remaining Tier-3 gates
+are the <strong>model arm</strong> — does the same hold on a different AI model family? — and, for a full
+effect-<em>size</em> claim, a seed sweep on the alternative topologies.</p>
+</section>
+<section id="tier-2-the-sceptic-tilt-was-the-ruler-not-the-people-and-bias-invariance-is-restored">
+<span id="2026-07-05--tier-2-the-sceptic-tilt-was-the-ruler-not-the-people-and-bias-invariance-is-restored"></span><h3>2026-07-05 — Tier 2: the sceptic-tilt was the ruler, not the people (and bias-invariance is restored)<a class="headerlink" href="#tier-2-the-sceptic-tilt-was-the-ruler-not-the-people-and-bias-invariance-is-restored" title="Link to this heading"></a></h3>
+<p>Tier 2 asks the one question Tier 1 couldn’t answer about itself: <em>are we being fooled by the
+opinion ruler running out of room?</em> Our scale stops at +3, so citizens who already sit near the top
+physically can’t move much further. That can fake an asymmetry — the Green side looks more
+persuasive just because pro-climate citizens have no headroom while sceptics do. See
+<a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (2026-07-05 Tier-2 section) for the tables; this is the plain
+reading. It is a <strong>pure re-analysis — no new runs</strong>: the same 12 Tier-1 runs, re-measured on four
+rulers (the raw −3…+3 scale; a “headroom” ruler that scores movement as a fraction of the room a
+citizen had; a “logit” ruler that stretches moves near the ceiling; and a pure rank ruler that keeps
+only the ordering and so is immune to any scale distortion).</p>
+<p><strong>Finding 1 — the headline is bulletproof.</strong> A louder Green side beats a louder Reform side on
+<em>every</em> ruler, including the scale-free rank one (same direction, similar standardised size, all
+overwhelmingly significant). The core result is not an artefact of how we drew the scale.</p>
+<p><strong>Finding 2 — and this corrects Tier 1 — the “sceptics move more” tilt is the ruler, not the
+people.</strong> On the two ceiling-free rulers the tilt vanishes (flat, non-significant); only a negligible
+ordinal residual survives on the rank ruler (significant merely because we have 300 citizens — the
+same negligibility-vs-significance trap we flagged in Tier P). Tier 1 had tried to rule out a ceiling
+by dropping the citizens literally pinned at +3, and the tilt held — but that missed the point: the
+bounded scale gradually squashes the <em>whole</em> upper range, not just the pinned few. Re-scaling fixes
+that graded squash, and the tilt evaporates.</p>
+<p><strong>Why this is good news.</strong> The effect turns out to be <strong>roughly uniform</strong> across the spectrum — it
+moves sceptics and greens by about the same amount. So the reach-asymmetry effect does <em>not</em> depend
+on where a citizen started, which is exactly the <strong>bias-invariance</strong> the whole difference-engine
+argument needs. Tier 1’s raw-scale acid-test “failure” was itself a scale artefact; on an appropriate
+ruler, bias-invariance holds cleanly. The honest, load-bearing claim is therefore simpler and
+stronger than the Tier-1 draft below: <em>a broad, directional, bias-invariant persuasion effect,
+robust to how the opinion scale is drawn.</em> The last remaining gate is Tier 3 — does it replicate
+across different AI models and seeds?</p>
+</section>
+<section id="tier-1-in-plain-language-the-aim-and-the-full-implications-explainer">
+<span id="2026-07-04--tier-1-in-plain-language-the-aim-and-the-full-implications-explainer"></span><h3>2026-07-04 — Tier 1 in plain language: the aim and the full implications (explainer)<a class="headerlink" href="#tier-1-in-plain-language-the-aim-and-the-full-implications-explainer" title="Link to this heading"></a></h3>
+<section id="what-tier-1-was-trying-to-find-out">
+<h4>What Tier 1 was trying to find out<a class="headerlink" href="#what-tier-1-was-trying-to-find-out" title="Link to this heading"></a></h4>
+<p>The model has a known quirk (from NB 37): its simulated citizens sound <strong>more pro-climate than real people</strong> — it’s inflated in <em>level</em>. That’s a problem if you read opinions off it directly.</p>
+<p>But the whole point of the project is not to predict <em>levels</em> — it’s to measure <strong>what happens when one political side can shout louder than the other</strong>. So Tier 1 asked one simple question:</p>
+<blockquote>
+<div><p><strong>When we give the Green side a bigger megaphone than the Reform side (or vice versa), does the resulting shift in public opinion come through clearly — even though the model is biased?</strong></p>
+</div></blockquote>
+<p>The trick to answering it: run the <strong>same 100 citizens</strong> through four different worlds (equal megaphones, green-louder, reform-louder, and a silent “no broadcasts” control), and compare each person <strong>to themselves</strong> across worlds. Because everyone starts pinned to their <em>real</em> survey opinion, when you subtract one world from another the bias is identical in both and <strong>cancels out</strong> — leaving only the effect of who was louder. (That’s the “difference-in-differences” method.) We repeated everything for three random samples so nothing rests on one lucky draw.</p>
+</section>
+<section id="what-we-found-and-what-it-means">
+<span id="what-we-found--and-what-it-means"></span><h4>What we found — and what it means<a class="headerlink" href="#what-we-found-and-what-it-means" title="Link to this heading"></a></h4>
+<p><strong>1. The core method works. The persuasion effect is real, strong, and cleanly directional.</strong>
+A louder Green side leaves people meaningfully more pro-climate than a louder Reform side (+0.42 on a −3…+3 scale, a medium-sized effect, essentially certain to be real, same direction in all three samples). The silent placebo confirms it: green pushes opinion up, reform pushes it down. So <strong>yes — the model can be trusted to measure the <em>direction and relative size</em> of a messaging asymmetry, despite its bias.</strong> This is the green light for the asymmetry paper.</p>
+<p><strong>2. The effect is broad, not a fluke of one issue.</strong>
+All six climate policies moved the right way. The biggest movements were on <strong>contested</strong> policies (banning petrol cars, banning fossil-fuel licences, carbon tax); the smallest were on policies <strong>almost everyone already supports</strong> (renewable energy, green housing) — and those are small mostly because people are already at the top of the scale with nowhere to go. So the signal is genuinely spread across the board.</p>
+<p><strong>3. A twist that looked real at first — but wasn’t.</strong>
+On the raw −3…+3 scale the effect <em>appears</em> bigger for sceptics (≈+0.70 for the most-sceptical third of people vs +0.14 for the greenest third), and dropping the people literally pinned at the top didn’t remove it — so our first reading called it a genuine behavioural fact. <strong>Tier 2 (done minutes later) overturned that.</strong> The bounded scale quietly squashes <em>everyone</em> in the upper range, not just the pinned few; when we re-measure on rulers with no ceiling (see the 2026-07-05 Tier-2 note above), the tilt disappears. So it was <strong>largely a measurement artefact of the ruler</strong>, not a real difference between sceptics and greens.</p>
+<p><strong>4. What’s actually true: the effect is close to uniform — and that’s good news.</strong>
+Once the ceiling is handled properly, a louder Green side moves sceptics and already-green citizens by about the <em>same</em> amount. That means the persuasion effect doesn’t depend on where a person started — which is exactly the <strong>bias-invariance</strong> we wanted: the model’s pro-climate lean cancels cleanly in the difference, for everyone.</p>
+</section>
+<section id="the-bottom-line">
+<h4>The bottom line<a class="headerlink" href="#the-bottom-line" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>For the model:</strong> it’s a valid “difference engine.” You can’t trust its absolute opinion <em>levels</em>, but you <strong>can</strong> trust it to measure how an imbalance in political messaging changes opinion — the thing the whole study is about.</p></li>
+<li><p><strong>For the science:</strong> louder one-sided messaging produces a broad, correctly-signed shift in public opinion, roughly <strong>uniform across the spectrum</strong> — it moves sceptics and greens alike, rather than only winning over one group. (Our first-pass “it mostly wins over sceptics” reading turned out to be a scale-ceiling artefact — see point 3.)</p></li>
+<li><p><strong>For the paper:</strong> state it as <em>“a broad, directional persuasion effect that survives the model’s bias and is uniform across the opinion spectrum”</em> — i.e. genuinely <strong>bias-invariant</strong>, robust to how the opinion scale is drawn.</p></li>
+<li><p><strong>For what’s next:</strong> Tier 2 has now done the scale-aware re-measurement and confirmed the effect is uniform (the ceiling was the culprit). The remaining question is Tier 3: does the whole finding replicate across different AI models and seeds?</p></li>
+</ul>
+</section>
+</section>
+<section id="tier-1-the-difference-engine-works-headline-robust-updated-2026-07-05-the-raw-scale-sceptic-tilt-below-was-a-scale-artefact-see-the-tier-2-note-above">
+<span id="2026-07-04--tier-1-the-difference-engine-works-headline-robust--updated-2026-07-05-the-raw-scale-sceptic-tilt-below-was-a-scale-artefact-see-the-tier-2-note-above"></span><h3>2026-07-04 — Tier 1: the difference-engine works (headline robust) — [updated 2026-07-05: the raw-scale “sceptic-tilt” below was a scale artefact; see the Tier-2 note above]<a class="headerlink" href="#tier-1-the-difference-engine-works-headline-robust-updated-2026-07-05-the-raw-scale-sceptic-tilt-below-was-a-scale-artefact-see-the-tier-2-note-above" title="Link to this heading"></a></h3>
+<p>Tier 1 is the honest, multi-seed rerun of the reach-asymmetry pilot (n=100,
+three seeds, four worlds: equal reach, green-dominant, reform-dominant, and a
+no-broadcast placebo). It set out to answer one question: when one political
+side gets a louder megaphone, does the opinion shift it causes come through
+cleanly once we strip out the model’s known pro-climate lean? See
+<a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (2026-07-04 Tier-1 section) for the tables;
+this note is the plain-language reading.</p>
+<p><strong>The good news — the difference engine holds.</strong> Comparing the same citizen
+across worlds and differencing (so the ground-truth anchor and the model’s
+inflation cancel), a louder Green side leaves people about <strong>+0.42 index points</strong>
+more pro-climate than a louder Reform side — a solid, medium-sized, wildly
+significant effect that is the same sign in every seed, and the placebo moves the
+two sides in opposite directions (green up, reform down). Breaking it down policy
+by policy, <strong>all six policies move the right way</strong>, biggest on the contested ones
+(ban petrol cars, ban fossil licences, carbon tax) and smallest on the
+near-consensus favourites (renewable energy, green housing) where most people are
+already maxed out. So the persuasion signal is broad, not a one-policy artefact.</p>
+<p><strong>The apparent caveat — and why Tier 2 overturned it.</strong> On the raw scale the effect <em>looks</em> like it
+depends on the starting point — markedly larger for sceptical citizens (+0.70 in the most-sceptical
+third vs +0.14 in the greenest third) — and removing the citizens literally pinned at the +3 ceiling
+doesn’t change it, which initially led us to call it a genuine behavioural sceptic-tilt. <strong>Tier 2
+(2026-07-05) showed that was wrong.</strong> The bounded ruler compresses the <em>whole</em> upper range, not just
+the pinned agents; on ceiling-free rulers (headroom, logit) the slope goes flat and only a
+negligible ordinal residual remains. So the effect is essentially <strong>uniform</strong> across the spectrum —
+which means the pilot’s original <em>bias-invariant</em> reading was right after all, and Tier-1’s raw-scale
+acid-test “failure” was itself the scale artefact.</p>
+<p><strong>What this means for the paper.</strong> We <em>can</em> claim bias-invariance: one-sided messaging produces a
+broad, correctly-signed shift that survives the model’s level bias in every contrast, across all six
+policies, and (per Tier 2) on every ceiling-free ruler, roughly <strong>uniformly across the opinion
+spectrum</strong>. The residual level-inflation on high-consensus policies is a measurement ceiling that
+also produced the raw-scale sceptic-tilt illusion — both are handled by scale-aware measurement, not
+real threats to the contrast. Tier 2 is now done; Tier 3 (replication across models and seeds) is
+the last gate.</p>
+</section>
+<section id="calibration-the-raw-model-is-inflated-in-level-but-faithful-in-rank-the-empirical-licence-for-anchoring">
+<span id="2026-07-04--calibration-the-raw-model-is-inflated-in-level-but-faithful-in-rank--the-empirical-licence-for-anchoring"></span><h3>2026-07-04 — Calibration: the raw model is inflated in <em>level</em> but faithful in <em>rank</em> — the empirical licence for anchoring<a class="headerlink" href="#calibration-the-raw-model-is-inflated-in-level-but-faithful-in-rank-the-empirical-licence-for-anchoring" title="Link to this heading"></a></h3>
+<p>This is the companion to the Tier-P note below. Tier P proved the model
+<em>orders</em> agents correctly; this note explains what we found when we asked the
+harder question — <em>how far off are the actual numbers?</em> — and why the answer is
+the justification for anchoring Day 0 to ground truth. The exact metrics live
+in <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (“v0.9 — Tier-P calibration &amp; anchor
+justification”); the analysis is <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/37_tierP_calibration.ipynb">NB 37</a>.</p>
+<p><strong>The distinction that matters: level vs rank.</strong> An opinion measurement can be
+wrong in two very different ways. It can put people in the <em>wrong order</em> (rank
+error — thinks a sceptic is greener than an activist), or it can order everyone
+correctly but read <em>systematically too high</em> across the board (level error —
+like a thermometer that always reads 5° hot). These have opposite consequences
+for this project. Rank error is fatal: if the model can’t tell who’s greener,
+no downstream comparison means anything. Level error is <em>survivable</em> — because
+when you compare two conditions run on the same agents, a common offset
+subtracts out. Tier P already told us rank is good (ρ ≈ 0.62). NB 37 measures
+the level error and checks it really is just an offset.</p>
+<p><strong>What we found.</strong> Running the Day-0 survey with <em>no</em> anchor (letting the model
+derive each opinion from the persona), the model reads about <strong>+0.64 too high</strong>
+on the package pro-climate index — and with <em>no persona at all</em> it reads <strong>+1.5
+too high</strong>, sitting at a near-uniform “climate is good” answer. So a real
+persona pulls each agent most of the way back toward its true position, but a
+residual pro-climate tilt remains. Crucially, that residual is a <em>level</em>
+problem: the rank order is preserved (ρ ≈ 0.62), and the bias has the <em>same
+sign right across</em> the opinion range — it’s an offset, not a scramble. It’s
+worse on the salient behaviour-change policies (banning petrol cars is inflated
++1.6, carbon tax +1.0) and essentially absent on green housing standards, which
+is a sensible pattern: the model is most over-eager exactly where real public
+opinion is most divided and cost-sensitive.</p>
+<p><strong>One honest caveat — the ceiling.</strong> The scale stops at +3, and a chunk of
+agents already sit there in reality. The model can’t inflate someone who’s
+already maxed out, which mechanically bends the fitted line and makes sceptics
+<em>look</em> like they’re inflated more than greens. Some of the “regression to the
+mean” we see is therefore a scale artefact, not a modelling failure — which is
+precisely what the later scale-robustness tier is built to disentangle. Worth
+flagging now so we don’t over-read the bias-vs-truth slope.</p>
+<p><strong>Why this is the licence to anchor.</strong> Because the error is a preserved-order
+offset, we can remove it <em>by construction</em>: the production setting
+(<code class="docutils literal notranslate"><span class="pre">ground_truth_with_rationale</span></code>) seeds each agent’s Day-0 <em>number</em> from the real
+survey value and asks the model only to <em>write the reasoning</em> behind it. That
+zeroes the Day-0 level error (perfect calibration by definition) while keeping a
+coherent, persona-grounded reasoning chain to drive the subsequent dynamics. In
+other words: we don’t trust the model to tell us <em>where opinion sits</em>, but we do
+trust it to tell us <em>how opinion moves</em> once correctly placed — and NB 37 is the
+evidence that this division of labour is legitimate. This is the same
+“difference engine” logic as the v0.8 work, now backed by a direct calibration
+measurement of the thing anchoring throws away.</p>
+</section>
+<hr class="docutils" />
+<section id="tier-p-cleared-the-model-is-genuinely-reading-personas-foundation-gate-go">
+<span id="2026-07-04--tier-p-cleared-the-model-is-genuinely-reading-personas-foundation-gate--go"></span><h3>2026-07-04 — Tier P cleared: the model is genuinely reading personas (foundation gate = GO)<a class="headerlink" href="#tier-p-cleared-the-model-is-genuinely-reading-personas-foundation-gate-go" title="Link to this heading"></a></h3>
+<p>The first of the four validation tiers is done, and it passed cleanly. This is
+the note explaining <em>what that means and why it matters</em>; the exact numbers
+live in <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a> (the “v0.9 — Tier-P persona-null
+ablation” section), and the analysis is in
+<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/36_tierP_persona_null.ipynb">NB 36</a>.</p>
+<p><strong>Why this gate had to come first.</strong> The whole project rests on one bet: that
+even though the model reads <em>too</em> pro-climate in absolute terms, it still
+places agents in the <em>right order</em> and <em>reacts to who each agent is</em>. If that
+bet is wrong — if the model just emits a generic “climate is good” answer
+regardless of the persona we hand it — then every downstream comparison is
+measuring the prompt, not the person, and the project is dead on arrival. Tier
+P is the sanity check for exactly that.</p>
+<p><strong>How we tested it.</strong> We ran the Day-0 survey three ways on the same 100
+agents, three random seeds each. In the <strong>real</strong> arm each agent got its own
+YouGov persona. In the <strong>shuffled</strong> arm we handed every agent <em>someone else’s</em>
+entire persona (a <em>derangement</em> — a reshuffle where nobody keeps their own, so
+each agent is wearing a stranger’s biography). In the <strong>neutral</strong> arm we
+stripped the persona entirely, leaving only “I am an adult living in the United
+Kingdom.” Then we asked: does the model’s opinion follow the persona, or not?</p>
+<p><strong>What we found — three things, all pointing the same way.</strong></p>
+<ol class="arabic simple">
+<li><p><em>Real agents recover their own opinions.</em> The rank correlation between the
+model’s Day-0 opinion and each agent’s real survey answer is <strong>ρ ≈ 0.62</strong>
+(Spearman ρ is a rank correlation: 1.0 means the model orders agents exactly
+as the survey does, 0 means no relationship). That’s a strong, seed-stable
+signal — the model is clearly listening.</p></li>
+<li><p><em>The smoking gun — shuffled agents track the persona they were handed, not
+their own body.</em> When an agent wears a stranger’s persona, its opinion
+correlates <strong>+0.61 with that stranger’s</strong> real opinion and essentially
+<strong>zero with its own</strong> (−0.12, and even that small negative is a mechanical
+side-effect of the reshuffle, not real signal — see the result report). This
+is the cleanest possible evidence that the <em>persona text itself</em> drives the
+answer. It isn’t the agent’s identity, or a fixed prior, or anything baked
+into the model — swap the biography and the opinion swaps with it. That
+dissociation is worth more than the real-arm correlation alone, because a
+high real-arm correlation <em>could</em> in principle be an artefact of some other
+agent property; the shuffle rules that out by construction.</p></li>
+<li><p><em>No persona → no diversity.</em> Strip the persona and the 100 agents collapse
+onto essentially one answer: the spread of opinions shrinks to <strong>~10%</strong> of
+the real-arm spread, and they all land at a uniformly high pro-climate value.
+This confirms that the variety we see across agents in the real runs is
+<em>coming from the personas</em>, not from sampling noise or temperature.</p></li>
+</ol>
+<p><strong>What this licenses — and what it doesn’t.</strong> Tier P proves there <em>is</em> a
+persona-driven signal to work with, so the difference-engine program is cleared
+to continue to Tier 1 (does the bias cancel in differences?), Tier 2 (are we
+fooled by the scale ceiling?), and Tier 3 (does it replicate across models and
+seeds?). It does <strong>not</strong> say the model’s <em>levels</em> are right — in fact this same
+run quantifies how wrong they are: the persona-free “neutral” floor sits about
++1.5 above the true mean, and even the real agents read about +0.6 high. That
+inflation is the very thing the anchoring machinery is designed to subtract,
+and measuring it precisely is a separate calibration notebook (deliberately
+kept out of this Tier-P analysis so the validity gate and the calibration story
+don’t get tangled).</p>
+<p><strong>One methodological lesson worth remembering.</strong> The automated GO/NO-GO check
+first <em>failed</em> Tier P on a technicality: it asked whether the shuffled-vs-own
+correlation’s confidence interval excluded zero, and at n=300 even a trivially
+small −0.12 clears that bar. But “is this effect <em>negligibly small</em>?” is a
+different question from “is this effect <em>distinguishable from zero</em>?” — with
+enough data everything is distinguishable from zero. The fix was to score that
+gate as a <em>negligibility</em> test (is |ρ| small, and far below the used-persona
+correlation?) rather than a significance test. The finding never changed; only
+the yardstick did. Good reminder that for “this should be ≈0” claims,
+significance testing is the wrong tool.</p>
+</section>
+<hr class="docutils" />
+<section id="validation-strategy-what-the-four-tiers-aim-to-do-plain-language-overview">
+<span id="2026-07-03--validation-strategy-what-the-four-tiers-aim-to-do-plain-language-overview"></span><h3>2026-07-03 — Validation strategy: what the four tiers aim to do (plain-language overview)<a class="headerlink" href="#validation-strategy-what-the-four-tiers-aim-to-do-plain-language-overview" title="Link to this heading"></a></h3>
+<p><em>(This is the plain-terms companion to the “difference engine” note below.
+It explains the validation strategy in everyday language; the formal
+framing and the term definitions live in that note, and the precise
+numbers live in <a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a>.)</em></p>
+<p>The whole thing exists to solve one problem: <strong>the model is biased upward on
+climate.</strong> Every agent drifts more pro‑climate than the real person it
+represents. So we can’t trust the model’s <em>absolute</em> numbers. But we think we
+<em>can</em> trust the <em>differences</em> between conditions — like a thermometer that
+always reads 5° too high is useless for “what’s the temperature?” but
+perfectly fine for “is today warmer than yesterday?”</p>
+<p>The four tiers are just four questions we have to answer “yes” to before we’re
+allowed to make that claim. In plain terms:</p>
+<p><strong>Tier P — “Is the model even listening to who each agent is supposed to be?”</strong>
+Before anything else: if we tell the model “you are a 60‑year‑old Leave‑voting
+farmer,” does its opinion actually change compared to “you are a 25‑year‑old
+Green city student”? We test this by giving agents the <em>wrong</em> personas
+(shuffled) or <em>blank</em> personas and checking that their opinions fall apart. If
+a farmer and a student give the same answer, the model is ignoring the persona
+and the whole project is dead on arrival. This is the foundation — a sanity
+check that there’s a real signal at all.</p>
+<p><strong>Tier 1 — “Does the bias cancel out when we subtract conditions?”</strong>
+This is the thermometer claim itself. We check that the +5° error is roughly
+the <em>same</em> for everyone and in <em>every</em> condition — because only then does it
+disappear when you take a difference. If the bias were bigger whenever the
+Green side is loud, subtracting wouldn’t clean it out, and our comparisons
+would be measuring the bias instead of the persuasion. We also check the model
+keeps agents in the <em>right order</em> (most sceptical to most green), because
+that’s what tells us the bias is a harmless re‑leveling and not scrambling who
+believes what.</p>
+<p><strong>Tier 2 — “Are we being fooled by the ruler running out of room?”</strong>
+Our opinion scale stops at +3. Agents who already start near the top can’t move
+much further — they’re squashed against the ceiling. That can create fake
+patterns (it can <em>look</em> like the Green side persuades more easily just because
+the Reform side has more room to move). This tier re‑measures the same results
+using rulers that don’t have a ceiling (like “how far did each agent travel
+from its start?”) and checks the story doesn’t change.</p>
+<p><strong>Tier 3 — “Does the finding hold up, or did we just get lucky?”</strong>
+The big one. A single result on one model with one random seed could be a
+fluke. So we repeat the <em>whole</em> thing across several different AI models and
+several random seeds. If the same conclusion (e.g. “more reach for the Green
+side moves opinion more than more reach for the Reform side”) shows up
+everywhere, it’s real. If it flips around depending on which model we used,
+it’s an artifact and we can’t publish it.</p>
+<p>The logic is a chain: <strong>Tier P</strong> proves there’s a signal → <strong>Tier 1</strong> proves
+the bias cancels → <strong>Tier 2</strong> proves it’s not a ruler artifact → <strong>Tier 3</strong>
+proves it’s not a fluke. Only if all four hold do we get to say “absolute
+levels don’t matter, but our <em>differences</em> are trustworthy science.”</p>
+</section>
+<hr class="docutils" />
+<section id="handling-the-systematic-pro-climate-bias-treat-the-model-as-a-difference-engine-not-a-level-predictor">
+<span id="2026-07-03--handling-the-systematic-pro-climate-bias-treat-the-model-as-a-difference-engine-not-a-level-predictor"></span><h3>2026-07-03 — Handling the systematic pro-climate bias: treat the model as a “difference engine,” not a “level predictor”<a class="headerlink" href="#handling-the-systematic-pro-climate-bias-treat-the-model-as-a-difference-engine-not-a-level-predictor" title="Link to this heading"></a></h3>
+<p><em>(Precise statistics for everything referenced here are in
+<a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md → “bias-invariance / difference-in-differences
+validation”</span></a>. This note is the framing and the plan; go
+there for the numbers.)</em></p>
+<p><strong>The problem, in plain terms.</strong> On Day 0 we seed each agent with the real
+YouGov answer of the person it represents, so on Day 0 the simulation
+matches reality exactly. But over the simulated week, <em>every</em> experimental
+condition drifts <strong>upward</strong> — the agents end up more pro-climate than the
+real people they started as. This is a systematic bias baked into the
+language model itself (LLMs, trained on internet text, lean progressive on
+climate). It means we cannot trust the model’s <strong>absolute</strong> numbers: if the
+simulation says “average support ended at +1.1,” we have no grounds to claim
+the real population would be at +1.1, because the model inflates everything.</p>
+<p><strong>Why this felt like it might sink the project.</strong> The whole point of the
+asymmetry experiments is to compare conditions — does giving the Green side
+more reach push opinion further than giving the Reform side more reach? If
+the pro-climate bias were <em>tangled up with the treatment</em> (say, it inflated
+more strongly whenever the Green side is loud), then the comparison would be
+measuring the bias, not the persuasion, and the results would be worthless.</p>
+<p><strong>The decision — a “difference engine.”</strong> Rather than trying to scrub the
+bias out with prompt tricks (which risks overfitting and is hard to defend
+to reviewers), we change what we <em>claim</em>. We stop reporting absolute levels
+as findings and report only <strong>differences between conditions</strong>. The formal
+statement we are committing to:</p>
+<blockquote>
+<div><p><em>We treat absolute opinion levels as uninterpretable and restrict all
+inference to within-model, between-condition differences (difference-in-
+differences), where a common additive model prior cancels. We validate
+that this cancellation holds (bias-invariance test), that rank-order
+fidelity to ground truth is preserved, and that conclusions are invariant
+across models, debias framings, and seeds.</em></p>
+</div></blockquote>
+<p><strong>Why this is legitimate and not a cop-out — the thermometer analogy.</strong>
+Imagine a thermometer that always reads 5°C too high. It is useless for
+answering “is it exactly 20°C outside?” but perfectly good for answering “is
+today warmer than yesterday?” — because the +5 error is the same on both
+days and <em>subtracts out</em> when you take the difference. Our model is that
+thermometer. As long as the pro-climate bias is a roughly constant amount
+added to everyone (an <strong>additive offset</strong>), any comparison between two
+conditions cancels it. That is the entire logic of the framing, and it is
+only valid if two things are actually true of our data — which is what the
+Tier-1 test checked.</p>
+<p><strong>The two things that have to be true (and the terms involved).</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Rank fidelity must be high.</strong> “Rank fidelity” means: if you sort the
+agents from most-sceptical to most-pro-climate using their real YouGov
+scores, does the simulation put them in the <em>same order</em>? We measure it
+with <strong>Spearman’s ρ</strong> — a correlation that looks only at rank order, not
+raw values (ρ = 1 is a perfect order match, ρ = 0 is random). High rank
+fidelity is what tells us the inflation is a harmless re-leveling (the
+thermometer case) rather than the model scrambling who believes what. If
+the order is right, the model has genuinely learned the <em>structure</em> of
+opinion from the personas — it just reports it on a shifted scale.</p></li>
+<li><p><strong>The bias must not interact with the treatment.</strong> In plain terms, the
++offset has to be about the same size in every condition. We check this
+two ways: an <strong>ANCOVA homogeneity-of-slopes test</strong> (a single test asking
+“is the relationship between real score and simulated score the same
+shape in all conditions?” — we <em>want</em> it to find no difference), and,
+more directly, a <strong>difference-in-differences (DiD)</strong> analysis. Because
+the same 50 agents appear in every condition, we can take one agent and
+subtract its result in condition B from its result in condition A; the
+bias cancels <em>for that individual</em>. The <strong>acid test</strong> is then: does that
+per-agent difference depend on where the agent started (its real score)?
+If it doesn’t (a flat, non-significant relationship), the treatment
+effect is the same for sceptics and greens alike, and the bias has
+provably cancelled.</p></li>
+</ol>
+<p><strong>What the Tier-1 validation found (numbers in
+<a class="reference internal" href="result_report.html"><span class="std std-doc">result_report.md</span></a>).</strong> Both conditions hold. Rank fidelity
+is high in every run (ρ ≈ 0.8+). The bias is statistically the same shape
+across conditions (the ANCOVA finds no difference). The treatment effects
+are real and do <strong>not</strong> depend on any agent’s starting position — and, going
+further, they don’t depend on the agent’s <em>affinity</em> either (the score the
+exposure-assignment rule uses to sort agents into who-hears-whom), so the
+comparisons aren’t secretly driven by the sorting mechanism. As a bonus, the
+persuasion effect shows up exactly where the mechanism says it should — in
+the agents who actually receive both broadcasts, and not in the unexposed
+group — which is what a genuine causal effect looks like. <strong>Verdict: the
+reach-asymmetry conclusions are valid as differences. The framing works.</strong></p>
+<p><strong>The one honest caveat we carry — the ceiling effect.</strong> Our opinion scale
+is bounded (it stops at +3), and the population already starts high (real
+mean +0.587, with some agents already at the maximum). When a condition
+pushes opinion upward, agents near the top <em>can’t move much further</em> —
+they’re squashed against the ceiling. This is a mild form of <strong>regression to
+the mean</strong> (extreme values have nowhere to go but back toward the middle),
+and it shows up most in the green-dominant run. Two consequences: the Green
+side’s measured effect is if anything <em>under</em>-stated (conservative), and part
+of the striking “Green amplifies easily but Reform can’t drag opinion
+negative” story is partly an artefact of the bounded ruler, not purely the
+model being more persuadable in the green direction. It does <strong>not</strong> break
+the difference framing, but a reviewer will spot it, so we pre-empt it.</p>
+<p><strong>Next steps / strategy.</strong></p>
+<ul class="simple">
+<li><p><strong>Tier-2 — close the ceiling loophole (soon, cheap).</strong> Re-express the
+outcome so the ceiling can’t distort it: measure <em>distance travelled from
+the Day-0 anchor</em>, or transform the bounded score onto an unbounded scale
+(a rank or logistic transform), and confirm the ordering of the treatment
+effects is unchanged. It almost certainly will be; the point is to have
+the robustness check on record.</p></li>
+<li><p><strong>Tier-3 — the multiverse (the real work before publication).</strong> Our
+committing statement promises the conclusions are “invariant across
+models, debias framings, and seeds.” We have only shown it on one model
+(Qwen3-14B) and one seed so far. To earn that sentence we need to repeat
+the whole bias-invariance test on at least two more model families and two
+more random seeds, and treat the debias-prompt variants (Conditions
+A/B/D) as robustness arms rather than the main analysis. If the <em>direction
+and ordering</em> of the asymmetry effects survive all of that, the level bias
+is provably irrelevant to our claims and the paper is bulletproof on this
+axis.</p></li>
+<li><p><strong>Feeds the experiments-for-publication planning session</strong> (the one we
+said we’d sit down for). The multiverse grid above is the backbone of it.</p></li>
+</ul>
+<p><strong>The goal in one line.</strong> Absolute opinion levels are reported only as
+description; every <em>inferential</em> claim in the paper is a within-model,
+between-condition difference, validated to be bias-free by the tests above.</p>
+</section>
+<hr class="docutils" />
+<section id="what-a-human-sees-vs-what-the-llm-needs-two-prompt-element-categories">
+<span id="2026-06-23--what-a-human-sees-vs-what-the-llm-needs-two-prompt-element-categories"></span><h3>2026-06-23 — “What a human sees” vs “what the LLM needs”: two prompt-element categories<a class="headerlink" href="#what-a-human-sees-vs-what-the-llm-needs-two-prompt-element-categories" title="Link to this heading"></a></h3>
+<p><strong>Context.</strong> During the design discussion for the v2 memory &amp; context
+architecture (see [plan in session memory], soon to land in
+<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py">src/cag/abm/agent.py</a>), a recurring tension
+surfaced: do we shape the assembled-context prompt around what a real
+surveyed citizen would have in mind when answering a survey, or around
+what the LLM needs in order to <em>behave</em> like that citizen? These pull in
+different directions and the choice is not always conscious.</p>
+<p><strong>Framing.</strong> Every element in a citizen-agent prompt falls into one of two
+categories:</p>
+<ol class="arabic simple">
+<li><p><strong>Cognitive-architecture analog.</strong> Things a real citizen would have
+functional access to — persona, recent peer-conversation memories,
+broadcast exposure, reflections-after-conversations, faded older
+memory. The mapping is <code class="docutils literal notranslate"><span class="pre">simulation</span> <span class="pre">feature</span> <span class="pre">↔</span> <span class="pre">human-cognition</span> <span class="pre">feature</span></code>.
+Examples in our code: <code class="docutils literal notranslate"><span class="pre">assemble_context</span></code>’s persona block, reflections
+bullets, daily summaries, the Day-0 anchor as “your original prior
+position.”</p></li>
+<li><p><strong>LLM-behavioural scaffolding.</strong> Things added because the LLM has its
+own biases — sycophancy, recency, pattern-following, refusal styles,
+format-following — and we need to counteract them to recover human-
+like behaviour. The mapping is <code class="docutils literal notranslate"><span class="pre">prompt</span> <span class="pre">element</span> <span class="pre">↔</span> <span class="pre">behavioural</span> <span class="pre">correction</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">LLM</span></code>. Examples in our code: the debias preamble (Condition B),
+“respond in first person”, structured-output asks, anti-sycophancy
+phrasing, the “be honest about uncertainty” framing.</p></li>
+</ol>
+<p>Both categories are legitimate, but <strong>mixing them unconsciously creates
+artefacts</strong>. Concrete examples from our own runs:</p>
+<ul class="simple">
+<li><p>The debias preamble (a category-2 LLM-correction element) reduces Day-0
+inflation by ~97% in NB 13 but also makes survey reasoning
+unrealistically formal and list-like — category-2 leakage into the
+category-1 simulation trace (<code class="docutils literal notranslate"><span class="pre">survey_reasoning.csv</span></code> no longer reads like
+a real survey response, even though the numeric answer is better
+calibrated).</p></li>
+<li><p>The “Remember who you are: …” trailing line being dropped in v2 is
+the reverse case: a category-1 element (re-priming identity) that the
+LLM doesn’t actually need (modern instruction-tuned models retain the
+top-of-context persona), so it was acting as redundant noise rather
+than functional cognition.</p></li>
+</ul>
+<p><strong>Practical implication.</strong> When designing each prompt element, ask:
+<em>is this here because (a) the citizen’s human counterpart would have it,
+or (b) the LLM needs it to behave well?</em> Both are valid; the danger is
+unlabelled mixing. Two corollaries:</p>
+<ul class="simple">
+<li><p><strong>Architecture flexibility.</strong> Build the <code class="docutils literal notranslate"><span class="pre">assemble_context</span></code> helpers as
+small, composable section-builders so that swapping category-1 elements
+(different memory tiers, different orderings) or category-2 elements
+(different debias styles, different output-structure asks) is a
+config-flag-sized change, not architectural surgery. This makes the
+inevitable “let’s try a different prompt strategy” experiment cheap.</p></li>
+<li><p><strong>Validation matters more than intuition.</strong> If we treat a prompt design
+as a hypothesis (“this structure makes the LLM behave like a real
+surveyed citizen”), it should be falsifiable the way hypotheses are
+falsifiable — with measurement (calibration MAE, cross-bucket
+gap-widening, persona-signal shuffle test), not by trusting that the
+prompt “reads right.” The 3-condition smoke (baseline / v2-no-Day-0-
+anchor / v2-full) on a small run is a cheap way to keep this honest.</p></li>
+</ul>
+<p><strong>Status.</strong> No code change driven directly by this note. It informs the
+v2 memory architecture work (in the
+[session plan]) and the
+upcoming sandbox notebook (<code class="docutils literal notranslate"><span class="pre">notebooks/33_*_sandbox.ipynb</span></code>). Revisit when
+the 30-day production sweep starts and we have real persuasion signals
+to interpret — at that point the category-1 vs category-2 lens becomes
+the diagnostic tool for “is this a model finding, or a prompt artefact?”</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Model_Design.html" class="btn btn-neutral float-left" title="Generative Agent-Based Model of Climate Policy Opinion Dynamics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="result_report.html" class="btn btn-neutral float-right" title="Experiment Result Report" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

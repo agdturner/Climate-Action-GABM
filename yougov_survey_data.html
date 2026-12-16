@@ -1,0 +1,1720 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouGov Survey Data — Ecofascism in the UK (April 2024) &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Literature Survey — Direct Political-Agent Exposure on UK Climate Policy" href="supplementary_docs/Literature_Political_Exposure.html" />
+    <link rel="prev" title="Experiment Result Report" href="result_report.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">YouGov Survey Data — Ecofascism in the UK (April 2024)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#survey-overview">1. Survey Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#experimental-design">2. Experimental Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sample-demographics-appendix-a1">3. Sample Demographics (Appendix A1)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#age">3.1 Age</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gender-having-children">3.2 Gender &amp; Having Children</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ethnicity">3.3 Ethnicity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#education">3.4 Education</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#household-income">3.5 Household Income</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#regional-distribution">3.6 Regional Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#general-election-vote">3.7 2019 General Election Vote</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#brexit-referendum-vote">3.8 Brexit Referendum Vote</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scale-measures-appendix-a2">4. Scale Measures (Appendix A2)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ecofascism-scale-table-a1">4.1 Ecofascism Scale (Table A1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#authoritarian-predisposition-table-a2">4.2 Authoritarian Predisposition (Table A2)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#authoritarian-attitudes-asc-scale-table-a3">4.3 Authoritarian Attitudes — ASC Scale (Table A3)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#social-dominance-predisposition-table-a4">4.4 Social Dominance Predisposition (Table A4)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#social-dominance-orientation-sdo7-table-a5">4.5 Social Dominance Orientation — SDO₇ (Table A5)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#biospheric-values-table-a6">4.6 Biospheric Values (Table A6)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ecological-dominance-orientation-table-a7">4.7 Ecological Dominance Orientation (Table A7)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#anomie-table-a8">4.8 Anomie (Table A8)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#climate-policy-support-climate-obstruction-table-a9">4.9 Climate Policy Support &amp; Climate Obstruction (Table A9)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-measures-from-main-paper">4.10 Additional Measures (from main paper)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#cluster-analysis-results">5. Cluster Analysis Results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cluster-proportions">5.1 Cluster Proportions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cluster-quality">5.2 Cluster Quality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dummy-variable">5.3 Dummy Variable</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#prevalence-of-ecofascist-attitudes-table-1-main-paper">6. Prevalence of Ecofascist Attitudes (Table 1, main paper)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bivariate-analyses-appendix-a3">7. Bivariate Analyses (Appendix A3)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#correlations-with-ecofascism-susceptibility-dummy-table-a10">7.1 Correlations with Ecofascism Susceptibility Dummy (Table A10)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voting-patterns-by-cluster-table-a11">7.2 Voting Patterns by Cluster (Table A11)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#climate-policy-correlations-with-ecofascism-susceptibility">7.3 Climate Policy Correlations with Ecofascism Susceptibility</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#experimental-treatment-effects">8. Experimental Treatment Effects</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#climate-niche-item">8.1 Climate Niche Item</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#climate-niche-regression-with-authoritarian-predisposition-table-a12">8.2 Climate Niche Regression with Authoritarian Predisposition (Table A12)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#path-model-results-figure-2-main-paper">9. Path Model Results (Figure 2, main paper)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#model-specification">9.1 Model Specification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-path-coefficients-binary-outcome-model">9.2 Key Path Coefficients (Binary Outcome Model)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#modification-indices-based-links">9.3 Modification-Indices-Based Links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-fit-binary-outcome">9.4 Model Fit (Binary Outcome)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-fit-ordinal-4-cluster-outcome-robustness-check-appendix-a4">9.5 Model Fit (Ordinal 4-Cluster Outcome — Robustness Check, Appendix A4)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#summary-of-index-descriptives">10. Summary of Index Descriptives</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">YouGov Survey Data — Ecofascism in the UK (April 2024)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/yougov_survey_data.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="yougov-survey-data-ecofascism-in-the-uk-april-2024">
+<span id="yougov-survey-data--ecofascism-in-the-uk-april-2024"></span><h1>YouGov Survey Data — Ecofascism in the UK (April 2024)<a class="headerlink" href="#yougov-survey-data-ecofascism-in-the-uk-april-2024" title="Link to this heading"></a></h1>
+<p><strong>Source:</strong> “From Climate Crisis to Fascism? An Empirical Examination of Ecofascism in the UK” and its Supplementary Information.</p>
+<hr class="docutils" />
+<section id="survey-overview">
+<span id="1-survey-overview"></span><h2>1. Survey Overview<a class="headerlink" href="#survey-overview" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Detail</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Administrator</p></td>
+<td><p>YouGov (market research and polling company)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timing</p></td>
+<td><p>Late April 2024</p></td>
+</tr>
+<tr class="row-even"><td><p>Mode</p></td>
+<td><p>Online survey experiment</p></td>
+</tr>
+<tr class="row-odd"><td><p>Population</p></td>
+<td><p>UK residents (Northern Ireland excluded from sampling)</p></td>
+</tr>
+<tr class="row-even"><td><p>Sample size</p></td>
+<td><p>N = 1,967</p></td>
+</tr>
+<tr class="row-odd"><td><p>Design</p></td>
+<td><p>Randomised control trial (explorative experimental analyses)</p></td>
+</tr>
+<tr class="row-even"><td><p>Pre-registration</p></td>
+<td><p>Spaiser &amp; Dunn (2024), OSF Registries</p></td>
+</tr>
+<tr class="row-odd"><td><p>Weighting</p></td>
+<td><p><strong>Not applied</strong> — following Miratrix et al. (2018), who showed that in survey experiments with high-quality data from top online firms such as YouGov, applying weights is unnecessary and would lower statistical power</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="experimental-design">
+<span id="2-experimental-design"></span><h2>2. Experimental Design<a class="headerlink" href="#experimental-design" title="Link to this heading"></a></h2>
+<p>Participants were randomly assigned to one of four groups. YouGov employed <strong>stratified random assignment</strong> to balance demographics across groups.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>n</p></th>
+<th class="head"><p>Stimulus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Control</p></td>
+<td><p>491</p></td>
+<td><p>Light-hearted video (“Toast”), unrelated to climate change</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Change Threat Treatment</p></td>
+<td><p>497</p></td>
+<td><p>First 1 min 23 sec of a video on climate change threats in the UK (village facing decommissioning due to sea-level rise)</p></td>
+</tr>
+<tr class="row-even"><td><p>Climate Justice Treatment</p></td>
+<td><p>498</p></td>
+<td><p>Video explaining climate change as an international justice issue and implications for wealthier countries like the UK</p></td>
+</tr>
+<tr class="row-odd"><td><p>Active Hope Treatment</p></td>
+<td><p>481</p></td>
+<td><p>Video promoting hope for people coming together to tackle climate change</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Procedure sequence:</strong></p>
+<ol class="arabic simple">
+<li><p>Informed consent &amp; video processing ability test</p></li>
+<li><p>Basic values measurement (authoritarian predisposition, dominance predisposition, biospheric values) — measured <strong>before</strong> intervention</p></li>
+<li><p>Video intervention</p></li>
+<li><p>Post-intervention measures: emotional responses (worry, anger, hope), RWA attitudes, SDO, EDO, anomie, climate policy attitudes, ecofascism items</p></li>
+<li><p>Debriefing</p></li>
+</ol>
+<p><strong>Treatment dummy construction:</strong> Climate Change Threat + Climate Justice groups coded as 1; Control + Active Hope groups coded as 0 (Active Hope showed no discernible treatment effect vs. Control).</p>
+</section>
+<hr class="docutils" />
+<section id="sample-demographics-appendix-a1">
+<span id="3-sample-demographics-appendix-a1"></span><h2>3. Sample Demographics (Appendix A1)<a class="headerlink" href="#sample-demographics-appendix-a1" title="Link to this heading"></a></h2>
+<section id="age">
+<span id="31-age"></span><h3>3.1 Age<a class="headerlink" href="#age" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Statistic</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Range</p></td>
+<td><p>18–91 years</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mean</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-even"><td><p>SD</p></td>
+<td><p>17.87</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>Distribution comparable with UK population distribution. One respondent claimed to be 124 years old (coded NA). Age provided by YouGov.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gender-having-children">
+<span id="32-gender--having-children"></span><h3>3.2 Gender &amp; Having Children<a class="headerlink" href="#gender-having-children" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Male</p></td>
+<td><p>47%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Female</p></td>
+<td><p>53%</p></td>
+</tr>
+<tr class="row-even"><td><p>Has children</p></td>
+<td><p>55.6%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Note</p></td>
+<td><p>Gender provided by YouGov. No further breakdown (e.g. trans, non-binary) provided, though respondents could opt not to respond.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ethnicity">
+<span id="33-ethnicity"></span><h3>3.3 Ethnicity<a class="headerlink" href="#ethnicity" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Ethnicity</p></th>
+<th class="head"><p>Sample %</p></th>
+<th class="head"><p>UK Population (2021 Census)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>White</p></td>
+<td><p>79.6%</p></td>
+<td><p>81.7%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Asian</p></td>
+<td><p>9.4%</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Black</p></td>
+<td><p>4.5%</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mixed</p></td>
+<td><p>3.7%</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>No response</p></td>
+<td><p>2.8%</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ethnicity information was provided by YouGov.</p>
+</section>
+<section id="education">
+<span id="34-education"></span><h3>3.4 Education<a class="headerlink" href="#education" title="Link to this heading"></a></h3>
+<p>Education categories provided by YouGov:</p>
+<ul class="simple">
+<li><p>No formal education</p></li>
+<li><p>Youth training certificate / skillseekers</p></li>
+<li><p>Recognised trade apprenticeship completed</p></li>
+<li><p>Clerical and commercial</p></li>
+<li><p>City &amp; Guilds certificate</p></li>
+<li><p>City &amp; Guilds certificate advanced</p></li>
+<li><p>ONC (Ordinary National Certificate)</p></li>
+<li><p>CSE grades 2–5</p></li>
+<li><p>CSE grade 1, GCE O level, GCSE, School Certificate</p></li>
+<li><p>Scottish Ordinary / Lower Certificate</p></li>
+<li><p>GCE A level or Higher Certificate</p></li>
+<li><p>Scottish Higher Certificate</p></li>
+<li><p>Nursing qualification</p></li>
+<li><p>Teaching qualification (no degree)</p></li>
+<li><p>University diploma</p></li>
+<li><p>University or CNAA first degree (e.g. BA, BSc, BEd)</p></li>
+<li><p>University or CNAA higher degree (e.g. MA, MSc, PhD)</p></li>
+<li><p>Other technical, professional or higher qualification</p></li>
+<li><p>Don’t know</p></li>
+<li><p>Prefer not to answer</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key summary</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Any university degree (diploma, first degree, or higher degree)</p></td>
+<td><p>42.9%</p></td>
+</tr>
+<tr class="row-odd"><td><p>UK benchmark (Statista, ages 15–64)</p></td>
+<td><p>40.6%</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="household-income">
+<span id="35-household-income"></span><h3>3.5 Household Income<a class="headerlink" href="#household-income" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Statistic</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Median income category (sample)</p></td>
+<td><p>£35,000 – £39,999</p></td>
+</tr>
+<tr class="row-odd"><td><p>UK median household disposable income (2023)</p></td>
+<td><p>£34,500</p></td>
+</tr>
+<tr class="row-even"><td><p>Note</p></td>
+<td><p>Distribution broadly follows UK distribution. Higher-income brackets appear overrepresented because YouGov brackets widen at higher levels (e.g. £70K–£99.9K is much wider than preceding brackets).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regional-distribution">
+<span id="36-regional-distribution"></span><h3>3.6 Regional Distribution<a class="headerlink" href="#regional-distribution" title="Link to this heading"></a></h3>
+<p>Northern Ireland was <strong>not</strong> included in the sampling. Otherwise, regional distribution broadly follows UK population distribution across regions.</p>
+</section>
+<section id="general-election-vote">
+<span id="37-2019-general-election-vote"></span><h3>3.7 2019 General Election Vote<a class="headerlink" href="#general-election-vote" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Party</p></th>
+<th class="head"><p>Sample % (all)</p></th>
+<th class="head"><p>Sample % (voters only)</p></th>
+<th class="head"><p>Actual 2019 result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Conservative</p></td>
+<td><p>27.5%</p></td>
+<td><p>39.6%</p></td>
+<td><p>43.6%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Labour</p></td>
+<td><p>24.8%</p></td>
+<td><p>35.7%</p></td>
+<td><p>32.2%</p></td>
+</tr>
+<tr class="row-even"><td><p>Liberal Democrats</p></td>
+<td><p>9.4%</p></td>
+<td><p>13.5%</p></td>
+<td><p>11.5%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brexit Party (now Reform UK)</p></td>
+<td><p>1.1%</p></td>
+<td><p>1.5%</p></td>
+<td><p>2.0%</p></td>
+</tr>
+<tr class="row-even"><td><p>Green Party</p></td>
+<td><p>3.6%</p></td>
+<td><p>5.1%</p></td>
+<td><p>2.7%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Other (incl. SNP)</p></td>
+<td><p>3.2%</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Did not vote / don’t know</p></td>
+<td><p>30.6%</p></td>
+<td><p>—</p></td>
+<td><p>32.7% non-voters</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assessment:</strong> Slight underrepresentation of Conservative and Brexit Party voters; slight overrepresentation of Labour, Lib Dem, and Green voters. Deviations not dramatic.</p>
+</section>
+<section id="brexit-referendum-vote">
+<span id="38-brexit-referendum-vote"></span><h3>3.8 Brexit Referendum Vote<a class="headerlink" href="#brexit-referendum-vote" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Sample % (all)</p></th>
+<th class="head"><p>Sample % (voters only)</p></th>
+<th class="head"><p>Actual result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Remain</p></td>
+<td><p>—</p></td>
+<td><p>56.8%</p></td>
+<td><p>48.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Leave</p></td>
+<td><p>—</p></td>
+<td><p>43.2%</p></td>
+<td><p>51.9%</p></td>
+</tr>
+<tr class="row-even"><td><p>Did not vote</p></td>
+<td><p>26.5%</p></td>
+<td><p>—</p></td>
+<td><p>29.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Don’t remember</p></td>
+<td><p>2%</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Assessment:</strong> Underrepresentation of Leave voters, overrepresentation of Remain voters — a more serious deviation indicating some <strong>left/liberal bias</strong> in the sample. Could potentially result in underestimating the phenomena of interest.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="scale-measures-appendix-a2">
+<span id="4-scale-measures-appendix-a2"></span><h2>4. Scale Measures (Appendix A2)<a class="headerlink" href="#scale-measures-appendix-a2" title="Link to this heading"></a></h2>
+<p>All scales below include item wording, means (M), standard deviations (SD), factor loadings from exploratory factor analysis (varimax rotation), and Cronbach’s alpha reliability.</p>
+<section id="ecofascism-scale-table-a1">
+<span id="41-ecofascism-scale-table-a1"></span><h3>4.1 Ecofascism Scale (Table A1)<a class="headerlink" href="#ecofascism-scale-table-a1" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please say how much you agree or disagree with the following opinions.”
+<strong>Response scale:</strong> 1 (strongly disagree) to 7 (strongly agree)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Dimension</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Strict birth control in poor nations needs to be a condition for receiving climate change aid from wealthier nations.</p></td>
+<td><p>Overpopulation</p></td>
+<td><p>3.54</p></td>
+<td><p>1.83</p></td>
+<td><p>0.71</p></td>
+</tr>
+<tr class="row-odd"><td><p>We cannot protect or restore our national habitat if we allow too many immigrants in.</p></td>
+<td><p>Immigration</p></td>
+<td><p>3.66</p></td>
+<td><p>1.98</p></td>
+<td><p>0.82</p></td>
+</tr>
+<tr class="row-even"><td><p>Only people with roots here respect our natural environment.</p></td>
+<td><p>Blood &amp; Soil</p></td>
+<td><p>3.03</p></td>
+<td><p>1.70</p></td>
+<td><p>0.71</p></td>
+</tr>
+<tr class="row-odd"><td><p>Our national leaders need to ensure we have unrestricted access to regions that remain habitable under climate change.</p></td>
+<td><p>Climate Niche</p></td>
+<td><p>4.26</p></td>
+<td><p>1.39</p></td>
+<td><p>&lt;0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>Democracy is the best political system for tackling climate change.*</p></td>
+<td><p>Anti-democratic</p></td>
+<td><p>3.42</p></td>
+<td><p>1.41</p></td>
+<td><p>&lt;0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>What our country really needs is a strong, determined leader who will crush those who ruin our environment and do whatever is necessary to tackle climate change.</p></td>
+<td><p>Strong Leader</p></td>
+<td><p>4.13</p></td>
+<td><p>1.71</p></td>
+<td><p>0.24</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Reverse coded prior to EFA.</p>
+<p><strong>Factor 1 (“Eco-racism”):</strong> Cronbach’s α = <strong>0.79</strong> (first three items only: Overpopulation, Immigration, Blood &amp; Soil).</p>
+<p><strong>Note:</strong> Items do not load onto a single factor → cluster analysis used instead (see Section 5).</p>
+</section>
+<section id="authoritarian-predisposition-table-a2">
+<span id="42-authoritarian-predisposition-table-a2"></span><h3>4.2 Authoritarian Predisposition (Table A2)<a class="headerlink" href="#authoritarian-predisposition-table-a2" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please read each description and think about how much each person is or is not like you.”
+<strong>Response scale:</strong> 1 (not like me at all) to 6 (very much like me)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Value dimension</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+<th class="head"><p>Factor 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>They believe they should always show respect to their parents and to older people. It is important to them to be obedient.</p></td>
+<td><p>Conformity</p></td>
+<td><p>4.18</p></td>
+<td><p>1.41</p></td>
+<td><p>—</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>It is important to them to maintain traditional values and ways of thinking.</p></td>
+<td><p>Conformity</p></td>
+<td><p>3.63</p></td>
+<td><p>1.43</p></td>
+<td><p>—</p></td>
+<td><p>0.88</p></td>
+</tr>
+<tr class="row-even"><td><p>It is important to them to always behave properly. They want to avoid doing anything people would say is wrong.</p></td>
+<td><p>Conformity</p></td>
+<td><p>4.02</p></td>
+<td><p>1.32</p></td>
+<td><p>—</p></td>
+<td><p>0.48</p></td>
+</tr>
+<tr class="row-odd"><td><p>They think it is best to do things in traditional ways. It is important to them to keep up the customs they have learned.</p></td>
+<td><p>Conformity</p></td>
+<td><p>3.36</p></td>
+<td><p>1.31</p></td>
+<td><p>—</p></td>
+<td><p>0.80</p></td>
+</tr>
+<tr class="row-even"><td><p>They think it is important to be interested in things. They like to be curious and to try to understand all sorts of things.</p></td>
+<td><p>Individual Autonomy</p></td>
+<td><p>4.66</p></td>
+<td><p>1.14</p></td>
+<td><p>0.36</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>They like to take risks. They are always looking for adventures.</p></td>
+<td><p>Individual Autonomy</p></td>
+<td><p>2.91</p></td>
+<td><p>1.25</p></td>
+<td><p>0.63</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Thinking up new ideas and being creative is important to them. They like to do things in their own original way.</p></td>
+<td><p>Individual Autonomy</p></td>
+<td><p>3.78</p></td>
+<td><p>1.31</p></td>
+<td><p>0.43</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>They think it is important to do lots of different things in life. They always look for new things to try.</p></td>
+<td><p>Individual Autonomy</p></td>
+<td><p>3.78</p></td>
+<td><p>1.23</p></td>
+<td><p>0.65</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Factor 1 (Individual Autonomy):</strong> Cronbach’s α = <strong>0.80</strong></p></li>
+<li><p><strong>Factor 2 (Social Conformity):</strong> Cronbach’s α = <strong>0.71</strong></p></li>
+<li><p><strong>Index construction:</strong> Conformity − Individual Autonomy. Range: −4.7 to +4 (M = 0.019, SD = 1.40). Higher = more authoritarian.</p></li>
+</ul>
+</section>
+<section id="authoritarian-attitudes-asc-scale-table-a3">
+<span id="43-authoritarian-attitudes--asc-scale-table-a3"></span><h3>4.3 Authoritarian Attitudes — ASC Scale (Table A3)<a class="headerlink" href="#authoritarian-attitudes-asc-scale-table-a3" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “The next set of items asks your opinion on a variety of issues. You will probably find that you agree with some of the statements and disagree with others. Please indicate your reaction to each statement.”
+<strong>Response scale:</strong> 1 (strongly disagree) to 7 (strongly agree)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Subscale</p></th>
+<th class="head"><p>Factor 1</p></th>
+<th class="head"><p>Factor 2</p></th>
+<th class="head"><p>Factor 3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>We should be skeptical of what our leaders tell us.*</p></td>
+<td><p>Submission</p></td>
+<td><p>0.62</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Our leaders know what’s best for us.</p></td>
+<td><p>Submission</p></td>
+<td><p>0.80</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Our leaders generally tell the truth.</p></td>
+<td><p>Submission</p></td>
+<td><p>0.79</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Questioning the motives of those in power is healthy for society.*</p></td>
+<td><p>Submission</p></td>
+<td><p>0.51</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>People emphasize tradition too much.*</p></td>
+<td><p>Conventionalism</p></td>
+<td><p>—</p></td>
+<td><p>0.85</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Traditions are the foundation of a healthy society and should be respected.</p></td>
+<td><p>Conventionalism</p></td>
+<td><p>—</p></td>
+<td><p>0.61</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Traditions interfere with progress.*</p></td>
+<td><p>Conventionalism</p></td>
+<td><p>—</p></td>
+<td><p>0.76</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>People who challenge traditions are a danger to society.</p></td>
+<td><p>Conventionalism</p></td>
+<td><p>—</p></td>
+<td><p>0.39</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>It is necessary to use force against people who are a threat to authority.</p></td>
+<td><p>Aggression</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>0.80</p></td>
+</tr>
+<tr class="row-odd"><td><p>Using force against people is wrong even if done so by those in authority.*</p></td>
+<td><p>Aggression</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>0.46</p></td>
+</tr>
+<tr class="row-even"><td><p>People should avoid using violence against others even when ordered to do so by the proper authorities.*</p></td>
+<td><p>Aggression</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>0.52</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strong force is necessary against threatening groups.</p></td>
+<td><p>Aggression</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>0.83</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Reverse coded prior to EFA.</p>
+<ul class="simple">
+<li><p><strong>Factor 1 (Submission):</strong> Cronbach’s α = <strong>0.78</strong></p></li>
+<li><p><strong>Factor 2 (Conventionalism):</strong> Cronbach’s α = <strong>0.79</strong></p></li>
+<li><p><strong>Factor 3 (Aggression):</strong> Cronbach’s α = <strong>0.78</strong></p></li>
+<li><p><strong>Second-order EFA</strong> of three subscales → single factor (loadings: Submission 0.31, Conventionalism 0.69, Aggression 0.53). Cronbach’s α = <strong>0.50</strong>.</p></li>
+<li><p><strong>Combined Authoritarian Attitudes Scale:</strong> M = 3.45, SD = 0.79, range 1–6.</p></li>
+</ul>
+</section>
+<section id="social-dominance-predisposition-table-a4">
+<span id="44-social-dominance-predisposition-table-a4"></span><h3>4.4 Social Dominance Predisposition (Table A4)<a class="headerlink" href="#social-dominance-predisposition-table-a4" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please read each description and think about how much each person is or is not like you.”
+<strong>Response scale:</strong> 1 (not like me at all) to 6 (very much like me)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Value dimension</p></th>
+<th class="head"><p>Factor 1</p></th>
+<th class="head"><p>Factor 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>They always want to be the one who makes the decisions. They like to be the leader.</p></td>
+<td><p>Self-enhancing</p></td>
+<td><p>0.76</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Getting ahead in life is important to them. They strive to do better than others.</p></td>
+<td><p>Self-enhancing</p></td>
+<td><p>0.52</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Being very successful is important to them. They like to impress other people.</p></td>
+<td><p>Self-enhancing</p></td>
+<td><p>0.63</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>It is important to them to be in charge and tell others what to do. They want people to do what they say.</p></td>
+<td><p>Self-enhancing</p></td>
+<td><p>0.83</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>It is important to them to help the people around them. They want to care for their well-being.</p></td>
+<td><p>Altruistic</p></td>
+<td><p>—</p></td>
+<td><p>0.70</p></td>
+</tr>
+<tr class="row-odd"><td><p>It is important to them to respond to the needs of others. They try to support those they know.</p></td>
+<td><p>Altruistic</p></td>
+<td><p>—</p></td>
+<td><p>0.75</p></td>
+</tr>
+<tr class="row-even"><td><p>They believe all the worlds’ people should live in harmony. Promoting peace among all groups in the world is important to them.</p></td>
+<td><p>Altruistic</p></td>
+<td><p>—</p></td>
+<td><p>0.64</p></td>
+</tr>
+<tr class="row-odd"><td><p>They think it is important that every person in the world be treated equally. They believe everyone should have equal opportunities in life.</p></td>
+<td><p>Altruistic</p></td>
+<td><p>—</p></td>
+<td><p>0.63</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Factor 1 (Self-enhancing):</strong> Cronbach’s α = <strong>0.82</strong></p></li>
+<li><p><strong>Factor 2 (Altruistic):</strong> Cronbach’s α = <strong>0.80</strong></p></li>
+<li><p><strong>Index construction:</strong> Self-enhancing − Altruistic. Range: −5 to +3.25 (M = −1.73, SD = 1.34). Higher = more dominance-oriented.</p></li>
+</ul>
+</section>
+<section id="social-dominance-orientation-sdo7-table-a5">
+<span id="45-social-dominance-orientation--sdo₇-table-a5"></span><h3>4.5 Social Dominance Orientation — SDO₇ (Table A5)<a class="headerlink" href="#social-dominance-orientation-sdo7-table-a5" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “The next set of items asks your opinion on a variety of issues…”
+<strong>Response scale:</strong> 1 (strongly disagree) to 7 (strongly agree)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Subscale</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>An ideal society requires some groups to be on top and others to be on the bottom.</p></td>
+<td><p>Dominance</p></td>
+<td><p>3.34</p></td>
+<td><p>1.58</p></td>
+<td><p>0.65</p></td>
+</tr>
+<tr class="row-odd"><td><p>Some groups of people are simply inferior to other groups.</p></td>
+<td><p>Dominance</p></td>
+<td><p>2.80</p></td>
+<td><p>1.67</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-even"><td><p>No one group should dominate in society.*</p></td>
+<td><p>Dominance</p></td>
+<td><p>2.45</p></td>
+<td><p>1.33</p></td>
+<td><p>0.55</p></td>
+</tr>
+<tr class="row-odd"><td><p>Groups at the bottom are just as deserving as groups at the top.*</p></td>
+<td><p>Dominance</p></td>
+<td><p>2.41</p></td>
+<td><p>1.29</p></td>
+<td><p>0.68</p></td>
+</tr>
+<tr class="row-even"><td><p>Group equality should not be our primary goal.</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>3.87</p></td>
+<td><p>1.55</p></td>
+<td><p>0.45</p></td>
+</tr>
+<tr class="row-odd"><td><p>It is unjust to try to make groups equal.</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>3.31</p></td>
+<td><p>1.51</p></td>
+<td><p>0.72</p></td>
+</tr>
+<tr class="row-even"><td><p>We should do what we can to equalise conditions for different groups.*</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>2.79</p></td>
+<td><p>1.29</p></td>
+<td><p>0.77</p></td>
+</tr>
+<tr class="row-odd"><td><p>We should work to give all groups an equal chance to succeed.*</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>2.43</p></td>
+<td><p>1.22</p></td>
+<td><p>0.74</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Reverse coded prior to EFA.</p>
+<ul class="simple">
+<li><p><strong>Factor 1 (single factor):</strong> Cronbach’s α = <strong>0.85</strong></p></li>
+<li><p>Two subscales (dominance, anti-egalitarianism) could <strong>not</strong> be clearly distinguished.</p></li>
+<li><p><strong>SDO Index:</strong> Range 1–7, M = 2.94, SD = 1.01. Higher = stronger SDO.</p></li>
+</ul>
+</section>
+<section id="biospheric-values-table-a6">
+<span id="46-biospheric-values-table-a6"></span><h3>4.6 Biospheric Values (Table A6)<a class="headerlink" href="#biospheric-values-table-a6" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please read each description and think about how much each person is or is not like you.”
+<strong>Response scale:</strong> 1 (not like me at all) to 6 (very much like me)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>It is important to them to care for nature</p></td>
+<td><p>3.12</p></td>
+<td><p>1.69</p></td>
+<td><p>0.69</p></td>
+</tr>
+<tr class="row-odd"><td><p>It is important to them to protect the natural environment from destruction or pollution</p></td>
+<td><p>3.55</p></td>
+<td><p>1.82</p></td>
+<td><p>0.80</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Factor 1:</strong> Cronbach’s α = <strong>0.84</strong></p></li>
+<li><p>Extracted as a separate factor from the wider Schwartz Values EFA.</p></li>
+<li><p><strong>Index:</strong> Range 1–6, M = 4.57, SD = 1.10. Higher = stronger biospheric values.</p></li>
+</ul>
+</section>
+<section id="ecological-dominance-orientation-table-a7">
+<span id="47-ecological-dominance-orientation-table-a7"></span><h3>4.7 Ecological Dominance Orientation (Table A7)<a class="headerlink" href="#ecological-dominance-orientation-table-a7" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please say how much you support or oppose each idea below by selecting the response that comes closest to how you feel about it.”
+<strong>Response scale:</strong> 1 (strongly disagree) to 7 (strongly agree)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Subscale</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No one species should dominate Earth*</p></td>
+<td><p>Dominance</p></td>
+<td><p>3.12</p></td>
+<td><p>1.69</p></td>
+<td><p>0.56</p></td>
+</tr>
+<tr class="row-odd"><td><p>To make progress humanity sometimes needs to put itself ahead of nature</p></td>
+<td><p>Dominance</p></td>
+<td><p>3.65</p></td>
+<td><p>1.63</p></td>
+<td><p>0.62</p></td>
+</tr>
+<tr class="row-even"><td><p>Humans should dominate nature.</p></td>
+<td><p>Dominance</p></td>
+<td><p>3.01</p></td>
+<td><p>1.72</p></td>
+<td><p>0.71</p></td>
+</tr>
+<tr class="row-odd"><td><p>It would be good if all lifeforms on Earth could be equal*</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>3.48</p></td>
+<td><p>1.75</p></td>
+<td><p>0.58</p></td>
+</tr>
+<tr class="row-even"><td><p>Some lifeforms on Earth are just more worthy than others</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>3.32</p></td>
+<td><p>1.73</p></td>
+<td><p>0.71</p></td>
+</tr>
+<tr class="row-odd"><td><p>Some lifeforms on Earth are simply inferior to humans</p></td>
+<td><p>Anti-egalitarianism</p></td>
+<td><p>3.55</p></td>
+<td><p>1.82</p></td>
+<td><p>0.76</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Reverse coded prior to EFA.</p>
+<ul class="simple">
+<li><p><strong>Factor 1 (single factor):</strong> Cronbach’s α = <strong>0.82</strong></p></li>
+<li><p>Two subscales could <strong>not</strong> be clearly distinguished.</p></li>
+<li><p><strong>EDO Index:</strong> Range 1–7, M = 3.36, SD = 1.26. Higher = higher ecological dominance orientation.</p></li>
+<li><p>Newly developed scale (multi-item extension of Uenal et al. 2022’s single-item EDO).</p></li>
+</ul>
+</section>
+<section id="anomie-table-a8">
+<span id="48-anomie-table-a8"></span><h3>4.8 Anomie (Table A8)<a class="headerlink" href="#anomie-table-a8" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Here are a number of statements. Please indicate how much you agree or disagree that they reflect how you feel or think personally.”
+<strong>Response scale:</strong> 1 (strongly disagree) to 7 (strongly agree)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>People think that there are no clear moral standards to follow.</p></td>
+<td><p>4.17</p></td>
+<td><p>1.51</p></td>
+<td><p>0.59</p></td>
+</tr>
+<tr class="row-odd"><td><p>Most people only think of themselves and do not help others who are in need.</p></td>
+<td><p>4.63</p></td>
+<td><p>1.43</p></td>
+<td><p>0.68</p></td>
+</tr>
+<tr class="row-even"><td><p>Most people think that if something works, it doesn’t really matter whether it is right or wrong.</p></td>
+<td><p>4.27</p></td>
+<td><p>1.42</p></td>
+<td><p>0.64</p></td>
+</tr>
+<tr class="row-odd"><td><p>People do not know who they can trust and rely on.</p></td>
+<td><p>5.06</p></td>
+<td><p>1.20</p></td>
+<td><p>0.50</p></td>
+</tr>
+<tr class="row-even"><td><p>Most people think that honesty doesn’t work all the time; dishonesty is sometimes a better approach to get ahead.</p></td>
+<td><p>3.99</p></td>
+<td><p>1.57</p></td>
+<td><p>0.53</p></td>
+</tr>
+<tr class="row-odd"><td><p>It’s hardly fair to bring a child into the world with the way things look for the future.</p></td>
+<td><p>4.06</p></td>
+<td><p>1.71</p></td>
+<td><p>0.38</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Factor 1:</strong> Cronbach’s α = <strong>0.72</strong> (excluding last item, which had weak loading).</p></li>
+<li><p><strong>Anomie Index:</strong> Average of first 5 items. Range 1–7, M = 4.42, SD = 0.988. Higher = more anomic.</p></li>
+<li><p>Based on previously tested scales (Teymoori et al. 2016; NORC 2014).</p></li>
+</ul>
+</section>
+<section id="climate-policy-support-climate-obstruction-table-a9">
+<span id="49-climate-policy-support--climate-obstruction-table-a9"></span><h3>4.9 Climate Policy Support &amp; Climate Obstruction (Table A9)<a class="headerlink" href="#climate-policy-support-climate-obstruction-table-a9" title="Link to this heading"></a></h3>
+<p><strong>Prompt:</strong> “Please say how much you support or oppose government policies that do the following.”
+<strong>Response scale:</strong> 1 (strongly oppose) to 7 (strongly support)</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scale Item</p></th>
+<th class="head"><p>Dimension</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Factor 1</p></th>
+<th class="head"><p>Factor 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ban the sale of new petrol cars by no later than 2030.</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>3.92</p></td>
+<td><p>2.00</p></td>
+<td><p>0.77</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Accelerate the roll-out of renewable energy production (e.g. more offshore and onshore wind parks)</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>5.64</p></td>
+<td><p>1.46</p></td>
+<td><p>0.63</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Impose a carbon tax on fossil fuel sale and distribute the tax revenues to the public (i.e. carbon fee and dividend)</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>4.42</p></td>
+<td><p>1.70</p></td>
+<td><p>0.71</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Compensate people in other countries, who are impacted by climate change.</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>3.91</p></td>
+<td><p>1.78</p></td>
+<td><p>0.56</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Ban new oil/gas/coal licenses.</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>4.37</p></td>
+<td><p>1.79</p></td>
+<td><p>0.79</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mandate that all new housing developments should have non-fossil fuel heating systems, roof-top solar panels, high-level of insulation.</p></td>
+<td><p>Pro-Climate</p></td>
+<td><p>5.50</p></td>
+<td><p>1.58</p></td>
+<td><p>0.62</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Continue the sale of petrol cars indefinitely.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>3.76</p></td>
+<td><p>1.93</p></td>
+<td><p>—</p></td>
+<td><p>0.77</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ban onshore wind parks.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>2.75</p></td>
+<td><p>1.61</p></td>
+<td><p>—</p></td>
+<td><p>0.51</p></td>
+</tr>
+<tr class="row-even"><td><p>Abolish carbon tax on petrol and diesel.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>3.66</p></td>
+<td><p>1.83</p></td>
+<td><p>—</p></td>
+<td><p>0.78</p></td>
+</tr>
+<tr class="row-odd"><td><p>End foreign aid to help other countries adapt to climate change.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>3.55</p></td>
+<td><p>1.83</p></td>
+<td><p>—</p></td>
+<td><p>0.60</p></td>
+</tr>
+<tr class="row-even"><td><p>Invest in and expand UK-based oil and gas production.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>3.76</p></td>
+<td><p>1.86</p></td>
+<td><p>—</p></td>
+<td><p>0.77</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remove environmental regulations on new housing developments.</p></td>
+<td><p>Obstruction</p></td>
+<td><p>2.61</p></td>
+<td><p>1.62</p></td>
+<td><p>—</p></td>
+<td><p>0.56</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Factor 1 (Climate Policy Support):</strong> Cronbach’s α = <strong>0.84</strong>. Index range 1–7, M = 4.63, SD = 1.28.</p></li>
+<li><p><strong>Factor 2 (Climate Obstruction):</strong> Cronbach’s α = <strong>0.83</strong>. Index range 1–7, M = 3.35, SD = 1.31.</p></li>
+<li><p>Correlation between the two: <strong>r = −0.748</strong>* (95% CI: [−0.728, −0.767]).</p></li>
+</ul>
+</section>
+<section id="additional-measures-from-main-paper">
+<span id="410-additional-measures-from-main-paper"></span><h3>4.10 Additional Measures (from main paper)<a class="headerlink" href="#additional-measures-from-main-paper" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Measure</p></th>
+<th class="head"><p>Construction</p></th>
+<th class="head"><p>Range</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Climate Despair</p></td>
+<td><p>Climate Worry (0–10) minus Climate Hope (0–10)</p></td>
+<td><p>−10 to +10</p></td>
+<td><p>2.07</p></td>
+<td><p>3.46</p></td>
+<td><p>Positive = worry &gt; hope. Measured post-intervention.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Worry</p></td>
+<td><p>Single item: “How worried, if at all, are you about our response to climate change”</p></td>
+<td><p>0–10</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Climate Hope</p></td>
+<td><p>Single item: “How hopeful, if at all, are you about our response to climate change”</p></td>
+<td><p>0–10</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trust (general)</p></td>
+<td><p>Trust in strangers</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>Predictor in bivariate but disappears in multivariate (absorbed by Anomie)</p></td>
+</tr>
+<tr class="row-even"><td><p>Trust (political)</p></td>
+<td><p>Trust in government, parliament</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="cluster-analysis-results">
+<span id="5-cluster-analysis-results"></span><h2>5. Cluster Analysis Results<a class="headerlink" href="#cluster-analysis-results" title="Link to this heading"></a></h2>
+<p>A <strong>k-means cluster analysis</strong> on the six ecofascism items identified <strong>4 optimal clusters</strong>.</p>
+<section id="cluster-proportions">
+<span id="51-cluster-proportions"></span><h3>5.1 Cluster Proportions<a class="headerlink" href="#cluster-proportions" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cluster</p></th>
+<th class="head"><p>% of sample</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EcoFascism Susceptible</p></td>
+<td><p>21.9%</p></td>
+<td><p>High values across all six ecofascism items (relatively low on Anti-Democracy). Most clearly distinguishable cluster.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inbetweens</p></td>
+<td><p>36.7%</p></td>
+<td><p>Much weaker susceptibility; potentially swayable toward some ecofascist ideas. Largest cluster.</p></td>
+</tr>
+<tr class="row-even"><td><p>Climate Authoritarians</p></td>
+<td><p>22.9%</p></td>
+<td><p>Very low on eco-racist items but high on Climate Niche and Strong Leader. Highly concerned about climate change; favour climate authoritarianism. Most amorphous cluster — overlaps with Inbetweens and Not Susceptible.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not Susceptible</p></td>
+<td><p>18.5%</p></td>
+<td><p>Reject ecofascist worldviews. Still responsive to Climate Niche argument. Smallest cluster.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cluster-quality">
+<span id="52-cluster-quality"></span><h3>5.2 Cluster Quality<a class="headerlink" href="#cluster-quality" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Cluster silhouette plot: clusters clearly distinguishable, though some data points near decision boundaries.</p></li>
+<li><p>EcoFascism Susceptible cluster has fewest overlaps (only slight overlap with Inbetweens).</p></li>
+<li><p>Climate Authoritarians cluster is most amorphous (overlaps with Inbetweens and Not Susceptible, but not EcoFascism Susceptible).</p></li>
+</ul>
+</section>
+<section id="dummy-variable">
+<span id="53-dummy-variable"></span><h3>5.3 Dummy Variable<a class="headerlink" href="#dummy-variable" title="Link to this heading"></a></h3>
+<p>For multivariate analyses: <strong>1</strong> = EcoFascism Susceptible cluster; <strong>0</strong> = all others.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="prevalence-of-ecofascist-attitudes-table-1-main-paper">
+<span id="6-prevalence-of-ecofascist-attitudes-table-1-main-paper"></span><h2>6. Prevalence of Ecofascist Attitudes (Table 1, main paper)<a class="headerlink" href="#prevalence-of-ecofascist-attitudes-table-1-main-paper" title="Link to this heading"></a></h2>
+<p>Percentages combine “somewhat agree”, “agree”, and “strongly agree”.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Dimension</p></th>
+<th class="head"><p>Prevalence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Only people with roots here respect our natural environment.</p></td>
+<td><p>Blood &amp; Soil</p></td>
+<td><p>20.5%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Democracy is the best political system for tackling climate change (reverse coded)</p></td>
+<td><p>Anti-democratic</p></td>
+<td><p>16.0%</p></td>
+</tr>
+<tr class="row-even"><td><p>Strict birth control in poor nations needs to be a condition for receiving climate change aid from wealthier nations.</p></td>
+<td><p>Overpopulation</p></td>
+<td><p>30.5%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Our national leaders need to ensure we have unrestricted access to regions that remain habitable under climate change.</p></td>
+<td><p>Climate Niche</p></td>
+<td><p>37.1%</p></td>
+</tr>
+<tr class="row-even"><td><p>What our country really needs is a strong, determined leader who will crush those who ruin our environment and do whatever is necessary to tackle climate change.</p></td>
+<td><p>Strong Leader</p></td>
+<td><p>44.6%</p></td>
+</tr>
+<tr class="row-odd"><td><p>We cannot protect or restore our national habitat if we allow too many immigrants in.</p></td>
+<td><p>Immigration</p></td>
+<td><p>35.0%</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="bivariate-analyses-appendix-a3">
+<span id="7-bivariate-analyses-appendix-a3"></span><h2>7. Bivariate Analyses (Appendix A3)<a class="headerlink" href="#bivariate-analyses-appendix-a3" title="Link to this heading"></a></h2>
+<section id="correlations-with-ecofascism-susceptibility-dummy-table-a10">
+<span id="71-correlations-with-ecofascism-susceptibility-dummy-table-a10"></span><h3>7.1 Correlations with Ecofascism Susceptibility Dummy (Table A10)<a class="headerlink" href="#correlations-with-ecofascism-susceptibility-dummy-table-a10" title="Link to this heading"></a></h3>
+<p>Pearson’s product-moment correlation.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>r</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>95% CI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Age</p></td>
+<td><p>0.134</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.09, 0.18]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Male</p></td>
+<td><p>0.100</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.06, 0.14]</p></td>
+</tr>
+<tr class="row-even"><td><p>Academic</p></td>
+<td><p>−0.151</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[−0.19, −0.11]</p></td>
+</tr>
+<tr class="row-odd"><td><p>White</p></td>
+<td><p>0.015</p></td>
+<td><p>0.492</p></td>
+<td><p>[−0.03, 0.06]</p></td>
+</tr>
+<tr class="row-even"><td><p>Income</p></td>
+<td><p>−0.113</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[−0.16, −0.06]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Left/Right self-placement</p></td>
+<td><p>0.322</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.28, 0.37]</p></td>
+</tr>
+<tr class="row-even"><td><p>Trust Strangers</p></td>
+<td><p>−0.072</p></td>
+<td><p>&lt; 0.005</p></td>
+<td><p>[−0.12, −0.03]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trust Government</p></td>
+<td><p>0.126</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.08, 0.17]</p></td>
+</tr>
+<tr class="row-even"><td><p>Social Dominance Orientation</p></td>
+<td><p>0.303</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.26, 0.34]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authoritarian Attitudes</p></td>
+<td><p>0.328</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.29, 0.37]</p></td>
+</tr>
+<tr class="row-even"><td><p>Ecological Dominance Orientation</p></td>
+<td><p>0.105</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.06, 0.15]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dominance Predisposition</p></td>
+<td><p>0.127</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.08, 0.17]</p></td>
+</tr>
+<tr class="row-even"><td><p>Authoritarianism Predisposition</p></td>
+<td><p>0.256</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.21, 0.30]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Biospheric Values</p></td>
+<td><p>−0.004</p></td>
+<td><p>0.853</p></td>
+<td><p>[−0.05, 0.04]</p></td>
+</tr>
+<tr class="row-even"><td><p>Anomie</p></td>
+<td><p>0.187</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.14, 0.23]</p></td>
+</tr>
+<tr class="row-odd"><td><p>No Political Efficacy</p></td>
+<td><p>0.101</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.06, 0.14]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="voting-patterns-by-cluster-table-a11">
+<span id="72-voting-patterns-by-cluster-table-a11"></span><h3>7.2 Voting Patterns by Cluster (Table A11)<a class="headerlink" href="#voting-patterns-by-cluster-table-a11" title="Link to this heading"></a></h3>
+<p>2019 General Election vote shares within each cluster.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Cluster</p></th>
+<th class="head"><p>Conservative</p></th>
+<th class="head"><p>Labour</p></th>
+<th class="head"><p>Lib Dem</p></th>
+<th class="head"><p>Brexit Party</p></th>
+<th class="head"><p>Green</p></th>
+<th class="head"><p>Other</p></th>
+<th class="head"><p>Don’t know</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EcoFascism Susceptible</p></td>
+<td><p>46.2%</p></td>
+<td><p>12.8%</p></td>
+<td><p>5.8%</p></td>
+<td><p>2.1%</p></td>
+<td><p>1.9%</p></td>
+<td><p>1.2%</p></td>
+<td><p>30.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inbetweens</p></td>
+<td><p>33.0%</p></td>
+<td><p>16.9%</p></td>
+<td><p>7.3%</p></td>
+<td><p>1.1%</p></td>
+<td><p>2.9%</p></td>
+<td><p>2.5%</p></td>
+<td><p>36.3%</p></td>
+</tr>
+<tr class="row-even"><td><p>Climate Authoritarians</p></td>
+<td><p>9.1%</p></td>
+<td><p>39.7%</p></td>
+<td><p>11.8%</p></td>
+<td><p>0%</p></td>
+<td><p>5.3%</p></td>
+<td><p>5.5%</p></td>
+<td><p>28.4%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not Susceptible</p></td>
+<td><p>17.4%</p></td>
+<td><p>36.1%</p></td>
+<td><p>14.9%</p></td>
+<td><p>1.0%</p></td>
+<td><p>4.7%</p></td>
+<td><p>3.9%</p></td>
+<td><p>22.3%</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="climate-policy-correlations-with-ecofascism-susceptibility">
+<span id="73-climate-policy-correlations-with-ecofascism-susceptibility"></span><h3>7.3 Climate Policy Correlations with Ecofascism Susceptibility<a class="headerlink" href="#climate-policy-correlations-with-ecofascism-susceptibility" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Measure</p></th>
+<th class="head"><p>Correlation</p></th>
+<th class="head"><p>p</p></th>
+<th class="head"><p>95% CI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Climate Policy Support</p></td>
+<td><p>−0.187</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[−0.23, −0.14]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Obstruction</p></td>
+<td><p>0.362</p></td>
+<td><p>&lt; 0.001</p></td>
+<td><p>[0.32, 0.40]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="experimental-treatment-effects">
+<span id="8-experimental-treatment-effects"></span><h2>8. Experimental Treatment Effects<a class="headerlink" href="#experimental-treatment-effects" title="Link to this heading"></a></h2>
+<section id="climate-niche-item">
+<span id="81-climate-niche-item"></span><h3>8.1 Climate Niche Item<a class="headerlink" href="#climate-niche-item" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>M (Climate Niche)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Control</p></td>
+<td><p>4.15</p></td>
+</tr>
+<tr class="row-odd"><td><p>Treatment (Threat)</p></td>
+<td><p>4.43</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Difference</strong></p></td>
+<td><p><strong>0.28</strong> [95% CI: 0.11, 0.45], t = −3.20, p = 0.001</p></td>
+</tr>
+</tbody>
+</table>
+<p>This effect was <strong>irrespective of value predisposition</strong> (see Supplementary Table A3.3).</p>
+</section>
+<section id="climate-niche-regression-with-authoritarian-predisposition-table-a12">
+<span id="82-climate-niche-regression-with-authoritarian-predisposition-table-a12"></span><h3>8.2 Climate Niche Regression with Authoritarian Predisposition (Table A12)<a class="headerlink" href="#climate-niche-regression-with-authoritarian-predisposition-table-a12" title="Link to this heading"></a></h3>
+<p>N = 988 (subset of Threat Treatment and Control groups).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Predictor</p></th>
+<th class="head"><p>Estimate</p></th>
+<th class="head"><p>Std. Error</p></th>
+<th class="head"><p>p</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Climate Change Threat Treatment</p></td>
+<td><p>0.275</p></td>
+<td><p>0.087</p></td>
+<td><p>0.0017**</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authoritarian Predisposition</p></td>
+<td><p>0.077</p></td>
+<td><p>0.043</p></td>
+<td><p>0.076</p></td>
+</tr>
+<tr class="row-even"><td><p>Threat × Authoritarian Predisposition</p></td>
+<td><p>−0.077</p></td>
+<td><p>0.062</p></td>
+<td><p>0.215</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="path-model-results-figure-2-main-paper">
+<span id="9-path-model-results-figure-2-main-paper"></span><h2>9. Path Model Results (Figure 2, main paper)<a class="headerlink" href="#path-model-results-figure-2-main-paper" title="Link to this heading"></a></h2>
+<section id="model-specification">
+<span id="91-model-specification"></span><h3>9.1 Model Specification<a class="headerlink" href="#model-specification" title="Link to this heading"></a></h3>
+<p><strong>Outcome:</strong> Ecofascism Susceptibility (dummy: 1 = EcoFascism Susceptible cluster, 0 = all others).
+<strong>Mediators:</strong> EDO, SDO, Authoritarian Attitudes, Anomie.
+<strong>Exogenous:</strong> Biospheric Values, Dominance Predisposition, Authoritarian Predisposition, Climate Despair, Treatment.</p>
+</section>
+<section id="key-path-coefficients-binary-outcome-model">
+<span id="92-key-path-coefficients-binary-outcome-model"></span><h3>9.2 Key Path Coefficients (Binary Outcome Model)<a class="headerlink" href="#key-path-coefficients-binary-outcome-model" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Path</p></th>
+<th class="head"><p>Coefficient</p></th>
+<th class="head"><p>Significance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Biospheric Values → EDO (indirect on outcome)</p></td>
+<td><p>0.050</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dominance Predisposition → SDO (indirect on outcome)</p></td>
+<td><p>0.167</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-even"><td><p>Authoritarian Predisposition → Auth. Attitudes (indirect on outcome)</p></td>
+<td><p>0.129</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Despair → Anomie (indirect on outcome)</p></td>
+<td><p>0.008</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-even"><td><p>Treatment → Anomie via Climate Despair (indirect)</p></td>
+<td><p>0.020</p></td>
+<td><p>**</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="modification-indices-based-links">
+<span id="93-modification-indices-based-links"></span><h3>9.3 Modification-Indices-Based Links<a class="headerlink" href="#modification-indices-based-links" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Link</p></th>
+<th class="head"><p>Coefficient</p></th>
+<th class="head"><p>Significance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EDO ↔ SDO (correlation)</p></td>
+<td><p>0.368</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDO ↔ Authoritarian Attitudes (correlation)</p></td>
+<td><p>0.228</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>EDO ↔ Authoritarian Attitudes (correlation)</p></td>
+<td><p>0.186</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dominance Predisposition → EDO</p></td>
+<td><p>0.266</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-even"><td><p>Dominance Predisposition → Authoritarian Attitudes</p></td>
+<td><p>0.183</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authoritarian Predisposition → SDO</p></td>
+<td><p>0.230</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-even"><td><p>SDO → Climate Despair</p></td>
+<td><p>−0.317</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authoritarian Attitudes → Climate Despair</p></td>
+<td><p>−1.022</p></td>
+<td><p>***</p></td>
+</tr>
+<tr class="row-even"><td><p>EDO → Climate Despair</p></td>
+<td><p>−0.379</p></td>
+<td><p>***</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-fit-binary-outcome">
+<span id="94-model-fit-binary-outcome"></span><h3>9.4 Model Fit (Binary Outcome)<a class="headerlink" href="#model-fit-binary-outcome" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CFI</p></td>
+<td><p>0.858</p></td>
+</tr>
+<tr class="row-odd"><td><p>TLI</p></td>
+<td><p>0.899</p></td>
+</tr>
+<tr class="row-even"><td><p>RMSEA</p></td>
+<td><p>0.072</p></td>
+</tr>
+<tr class="row-odd"><td><p>SRMR</p></td>
+<td><p>0.027</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="model-fit-ordinal-4-cluster-outcome-robustness-check-appendix-a4">
+<span id="95-model-fit-ordinal-4-cluster-outcome--robustness-check-appendix-a4"></span><h3>9.5 Model Fit (Ordinal 4-Cluster Outcome — Robustness Check, Appendix A4)<a class="headerlink" href="#model-fit-ordinal-4-cluster-outcome-robustness-check-appendix-a4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CFI</p></td>
+<td><p>0.872</p></td>
+</tr>
+<tr class="row-odd"><td><p>TLI</p></td>
+<td><p>0.909</p></td>
+</tr>
+<tr class="row-even"><td><p>RMSEA</p></td>
+<td><p>0.074</p></td>
+</tr>
+<tr class="row-odd"><td><p>SRMR</p></td>
+<td><p>0.025</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ordinal model indirect effects: Biospheric Values via EDO = 0.063***, Dominance Predisposition via SDO = 0.166***, Authoritarian Predisposition via Auth. Attitudes = 0.146***, Climate Despair via Anomie = 0.006***, Treatment → Anomie via Climate Despair = 0.020**.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="summary-of-index-descriptives">
+<span id="10-summary-of-index-descriptives"></span><h2>10. Summary of Index Descriptives<a class="headerlink" href="#summary-of-index-descriptives" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Index</p></th>
+<th class="head"><p>Range</p></th>
+<th class="head"><p>M</p></th>
+<th class="head"><p>SD</p></th>
+<th class="head"><p>α</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Authoritarian Predisposition (Conformity − Autonomy)</p></td>
+<td><p>−4.7 to +4</p></td>
+<td><p>0.019</p></td>
+<td><p>1.40</p></td>
+<td><p>F1: 0.80, F2: 0.71</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authoritarian Attitudes (ASC)</p></td>
+<td><p>1–6</p></td>
+<td><p>3.45</p></td>
+<td><p>0.79</p></td>
+<td><p>Sub: 0.78, Conv: 0.79, Agg: 0.78</p></td>
+</tr>
+<tr class="row-even"><td><p>Social Dominance Predisposition (Self-enh. − Altruistic)</p></td>
+<td><p>−5 to +3.25</p></td>
+<td><p>−1.73</p></td>
+<td><p>1.34</p></td>
+<td><p>F1: 0.82, F2: 0.80</p></td>
+</tr>
+<tr class="row-odd"><td><p>Social Dominance Orientation (SDO₇)</p></td>
+<td><p>1–7</p></td>
+<td><p>2.94</p></td>
+<td><p>1.01</p></td>
+<td><p>0.85</p></td>
+</tr>
+<tr class="row-even"><td><p>Biospheric Values</p></td>
+<td><p>1–6</p></td>
+<td><p>4.57</p></td>
+<td><p>1.10</p></td>
+<td><p>0.84</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ecological Dominance Orientation</p></td>
+<td><p>1–7</p></td>
+<td><p>3.36</p></td>
+<td><p>1.26</p></td>
+<td><p>0.82</p></td>
+</tr>
+<tr class="row-even"><td><p>Anomie (5-item)</p></td>
+<td><p>1–7</p></td>
+<td><p>4.42</p></td>
+<td><p>0.988</p></td>
+<td><p>0.72</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Policy Support</p></td>
+<td><p>1–7</p></td>
+<td><p>4.63</p></td>
+<td><p>1.28</p></td>
+<td><p>0.84</p></td>
+</tr>
+<tr class="row-even"><td><p>Climate Obstruction</p></td>
+<td><p>1–7</p></td>
+<td><p>3.35</p></td>
+<td><p>1.31</p></td>
+<td><p>0.83</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate Despair (Worry − Hope)</p></td>
+<td><p>−10 to +10</p></td>
+<td><p>2.07</p></td>
+<td><p>3.46</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="result_report.html" class="btn btn-neutral float-left" title="Experiment Result Report" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="supplementary_docs/Literature_Political_Exposure.html" class="btn btn-neutral float-right" title="Literature Survey — Direct Political-Agent Exposure on UK Climate Policy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

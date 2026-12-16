@@ -1,0 +1,314 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="CAG to GABM Refactor Plan" href="GABM_Refactor_Plan.html" />
+    <link rel="prev" title="API Key Setup" href="API_KEYS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#purpose">Purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cag-to-gabm-refactor-track">CAG to GABM refactor track</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#documentation-and-data-organisation">Documentation and data organisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#research-validation-backlog">Research validation backlog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#operational-validation-backlog">Operational validation backlog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#longer-term-goals-toward-1-0">Longer-term goals toward 1.0</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Roadmap</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/ROADMAP.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="roadmap">
+<h1>Roadmap<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#purpose">Purpose</a></p></li>
+<li><p><a class="reference internal" href="#cag-to-gabm-refactor-track">CAG to GABM refactor track</a></p></li>
+<li><p><a class="reference internal" href="#documentation-and-data-organisation">Documentation and data organisation</a></p></li>
+<li><p><a class="reference internal" href="#research-validation-backlog">Research validation backlog</a></p></li>
+<li><p><a class="reference internal" href="#operational-validation-backlog">Operational validation backlog</a></p></li>
+<li><p><a class="reference internal" href="#longer-term-goals-toward-1-0">Longer-term goals toward 1.0</a></p></li>
+</ul>
+</section>
+<section id="purpose">
+<h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h2>
+<p>This is the forward-looking record of priorities, intended outcomes, and
+unfinished work. It is not a release log or a promise that every candidate will
+ship in 1.0. Detailed implementation plans hold acceptance gates and progress
+evidence; link to them rather than duplicating their contents here.</p>
+<p>Delivered changes and historical release milestones belong in
+<a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a>. Dated development context belongs in
+<a class="reference internal" href="DEVELOPMENT_HISTORY.html"><span class="std std-doc">DEVELOPMENT_HISTORY.md</span></a>. See the documentation
+ownership rules in <a class="reference internal" href="DEV_GUIDE.html#root-documents"><span class="std std-ref">DEV_GUIDE.md</span></a>.</p>
+<p>For current model behaviour, consult the
+<a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">configuration guide</span></a>,
+<a class="reference internal" href="Code_Tour.html"><span class="std std-doc">code tour</span></a>, and source code. The
+<a class="reference internal" href="Model_Design.html"><span class="std std-doc">model design log</span></a> is a historical reference, not an
+authoritative current specification. Experiment evidence is maintained in
+<a class="reference internal" href="result_report.html"><span class="std std-doc">docs/result_report.md</span></a>.</p>
+</section>
+<section id="cag-to-gabm-refactor-track">
+<h2>CAG to GABM refactor track<a class="headerlink" href="#cag-to-gabm-refactor-track" title="Link to this heading"></a></h2>
+<p><strong>Immediate priority:</strong> move reusable mechanisms into GABM while retaining CAG’s
+climate-policy research logic and existing behaviour. Follow the sequence and
+validation gates in <a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">GABM_Refactor_Plan.md</span></a>.</p>
+<ul class="simple">
+<li><p>Retain the original golden integration reference to guard subsequent
+behaviour; change it only for an explicitly approved behaviour change.</p></li>
+<li><p>Generic seeded graph generation, diagnostics, and component repair were
+released in GABM 0.4.0. The optional two-stage survey executor is now
+released in GABM 0.5.0; both CAG adapters are merged. CAG pins GABM 0.6.0.
+Survey-population and ingestion work has also been merged; consider further
+framework extraction only where a clear reusable boundary exists.</p></li>
+<li><p>Review existing GABM LLM services before adapting CAG transport. Preserve
+prompt roles, request options, cache policy, and explicit failure behaviour.</p></li>
+<li><p>Isolate runtime survey helpers from <code class="docutils literal notranslate"><span class="pre">agent.py</span></code> into a CAG-owned
+<code class="docutils literal notranslate"><span class="pre">src/cag/abm/survey.py</span></code> module as a behaviour-preserving refactor.
+Keep <code class="docutils literal notranslate"><span class="pre">src/cag/io/survey.py</span></code> focused on survey-data ingestion, and treat
+generic runtime helpers (for example response normalization/mapping) as
+potential future GABM extraction candidates only after this boundary is
+validated.</p></li>
+<li><p>Evaluate reusable memory, checkpoint, and experiment infrastructure only
+after the preceding bounded slices demonstrate a useful API boundary.</p></li>
+<li><p>Checkpoint continuation now persists offline message-pool cursors and
+Python random state; sampled prompt history can be retained explicitly.
+Complete generations are published through an atomic pointer. Remaining
+limitations and legacy compatibility are described in the
+<a class="reference internal" href="Run_Output_Guide.html#checkpointing-resume"><span class="std std-ref">checkpoint guide</span></a>.
+Candidate follow-up work includes validating HPC filesystem behaviour,
+evaluating power-loss durability and concurrent access requirements, and
+considering typed citizen-ID provenance. These are separate design
+decisions, not approved implementation work. Mocked continuation tests do
+not establish live-model reproducibility.</p></li>
+</ul>
+</section>
+<section id="documentation-and-data-organisation">
+<h2>Documentation and data organisation<a class="headerlink" href="#documentation-and-data-organisation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Author new prose outside <code class="docutils literal notranslate"><span class="pre">docs/</span></code>; use <code class="docutils literal notranslate"><span class="pre">docs/</span></code> for staged documentation and
+intentional Sphinx configuration/navigation inputs.</p></li>
+<li><p>Migrate existing authored guides incrementally, updating source links,
+copy/cleanup registration, and rendered navigation together.
+Use <code class="docutils literal notranslate"><span class="pre">documentation/guides/</span></code>, <code class="docutils literal notranslate"><span class="pre">research/</span></code>, <code class="docutils literal notranslate"><span class="pre">archive/</span></code>, and <code class="docutils literal notranslate"><span class="pre">presentations/</span></code>
+for authored material, retaining root project entry points. Continue with
+ownership of the remaining tracked generated API stubs deliberately;
+authored guides, research/archive material, index, and presentation sources
+now follow the agreed structure.</p></li>
+<li><p>Reconcile archived issue-planning snapshots against actual delivered work
+and open issues before consolidating unfinished items into the roadmap.
+Verify supplementary research citations and preserve historical evidence;
+relocation alone does not validate their claims.</p></li>
+<li><p>Review and consolidate the Aire quickstart, generic primer, and older
+operational notes as deployment evidence evolves. Next, validate a scheduled
+smoke job on the current cluster with approved data, cached model/image
+compatibility, service binding/access advice, and captured provenance.
+Separately evaluate shared caches, flash staging/copy-back, distributed
+inference, and energy monitoring; the archived article is not a supported
+launcher recipe.</p></li>
+<li><p>Reduce legacy Sphinx warnings in bounded slices: unresolved guide/source
+links, duplicate API descriptions and docstring formatting, missing
+navigation entries, and historical code-block highlighting. Preserve
+historical content and validate each slice with a fresh build rather than
+globally suppressing warnings.</p></li>
+<li><p>Inventory data embedded in source files. Extract one coherent resource at
+a time into versioned data, with documented schema/provenance, validated
+loading, packaging coverage where required, and characterization tests.
+Keep algorithms, types, and structural constants in code.</p></li>
+<li><p>Reconcile the output/configuration guides against the implemented schemas
+and settings, including persona mapping, prompt capture, reached flags, and
+timeline sampling. Earlier releases carried deep guide rewrites forward;
+inspect the current guides before deciding which gaps remain.</p></li>
+</ul>
+</section>
+<section id="research-validation-backlog">
+<h2>Research validation backlog<a class="headerlink" href="#research-validation-backlog" title="Link to this heading"></a></h2>
+<p>These items were carried forward from earlier development cycles. Verify the
+existing notebooks and result reports before scheduling runs or treating an
+old task as still open.</p>
+<ul class="simple">
+<li><p>Reconcile Tier-P persona-null production sweep evidence (real/shuffled/
+neutral, three seeds per arm) and provide or update its demonstration
+notebook once the corresponding Aire run directories are available.</p></li>
+<li><p>Re-measure Condition B bias on the unified first-person debias chain
+(partial rerun of <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/13_bias_mitigation_experiment.ipynb">NB 13</a>;
+historical estimate: about 120 API calls).</p></li>
+<li><p>Run or reconcile 30-50-agent Qwen3 and seed-sweep evidence for per-agent
+Spearman correlation stability, following the persona-signal question from
+NB 24/25.</p></li>
+<li><p>Re-run or update <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/27_affinity_exposure_demo.ipynb">NB 27</a> against
+the shipped affinity-weight ladder; its original agreement percentages are
+historical.</p></li>
+<li><p>Author bespoke package-level political messages for message set v2 rather
+than relying on concatenated single-policy placeholders.</p></li>
+<li><p>Evaluate larger-N, multi-seed reach-asymmetry experiments and longer
+campaigns (10+ days) for equilibrium and oscillation.</p></li>
+</ul>
+</section>
+<section id="operational-validation-backlog">
+<h2>Operational validation backlog<a class="headerlink" href="#operational-validation-backlog" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Reconcile real-LLM Aire evidence for the v2 memory architecture over a
+multi-day horizon (earlier proposed smoke population: 30-100 agents).</p></li>
+<li><p>Reconcile production validation of output bundles, network repair, and
+bucket-asymmetric persuasion at 50-100 agents. Existing Run-14 results may
+cover part of this; do not repeat work without reviewing the evidence.</p></li>
+<li><p>Extend model comparison where useful, including the earlier Qwen3
+14B 4-bit / 4B 2507 / 32B HPC candidates.</p></li>
+<li><p>Implement async/parallel dispatch only after defining ordering, random-state,
+checkpoint, and request-provenance contracts. The historical design proposal
+is in <a class="reference internal" href="Model_Design.html"><span class="std std-doc">docs/Model_Design.md</span></a>, section 16.</p></li>
+</ul>
+<p>Earlier backlog entries for source-version alignment, release-tag cleanup,
+README status updates, and an end-to-end committed-minority run were followed
+by recorded work in later releases. Reconcile any residual gaps against the
+change log rather than carrying those original tasks forward unchanged.</p>
+</section>
+<section id="longer-term-goals-toward-1-0">
+<span id="longer-term-goals-toward-10"></span><h2>Longer-term goals toward 1.0<a class="headerlink" href="#longer-term-goals-toward-1-0" title="Link to this heading"></a></h2>
+<p>These are candidates beyond the immediate compatibility/refactor work, not an
+approved implementation sequence:</p>
+<ul class="simple">
+<li><p>True peer-to-peer dialogue rather than one-way message exchange.</p></li>
+<li><p>Dynamic network rewiring based on opinion distance.</p></li>
+<li><p>Calibration against longitudinal survey panel data.</p></li>
+<li><p>Additional LLM providers and scientifically useful model comparisons.</p></li>
+<li><p>Publication-ready analysis and visualisation, building on the existing
+per-exposure-group tooling rather than treating it as a new feature.</p></li>
+</ul>
+<p>When work lands, update or remove its planned item and record delivery in the
+change log. Keep unfinished acceptance criteria visible without copying release
+tables back into this document.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="API_KEYS.html" class="btn btn-neutral float-left" title="API Key Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="GABM_Refactor_Plan.html" class="btn btn-neutral float-right" title="CAG to GABM Refactor Plan" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
