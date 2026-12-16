@@ -78,6 +78,10 @@ def update_links(text, source_file="README.md"):
                 ).replace(os.sep, "/")
                 return f"[{label}]({quote(relative, safe='/')}{suffix})"
         if not source.exists():
+            normalized_parts = [part for part in Path(path).parts if part not in (".", "..")]
+            if normalized_parts:
+                repository_path = quote(Path(*normalized_parts).as_posix(), safe="/")
+                return f"[{label}]({REPOSITORY_URL}{repository_path}{suffix})"
             return match.group(0)
         if source.is_relative_to(Path(DOCS)) and source.suffix in (".md", ".rst"):
             staged = source.relative_to(Path(DOCS)).as_posix()
@@ -110,6 +114,38 @@ def clean_code_blocks(md):
             continue
         cleaned.append(line)
     return '\n'.join(cleaned)
+
+def normalize_markdown_transitions(md):
+    """
+    Collapse adjacent transition lines and remove trailing transitions outside code blocks.
+    Args:
+        md (str): Markdown content.
+    Returns:
+        str: Markdown with normalized transitions.
+    """
+    lines = md.splitlines()
+    normalized = []
+    in_code = False
+    transition_re = re.compile(r'^\s*-{3,}\s*$')
+
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith('```'):
+            in_code = not in_code
+            normalized.append(line)
+            continue
+        if not in_code and transition_re.match(line):
+            previous_non_blank = next(
+                (existing for existing in reversed(normalized) if existing.strip()),
+                None,
+            )
+            if previous_non_blank and transition_re.match(previous_non_blank):
+                continue
+        normalized.append(line)
+
+    while normalized and transition_re.match(normalized[-1]):
+        normalized.pop()
+    return '\n'.join(normalized)
 
 def fix_header_levels(text):
     """
@@ -281,6 +317,8 @@ def main():
                 new_content = re.sub(r'\[//\]: # \(.*\)', '', new_content)
                 new_content = re.sub(r'(`{3,}|~{3,})', '```', new_content)
                 new_content = clean_code_blocks(new_content)
+                new_content = new_content.replace('```mermaid', '```text')
+                new_content = normalize_markdown_transitions(new_content)
                 new_content = re.sub(r'^[ \t\-\|\+:]{5,}$', '', new_content, flags=re.MULTILINE)
                 # Insert blank lines after definition lists and block quotes
                 new_content = fix_definition_lists_and_blockquotes(new_content)
@@ -328,7 +366,10 @@ def main():
             with open(src, "r", encoding="utf-8") as f:
                 content = f.read()
             with open(dst, "w", encoding="utf-8") as f:
-                f.write(update_links(content, fname))
+                new_content = update_links(content, fname)
+                new_content = new_content.replace('```mermaid', '```text')
+                new_content = normalize_markdown_transitions(new_content)
+                f.write(new_content)
             logger.info(f"Copied generic: {fname} -> docs/")
         except Exception as e:
             logger.error(f"Error processing {fname}: {e}")
@@ -342,15 +383,11 @@ def main():
         if os.path.exists(src):
             with open(src, "r", encoding="utf-8") as f:
                 content = f.read()
-            # Demote headings for Sphinx compatibility
-            from re import match
-            lines = content.splitlines()
-            if lines and match(r'^# ', lines[0]):
-                lines[0] = '#' + lines[0]
-            content = '\n'.join(lines)
+            content = normalize_markdown_transitions(content.replace('```mermaid', '```text'))
             with open(dst, "w", encoding="utf-8") as f:
                 f.write(content)
             logger.info(f"Copied: .github/{fname} -> docs/{fname}")
+            continue
         with open(src, "r", encoding="utf-8") as f:
             content = f.read()
         if fname == "README.md":
@@ -364,6 +401,8 @@ def main():
             new_content = re.sub(r'\[//\]: # \(.*\)', '', new_content)
             new_content = re.sub(r'(`{3,}|~{3,})', '```', new_content)
             new_content = clean_code_blocks(new_content)
+            new_content = new_content.replace('```mermaid', '```text')
+            new_content = normalize_markdown_transitions(new_content)
             new_content = re.sub(r'^[ \t\-\|\+:]{5,}$', '', new_content, flags=re.MULTILINE)
             # Insert blank lines after definition lists and block quotes
             new_content = fix_definition_lists_and_blockquotes(new_content)
@@ -412,6 +451,8 @@ def main():
             new_content = re.sub(r'## Table of Contents\s*\n(?:- .+\n)*', '', new_content)
             new_content = update_links(new_content)
             new_content = clean_code_blocks(new_content)
+            new_content = new_content.replace('```mermaid', '```text')
+            new_content = normalize_markdown_transitions(new_content)
         else:
             # Demote headings first for all other non-README.md files
             new_content = fix_header_levels(content)
@@ -422,6 +463,8 @@ def main():
             # Replace {doc}`README.md` references with a link to index.html
             new_content = re.sub(r'\{doc\}`README\\.md(?:\s*<README\\.md>)?`', '[Main Page](index.html)', new_content)
             new_content = clean_code_blocks(new_content)
+            new_content = new_content.replace('```mermaid', '```text')
+            new_content = normalize_markdown_transitions(new_content)
         with open(dst, "w", encoding="utf-8") as f:
             f.write(new_content)
         logger.info(f"Copied and processed: {fname}")

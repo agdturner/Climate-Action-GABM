@@ -1,31 +1,20 @@
 # Change Log
 
-
-## Table of Contents
-- [Overview](#overview)
-- [Unreleased](#unreleased)
-- [0.10](#10)
-- [0.9](#09)
-- [0.8](#08)
-- [0.7](#07)
-- [0.6](#06)
-- [0.5](#05)
-- [0.4](#04)
-- [0.3](#03)
-- [0.2](#02)
-- [0.1](#01)
-
-
-## Overview
-Notable changes are to be documented in this file.
-
-This is the release-oriented record of delivered changes. Future priorities
-and unfinished work live in [ROADMAP.md](documentation/planning/ROADMAP.md). Historical counts,
-defaults, implementation locations, and version labels below describe their
-development stage, not necessarily the current code or a verified public tag.
-
+A summary of changes are documented in this file.
 
 ## [Unreleased]
+
+- **Docs build warning cleanup for gh-pages readiness.** Hardened docs staging in
+  [scripts/dev/docs.py](scripts/dev/docs.py) to normalize markdown transitions,
+  convert Mermaid fences to plain-text fences for Sphinx compatibility, and
+  rewrite unresolved staged links to repository blob links to prevent large
+  `myst.xref_missing` bursts. Added [docs/_static/.gitkeep](docs/_static/.gitkeep)
+  to satisfy `html_static_path`, reduced autosummary noise in
+  [docs/conf.py](docs/conf.py), made [docs/api.rst](docs/api.rst) resilient when
+  optional API-doc dependencies are unavailable, and fixed stale heading/TOC
+  issues in [documentation/history/DEVELOPMENT_HISTORY.md](documentation/history/DEVELOPMENT_HISTORY.md)
+  and [documentation/research/Climate Policy Research for Agent-Based Model.md](documentation/research/Climate Policy Research for Agent-Based Model.md).
+  `make docs` now completes cleanly in this environment.
 
 - **Safer branch cleanup workflow.** Added Makefile preview targets
   `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch
