@@ -225,7 +225,7 @@ The empirical texts provided in this report illustrate a profound, non-overlappi
 
 Conversely, Reform UK's messaging is highly optimized for narrative contagion among agents with high economic anxiety and low institutional trust. By relentlessly linking climate policies to immediate, tangible costs—such as electricity bills, housing prices, and the loss of industrial jobs—Reform UK effectively bypasses the scientific debate, fighting the policy war purely on economic and patriotic grounds. In a simulated environment, this "anti-Net Zero populism" is highly likely to disrupt centrist consensus-building, pulling moderate agents toward the right by activating latent economic concerns. By utilizing the exact, sourced verbiage provided above, the ABM will yield a high-fidelity representation of the volatile, highly polarized reality of UK climate opinion dynamics.
 
-#### **Works cited**
+### **Works cited**
 
 1. Green Party of England and Wales \- Wikipedia, accessed May 15, 2026, [https://en.wikipedia.org/wiki/Green\_Party\_of\_England\_and\_Wales](https://en.wikipedia.org/wiki/Green_Party_of_England_and_Wales)  
 2. Reform UK Councils Are Dismantling the Fight Against Climate Change \- Byline Times, accessed May 15, 2026, [https://bylinetimes.com/2026/03/24/reform-uk-councils-are-dismantling-the-fight-against-climate-change/](https://bylinetimes.com/2026/03/24/reform-uk-councils-are-dismantling-the-fight-against-climate-change/)  

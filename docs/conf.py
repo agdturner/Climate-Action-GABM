@@ -8,6 +8,7 @@
 
 import os
 import sys
+import importlib.util
 # Always prioritize the local src directory for imports
 src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../src'))
 if src_path not in sys.path:
@@ -21,10 +22,15 @@ author = 'Andy Turner'
 
 # -- General configuration ---------------------------------------------------
 
-extensions = ['sphinx.ext.autodoc', 'sphinx.ext.autosummary', 'myst_parser']
-autosummary_generate = True
-autosummary_generate_overwrite = False
+extensions = ['sphinx.ext.autodoc', 'myst_parser']
 myst_heading_anchors = 6
+suppress_warnings = ['autodoc.import_object']
+HAS_API_DOC_DEPS = all(
+	importlib.util.find_spec(module_name) is not None
+	for module_name in ('pandas', 'gabm')
+)
+if HAS_API_DOC_DEPS:
+	tags.add('api_doc_deps')
 
 # Ensure full API details in autodoc
 autodoc_default_options = {
@@ -34,7 +40,7 @@ autodoc_default_options = {
 }
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', '_extra', 'Thumbs.db', '.DS_Store', 'index.rst', 'README.md']
+exclude_patterns = ['_build', '_autosummary', '_extra', 'Thumbs.db', '.DS_Store', 'index.rst', 'README.md']
 
 # -- Options for HTML output -------------------------------------------------
 

@@ -3,7 +3,6 @@
 
 ## Table of Contents
 - [Overview](#overview)
-- [GitHub Copilot](#github-copilot)
 - [Contributors](#contributors)
 - [Development Timeline](#development-timeline)
 
