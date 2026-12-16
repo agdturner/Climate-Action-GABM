@@ -152,9 +152,10 @@ and <a class="reference internal" href="supplementary_docs/Climate%20Policy%20Re
 no longer assumes a pre-existing local <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch. It now reuses a
 local branch when present, tracks <code class="docutils literal notranslate"><span class="pre">origin/gh-pages</span></code> when only remote exists,
 or creates an orphan <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch when missing entirely. Also skips
-commit/push when there are no staged docs changes. Normalized several
-docstrings in runtime modules to remove docutils parsing warnings observed in
-stricter Sphinx/MyST environments.</p></li>
+commit/push when there are no staged docs changes and writes a <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code>
+marker at the published root so GitHub Pages serves Sphinx <code class="docutils literal notranslate"><span class="pre">_static/</span></code> assets.
+Normalized several docstrings in runtime modules to remove docutils parsing
+warnings observed in stricter Sphinx/MyST environments.</p></li>
 <li><p><strong>Safer branch cleanup workflow.</strong> Added Makefile preview targets
 <code class="docutils literal notranslate"><span class="pre">git-prune-local-preview</span></code> and <code class="docutils literal notranslate"><span class="pre">git-prune-origin-preview</span></code> so merged-branch
 candidates can be inspected before deletion. Updated

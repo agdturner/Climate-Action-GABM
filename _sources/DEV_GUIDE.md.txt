@@ -625,7 +625,8 @@ For more details, see the [Python Packaging User Guide](https://packaging.python
 
 ### Branch and Documentation Deployment
 
-Sphinx documentation is built and deployed using `make gh-pages-deploy`. If the upstream `gh-pages` branch is out of sync or needs to be replaced, use `git push --force upstream gh-pages` to overwrite it with the correct local version. This should be done with care, as it replaces the branch history. 
+Sphinx documentation is built and deployed using `make gh-pages-deploy`. If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream `gh-pages` branch is out of sync or needs to be replaced, use `git push --force upstream gh-pages` to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+The deployment script also writes a `.nojekyll` marker at the `gh-pages` root so GitHub Pages serves Sphinx underscore paths such as `_static/`.
 
 When deploying documentation with `make gh-pages-deploy`, you may encounter an error like:
 
@@ -633,7 +634,7 @@ When deploying documentation with `make gh-pages-deploy`, you may encounter an e
 fatal: 'gh-pages' is already used by worktree at '/tmp/gh-pages-xxxx...'
 ```
 
-This occurs if a previous deployment left a lingering worktree directory for the `gh-pages` branch. The deployment script should automatically check for and removes any existing worktree before adding a new one. If you encounter this error, manually remove the worktree:
+This occurs if a previous deployment left a lingering worktree directory for the `gh-pages` branch. The deployment script should automatically check for and remove any existing worktree before adding a new one. If you encounter this error, manually remove the worktree:
 
 ```
 git worktree remove /tmp/gh-pages-xxxx...
