@@ -43,17 +43,20 @@ _DEFAULT_REQUIRED_COLUMNS = (
 )
 
 def load(file_path: str | Path, required_columns: list[str] = None) -> 'pd.DataFrame | None':
-    """
-    Load survey data from a CSV file, validate columns, and clean data.
+    """Load survey data from CSV, validate required columns, and clean rows.
 
-    Pars:
-        file_path (str | Path): Path to the CSV file containing survey data.
-        required_columns (list[str]): Columns required for processing. Custom
-            lists must include the education, ethnicity, and referendum
-            columns used by the mandatory eligibility filters.
+    Parameters
+    ----------
+    file_path : str | Path
+        CSV path for the survey data.
+    required_columns : list[str] | None
+        Required columns for processing. Custom lists must include education,
+        ethnicity, and referendum columns used by eligibility filters.
 
-    Returns:
-        pd.DataFrame | None: Cleaned DataFrame, or None if loading fails.
+    Returns
+    -------
+    pd.DataFrame | None
+        Cleaned DataFrame, or ``None`` if loading/validation fails.
     """
     file_path = Path(file_path)
     if not file_path.exists():
@@ -127,16 +130,19 @@ def load(file_path: str | Path, required_columns: list[str] = None) -> 'pd.DataF
     return df4 if not df4.empty else None
 
 def get_narrative(score, attribute_name):
-    """
-    Converts a numerical score into a first-person narrative description 
-    based on the attribute.
-    Args:
-        score (float):
-            The numerical score to convert.
-        attribute_name (str):
-            The name of the attribute for which the score is given.
-    Returns:
-        str: A narrative description corresponding to the score and attribute.
+    """Convert a numeric score into an attribute-specific first-person narrative.
+
+    Parameters
+    ----------
+    score : float
+        Numeric score to convert.
+    attribute_name : str
+        Attribute name used to select narrative scale and thresholds.
+
+    Returns
+    -------
+    str
+        Narrative text for the score/attribute combination.
     """
     metrics_data = {
         "Selftransc_Val": {

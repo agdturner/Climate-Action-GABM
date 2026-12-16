@@ -111,18 +111,25 @@ def numeric_to_survey(numeric_value: int) -> int:
 
 
 def compute_package_index(numeric_values: list[int], centered: bool = True) -> float:
-    """Average six policy responses into a package-level support index.
+    """Average policy responses into a package-level support index.
 
-    Args:
-        numeric_values: Climate policy responses on the model's -3..+3 scale.
-        centered: When True, return the centered -3..+3 average.
-            When False, return the survey-aligned 1..7 average.
+    Parameters
+    ----------
+    numeric_values : list[int]
+        Climate policy responses on the model scale (-3..+3).
+    centered : bool
+        If ``True``, return centered scale average (-3..+3).
+        If ``False``, return survey-aligned average (1..7).
 
-    Returns:
+    Returns
+    -------
+    float
         Arithmetic mean of the supplied policy responses.
 
-    Raises:
-        ValueError: If no values are supplied.
+    Raises
+    ------
+    ValueError
+        If no values are supplied.
     """
     if not numeric_values:
         raise ValueError("numeric_values must contain at least one response")

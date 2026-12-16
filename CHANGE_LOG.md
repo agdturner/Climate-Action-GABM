@@ -16,6 +16,16 @@ A summary of changes are documented in this file.
   and [documentation/research/Climate Policy Research for Agent-Based Model.md](documentation/research/Climate Policy Research for Agent-Based Model.md).
   `make docs` now completes cleanly in this environment.
 
+- **gh-pages deploy bootstrap hardening.** Updated
+  [scripts/dev/gh-pages-deploy.py](scripts/dev/gh-pages-deploy.py) so deployment
+  no longer assumes a pre-existing local `gh-pages` branch. It now reuses a
+  local branch when present, tracks `origin/gh-pages` when only remote exists,
+  or creates an orphan `gh-pages` branch when missing entirely. Also skips
+  commit/push when there are no staged docs changes and writes a `.nojekyll`
+  marker at the published root so GitHub Pages serves Sphinx `_static/` assets.
+  Normalized several docstrings in runtime modules to remove docutils parsing
+  warnings observed in stricter Sphinx/MyST environments.
+
 - **Safer branch cleanup workflow.** Added Makefile preview targets
   `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch
   candidates can be inspected before deletion. Updated
