@@ -43,6 +43,11 @@ git branch my_feature
 git checkout my_feature
 ```
 
+- Do not commit directly to `main`. Create or switch to a feature branch for
+  all changes and merge via PR to keep `main` stable.
+- If you accidentally commit locally on `main`, move the commit to a feature
+  branch before pushing and reset `main` back to the previous commit.
+
 - Make changes:
   - Do not add per-file metadata headers (`# Metadata`, `__author__`, per-file `__version__`, `__copyright__`) in Python modules.
   - Keep package-level version metadata in [`src/cag/__init__.py`](/home/geoagdt/src/gabm/Climate-Action-GABM/src/cag/__init__.py) as the runtime source of truth.
@@ -278,6 +283,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make clean`   | Remove build/test artifacts and Python caches                                     |
 | `make clear-caches` | Delete all LLM caches and model lists (for a clean slate)                    |
 | `make git-clean` | Clean up merged local branches and prune deleted remotes                        |
+| `make git-prune-local-preview` | Preview local branches merged into `main` that would be deleted |
+| `make git-prune-origin-preview` | Preview `origin` branches merged into `origin/main` that would be deleted |
 | `make git-prune-local` | Delete local branches merged into `main` (except `main`/`gh-pages`)      |
 | `make git-prune-origin` | Delete `origin` branches merged into `origin/main` (except `main`/`gh-pages`) |
 | `make sync`    | Sync main branch with upstream                                                    |
@@ -297,6 +304,10 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 Makefile-target helper scripts live under `scripts/dev/`.
 
 The `delete-release` target automates deleting a release tag locally and on both remotes (origin, upstream).
+
+For branch cleanup, run the preview targets first (`make git-prune-local-preview`
+and `make git-prune-origin-preview`) to inspect candidates before running the
+destructive prune targets.
 
 Please refer to the Makefile for full details.
 

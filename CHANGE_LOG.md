@@ -27,6 +27,13 @@ development stage, not necessarily the current code or a verified public tag.
 
 ## [Unreleased]
 
+- **Safer branch cleanup workflow.** Added Makefile preview targets
+  `git-prune-local-preview` and `git-prune-origin-preview` so merged-branch
+  candidates can be inspected before deletion. Updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) to document preview-first cleanup and to state
+  explicitly that changes should be made on feature branches and merged via PR
+  (no direct commits to `main`) to keep `main` stable.
+
 ## [0.10.0]
 
 - **PyPI release automation parity with GABM.** Added
