@@ -44,9 +44,49 @@ for wt in existing_worktrees:
 gh_pages_dir = os.path.join(tmp_dir, f"gh-pages-{uuid.uuid4().hex}")
 logger.info(f"Preparing gh-pages worktree at {gh_pages_dir}")
 
-# Git commands to deploy (assumes gh-pages branch exists and is set up)
+def _git_check(*args):
+    return subprocess.run(
+        ["git", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _git_try(*args):
+    return subprocess.run(
+        ["git", *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _prepare_gh_pages_worktree(worktree_path):
+    """
+    Create a gh-pages worktree even when the branch does not yet exist.
+    """
+    has_local = _git_try("show-ref", "--verify", "refs/heads/gh-pages").returncode == 0
+    has_remote = _git_try("show-ref", "--verify", "refs/remotes/origin/gh-pages").returncode == 0
+
+    if has_local:
+        logger.info("Adding gh-pages worktree from local branch.")
+        _git_check("worktree", "add", worktree_path, "gh-pages")
+        return
+
+    if has_remote:
+        logger.info("Adding gh-pages worktree from origin/gh-pages.")
+        _git_check("worktree", "add", "-B", "gh-pages", worktree_path, "origin/gh-pages")
+        return
+
+    logger.info("No gh-pages branch found; creating orphan gh-pages worktree.")
+    _git_check("worktree", "add", "--detach", worktree_path)
+    _git_check("-C", worktree_path, "checkout", "--orphan", "gh-pages")
+    _git_try("-C", worktree_path, "rm", "-rf", ".")
+
+
 logger.info("Adding gh-pages worktree...")
-subprocess.run(["git", "worktree", "add", gh_pages_dir, "gh-pages"], check=True)
+_prepare_gh_pages_worktree(gh_pages_dir)
 
 def copy_contents(src, dst):
     """
@@ -77,10 +117,17 @@ for item in os.listdir(src_dir):
 # Git commands to commit and push changes
 logger.info("Adding files to git...")
 subprocess.run(["git", "-C", gh_pages_dir, "add", "."], check=True)
-logger.info("Committing changes...")
-subprocess.run(["git", "-C", gh_pages_dir, "commit", "-m", "Update docs"], check=True)
-logger.info("Pushing to origin gh-pages...")
-subprocess.run(["git", "-C", gh_pages_dir, "push", "origin", "gh-pages"], check=True)
+has_changes = subprocess.run(
+    ["git", "-C", gh_pages_dir, "diff", "--cached", "--quiet"],
+    check=False,
+).returncode != 0
+if has_changes:
+    logger.info("Committing changes...")
+    subprocess.run(["git", "-C", gh_pages_dir, "commit", "-m", "Update docs"], check=True)
+    logger.info("Pushing to origin gh-pages...")
+    subprocess.run(["git", "-C", gh_pages_dir, "push", "origin", "gh-pages"], check=True)
+else:
+    logger.info("No staged docs changes; nothing to commit/push.")
 logger.info("Removing worktree...")
 subprocess.run(["git", "worktree", "remove", gh_pages_dir], check=True)
 logger.info("gh-pages-deploy.py completed successfully.")

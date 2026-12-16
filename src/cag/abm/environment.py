@@ -496,33 +496,29 @@ class SurveyedNation(Nation):
         weights=None,
         seed=42,
     ):
-        """Assign political exposure cells and populate political-agent audiences.
+        """Assign political exposure cells and populate broadcast audiences.
 
-        Dispatches to one of three selection rules:
+        ``mode`` selects the rule:
 
-        - ``"rule_priority_chain"``: legacy v0.5 vote-based rule. Cells
-          fall out of the YouGov sample composition; ``targets`` ignored.
-        - ``"rule_signal_count"``: alias of ``"rule_priority_chain"``
-          (placeholder; reserved for future symmetric signal counter).
-        - ``"rule_affinity_rank"`` (default): deterministic top-K
-          allocation on the affinity score. B is locked first (sharper
-          demographic signature), then A from the remainder, then
-          ``both`` from the remainder, ``neither`` last. Realised
-          marginals hit ``targets`` exactly (±1 per cell from rounding).
+        - ``rule_priority_chain``: legacy v0.5 vote-based rule; ``targets`` ignored.
+        - ``rule_signal_count``: alias of ``rule_priority_chain``.
+        - ``rule_affinity_rank`` (default): deterministic top-K affinity allocation.
 
-        Args:
-            mode: one of :data:`VALID_EXPOSURE_MODES`. If ``None``,
-                falls back to ``"rule_affinity_rank"``.
-            targets: dict with keys ``"A-only" / "B-only" / "both" /
-                "neither"`` summing to 1.0, or a preset name from
-                :data:`TARGET_PRESETS`, or ``None`` for the new
-                committed-minority symmetric default. Ignored under
-                priority_chain / signal_count.
-            weights: weight dict ``{"A": {...}, "B": {...}}`` or preset
-                name from :data:`AFFINITY_WEIGHT_PRESETS`, or ``None``
-                for :data:`DEFAULT_AFFINITY_WEIGHTS`. Affinity modes only.
-            seed: base RNG seed (reserved for future probabilistic modes;
-                rank mode is fully deterministic).
+        Parameters
+        ----------
+        mode : str | None
+            One of :data:`VALID_EXPOSURE_MODES`. ``None`` falls back to
+            ``rule_affinity_rank``.
+        targets : dict | str | None
+            Target cell proportions keyed by ``A-only``, ``B-only``, ``both``,
+            and ``neither``; a preset name from :data:`TARGET_PRESETS`; or
+            ``None`` for defaults. Ignored for priority-chain modes.
+        weights : dict | str | None
+            Affinity weights or preset name from
+            :data:`AFFINITY_WEIGHT_PRESETS`. ``None`` uses
+            :data:`DEFAULT_AFFINITY_WEIGHTS`.
+        seed : int
+            Base random seed (reserved for future probabilistic modes).
         """
         if mode is None:
             mode = "rule_affinity_rank"
@@ -905,38 +901,25 @@ class SurveyedNation(Nation):
             _subsample(self.political_agent_b, reach_b, targeting_b, int(seed) + 1)
 
     def apply_persona_mode(self, mode="real", seed=42):
-        """
-        Apply a Tier-P persona-ablation condition to every active citizen and
-        return the resulting persona map for the audit trail.
+        """Apply persona ablation mode across all active citizens.
 
-        This is a *manipulation check* on algorithmic fidelity: it lets us
-        test whether the model actually conditions on the assigned persona.
-        Ground truth is never touched (it is read from
-        ``original_survey_data``), so the scoring target is identical across
-        all three modes.
+        The ground-truth survey target remains unchanged in all modes.
 
-        Modes:
-            ``"real"``     - no change; each agent keeps its own persona.
-            ``"shuffled"`` - each agent is given *another* agent's whole
-                persona verbatim (a coherent real person), via
-                ``persona_override``. The permutation is a derangement (no
-                agent keeps its own persona) when ``n > 1``.
-            ``"neutral"``  - every agent's persona is replaced by the generic
-                :data:`cag.abm.agent.NEUTRAL_PERSONA_TEXT`.
+        Parameters
+        ----------
+        mode : str
+            One of :data:`VALID_PERSONA_MODES`:
+            ``real`` keeps original personas, ``shuffled`` applies a
+            deterministic derangement-based swap, and ``neutral`` applies
+            :data:`cag.abm.agent.NEUTRAL_PERSONA_TEXT`.
+        seed : int
+            Seed used for shuffled permutation.
 
-        The personas are snapshotted *before* any override is written, so the
-        shuffle copies each agent's original (real) persona rather than an
-        already-overridden one.
-
-        Args:
-            mode: one of :data:`VALID_PERSONA_MODES`.
-            seed: base random seed for the ``shuffled`` permutation
-                (deterministic given the seed and agent set).
-
-        Returns:
-            dict mapping each ``agent_id`` to the ``source_agent_id`` whose
-            persona it now carries (itself for ``real``; another agent for
-            ``shuffled``; the sentinel ``"NEUTRAL"`` for ``neutral``).
+        Returns
+        -------
+        dict
+            Mapping from each ``agent_id`` to its persona source
+            (self, another agent, or ``NEUTRAL``).
         """
         mode = mode or "real"
         if mode not in VALID_PERSONA_MODES:
@@ -1326,32 +1309,42 @@ class SurveyedNation(Nation):
                            temperature=0.5, thinking=False,
                            fanout_mode="constant", fanout_budget="additive",
                            fanout_kmax=10):
-        """
-        Run the peer messaging phase (C) with simultaneous update.
+        """Run peer messaging phase C with simultaneous message generation.
 
-        Step 1: Select neighbors for each citizen (fan-out ``k_i`` per
-            :meth:`_compute_peer_fanout`).
-        Step 2: ALL citizens generate their messages BEFORE any reflections.
-        Step 3: Deliver messages and have each recipient reflect.
+        Each sender chooses neighbors using :meth:`_compute_peer_fanout`,
+        all messages are generated first, then recipient reflections are run.
 
-        Args:
-            policy_id: The target ClimatePolicyID.
-            day: Current simulation day number.
-            k_peers: Baseline number of peers each citizen relays to.
-            api_key: LLM API key.
-            model: LLM model identifier.
-            provider: LLM provider.
-            temperature: Sampling temperature.
-            fanout_mode: peer fan-out rule ``"constant"`` (default),
-                ``"degree"``, or ``"betweenness"`` (see
-                :meth:`_compute_peer_fanout`).
-            fanout_budget: ``"additive"`` (default) or ``"preserve"`` for
-                non-constant modes.
-            fanout_kmax: ceiling on per-citizen fan-out (non-constant modes).
+        Parameters
+        ----------
+        policy_id : ClimatePolicyID
+            Target policy for message generation/reflection.
+        day : int
+            Simulation day number.
+        k_peers : int
+            Baseline peer relay count.
+        api_key : str | None
+            LLM API key.
+        model : str
+            LLM model identifier.
+        provider : str
+            LLM provider name.
+        temperature : float
+            LLM sampling temperature.
+        thinking : bool
+            Whether to enable provider-specific reasoning mode.
+        fanout_mode : str
+            Fan-out rule. Supported values include ``constant``, ``degree``,
+            and ``betweenness``.
+        fanout_budget : str
+            Non-constant fan-out budget mode (for example ``additive`` or
+            ``preserve``).
+        fanout_kmax : int
+            Per-citizen fan-out cap for non-constant modes.
 
-        Returns:
-            dict with keys "messages_generated", "reflections_count",
-            "sample_messages", "sample_reflections".
+        Returns
+        -------
+        dict
+            Summary containing counts and sampled messages/reflections.
         """
         if k_peers == 0:
             logging.info(f"[C] Day {day}: peer messaging disabled (k_peers=0), skipping.")
