@@ -8,6 +8,8 @@
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
 #   make git-clean       - Clean up merged local branches and prune deleted remotes
+#   make git-prune-local-preview - Preview local branches merged into main that would be deleted
+#   make git-prune-origin-preview - Preview origin branches merged into origin/main that would be deleted
 #   make git-prune-local - Delete local branches merged into main (except main/gh-pages)
 #   make git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)
 #   make sync            - Sync main branch with upstream
@@ -26,7 +28,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in scripts/dev/) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean gh-pages-deploy clean git-clean git-prune-local git-prune-origin clear-caches sync sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
+.PHONY: help test docs docs-clean gh-pages-deploy clean git-clean git-prune-local-preview git-prune-origin-preview git-prune-local git-prune-origin clear-caches sync sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
 
 # Show available Makefile commands
 help:
@@ -38,6 +40,8 @@ help:
 	@echo "  clean            - Remove build/test artifacts"
 	@echo "  clear-caches     - Delete all LLM caches and model lists (for a clean slate)"
 	@echo "  git-clean        - Clean up merged local branches and prune deleted remotes"
+	@echo "  git-prune-local-preview  - Preview local branches merged into main that would be deleted"
+	@echo "  git-prune-origin-preview - Preview origin branches merged into origin/main that would be deleted"
 	@echo "  git-prune-local  - Delete local branches merged into main (except main/gh-pages)"
 	@echo "  git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)"
 	@echo "  sync             - Sync main branch with upstream"
@@ -114,6 +118,30 @@ git-clean:
 	@git fetch --prune
 	@echo "Git cleanup complete. Merged branches deleted and remotes pruned."
 
+# Preview local branches merged into main while preserving main and gh-pages
+git-prune-local-preview:
+	@echo "Previewing local branches merged into main (excluding main and gh-pages)..."
+	@BRANCHES="$$(git branch --merged main | sed 's/^[ *]*//' | grep -vE '^(main|gh-pages)$$' || true)"; \
+	if [ -n "$$BRANCHES" ]; then \
+		printf "%s\n" $$BRANCHES; \
+	else \
+		echo "No merged local branches to delete."; \
+	fi
+	@echo "...done previewing merged local branches."
+
+# Preview remote origin branches merged into origin/main while preserving main and gh-pages
+git-prune-origin-preview:
+	@echo "Previewing origin branches merged into origin/main (excluding main and gh-pages)..."
+	@echo "Fetching/pruning origin refs..."
+	@git fetch --prune origin
+	@BRANCHES="$$(git branch -r --merged origin/main | sed 's/^[ *]*//' | grep '^origin/' | grep -v -- '->' | grep -vE '^origin/(HEAD|main|gh-pages)$$' | sed 's#^origin/##' || true)"; \
+	if [ -n "$$BRANCHES" ]; then \
+		printf "%s\n" $$BRANCHES; \
+	else \
+		echo "No merged origin branches to delete."; \
+	fi
+	@echo "...done previewing merged origin branches."
+
 # Delete local branches merged into main while preserving main and gh-pages
 git-prune-local:
 	@echo "Pruning local branches merged into main (excluding main and gh-pages)..."
@@ -137,7 +165,7 @@ git-prune-origin:
 	@echo "Fetching/pruning origin refs..."
 	@git fetch --prune origin
 	@echo "Origin branches to delete:"
-	@BRANCHES="$$(git branch -r --merged origin/main | sed 's/^[ *]*//' | grep '^origin/' | grep -vE '^origin/(HEAD|main|gh-pages)$$' | sed 's#^origin/##' || true)"; \
+	@BRANCHES="$$(git branch -r --merged origin/main | sed 's/^[ *]*//' | grep '^origin/' | grep -v -- '->' | grep -vE '^origin/(HEAD|main|gh-pages)$$' | sed 's#^origin/##' || true)"; \
 	if [ -n "$$BRANCHES" ]; then \
 		printf "%s\n" $$BRANCHES; \
 		for branch in $$BRANCHES; do \
