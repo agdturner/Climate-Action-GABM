@@ -14,7 +14,9 @@ A summary of changes are documented in this file.
 
 - **Git sync target naming parity with GABM.** Renamed Makefile sync targets
   from `sync`/`sync-feature` to `git-sync`/`git-sync-feature` and updated
-  [DEV_GUIDE.md](DEV_GUIDE.md) target documentation to match.
+  [DEV_GUIDE.md](DEV_GUIDE.md) target documentation to match. Renamed
+  `scripts/dev/sync-feature.py` to
+  [scripts/dev/git-sync-feature.py](scripts/dev/git-sync-feature.py).
 
 - **Docs build warning cleanup for gh-pages readiness.** Hardened docs staging in
   [scripts/dev/docs.py](scripts/dev/docs.py) to normalize markdown transitions,
