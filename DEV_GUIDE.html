@@ -526,7 +526,14 @@ development success is not published-package acceptance.</p>
 </tr>
 </tbody>
 </table>
-<p>Makefile-target helper scripts live under <code class="docutils literal notranslate"><span class="pre">scripts/dev/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">help</span></code> is the canonical command list for Makefile targets. It is the
+best source of truth for what is currently exposed to contributors from the
+CLI in this repository.</p>
+<p>Some helper targets (for example <code class="docutils literal notranslate"><span class="pre">docs-make</span></code> and <code class="docutils literal notranslate"><span class="pre">pypi-prep</span></code>) exist mainly for
+dependency chaining and are typically invoked by higher-level targets.</p>
+<p>All Python scripts used by Makefile targets are kept under <code class="docutils literal notranslate"><span class="pre">scripts/dev/</span></code> and
+named consistently with their corresponding Makefile target where practical
+(for example <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs-clean</span></code> runs <code class="docutils literal notranslate"><span class="pre">scripts/dev/docs-clean.py</span></code>).</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">delete-release</span></code> target automates deleting a release tag locally and on both remotes (origin, upstream).</p>
 <p>For branch cleanup, run the preview targets first (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-local-preview</span></code>
 and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">git-prune-origin-preview</span></code>) to inspect candidates before running the

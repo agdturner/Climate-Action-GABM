@@ -26,6 +26,8 @@ orphan: true
 
 # Climate-Action-GABM
 
+Current stable version: **0.10.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+
 
 ## Overview
 
