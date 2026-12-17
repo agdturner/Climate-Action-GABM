@@ -4,7 +4,8 @@
 #   make test            - Run tests (pytest)
 #   make docs            - Build documentation (Sphinx)
 #   make docs-clean      - Clean auto-copied documentation files from docs/
-#   make gh-pages-deploy - Build and deploy documentation to GitHub Pages
+#   make docs-deploy      - Build and deploy documentation to GitHub Pages (default remote: origin)
+#   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
 #   make git-clean       - Clean up merged local branches and prune deleted remotes
@@ -12,8 +13,8 @@
 #   make git-prune-origin-preview - Preview origin branches merged into origin/main that would be deleted
 #   make git-prune-local - Delete local branches merged into main (except main/gh-pages)
 #   make git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)
-#   make sync            - Sync main branch with upstream
-#   make sync-feature    - Sync and rebase a feature/release branch onto main (usage: make sync-feature BRANCH=release/0.2.0)
+#   make git-sync            - Sync main branch with upstream
+#   make git-sync-feature    - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
 #
@@ -28,7 +29,7 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in scripts/dev/) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean gh-pages-deploy clean git-clean git-prune-local-preview git-prune-origin-preview git-prune-local git-prune-origin clear-caches sync sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
+.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local-preview git-prune-origin-preview git-prune-local git-prune-origin clear-caches git-sync git-sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
 
 # Show available Makefile commands
 help:
@@ -36,7 +37,8 @@ help:
 	@echo "  test             - Run tests (pytest)"
 	@echo "  docs             - Build documentation (Sphinx)"
 	@echo "  docs-clean       - Clean auto-copied documentation files from docs/"
-	@echo "  gh-pages-deploy  - Build and deploy documentation to GitHub Pages"
+	@echo "  docs-deploy      - Build and deploy documentation to GitHub Pages (REMOTE=origin by default)"
+	@echo "  docs-deploy-upstream - Build and force-deploy docs to upstream gh-pages"
 	@echo "  clean            - Remove build/test artifacts"
 	@echo "  clear-caches     - Delete all LLM caches and model lists (for a clean slate)"
 	@echo "  git-clean        - Clean up merged local branches and prune deleted remotes"
@@ -44,8 +46,8 @@ help:
 	@echo "  git-prune-origin-preview - Preview origin branches merged into origin/main that would be deleted"
 	@echo "  git-prune-local  - Delete local branches merged into main (except main/gh-pages)"
 	@echo "  git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)"
-	@echo "  sync             - Sync main branch with upstream"
-	@echo "  sync-feature     - Sync and rebase a feature/release branch onto main (usage: make sync-feature BRANCH=release/0.2.0)"
+	@echo "  git-sync         - Sync main branch with upstream"
+	@echo "  git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)"
 	@echo "  release          - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)"
 	@echo "  delete-release   - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)"
 	@echo "  build            - Build a distribution package for PyPI (python -m build)"
@@ -54,7 +56,7 @@ help:
 	@echo "  pypi-release     - Upload the built package to PyPI (twine upload dist/*)"
 	@echo "  testpypi-release - Upload the built package to TestPyPI (twine upload --repository testpypi dist/*)"
 	@echo "  bump-version     - Bump the project version (usage: make bump-version part=patch|minor|major)"
-	@echo "Use 'make <target>' to run a specific target. For targets that require additional variables (like release and sync-feature), include them as shown in the usage instructions."
+	@echo "Use 'make <target>' to run a specific target. For targets that require additional variables (like release and git-sync-feature), include them as shown in the usage instructions."
 
 # Run all tests (requires pytest)
 test:
@@ -86,14 +88,27 @@ docs-clean:
 #
 # NOTE: This target uses Make's dependency chaining to ensure docs are always built before deployment.
 # This is preferred over calling $(MAKE) or make within a target.
-gh-pages-deploy: docs
+#
+# Usage:
+#   make docs-deploy                           # deploy to origin
+#   make docs-deploy REMOTE=upstream FORCE=1  # force deploy to upstream
+REMOTE ?= origin
+FORCE ?= 0
+
+docs-deploy: docs
 	@echo "Deploying documentation to GitHub Pages..."
 	# Deploys documentation to GitHub Pages.
 	# If you see a worktree error (gh-pages already used), the deployment script will attempt to clean up lingering worktrees automatically.
 	# Manual cleanup: git worktree remove /tmp/gh-pages-xxxx...
-	python3 scripts/dev/gh-pages-deploy.py
+	python3 scripts/dev/docs-deploy.py --remote "$(REMOTE)" $(if $(filter 1 true yes on,$(FORCE)),--force,)
 	@echo "...done deploying documentation to GitHub Pages."
 
+# Force deploy docs to upstream gh-pages branch.
+# This overwrites upstream gh-pages history and should be used with caution.
+docs-deploy-upstream: docs
+	@echo "Force deploying documentation to upstream gh-pages..."
+	python3 scripts/dev/docs-deploy.py --remote upstream --force
+	@echo "...done deploying documentation to GitHub Pages on upstream."
 
 # Remove build/test artifacts
 clean:
@@ -178,7 +193,7 @@ git-prune-origin:
 
 
 # Sync your main branch with upstream
-sync:
+git-sync:
 	@echo "Syncing main branch with upstream and origin..."
 	git fetch upstream
 	git fetch origin
@@ -189,8 +204,8 @@ sync:
 	@echo "...done syncing main branch with upstream and origin."
 
 # Sync and rebase a feature/release branch with main
-# Usage: make sync-feature BRANCH=release/0.2.0
-sync-feature:
+# Usage: make git-sync-feature BRANCH=release/0.2.0
+git-sync-feature:
 	@echo "Syncing and rebasing branch $(BRANCH) with main..."
 	python3 scripts/dev/sync-feature.py --branch $(BRANCH)
 	@echo "...done syncing and rebasing branch $(BRANCH) with main."

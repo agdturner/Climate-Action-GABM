@@ -3,6 +3,7 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Hosted Documentation](#hosted-documentation)
 - [Contributing and Communicating](#contributing-and-communicating)
 - [Project Directories](#project-directories)
 - [Testing](#testing)
@@ -26,6 +27,18 @@ The Climate-Action-GABM developer guide provides guidance for developers some of
 Please follow the [Developer Quick Start Guide](DEV_QUICKSTART.md) to get set up to contribute as a developer.
 
 In the rest of the document "you" means you as a Climate-Action-GABM developer.
+
+
+## Hosted Documentation
+
+The published Sphinx site for the upstream repository is:
+- <https://compolis.github.io/Climate-Action-GABM/>
+
+If you are working from a fork, the same built documentation is served from:
+- `https://<your-github-username>.github.io/<your-repository-name>/`
+
+For example, a fork named `Climate-Action-GABM` under user `agdturner` is served at:
+- <https://agdturner.github.io/Climate-Action-GABM/>
 
 
 ## Contributing and Communicating
@@ -268,9 +281,9 @@ The root directory contains a [Makefile](https://www.gnu.org/software/make/manua
 
 ### Target Chaining, DRY, and Consistency
 
-For maintainability, all Makefile targets that depend on other build steps should use Make's built-in dependency chaining (e.g., `gh-pages-deploy: docs`) rather than manually invoking `$(MAKE)` or shelling out to `make` within a target. This ensures:
+For maintainability, all Makefile targets that depend on other build steps should use Make's built-in dependency chaining (e.g., `docs-deploy: docs`) rather than manually invoking `$(MAKE)` or shelling out to `make` within a target. This ensures:
 - Each target is only responsible for its own logic.
-- Consistency: all targets use the same build steps, and changes to one target (like `docs`) automatically propagate to dependents (like `gh-pages-deploy`). The following is a presentation of the Makefile rules/targets:
+- Consistency: all targets use the same build steps, and changes to one target (like `docs`) automatically propagate to dependents (like `docs-deploy`). The following is a presentation of the Makefile rules/targets:
 
 | Target         | Usage/Description                                                                 |
 |--------------- |----------------------------------------------------------------------------------|
@@ -279,7 +292,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make docs`    | Build documentation (Sphinx) and clean auto-copied docs assets                    |
 | `make docs-make` | Build documentation (Sphinx)                                                      |
 | `make docs-clean` | Remove auto-copied documentation files from docs/                              |
-| `make gh-pages-deploy` | Build and deploy documentation to GitHub Pages (runs `scripts/dev/gh-pages-deploy.py`) |
+| `make docs-deploy` | Build and deploy documentation to GitHub Pages (defaults to `REMOTE=origin`; override with `REMOTE=<name>` and optional `FORCE=1`) |
+| `make docs-deploy-upstream` | Build and force-deploy documentation to the `upstream` remote `gh-pages` branch |
 | `make clean`   | Remove build/test artifacts and Python caches                                     |
 | `make clear-caches` | Delete all LLM caches and model lists (for a clean slate)                    |
 | `make git-clean` | Clean up merged local branches and prune deleted remotes                        |
@@ -287,8 +301,8 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make git-prune-origin-preview` | Preview `origin` branches merged into `origin/main` that would be deleted |
 | `make git-prune-local` | Delete local branches merged into `main` (except `main`/`gh-pages`)      |
 | `make git-prune-origin` | Delete `origin` branches merged into `origin/main` (except `main`/`gh-pages`) |
-| `make sync`    | Sync main branch with upstream                                                    |
-| `make sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
+| `make git-sync`    | Sync main branch with upstream                                                    |
+| `make git-sync-feature BRANCH=release/0.2.0` | Sync and rebase a feature/release branch onto main     |
 | `make release VERSION=x.y.z BRANCH=release/x.y.z` | Tag and push a release (platform-agnostic)     |
 | `make delete-release VERSION=x.y.z` | Delete a release tag locally and on remotes (origin, upstream) |
 | `make build`    | Prepare packaging metadata and build a distribution package for PyPI (`python -m build`) |
@@ -533,7 +547,7 @@ Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a [
 To deploy the Sphinx Documentation run:
 
 ```bash
-make gh-pages-deploy
+make docs-deploy
 ```
 
 This should deploy/update the `gh-pages` branch on your origin Fork. If your Fork uses the `gh-pages` branch for [GitHub Pages](https://docs.github.com/en/pages), then the documentation should update there.
@@ -576,7 +590,7 @@ The following files and directories are essential for building, testing, and dis
 ## Branch Protection
 [GitHub Actions](https://github.com/features/actions) workflows are used to help manage Pull Requests (PRs):
 - `.github/workflows/test.yml` automatically runs `make test` on PRs to the main branch.
-- `.github/workflows/gh-pages-deploy.yml` builds documentation for the gh-pages branch and is for automated docs deployment.
+- Docs deployment is currently run via Makefile targets (`make docs-deploy` / `make docs-deploy-upstream`) rather than a dedicated repository workflow file.
 
 PRs to the [Climate-Action-GAB Repository main branch](https://github.com/compolis/Climate-Action-GABM/tree/main) must pass the test workflow before merging.
 
@@ -625,10 +639,10 @@ For more details, see the [Python Packaging User Guide](https://packaging.python
 
 ### Branch and Documentation Deployment
 
-Sphinx documentation is built and deployed using `make gh-pages-deploy`. If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. If the upstream `gh-pages` branch is out of sync or needs to be replaced, use `git push --force upstream gh-pages` to overwrite it with the correct local version. This should be done with care, as it replaces the branch history.
+Sphinx documentation is built and deployed using `make docs-deploy` (default remote: `origin`). If no local or remote `gh-pages` branch exists yet, the deploy script bootstraps one automatically (as an orphan branch) on first deploy. To deploy to a different remote, run `make docs-deploy REMOTE=<remote-name>`. To force-deploy to upstream, use either `make docs-deploy REMOTE=upstream FORCE=1` or `make docs-deploy-upstream`. Force push should be done with care, as it replaces branch history.
 The deployment script also writes a `.nojekyll` marker at the `gh-pages` root so GitHub Pages serves Sphinx underscore paths such as `_static/`.
 
-When deploying documentation with `make gh-pages-deploy`, you may encounter an error like:
+When deploying documentation with `make docs-deploy`, you may encounter an error like:
 
 ```
 fatal: 'gh-pages' is already used by worktree at '/tmp/gh-pages-xxxx...'
