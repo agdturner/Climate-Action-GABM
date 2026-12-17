@@ -314,8 +314,16 @@ For maintainability, all Makefile targets that depend on other build steps shoul
 | `make run-local` | Run cag using local source (PYTHONPATH=src) |
 | `make run-installed` | Run cag using installed package |
 
+`make help` is the canonical command list for Makefile targets. It is the
+best source of truth for what is currently exposed to contributors from the
+CLI in this repository.
 
-Makefile-target helper scripts live under `scripts/dev/`.
+Some helper targets (for example `docs-make` and `pypi-prep`) exist mainly for
+dependency chaining and are typically invoked by higher-level targets.
+
+All Python scripts used by Makefile targets are kept under `scripts/dev/` and
+named consistently with their corresponding Makefile target where practical
+(for example `make docs-clean` runs `scripts/dev/docs-clean.py`).
 
 The `delete-release` target automates deleting a release tag locally and on both remotes (origin, upstream).
 
