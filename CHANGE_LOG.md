@@ -4,6 +4,20 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Docs deploy target naming parity with GABM.** Renamed the primary Make
+  docs publication target to `docs-deploy`, added
+  `docs-deploy-upstream` (force push to `upstream/gh-pages`), and updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) documentation accordingly. Added
+  [scripts/dev/docs-deploy.py](scripts/dev/docs-deploy.py) with
+  `--remote`/`--force` support and removed the deprecated
+  `gh-pages-deploy` alias target.
+
+- **Git sync target naming parity with GABM.** Renamed Makefile sync targets
+  from `sync`/`sync-feature` to `git-sync`/`git-sync-feature` and updated
+  [DEV_GUIDE.md](DEV_GUIDE.md) target documentation to match. Renamed
+  `scripts/dev/sync-feature.py` to
+  [scripts/dev/git-sync-feature.py](scripts/dev/git-sync-feature.py).
+
 - **Docs build warning cleanup for gh-pages readiness.** Hardened docs staging in
   [scripts/dev/docs.py](scripts/dev/docs.py) to normalize markdown transitions,
   convert Mermaid fences to plain-text fences for Sphinx compatibility, and
@@ -16,8 +30,7 @@ A summary of changes are documented in this file.
   and [documentation/research/Climate Policy Research for Agent-Based Model.md](documentation/research/Climate Policy Research for Agent-Based Model.md).
   `make docs` now completes cleanly in this environment.
 
-- **gh-pages deploy bootstrap hardening.** Updated
-  [scripts/dev/gh-pages-deploy.py](scripts/dev/gh-pages-deploy.py) so deployment
+- **gh-pages deploy bootstrap hardening.** Updated the docs deployment script so deployment
   no longer assumes a pre-existing local `gh-pages` branch. It now reuses a
   local branch when present, tracks `origin/gh-pages` when only remote exists,
   or creates an orphan `gh-pages` branch when missing entirely. Also skips

@@ -3,12 +3,12 @@
 """
 Script to sync and rebase a feature/release branch onto main.
 Usage:
-    python3 scripts/dev/sync-feature.py --branch release/0.2.0
+    python3 scripts/dev/git-sync-feature.py --branch release/0.2.0
 """
 
-# Standard library imports
-import sys
 import subprocess
+import sys
+
 
 def main():
     """
@@ -21,23 +21,24 @@ def main():
     parser.add_argument('--main', default='main', help='Main branch name (default: main)')
     args = parser.parse_args()
 
-    cmds = [
+    commands = [
         ["git", "fetch", args.upstream],
         ["git", "checkout", args.main],
         ["git", "pull", args.upstream, args.main],
         ["git", "checkout", args.branch],
-        ["git", "rebase", args.main]
+        ["git", "rebase", args.main],
     ]
 
-    for cmd in cmds:
-        print(f"Running: {' '.join(cmd)}")
-        result = subprocess.run(cmd, capture_output=True, text=True)
+    for command in commands:
+        print(f"Running: {' '.join(command)}")
+        result = subprocess.run(command, capture_output=True, text=True)
         if result.returncode != 0:
             print(result.stderr)
             sys.exit(result.returncode)
         else:
             print(result.stdout)
     print(f"Branch {args.branch} rebased onto {args.main}.")
+
 
 if __name__ == '__main__':
     main()

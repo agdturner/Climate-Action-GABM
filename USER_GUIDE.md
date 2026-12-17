@@ -1,6 +1,7 @@
 # User Guide
 
 ## Table of Contents
+- [Hosted Documentation](#hosted-documentation)
 - [Getting Started](#getting-started)
 - [Operator run ladder](#operator-run-ladder)
 - [Run the Main Program](#run-the-main-program)
@@ -8,6 +9,18 @@
 - [Running on HPC (Aire/Calder)](#running-on-hpc-airecalder)
 - [Troubleshooting](#troubleshooting)
 - [Additional Resources](#additional-resources)
+
+
+## Hosted Documentation
+
+The published Sphinx site for the upstream repository is:
+- <https://compolis.github.io/Climate-Action-GABM/>
+
+If you are working from a fork, the same built documentation is served from:
+- `https://<your-github-username>.github.io/<your-repository-name>/`
+
+For example, a fork named `Climate-Action-GABM` under user `agdturner` is served at:
+- <https://agdturner.github.io/Climate-Action-GABM/>
 
 
 ## Getting Started
