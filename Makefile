@@ -3,8 +3,9 @@
 #   make help            - Show this help message
 #   make test            - Run tests (pytest)
 #   make docs            - Build documentation (Sphinx)
+#   make docs-make       - Build documentation with Sphinx (without docs cleanup)
 #   make docs-clean      - Clean auto-copied documentation files from docs/
-#   make docs-deploy      - Build and deploy documentation to GitHub Pages (default remote: origin)
+#   make docs-deploy     - Build and deploy documentation to GitHub Pages (default remote: origin)
 #   make docs-deploy-upstream - Build and force-deploy documentation to GitHub Pages on upstream
 #   make clean           - Remove build/test artifacts
 #   make clear-caches    - Delete all LLM caches and model lists (for a clean slate)
@@ -17,6 +18,14 @@
 #   make git-sync-feature    - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
+#   make build           - Build a distribution package for PyPI
+#   make pypi-prep       - Sync requirements and generate README-pypi.md before build
+#   make build-test      - Build and test install the package in a fresh venv
+#   make pypi-release    - Upload the built package to PyPI
+#   make testpypi-release - Upload the built package to TestPyPI
+#   make bump-version    - Bump project version metadata
+#   make run-local       - Run cag using local source (development mode)
+#   make run-installed   - Run cag using installed package (production mode)
 #
 # Note: This Makefile assumes you have the necessary Python dependencies installed (e.g., pytest, Sphinx) and that you have set up git remotes correctly for syncing and releasing.
 #
@@ -29,13 +38,15 @@
 # Caution: Some commands (like git-prune-origin, release, and delete-release) can delete remote branches/tags or modify shared history. Always review the scripts they call (in scripts/dev/) to ensure they do what you expect before running these commands.
 
 # Phony targets (not actual files)
-.PHONY: help test docs docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local-preview git-prune-origin-preview git-prune-local git-prune-origin clear-caches git-sync git-sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version
+.PHONY: help test docs docs-make docs-clean docs-deploy docs-deploy-upstream clean git-clean git-prune-local-preview git-prune-origin-preview git-prune-local git-prune-origin clear-caches git-sync git-sync-feature release delete-release build pypi-prep build-test pypi-release testpypi-release bump-version run-local run-installed
 
 # Show available Makefile commands
 help:
 	@echo "Available targets:"
+	@echo "  help             - Show this help message"
 	@echo "  test             - Run tests (pytest)"
 	@echo "  docs             - Build documentation (Sphinx)"
+	@echo "  docs-make        - Build documentation with Sphinx (without docs cleanup)"
 	@echo "  docs-clean       - Clean auto-copied documentation files from docs/"
 	@echo "  docs-deploy      - Build and deploy documentation to GitHub Pages (REMOTE=origin by default)"
 	@echo "  docs-deploy-upstream - Build and force-deploy docs to upstream gh-pages"
@@ -56,6 +67,8 @@ help:
 	@echo "  pypi-release     - Upload the built package to PyPI (twine upload dist/*)"
 	@echo "  testpypi-release - Upload the built package to TestPyPI (twine upload --repository testpypi dist/*)"
 	@echo "  bump-version     - Bump the project version (usage: make bump-version part=patch|minor|major)"
+	@echo "  run-local        - Run cag using local source (development mode)"
+	@echo "  run-installed    - Run cag using installed package (production mode)"
 	@echo "Use 'make <target>' to run a specific target. For targets that require additional variables (like release and git-sync-feature), include them as shown in the usage instructions."
 
 # Run all tests (requires pytest)
