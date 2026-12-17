@@ -4,6 +4,11 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **README version line included in bump-version updates.** Added a stable
+  version line to [README.md](README.md) and extended
+  [.bumpversion.cfg](.bumpversion.cfg) so `make bump-version` updates that line
+  alongside package version metadata.
+
 - **Docs deploy target naming parity with GABM.** Renamed the primary Make
   docs publication target to `docs-deploy`, added
   `docs-deploy-upstream` (force push to `upstream/gh-pages`), and updated
