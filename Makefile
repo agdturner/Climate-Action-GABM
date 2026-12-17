@@ -14,8 +14,8 @@
 #   make git-prune-origin-preview - Preview origin branches merged into origin/main that would be deleted
 #   make git-prune-local - Delete local branches merged into main (except main/gh-pages)
 #   make git-prune-origin - Delete origin branches merged into origin/main (except main/gh-pages)
-#   make git-sync            - Sync main branch with upstream
-#   make git-sync-feature    - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
+#   make git-sync        - Sync main branch with upstream
+#   make git-sync-feature - Sync and rebase a feature/release branch onto main (usage: make git-sync-feature BRANCH=release/0.2.0)
 #   make release         - Tag and push a release (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 #   make delete-release  - Delete a release tag locally and on remotes (usage: make delete-release VERSION=x.y.z)
 #   make build           - Build a distribution package for PyPI
@@ -77,12 +77,10 @@ test:
 	PYTHONPATH=src:scripts:scripts/dev pytest
 	@echo "...done running tests with pytest."
 
-
 # Build documentation (requires Sphinx, in docs/)
 #
 # Cleanup must follow the build, including when make is run with -j.
-docs: docs-make
-	$(MAKE) docs-clean
+docs: docs-make docs-clean
 
 # Build documentation with Sphinx (in docs/)
 docs-make:
@@ -204,7 +202,6 @@ git-prune-origin:
 	fi
 	@echo "...done pruning merged origin branches."
 
-
 # Sync your main branch with upstream
 git-sync:
 	@echo "Syncing main branch with upstream and origin..."
@@ -222,7 +219,6 @@ git-sync-feature:
 	@echo "Syncing and rebasing branch $(BRANCH) with main..."
 	python3 scripts/dev/git-sync-feature.py --branch $(BRANCH)
 	@echo "...done syncing and rebasing branch $(BRANCH) with main."
-
 
 # Make a tag release on GitHub (usage: make release VERSION=x.y.z BRANCH=release/x.y.z)
 release:
