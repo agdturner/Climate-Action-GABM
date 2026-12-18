@@ -359,7 +359,7 @@ unchanged. Implementation remains uncommitted for review.</p>
 </section>
 </section>
 <section id="agent-memory-context-boundary-review-2026-11-10">
-<span id="agent-memorycontext-boundary-review-2026-11-10"></span><h3>Agent memory/context boundary review (2026-11-10)<a class="headerlink" href="#agent-memory-context-boundary-review-2026-11-10" title="Link to this heading"></a></h3>
+<h3>Agent memory/context boundary review (2026-11-10)<a class="headerlink" href="#agent-memory-context-boundary-review-2026-11-10" title="Link to this heading"></a></h3>
 <p>Reviewed <code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.assemble_context</span></code>, its section renderers,
 <code class="docutils literal notranslate"><span class="pre">compress_memories</span></code>, <code class="docutils literal notranslate"><span class="pre">compress_daily_memory</span></code>, <code class="docutils literal notranslate"><span class="pre">manage_memory</span></code>, the shared
 memory configuration, and the simulation’s end-of-day ordering.</p>
@@ -660,7 +660,7 @@ Do not replace the CAG daily phase loop with a generic chat example.</p>
 <section id="sequence-and-acceptance-gates">
 <h2>Sequence and acceptance gates<a class="headerlink" href="#sequence-and-acceptance-gates" title="Link to this heading"></a></h2>
 <section id="establish-a-golden-integration-fixture">
-<span id="1-establish-a-golden-integration-fixture"></span><h3>1. Establish a golden integration fixture<a class="headerlink" href="#establish-a-golden-integration-fixture" title="Link to this heading"></a></h3>
+<h3>1. Establish a golden integration fixture<a class="headerlink" href="#establish-a-golden-integration-fixture" title="Link to this heading"></a></h3>
 <p>Before runtime edits, execute a small seeded scenario with real CAG citizens
 and a real <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>, mocking only LLM transport and external services
 as needed. Record the input data, complete configuration, dependency versions,
@@ -749,7 +749,7 @@ decision for any intentional behaviour change.</p>
 </section>
 </section>
 <section id="resolve-published-0-3-0-compatibility">
-<span id="2-resolve-published-030-compatibility"></span><h3>2. Resolve published 0.3.0 compatibility<a class="headerlink" href="#resolve-published-0-3-0-compatibility" title="Link to this heading"></a></h3>
+<h3>2. Resolve published 0.3.0 compatibility<a class="headerlink" href="#resolve-published-0-3-0-compatibility" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Define CAG survey attribute types using GABM’s generic attribute primitives,
 preserving existing ID ordinals, labels, lookups, and serialization.</p></li>
@@ -836,7 +836,7 @@ are the staging/cleanup regression tests.</p>
 </section>
 </section>
 <section id="extract-seeded-networks-and-diagnostics-first">
-<span id="3-extract-seeded-networks-and-diagnostics-first"></span><h3>3. Extract seeded networks and diagnostics first<a class="headerlink" href="#extract-seeded-networks-and-diagnostics-first" title="Link to this heading"></a></h3>
+<h3>3. Extract seeded networks and diagnostics first<a class="headerlink" href="#extract-seeded-networks-and-diagnostics-first" title="Link to this heading"></a></h3>
 <p>Move a bounded set of generic graph builders and diagnostics into GABM.
 CAG supplies agent IDs, its block membership or similarity inputs, and its
 research defaults. Preserve node ordering, random-number usage, edge results,
@@ -947,7 +947,7 @@ as <code class="docutils literal notranslate"><span class="pre">9119488</span></
 </section>
 </section>
 <section id="adapt-llm-transport-then-evaluate-memory-extraction">
-<span id="4-adapt-llm-transport-then-evaluate-memory-extraction"></span><h3>4. Adapt LLM transport, then evaluate memory extraction<a class="headerlink" href="#adapt-llm-transport-then-evaluate-memory-extraction" title="Link to this heading"></a></h3>
+<h3>4. Adapt LLM transport, then evaluate memory extraction<a class="headerlink" href="#adapt-llm-transport-then-evaluate-memory-extraction" title="Link to this heading"></a></h3>
 <p>Inventory and reuse GABM’s existing services before moving CAG transport code
 upstream. Explicitly preserve system/user message roles, generation options,
 local endpoint support, model-specific options, timeout and retry behaviour,
@@ -1027,7 +1027,7 @@ and survey scheduling. These responsibilities are not one generic operation.</p>
 <section id="existing-gabm-facilities-and-gaps">
 <h5>Existing GABM facilities and gaps<a class="headerlink" href="#existing-gabm-facilities-and-gaps" title="Link to this heading"></a></h5>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/survey.py"><code class="docutils literal notranslate"><span class="pre">gabm.abm.survey</span></code></a> already provides <code class="docutils literal notranslate"><span class="pre">Answer</span></code>,
+<li><p><a class="reference internal" href="#../GABM/src/gabm/abm/survey.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">gabm.abm.survey</span></code></span></a> already provides <code class="docutils literal notranslate"><span class="pre">Answer</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Question</span></code>, <code class="docutils literal notranslate"><span class="pre">Survey</span></code>, and <code class="docutils literal notranslate"><span class="pre">SurveyConversation</span></code>. Extend this module additively
 rather than introduce a second survey subsystem or replace existing APIs.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Question.get_prompt()</span></code> supplies its own prose. CAG must not use that formatter
@@ -1042,7 +1042,7 @@ parsing, or intermediate recording.</p></li>
 <code class="docutils literal notranslate"><span class="pre">question.metadata</span></code>, which the inspected constructors do not establish.
 These are compatibility gaps to characterize separately, not silently fix
 while extracting CAG behaviour.</p></li>
-<li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/io/llm/llm_service.py"><code class="docutils literal notranslate"><span class="pre">LLMService.send</span></code></a> takes
+<li><p><a class="reference internal" href="#../GABM/src/gabm/io/llm/llm_service.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">LLMService.send</span></code></span></a> takes
 <code class="docutils literal notranslate"><span class="pre">(api_key,</span> <span class="pre">message,</span> <span class="pre">model,</span> <span class="pre">request_options)</span></code>, rather than CAG’s chat signature.
 Its error helper can return error dictionaries. The inspected OpenAI service
 builds a user-role message, enables shared response caching by default through
@@ -1220,11 +1220,11 @@ No full-suite rerun is claimed for this test/documentation-only slice.</p>
 </section>
 <section id="gabm-comparison-and-recommended-next-implementation">
 <h5>GABM comparison and recommended next implementation<a class="headerlink" href="#gabm-comparison-and-recommended-next-implementation" title="Link to this heading"></a></h5>
-<p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/environment.py"><code class="docutils literal notranslate"><span class="pre">Environment.create_random_people</span></code></a>
+<p><a class="reference internal" href="#../GABM/src/gabm/abm/environment.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">Environment.create_random_people</span></code></span></a>
 generates <code class="docutils literal notranslate"><span class="pre">Person</span></code> objects, sequential wrapped IDs, sampled ages/genders,
 and seeded traits/interests. It is not a respondent-driven constructor:
 reusing it here would change IDs, persona state, and random draws.
-<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/attribute.py"><code class="docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></a> already provides typed
+<a class="reference internal" href="#../GABM/src/gabm/abm/attribute.py"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></span></a> already provides typed
 attribute lookup; CAG’s <code class="docutils literal notranslate"><span class="pre">SurveyEducationMap</span></code> and related codebooks correctly
 reuse it. Move neither the survey codes nor their descriptions into GABM.
 The source search found no <code class="docutils literal notranslate"><span class="pre">read_csv</span></code>/row-iteration/record-factory equivalent
@@ -1318,7 +1318,7 @@ synchronized. See the current checkpoint at the top of this document.</p>
 </section>
 </section>
 <section id="evaluate-further-extractions">
-<span id="5-evaluate-further-extractions"></span><h3>5. Evaluate further extractions<a class="headerlink" href="#evaluate-further-extractions" title="Link to this heading"></a></h3>
+<h3>5. Evaluate further extractions<a class="headerlink" href="#evaluate-further-extractions" title="Link to this heading"></a></h3>
 <p>Consider checkpoint infrastructure and experiment provenance/comparison helpers
 after the earlier slices demonstrate a useful pattern. Retain CAG-specific
 schemas and analysis. Do not generalise speculatively or relocate HPC scripts

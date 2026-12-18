@@ -2131,7 +2131,7 @@ The Run-14 v2 "+0.667 Day-5 gap-widening" headline is now derivable from `packag
 - `plot_opinion_shares_by_bucket` (`policy × bucket` mega-grid)
 - `plot_gap_widening` (bold package-index gap + thin per-policy gap traces)
 
-All wired through the single `save_result_plots(results, out_path)` entry point in [src/cag/abm/output.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/output.py).
+All wired through the single `save_result_plots(results, out_path)` entry point in [src/cag/abm/output.py](../../src/cag/abm/output.py).
 
 ### 24.4 Phase 4 — Calibration, message flow, network snapshot
 

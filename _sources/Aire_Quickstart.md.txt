@@ -502,7 +502,7 @@ run_<jobid>[_<label>]/
 </details>
 
 For conditional files and exact schemas, use the maintained
-[Run Output Guide](https://github.com/compolis/Climate-Action-GABM/blob/main/Run_Output_Guide.md), not this abbreviated listing.
+[Run Output Guide](Run_Output_Guide.md), not this abbreviated listing.
 
 **Next:** pull results to your laptop (§8), or compose your next experiment from [Appendix A](#appendix-a-flag-reference).
 
@@ -637,7 +637,7 @@ RESUME_FROM=/mnt/scratch/$USER/gabm/cag_runs/run_<old_jobid> sbatch scripts/hpc/
 The new job writes back into the **same** `OUTDIR` (`$RESUME_FROM` — don't pass `--outdir`), forwards `--resume` automatically, and replays from `<outdir>/checkpoints/`.
 Pre-generation checkpoints require the additional `--allow-legacy-checkpoint`
 argument to `run.sh`; their consistency cannot be verified. See the
-[checkpoint recovery guide](https://github.com/compolis/Climate-Action-GABM/blob/main/Run_Output_Guide.md#14-checkpointing--resume)
+[checkpoint recovery guide](Run_Output_Guide.md#14-checkpointing--resume)
 before accepting that risk.
 
 <details>
@@ -798,7 +798,7 @@ The token file survives a reclone, so usually you just check it. If it's missing
 (appendix-a-flag-reference--every-sim_config-knob)=
 ## Appendix A. Flag reference
 
-Use the maintained [Simulation Configuration Guide](https://github.com/compolis/Climate-Action-GABM/blob/main/Simulation_Configuration_Guide.md)
+Use the maintained [Simulation Configuration Guide](Simulation_Configuration_Guide.md)
 for research settings and the current checkout's CLI for exact supported flags:
 
 ```bash

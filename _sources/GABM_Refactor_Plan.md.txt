@@ -859,7 +859,7 @@ and survey scheduling. These responsibilities are not one generic operation.
 
 ##### Existing GABM facilities and gaps
 
-- [`gabm.abm.survey`](https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/survey.py) already provides `Answer`,
+- [`gabm.abm.survey`](../GABM/src/gabm/abm/survey.py) already provides `Answer`,
   `Question`, `Survey`, and `SurveyConversation`. Extend this module additively
   rather than introduce a second survey subsystem or replace existing APIs.
 - `Question.get_prompt()` supplies its own prose. CAG must not use that formatter
@@ -874,7 +874,7 @@ and survey scheduling. These responsibilities are not one generic operation.
   `question.metadata`, which the inspected constructors do not establish.
   These are compatibility gaps to characterize separately, not silently fix
   while extracting CAG behaviour.
-- [`LLMService.send`](https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/io/llm/llm_service.py) takes
+- [`LLMService.send`](../GABM/src/gabm/io/llm/llm_service.py) takes
   `(api_key, message, model, request_options)`, rather than CAG's chat signature.
   Its error helper can return error dictionaries. The inspected OpenAI service
   builds a user-role message, enables shared response caching by default through
@@ -1055,11 +1055,11 @@ No full-suite rerun is claimed for this test/documentation-only slice.
 
 ##### GABM comparison and recommended next implementation
 
-[`Environment.create_random_people`](https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/environment.py)
+[`Environment.create_random_people`](../GABM/src/gabm/abm/environment.py)
 generates `Person` objects, sequential wrapped IDs, sampled ages/genders,
 and seeded traits/interests. It is not a respondent-driven constructor:
 reusing it here would change IDs, persona state, and random draws.
-[`GABMAttributeMap`](https://github.com/compolis/Climate-Action-GABM/blob/main/GABM/src/gabm/abm/attribute.py) already provides typed
+[`GABMAttributeMap`](../GABM/src/gabm/abm/attribute.py) already provides typed
 attribute lookup; CAG's `SurveyEducationMap` and related codebooks correctly
 reuse it. Move neither the survey codes nor their descriptions into GABM.
 The source search found no `read_csv`/row-iteration/record-factory equivalent

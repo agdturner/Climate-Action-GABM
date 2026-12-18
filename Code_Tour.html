@@ -136,7 +136,7 @@
            <div itemprop="articleBody">
              
   <section id="code-tour-src-cag">
-<span id="code-tour--srccag"></span><h1>Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code><a class="headerlink" href="#code-tour-src-cag" title="Link to this heading"></a></h1>
+<h1>Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code><a class="headerlink" href="#code-tour-src-cag" title="Link to this heading"></a></h1>
 <p><em>A breezy-but-detailed walk through the Climate-Action-GABM source, for someone who knows the science but hasn’t opened the code. Read the bold lines for the fast pass (~15 min); drop into the <strong>Staying?</strong> notes wherever you want depth.</em></p>
 <hr class="docutils" />
 <blockquote>
@@ -166,7 +166,7 @@ and <a class="reference external" href="https://arcdocs.leeds.ac.uk/">https://ar
 </section>
 <hr class="docutils" />
 <section id="the-90-second-version">
-<span id="1-the-90-second-version"></span><h2>1. The 90-second version<a class="headerlink" href="#the-90-second-version" title="Link to this heading"></a></h2>
+<h2>1. The 90-second version<a class="headerlink" href="#the-90-second-version" title="Link to this heading"></a></h2>
 <p>Climate-Action-GABM asks: if you drop <strong>100 LLM-driven UK citizens</strong> into a network and have two committed minorities — one pro-climate, one anti — broadcast at them day after day, do opinions on <strong>six climate policies</strong> tip, polarise, or hold? Each citizen is a persona built from <strong>real YouGov survey data</strong>; each “day” is a round of broadcasts, peer chat, and a re-survey.</p>
 <p>The entire codebase is one pipeline:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>config  →  build the nation  →  Day 0 seed  →  [ day loop: phases → memory → survey ]×N  →  output CSVs
@@ -185,7 +185,7 @@ Persistence     io/llm.py · results.py · ...        ← the model, the input C
 </section>
 <hr class="docutils" />
 <section id="read-these-five-first">
-<span id="2-read-these-five-first"></span><h2>2. Read these five first<a class="headerlink" href="#read-these-five-first" title="Link to this heading"></a></h2>
+<h2>2. Read these five first<a class="headerlink" href="#read-these-five-first" title="Link to this heading"></a></h2>
 <p>Five files, ~30 minutes, and you have the skeleton. In this order:</p>
 <ol class="arabic simple">
 <li><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__main__.py">src/cag/<strong>main</strong>.py</a> — how a <code class="docutils literal notranslate"><span class="pre">--flag</span></code> becomes a config dict.</p></li>
@@ -198,7 +198,7 @@ Persistence     io/llm.py · results.py · ...        ← the model, the input C
 </section>
 <hr class="docutils" />
 <section id="one-citizen-one-day">
-<span id="3-one-citizen-one-day"></span><h2>3. One citizen, one day<a class="headerlink" href="#one-citizen-one-day" title="Link to this heading"></a></h2>
+<h2>3. One citizen, one day<a class="headerlink" href="#one-citizen-one-day" title="Link to this heading"></a></h2>
 <p>This is the centre of the tour. Forget the directory tree for a moment and follow the code <strong>in the order it actually fires</strong> for a single run. Every function below is real; grep any of them.</p>
 <p><strong>The run begins in the CLI.</strong> <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__main__.py">src/cag/<strong>main</strong>.py</a> <code class="docutils literal notranslate"><span class="pre">main()</span></code> parses your flags, merges them into a config (<code class="docutils literal notranslate"><span class="pre">build_config</span></code>: defaults ← preset ← CLI), and loads the survey.</p>
 <p><strong>The population is born from a spreadsheet.</strong> <code class="docutils literal notranslate"><span class="pre">build_nation</span></code> hands the cleaned YouGov frame (from <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/survey.py">io/survey.py</a> <code class="docutils literal notranslate"><span class="pre">load</span></code>) to <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/environment.py">environment.py</a>. One row becomes one <code class="docutils literal notranslate"><span class="pre">SurveyedCitizen</span></code> (<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py">agent.py</a>) — its demographics, vote history, and Schwartz/SDO/RWA value scores all pulled in through the <strong>vocabulary</strong> maps in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes">attributes/</a> and <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/democracy">democracy/</a>. At this point each citizen can already describe itself in the first person: that’s <code class="docutils literal notranslate"><span class="pre">get_persona</span></code>.</p>
@@ -223,17 +223,17 @@ Persistence     io/llm.py · results.py · ...        ← the model, the input C
 </section>
 <hr class="docutils" />
 <section id="the-map">
-<span id="4-the-map"></span><h2>4. The map<a class="headerlink" href="#the-map" title="Link to this heading"></a></h2>
+<h2>4. The map<a class="headerlink" href="#the-map" title="Link to this heading"></a></h2>
 <p>Now the file-by-file detail, grouped by layer.</p>
 <section id="orchestration">
-<span id="41-orchestration"></span><h3>4.1 Orchestration<a class="headerlink" href="#orchestration" title="Link to this heading"></a></h3>
+<h3>4.1 Orchestration<a class="headerlink" href="#orchestration" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p><strong><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/sim.py">src/cag/abm/sim.py</a></strong> <em>(~853 ln)</em> — runs the show: validate config, build the world, seed Day 0, loop the days, return results.
 <strong>Staying?</strong> Read <code class="docutils literal notranslate"><span class="pre">SIM_CONFIG</span></code> end to end once — it’s the ~33-key default dict, and the comments next to each key are load-bearing (e.g. the literature citation for <code class="docutils literal notranslate"><span class="pre">p_inter</span></code>). Then read <code class="docutils literal notranslate"><span class="pre">_run_one_day</span></code>: phases → memory → survey, ~100 lines. The actual day loop in <code class="docutils literal notranslate"><span class="pre">run_simulation</span></code> is <em>three lines</em>. <strong>Breadcrumb:</strong> <code class="docutils literal notranslate"><span class="pre">SIM_CONFIG</span></code>, then <code class="docutils literal notranslate"><span class="pre">_run_one_day</span></code>, and sim.py stops being a black box. Note: a pile of names re-exported at the bottom (<code class="docutils literal notranslate"><span class="pre">_collect_results</span></code>, <code class="docutils literal notranslate"><span class="pre">save_results</span></code>, …) are imported back from <code class="docutils literal notranslate"><span class="pre">cag.io</span></code> so old notebooks still find them here — the implementations live in <code class="docutils literal notranslate"><span class="pre">io/</span></code>.</p>
 </div></blockquote>
 </section>
 <section id="domain-the-simulation-engine">
-<span id="42-domain--the-simulation-engine"></span><h3>4.2 Domain — the simulation engine<a class="headerlink" href="#domain-the-simulation-engine" title="Link to this heading"></a></h3>
+<h3>4.2 Domain — the simulation engine<a class="headerlink" href="#domain-the-simulation-engine" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p><strong><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py">src/cag/abm/agent.py</a></strong> <em>(~878 ln)</em> — one citizen: holds opinions, reflections and memory, and builds every prompt it sends.
 <strong>Staying?</strong> The state lives in a handful of dicts: <code class="docutils literal notranslate"><span class="pre">opinion_history</span></code>, <code class="docutils literal notranslate"><span class="pre">survey_reasoning</span></code>, <code class="docutils literal notranslate"><span class="pre">reflections</span></code>, <code class="docutils literal notranslate"><span class="pre">daily_summaries</span></code>, and the diagnostic gold-mine <code class="docutils literal notranslate"><span class="pre">survey_assembled_context</span></code> (the exact prompt sent, per survey). The one method that matters is <code class="docutils literal notranslate"><span class="pre">assemble_context(day,</span> <span class="pre">policy_id,</span> <span class="pre">target_policy_id)</span></code> — the six-section prompt builder (see <a class="reference internal" href="#policy-id-vs-target-policy-id">§5.1</a>). <code class="docutils literal notranslate"><span class="pre">manage_memory</span></code> → <code class="docutils literal notranslate"><span class="pre">compress_daily_memory</span></code> does the compression; <code class="docutils literal notranslate"><span class="pre">administer_survey</span></code> does the debias two-step. <code class="docutils literal notranslate"><span class="pre">PoliticalAgent</span></code> lives at the bottom and is simple. <strong>Breadcrumb:</strong> read <code class="docutils literal notranslate"><span class="pre">assemble_context</span></code>, then open one row of <code class="docutils literal notranslate"><span class="pre">survey_assembled_context.csv</span></code> and find §1–§6 inside it.
@@ -265,7 +265,7 @@ recent-own-reasoning renderers also live in that module; agent section methods
 delegate while preserving their existing signatures and exact output.</p>
 </section>
 <section id="vocabulary-persona-building-blocks">
-<span id="43-vocabulary--persona-building-blocks"></span><h3>4.3 Vocabulary — persona building blocks<a class="headerlink" href="#vocabulary-persona-building-blocks" title="Link to this heading"></a></h3>
+<h3>4.3 Vocabulary — persona building blocks<a class="headerlink" href="#vocabulary-persona-building-blocks" title="Link to this heading"></a></h3>
 <p>These are small, mostly-static, and you’ll rarely touch them unless you add a policy or a demographic.</p>
 <blockquote>
 <div><p><strong><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py">src/cag/abm/attributes/opinion.py</a></strong> <em>(~190 ln)</em> — the six policies, the A–G (−3…+3) scale, the package index.
@@ -286,7 +286,7 @@ IDs from <code class="docutils literal notranslate"><span class="pre">cag.abm.at
 </div></blockquote>
 </section>
 <section id="persistence-the-model-and-the-files">
-<span id="44-persistence--the-model-and-the-files"></span><h3>4.4 Persistence — the model and the files<a class="headerlink" href="#persistence-the-model-and-the-files" title="Link to this heading"></a></h3>
+<h3>4.4 Persistence — the model and the files<a class="headerlink" href="#persistence-the-model-and-the-files" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p><strong><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/llm.py">src/cag/io/llm.py</a></strong> <em>(~740 ln)</em> — the only door to a model: one <code class="docutils literal notranslate"><span class="pre">send_chat()</span></code> for four providers, with self-healing retries.
 <strong>Staying?</strong> <code class="docutils literal notranslate"><span class="pre">send_chat(system_prompt,</span> <span class="pre">user_prompt,</span> <span class="pre">…,</span> <span class="pre">provider)</span></code> is the single name the whole simulator uses to talk to an LLM (OpenAI / Anthropic / Google GenAI / local vLLM or mlx). <code class="docutils literal notranslate"><span class="pre">_resolve_model_profile</span></code> maps <code class="docutils literal notranslate"><span class="pre">thinking=True</span></code> to the right per-backend parameter; <code class="docutils literal notranslate"><span class="pre">_resilient_call</span></code> strips a rejected parameter and retries (which is why the same code survives gpt-5, Qwen3 and Apertus). <code class="docutils literal notranslate"><span class="pre">parse_letter_response</span></code> extracts the A–G; <code class="docutils literal notranslate"><span class="pre">ping_local</span></code> fails fast if the server is down. <strong>Breadcrumb:</strong> for junk survey numerics, the chain is <code class="docutils literal notranslate"><span class="pre">survey_raw_response.csv</span></code> → <code class="docutils literal notranslate"><span class="pre">parse_letter_response</span></code> → the <code class="docutils literal notranslate"><span class="pre">RESPONSE_SCALE</span></code> in opinion.py.</p>
@@ -310,7 +310,7 @@ IDs from <code class="docutils literal notranslate"><span class="pre">cag.abm.at
 </div></blockquote>
 </section>
 <section id="cli-surface">
-<span id="45-cli-surface"></span><h3>4.5 CLI surface<a class="headerlink" href="#cli-surface" title="Link to this heading"></a></h3>
+<h3>4.5 CLI surface<a class="headerlink" href="#cli-surface" title="Link to this heading"></a></h3>
 <p>Respondent field conversion lives in
 <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/population.py"><code class="docutils literal notranslate"><span class="pre">src/cag/abm/population.py</span></code></a>:
 <code class="docutils literal notranslate"><span class="pre">citizen_from_survey_row(row,</span> <span class="pre">environment=...,</span> <span class="pre">year=...)</span></code> constructs a citizen
@@ -328,26 +328,26 @@ registration. Loading/filtering and seeded sampling remain separate.</p>
 </section>
 <hr class="docutils" />
 <section id="the-five-things-that-confuse-everyone">
-<span id="5-the-five-things-that-confuse-everyone"></span><h2>5. The five things that confuse everyone<a class="headerlink" href="#the-five-things-that-confuse-everyone" title="Link to this heading"></a></h2>
+<h2>5. The five things that confuse everyone<a class="headerlink" href="#the-five-things-that-confuse-everyone" title="Link to this heading"></a></h2>
 <p>These are the non-guessable invariants. If something in a run surprises you, the cause is almost always in here.</p>
 <section id="policy-id-vs-target-policy-id">
-<span id="51-policy_id-vs-target_policy_id"></span><h3>5.1 <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> vs <code class="docutils literal notranslate"><span class="pre">target_policy_id</span></code><a class="headerlink" href="#policy-id-vs-target-policy-id" title="Link to this heading"></a></h3>
+<h3>5.1 <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> vs <code class="docutils literal notranslate"><span class="pre">target_policy_id</span></code><a class="headerlink" href="#policy-id-vs-target-policy-id" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">assemble_context</span></code> takes <strong>two</strong> policy scopes, and conflating them is the classic bug. <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> is the <strong>context scope</strong> — “what has this agent been thinking about” — and filters the recent-reflections and summary sections. <code class="docutils literal notranslate"><span class="pre">target_policy_id</span></code> is the <strong>question scope</strong> — “the policy we’re about to ask” — and scopes the Day-0 anchor, own-reasoning, and today’s-other-answers sections. In single-policy mode they’re equal. In <strong>package mode</strong> the survey passes <code class="docutils literal notranslate"><span class="pre">context_policy_id=PACKAGE_SCOPE</span></code> (so cross-policy reflections survive) but <code class="docutils literal notranslate"><span class="pre">target_policy_id=policy_id</span></code> (so the anchor stays pinned to the one policy being asked). They are independent dimensions, not one collapsed scope. <a class="reference internal" href="#appendix-b-a-worked-assemble-context-example">Appendix B</a> shows the resulting prompt, annotated.</p>
 </section>
 <section id="package-mode-vs-single-policy">
-<span id="52-package-mode-vs-single-policy"></span><h3>5.2 Package mode vs single-policy<a class="headerlink" href="#package-mode-vs-single-policy" title="Link to this heading"></a></h3>
+<h3>5.2 Package mode vs single-policy<a class="headerlink" href="#package-mode-vs-single-policy" title="Link to this heading"></a></h3>
 <p>The default <code class="docutils literal notranslate"><span class="pre">communication_mode=&quot;package&quot;</span></code> means all six policies are broadcast together each phase, and the end-of-day survey loops over all six in a deterministic per-day shuffle. This is why so many methods have a <code class="docutils literal notranslate"><span class="pre">package_</span></code> twin (<code class="docutils literal notranslate"><span class="pre">run_package_broadcast</span></code> vs <code class="docutils literal notranslate"><span class="pre">run_political_broadcast</span></code>, etc.). When you read the domain layer, assume the <code class="docutils literal notranslate"><span class="pre">package_</span></code> path is the live one unless you’ve deliberately switched to single-policy.</p>
 </section>
 <section id="debias-the-two-step-survey">
-<span id="53-debias--the-two-step-survey"></span><h3>5.3 <code class="docutils literal notranslate"><span class="pre">debias</span></code> — the two-step survey<a class="headerlink" href="#debias-the-two-step-survey" title="Link to this heading"></a></h3>
+<h3>5.3 <code class="docutils literal notranslate"><span class="pre">debias</span></code> — the two-step survey<a class="headerlink" href="#debias-the-two-step-survey" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">debias=True</span></code> (the research default) makes every end-of-day survey a <strong>two-call</strong> exchange: Step 1 asks the model to reason behind an anti-sycophancy preamble; Step 2 asks for the A–G letter with that reasoning appended. It exists to cut the Day-0 pro-climate bias the cold LLM shows. One subtlety: <code class="docutils literal notranslate"><span class="pre">debias</span></code> is <strong>ignored on Day 0</strong> (Day 0 is just seeding), and only applies to end-of-day surveys.</p>
 </section>
 <section id="offline-vs-llm-messages">
-<span id="54-offline-vs-llm-messages"></span><h3>5.4 Offline vs <code class="docutils literal notranslate"><span class="pre">llm</span></code> messages<a class="headerlink" href="#offline-vs-llm-messages" title="Link to this heading"></a></h3>
+<h3>5.4 Offline vs <code class="docutils literal notranslate"><span class="pre">llm</span></code> messages<a class="headerlink" href="#offline-vs-llm-messages" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">political_message_source=&quot;offline&quot;</span></code> (the default) serves broadcasts from a curated, validated CSV pool via <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/political_messages.py">political_messages.py</a>. The consequence that trips people up: under the default, <strong><code class="docutils literal notranslate"><span class="pre">PoliticalAgent.generate_message</span></code> / <code class="docutils literal notranslate"><span class="pre">generate_package_message</span></code> never fire</strong> — those methods only run if you flip the source to <code class="docutils literal notranslate"><span class="pre">&quot;llm&quot;</span></code>. If you’re hunting for where broadcast text comes from, it’s the CSV, not the agent.</p>
 </section>
 <section id="the-cruft-and-the-gotchas">
-<span id="55-the-cruft-and-the-gotchas"></span><h3>5.5 The cruft and the gotchas<a class="headerlink" href="#the-cruft-and-the-gotchas" title="Link to this heading"></a></h3>
+<h3>5.5 The cruft and the gotchas<a class="headerlink" href="#the-cruft-and-the-gotchas" title="Link to this heading"></a></h3>
 <p>The most valuable thing this doc can tell you is what to <em>ignore</em>:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">clamp_opinion_shift</span></code> is dead.</strong> It’s defined in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py">opinion.py</a> but called nowhere. Opinions shift freely — the model moves each citizen as far as its own answer implies. (The earlier design clamped to ±1/day; that’s gone.)</p></li>
@@ -360,7 +360,7 @@ registration. Loading/filtering and seeded sampling remain separate.</p>
 </section>
 <hr class="docutils" />
 <section id="i-want-to">
-<span id="6-i-want-to-___"></span><h2>6. “I want to ___”<a class="headerlink" href="#i-want-to" title="Link to this heading"></a></h2>
+<h2>6. “I want to ___”<a class="headerlink" href="#i-want-to" title="Link to this heading"></a></h2>
 <p>A reverse index for common tasks.</p>
 <ul class="simple">
 <li><p><strong>Add a 7th policy</strong> → <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py">opinion.py</a>: four add-points (the <code class="docutils literal notranslate"><span class="pre">ClimatePolicyID</span></code> enum, <code class="docutils literal notranslate"><span class="pre">SURVEY_COLUMN_MAP</span></code>, <code class="docutils literal notranslate"><span class="pre">SURVEY_QUESTIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">SURVEY_SHORT_LABELS</span></code>), then add at least one message per <code class="docutils literal notranslate"><span class="pre">(side,</span> <span class="pre">new-policy)</span></code> to the message CSV. Everything downstream picks it up via <code class="docutils literal notranslate"><span class="pre">ALL_CLIMATE_POLICIES</span></code>.</p></li>
@@ -372,7 +372,7 @@ registration. Loading/filtering and seeded sampling remain separate.</p>
 </section>
 <hr class="docutils" />
 <section id="running-on-hpc">
-<span id="7-running-on-hpc"></span><h2>7. Running on HPC<a class="headerlink" href="#running-on-hpc" title="Link to this heading"></a></h2>
+<h2>7. Running on HPC<a class="headerlink" href="#running-on-hpc" title="Link to this heading"></a></h2>
 <p>This guide is intentionally code-first. For HPC execution details, use:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="Running_On_HPC_Systems.html"><span class="std std-doc">Running_On_HPC_Systems.md</span></a> for route selection and script locations.</p></li>
@@ -384,7 +384,7 @@ registration. Loading/filtering and seeded sampling remain separate.</p>
 </section>
 <hr class="docutils" />
 <section id="keeping-this-doc-honest">
-<span id="8-keeping-this-doc-honest"></span><h2>8. Keeping this doc honest<a class="headerlink" href="#keeping-this-doc-honest" title="Link to this heading"></a></h2>
+<h2>8. Keeping this doc honest<a class="headerlink" href="#keeping-this-doc-honest" title="Link to this heading"></a></h2>
 <p>This file goes stale the moment the code moves, so a few habits keep it true:</p>
 <ul>
 <li><p><strong>Grep, don’t cite line numbers.</strong> Every reference here is a name you can <code class="docutils literal notranslate"><span class="pre">grep</span></code>. If you add one, make it a name too.</p></li>
@@ -399,7 +399,7 @@ registration. Loading/filtering and seeded sampling remain separate.</p>
 </section>
 <hr class="docutils" />
 <section id="appendix-a-political-exposure-assignment-the-affinity-rank-story">
-<span id="appendix-a--political-exposure-assignment-the-affinity-rank-story"></span><h2>Appendix A — Political-exposure assignment (the affinity-rank story)<a class="headerlink" href="#appendix-a-political-exposure-assignment-the-affinity-rank-story" title="Link to this heading"></a></h2>
+<h2>Appendix A — Political-exposure assignment (the affinity-rank story)<a class="headerlink" href="#appendix-a-political-exposure-assignment-the-affinity-rank-story" title="Link to this heading"></a></h2>
 <p>This is the second-most-important mechanism in the codebase after the memory architecture, and the new map (<a class="reference internal" href="#domain-the-simulation-engine">§4.2</a>) only gestures at it. Here it is in full. It all lives in <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/environment.py">environment.py</a>.</p>
 <ol class="arabic simple">
 <li><p><strong>Score every citizen twice.</strong> <code class="docutils literal notranslate"><span class="pre">_green_affinity_score</span></code> (using the weights under key <code class="docutils literal notranslate"><span class="pre">&quot;A&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">_reform_affinity_score</span></code> (key <code class="docutils literal notranslate"><span class="pre">&quot;B&quot;</span></code>) each compute a weighted sum over eleven signals:</p>
@@ -419,7 +419,7 @@ Missing or <code class="docutils literal notranslate"><span class="pre">UNKNOWN<
 </section>
 <hr class="docutils" />
 <section id="appendix-b-a-worked-assemble-context-example">
-<span id="appendix-b--a-worked-assemble_context-example"></span><h2>Appendix B — A worked <code class="docutils literal notranslate"><span class="pre">assemble_context</span></code> example<a class="headerlink" href="#appendix-b-a-worked-assemble-context-example" title="Link to this heading"></a></h2>
+<h2>Appendix B — A worked <code class="docutils literal notranslate"><span class="pre">assemble_context</span></code> example<a class="headerlink" href="#appendix-b-a-worked-assemble-context-example" title="Link to this heading"></a></h2>
 <p>The two-scope idea from <a class="reference internal" href="#policy-id-vs-target-policy-id">§5.1</a> lands faster with a concrete prompt. Here’s a hypothetical Day-3 end-of-day survey context for one citizen on <strong>Carbon Tax</strong>, in package mode (P-A, P-B and C already happened today; day 1 is already compressed):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>You are a 42-year-old British woman who works as a teacher and lives   ← §1 Persona
 in London. You hold strongly pro-environmental values.                    (always)
@@ -459,7 +459,7 @@ Your answers so far in today's survey:                                 ← §6 T
 </section>
 <hr class="docutils" />
 <section id="appendix-c-glossary">
-<span id="appendix-c--glossary"></span><h2>Appendix C — Glossary<a class="headerlink" href="#appendix-c-glossary" title="Link to this heading"></a></h2>
+<h2>Appendix C — Glossary<a class="headerlink" href="#appendix-c-glossary" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Term</p></th>

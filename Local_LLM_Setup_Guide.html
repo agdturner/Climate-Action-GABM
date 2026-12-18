@@ -121,7 +121,7 @@ It speaks the OpenAI Chat Completions protocol, so <strong>any</strong> OpenAI-c
 development on an Apple-Silicon Mac: mlx-lm serving <strong>Qwen3-8B-4bit</strong>.</p>
 <hr class="docutils" />
 <section id="install-and-serve-the-model-apple-silicon-no-admin">
-<span id="1-install-and-serve-the-model-apple-silicon-no-admin"></span><h2>1. Install and serve the model (Apple Silicon, no admin)<a class="headerlink" href="#install-and-serve-the-model-apple-silicon-no-admin" title="Link to this heading"></a></h2>
+<h2>1. Install and serve the model (Apple Silicon, no admin)<a class="headerlink" href="#install-and-serve-the-model-apple-silicon-no-admin" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># One-time setup — user-owned virtualenv, no sudo</span>
 python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/venvs/mlx
 <span class="nb">source</span><span class="w"> </span>~/venvs/mlx/bin/activate
@@ -142,7 +142,7 @@ mlx_lm.server<span class="w"> </span>--model<span class="w"> </span>mlx-communit
 </section>
 <hr class="docutils" />
 <section id="point-the-simulation-at-it">
-<span id="2-point-the-simulation-at-it"></span><h2>2. Point the simulation at it<a class="headerlink" href="#point-the-simulation-at-it" title="Link to this heading"></a></h2>
+<h2>2. Point the simulation at it<a class="headerlink" href="#point-the-simulation-at-it" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">cag.abm.sim</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_simulation</span><span class="p">,</span> <span class="n">SIM_CONFIG</span>
 
 <span class="n">SIM_CONFIG</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
@@ -158,7 +158,7 @@ mlx_lm.server<span class="w"> </span>--model<span class="w"> </span>mlx-communit
 </section>
 <hr class="docutils" />
 <section id="any-other-backend">
-<span id="3-any-other-backend"></span><h2>3. Any other backend<a class="headerlink" href="#any-other-backend" title="Link to this heading"></a></h2>
+<h2>3. Any other backend<a class="headerlink" href="#any-other-backend" title="Link to this heading"></a></h2>
 <p>Because the path is just an OpenAI-compatible endpoint, any other server works the same
 way — start it however you like and set <code class="docutils literal notranslate"><span class="pre">llm_model</span></code> + <code class="docutils literal notranslate"><span class="pre">local_base_url</span></code> to match. For
 example, with Ollama:</p>
@@ -175,7 +175,7 @@ running. In that case, do not restart it; just verify with:</p>
 </pre></div>
 </div>
 <p>On AIRE the launcher wires this up for you with vLLM — see
-<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/Aire_Quickstart.md">Aire_Quickstart.md</a>.</p>
+<a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire_Quickstart.md</span></a>.</p>
 </section>
 </section>
 

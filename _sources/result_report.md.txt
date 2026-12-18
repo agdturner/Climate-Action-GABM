@@ -218,7 +218,7 @@ Day-0 ground-truth mean +0.662. Rank fidelity holds in every condition (Spearman
 ## v0.9 — Tier-3 MODEL-replication arm: Llama-3.1-8B (run_6475093 / run_6479341 / run_6479390, seed 42) — the reach-asymmetry DiD reproduces on a different model family, correctly signed and strongly significant, *despite* Llama being a poor difference engine
 
 **Date:** 2026-07-07
-**Analysed runs:** the **model-replication arm** of Tier 3 — the last open gate (the network arm is closed above). Three seed-42 **Llama-3.1-8B-Instruct** runs under the identical `tier1` shape used for the Qwen3-14B Tier-1 headline (N=100, 5-day P-A/P-B/C, package mode, SBM `p_intra=0.15/p_inter=0.05`, `committed_minority_symmetric` exposure, offline v1 messages, Day-0 anchor `ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`): baseline (`run_6475093`, reach 1.0/1.0), green-dom (`run_6479341`), reform-dom (`run_6479390`). **The only thing changed vs the Qwen Tier-1 headline is the model** (`HF_MODEL=meta-llama/Llama-3.1-8B-Instruct`), so this is a clean cross-model replication. Analysis script: `sandbox/ajay_sandbox/tier3_llama_model_arm.py` (removed with sandbox cleanup; reused the network-arm DiD/`mean_ci` harness verbatim); figure in [`data/output/tier3_llama_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tier3_llama_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-07 model-arm note).
+**Analysed runs:** the **model-replication arm** of Tier 3 — the last open gate (the network arm is closed above). Three seed-42 **Llama-3.1-8B-Instruct** runs under the identical `tier1` shape used for the Qwen3-14B Tier-1 headline (N=100, 5-day P-A/P-B/C, package mode, SBM `p_intra=0.15/p_inter=0.05`, `committed_minority_symmetric` exposure, offline v1 messages, Day-0 anchor `ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`): baseline (`run_6475093`, reach 1.0/1.0), green-dom (`run_6479341`), reform-dom (`run_6479390`). **The only thing changed vs the Qwen Tier-1 headline is the model** (`HF_MODEL=meta-llama/Llama-3.1-8B-Instruct`), so this is a clean cross-model replication. Analysis script: `sandbox/ajay_sandbox/tier3_llama_model_arm.py` (removed with sandbox cleanup; reused the network-arm DiD/`mean_ci` harness verbatim); figure in [`data/output/tier3_llama_analysis/`](../../data/output/tier3_llama_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-07 model-arm note).
 
 **Design.** Single seed 42, so the same 100 agents (identical ground truth, exposure buckets, SBM wiring) appear in all three conditions; the DiD (`shift_green − shift_reform`) is paired per agent (n=100). **Single seed → read direction + within-seed significance, NOT a cross-draw effect-size claim** — same footing as the network *pilot* below.
 
@@ -259,7 +259,7 @@ Rank fidelity collapses once the Day-0 anchor expires (ρ 0.20–0.68 vs Qwen's 
 ## v0.9 — Tier-3 network-topology robustness, SEED SWEEP (27 runs = 3 topologies × 3 conditions × 3 seeds 42/43/44, NB 41) — the reach-asymmetry DiD is topology-robust *and* seed-replicated; the pilot's SBM effect-size edge does not survive
 
 **Date:** 2026-07-06
-**Supersedes** the seed-42-only section below (now demoted to pilot). **Analysed runs:** the full **network-topology arm** of Tier 3 — 27 Qwen3-14B runs under the `tier1` shape (N=100, 5-day P-A/P-B/C, package mode, `day0_anchor=ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`), varying **only** the peer-network factory across three seeds. SBM = Tier-1 runs `run_6458324…6458332`; BA `m=5` and WS `k=10, β=0.1` = `run_6475087–92` (s42) + `run_6480290…6480784` (s43/s44). Notebook: [`notebooks/41_tier3_network_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/41_tier3_network_robustness.ipynb); figures in [`data/output/tier3_network_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tier3_network_analysis). The model-replication arm (Apertus / Llama) is separate and still pending.
+**Supersedes** the seed-42-only section below (now demoted to pilot). **Analysed runs:** the full **network-topology arm** of Tier 3 — 27 Qwen3-14B runs under the `tier1` shape (N=100, 5-day P-A/P-B/C, package mode, `day0_anchor=ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`), varying **only** the peer-network factory across three seeds. SBM = Tier-1 runs `run_6458324…6458332`; BA `m=5` and WS `k=10, β=0.1` = `run_6475087–92` (s42) + `run_6480290…6480784` (s43/s44). Notebook: [`notebooks/41_tier3_network_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/41_tier3_network_robustness.ipynb); figures in [`data/output/tier3_network_analysis/`](../../data/output/tier3_network_analysis). The model-replication arm (Apertus / Llama) is separate and still pending.
 
 **Design.** Within each seed the three topologies share the *same 100 agents, ground truth, exposure buckets, and broadcasts* — only the wiring differs. Agents are re-drawn per seed, so the paired DiD (`end_green − end_reform`) is matched per (seed, agent) and **pooled over the three seeds (n=300 per topology)**, exactly as NB 38. BA/WS pinned to mean-degree parity (~10) with SBM, so density is controlled; only *structure* varies.
 
@@ -318,7 +318,7 @@ Among the ~60% who hear both broadcast streams the three topologies agree closel
 ## v0.9 — Tier-3 network-topology robustness (run_6475087…6475092 vs Tier-1 SBM run_6458324/6458327/6458330, seed 42, NB 41) — PILOT, superseded by the 3-seed section above
 
 **Date:** 2026-07-05
-**Analysed runs:** the **network-topology arm** of Tier 3 (the model-replication arm — Apertus / Llama — is separate and still pending). Six new seed-42 Qwen3-14B runs under the `tier1` run shape (N=100, 5-day P-A/P-B/C, package mode, `day0_anchor=ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`), varying **only** the peer-network factory: Barabási–Albert `m=5` (`run_6475087/88/89`) and Watts–Strogatz `k=10, β=0.1` (`run_6475090/91/92`) for baseline / green-dom / reform-dom. Compared against the **seed-42 Tier-1 stochastic-block runs** (`run_6458324` / `6458327` / `6458330`) as the SBM reference. Notebook: [`notebooks/41_tier3_network_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/41_tier3_network_robustness.ipynb); figures in [`data/output/tier3_network_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tier3_network_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-05 Tier-3 network note).
+**Analysed runs:** the **network-topology arm** of Tier 3 (the model-replication arm — Apertus / Llama — is separate and still pending). Six new seed-42 Qwen3-14B runs under the `tier1` run shape (N=100, 5-day P-A/P-B/C, package mode, `day0_anchor=ground_truth_with_rationale`, memory `day0_anchor.ttl_days=1`), varying **only** the peer-network factory: Barabási–Albert `m=5` (`run_6475087/88/89`) and Watts–Strogatz `k=10, β=0.1` (`run_6475090/91/92`) for baseline / green-dom / reform-dom. Compared against the **seed-42 Tier-1 stochastic-block runs** (`run_6458324` / `6458327` / `6458330`) as the SBM reference. Notebook: [`notebooks/41_tier3_network_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/41_tier3_network_robustness.ipynb); figures in [`data/output/tier3_network_analysis/`](../../data/output/tier3_network_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-05 Tier-3 network note).
 
 **Why this is a clean test.** At seed 42 the three topologies share the *same 100 agents, the same YouGov ground truth, the same exposure-bucket assignment, and the same broadcasts* — only the peer-messaging wiring differs, so any change in the DiD across topologies is attributable purely to peer-message propagation. BA/WS parameters were pinned for mean-degree parity (~10) with the SBM canon, so density is controlled; only *structure* varies. **Single seed** — read as directional (within-seed) evidence, not a cross-draw significance claim.
 
@@ -378,7 +378,7 @@ Among the ~60% who hear both broadcast streams the three topologies agree closel
 ## v0.9 — Tier-2 scale-robustness (re-analysis of run_6458324…6458335, NB 40) — the headline survives every ruler; the Tier-1 "sceptic-tilt" was a scale-ceiling artefact and the effect is ~uniform (bias-invariance restored)
 
 **Date:** 2026-07-05
-**Analysed data:** the same 12 Tier-1 runs, **re-analysed only (no new runs)**. Notebook: [`notebooks/40_tier2_scale_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/40_tier2_scale_robustness.ipynb); figures in [`data/output/tier2_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tier2_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-05 Tier-2 note).
+**Analysed data:** the same 12 Tier-1 runs, **re-analysed only (no new runs)**. Notebook: [`notebooks/40_tier2_scale_robustness.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/40_tier2_scale_robustness.ipynb); figures in [`data/output/tier2_analysis/`](../../data/output/tier2_analysis). Framing in [research_notes.md](research_notes.md) (2026-07-05 Tier-2 note).
 
 **What the test asks.** The −3…+3 opinion scale has a ceiling; agents near +3 cannot move up, which can *manufacture* an asymmetry (Green looks more persuasive only because pro-climate agents have run out of room). Tier 2 re-expresses the same final opinions on rulers **without** a ceiling and rechecks the two Tier-1 headlines. Four monotone re-expressions of the package DiD (Green-dom − Reform-dom, n=300 pooled): **raw** (native scale, = NB 38 reference), **headroom** (raw DiD ÷ room-above-start `3−GT`), **logit** (`(x+3)/6` then log-odds; stretches boundary moves), **rank** (percentile on a common ruler; pure ordinal). The raw ruler reproduces NB 38 exactly (DiD +0.423, acid slope −0.174) — internal check.
 
@@ -419,7 +419,7 @@ Tertile (sceptic→green, standardised): raw **0.93→0.19** (steep) vs headroom
 ## v0.9 — Tier-1 bias-invariance & per-policy breakdown of the reach-asymmetry effect (run_6458324…6458335, NB 38 / NB 39) — a broad, robust, correctly-signed reach-asymmetry effect (the raw-scale "sceptic-tilt" is shown by Tier 2 above to be a scale artefact)
 
 **Date:** 2026-07-04
-**Analysed runs:** 12 Tier-1 runs — **4 conditions × 3 seeds (42/43/44), N=100 agents**, package mode, Qwen3-14B, `day0_anchor="ground_truth_with_rationale"`, memory anchor `ttl_days=1`. Conditions set by reach: **baseline** (reach 1.0/1.0), **green_dom** (1.0/0.25), **reform_dom** (0.25/1.0), **neither** (no broadcasts, placebo). Notebooks: [`notebooks/38_tier1_bias_invariance.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/38_tier1_bias_invariance.ipynb) (package level) and [`notebooks/39_tier1_per_policy.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/39_tier1_per_policy.ipynb) (per-policy); figures in [`data/output/tier1_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tier1_analysis). This is the honest, multi-seed successor to the v0.8 seed-42/n=50 pilot below (now demoted to preliminary). Plain-language framing in [research_notes.md](research_notes.md) (2026-07-04 Tier-1 note).
+**Analysed runs:** 12 Tier-1 runs — **4 conditions × 3 seeds (42/43/44), N=100 agents**, package mode, Qwen3-14B, `day0_anchor="ground_truth_with_rationale"`, memory anchor `ttl_days=1`. Conditions set by reach: **baseline** (reach 1.0/1.0), **green_dom** (1.0/0.25), **reform_dom** (0.25/1.0), **neither** (no broadcasts, placebo). Notebooks: [`notebooks/38_tier1_bias_invariance.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/38_tier1_bias_invariance.ipynb) (package level) and [`notebooks/39_tier1_per_policy.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/39_tier1_per_policy.ipynb) (per-policy); figures in [`data/output/tier1_analysis/`](../../data/output/tier1_analysis). This is the honest, multi-seed successor to the v0.8 seed-42/n=50 pilot below (now demoted to preliminary). Plain-language framing in [research_notes.md](research_notes.md) (2026-07-04 Tier-1 note).
 
 **Design.** Within a seed the *same 100 agents* (identical GT) appear in all four worlds — a within-subjects design; Day 0 is pinned to GT exactly (verified: max |Day0 − GT| = 0.0), so every difference-in-differences (DiD) has the shared GT and the model's pro-climate inflation cancel algebraically. DiD is computed per (seed, agent) and pooled over the three seeds (n=300 matched pairs). Package index scale ≈ −3…+3; GT mean **+0.662**.
 
@@ -491,7 +491,7 @@ All six policies show a significant, correctly-signed pro-climate effect. The or
 ## v0.9 — Tier-P calibration & anchor justification (run_6457850…6457858, NB 37) — the raw model is inflated in *level* but faithful in *rank*; anchoring removes the level bias by construction
 
 **Date:** 2026-07-04
-**Analysed runs:** the same nine Tier-P Day-0 runs as NB 36 (3 arms × 3 seeds, N=100 agents, package mode, `day0_anchor="llm_survey"` — the raw *no-anchor* world where the LLM derives each opinion). Notebook: [`notebooks/37_tierP_calibration.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/37_tierP_calibration.ipynb); figures in [`data/output/calibration_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration_analysis). Companion to the NB 36 Tier-P section below; the framing lives in [research_notes.md](research_notes.md) (2026-07-04 calibration note).
+**Analysed runs:** the same nine Tier-P Day-0 runs as NB 36 (3 arms × 3 seeds, N=100 agents, package mode, `day0_anchor="llm_survey"` — the raw *no-anchor* world where the LLM derives each opinion). Notebook: [`notebooks/37_tierP_calibration.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/37_tierP_calibration.ipynb); figures in [`data/output/calibration_analysis/`](../../data/output/calibration_analysis). Companion to the NB 36 Tier-P section below; the framing lives in [research_notes.md](research_notes.md) (2026-07-04 calibration note).
 
 **What the test asks.** NB 36 proved the model *ranks* agents correctly. This asks the level question: how far off is the raw (no-anchor) opinion, is the error a rank scramble or a common offset, and does the production anchor remove exactly that error? Standard calibration metrics only (MBE/MAE/RMSE, OLS `LLM ~ GT`, Pearson r/R², Spearman ρ). Day 0 only; seeds pooled (n=300/arm). Package pro-climate index, range ≈ −3…+3, GT mean **+0.662**.
 
@@ -538,7 +538,7 @@ From [`src/cag/abm/sim.py`](https://github.com/compolis/Climate-Action-GABM/blob
 ## v0.9 — Tier-P persona-null ablation (run_6457850…6457858, NB 36) — the LLM demonstrably conditions on personas: GO
 
 **Date:** 2026-07-04
-**Analysed runs:** nine Day-0-only runs, 3 arms × 3 seeds (42/43/44), N=100 agents each, package mode (6 climate policies), Qwen3-14B @ temp 0.5, `day0_anchor="llm_survey"` (the model *derives* each opinion from the persona — the no-anchor world), `memory="persona_only"`. Arm→run map (seed 42/43/44): **real** = run_6457850/851/852; **shuffled** = run_6457853/854/855; **neutral** = run_6457856/857/858. Notebook: [`notebooks/36_tierP_persona_null.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/36_tierP_persona_null.ipynb); figures in [`data/output/tierP_analysis/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/tierP_analysis). This is **Tier P** of the four-tier validation program — the foundational validity gate argued in [research_notes.md](research_notes.md) (2026-07-04 note); see there for the plain-language interpretation.
+**Analysed runs:** nine Day-0-only runs, 3 arms × 3 seeds (42/43/44), N=100 agents each, package mode (6 climate policies), Qwen3-14B @ temp 0.5, `day0_anchor="llm_survey"` (the model *derives* each opinion from the persona — the no-anchor world), `memory="persona_only"`. Arm→run map (seed 42/43/44): **real** = run_6457850/851/852; **shuffled** = run_6457853/854/855; **neutral** = run_6457856/857/858. Notebook: [`notebooks/36_tierP_persona_null.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/36_tierP_persona_null.ipynb); figures in [`data/output/tierP_analysis/`](../../data/output/tierP_analysis). This is **Tier P** of the four-tier validation program — the foundational validity gate argued in [research_notes.md](research_notes.md) (2026-07-04 note); see there for the plain-language interpretation.
 
 **What the test asks.** Does the model actually read each agent's persona, or is it emitting a generic pro-climate prior? Three arms: **real** (agent gets its own YouGov persona), **shuffled** (agent gets *another* agent's whole persona via a within-sample derangement), **neutral** (no persona — *"I am an adult living in the United Kingdom."*). Only Day 0 is analysed (`day==0`); the redundant `day==1` survey from the tierP preset is ignored.
 
@@ -649,10 +649,10 @@ corr(GT, drift) is negative everywhere and significant in green-dominant (**−0
 
 | Job dir | Condition | reach_a (green/A) | reach_b (reform/B) | network |
 |---|---|:--:|:--:|---|
-| [`run_6436142_canon_exposure_baseline`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6436142_canon_exposure_baseline) | Baseline (symmetric reach) | 1.0 | 1.0 | stochastic_block |
-| [`run_6436192_canon_exposure_reform_dominant`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6436192_canon_exposure_reform_dominant) | Reform-dominant | **0.25** | 1.0 | stochastic_block |
-| [`run_6436203_canon_exposure_green_dominant`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6436203_canon_exposure_green_dominant) | Green-dominant | 1.0 | **0.25** | stochastic_block |
-| [`run_6436638_canon_exposure_reform_dominant_barabasi_albert`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6436638_canon_exposure_reform_dominant_barabasi_albert) | Reform-dominant (BA network) | **0.25** | 1.0 | barabasi_albert |
+| [`run_6436142_canon_exposure_baseline`](../../data/output/experiments/run_6436142_canon_exposure_baseline) | Baseline (symmetric reach) | 1.0 | 1.0 | stochastic_block |
+| [`run_6436192_canon_exposure_reform_dominant`](../../data/output/experiments/run_6436192_canon_exposure_reform_dominant) | Reform-dominant | **0.25** | 1.0 | stochastic_block |
+| [`run_6436203_canon_exposure_green_dominant`](../../data/output/experiments/run_6436203_canon_exposure_green_dominant) | Green-dominant | 1.0 | **0.25** | stochastic_block |
+| [`run_6436638_canon_exposure_reform_dominant_barabasi_albert`](../../data/output/experiments/run_6436638_canon_exposure_reform_dominant_barabasi_albert) | Reform-dominant (BA network) | **0.25** | 1.0 | barabasi_albert |
 
 **Shared config (identical across all four, only reach + network differ):** `n_citizens=50`, `days=5`, **`k_peers_per_day=2` (peer messaging ON — unlike the memory sweep above)**, `communication_mode=package`, `political_exposure_mode=rule_affinity_rank` with **canonical symmetric targets `{A-only: 0.05, B-only: 0.05, both: 0.60, neither: 0.30}`**, `day0_anchor=ground_truth_with_rationale`, `Qwen/Qwen3-14B`, `thinking=False`, `random_seed=42`. Every run shares the same **GT package mean +0.587** and **Day-0 anchor +0.587**. `reach_a`/`reach_b` subsample the respective political agent's matched audience *each broadcast* (reach, not frequency): reform-dominant throttles the green agent to 25% of its audience, green-dominant throttles the reform agent. **A = green / pro-climate political agent; B = reform / climate-sceptic political agent.**
 
@@ -733,10 +733,10 @@ Even with **zero** direct exposure, the unexposed cohort climbs +0.5 to +0.8 —
 
 | Job dir | Condition |
 |---|---|
-| [`run_6426233_memory_baseline`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6426233_memory_baseline) | baseline (default memory) |
+| [`run_6426233_memory_baseline`](../../data/output/experiments/run_6426233_memory_baseline) | baseline (default memory) |
 | [`run_6426018_Day 0  achoring off after two days`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments) | Day-0 anchor TTL = 2 |
-| [`run_6426231_own_reasoning_false`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6426231_own_reasoning_false) | own_reasoning off |
-| [`run_6434951_Daily summaries off`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6434951_Daily%20summaries%20off) | **daily_summaries off (only)** — isolates the summaries tier (anchor kept at TTL = ∞, own_reasoning on) |
+| [`run_6426231_own_reasoning_false`](../../data/output/experiments/run_6426231_own_reasoning_false) | own_reasoning off |
+| [`run_6434951_Daily summaries off`](../../data/output/experiments/run_6434951_Daily%20summaries%20off) | **daily_summaries off (only)** — isolates the summaries tier (anchor kept at TTL = ∞, own_reasoning on) |
 | [`run_6426250_Daily summaries off and day 0 anchor off after 2 days`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments) | daily_summaries off + anchor TTL = 2 |
 | [`run_6426433_Daily summaries off and day 0 anchor off after 2 days and own reasoning off`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments) | daily_summaries off + anchor TTL = 2 + own_reasoning off |
 
@@ -832,7 +832,7 @@ Even with **zero** direct exposure, the unexposed cohort climbs +0.5 to +0.8 —
 ## v0.8 — configurable-memory + debias-removal smoke (20260701_221142) — new build runs end-to-end, default memory reproduces the v2 dynamics
 
 **Date:** 2026-07-01
-**Run:** [`data/output/experiments/20260701_221142/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260701_221142)
+**Run:** [`data/output/experiments/20260701_221142/`](../../data/output/experiments/20260701_221142)
 **Notebook:** [`notebooks/32_v06_outputs_smoke.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/32_v06_outputs_smoke.ipynb) (companion offline demo: [`notebooks/35_memory_ablation_demo.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/35_memory_ablation_demo.ipynb))
 **Model:** `gpt-5-mini` (`llm_provider=openai`, both messaging + surveys, `T=0.5` — auto-dropped, model rejects `temperature`)
 **Config:** `n_citizens=10`, `days=2` (alternating `P-A`/`P-B`/`C`), `k_peers_per_day=2`, `communication_mode=package` (all 6 policies), `political_exposure_mode=rule_affinity_rank` (committed-minority symmetric targets, balanced weights), `reach_a=reach_b=1.0`, `day0_anchor=ground_truth_with_rationale`, **`memory="default"`** (the new v0.8 configurable-memory key — the default preset reproduces the v2 hard-wired six-section assembly bit-for-bit), `thinking=False`, `random_seed=42`. **`debias` is gone as a config key** — the two-step Condition-B survey is now unconditional. Wall-clock **14.1 min (848 s)**.
@@ -880,7 +880,7 @@ Mean signed bias stays small (+0.1 to +0.6 across policies) — as expected unde
 ## v0.8 — Qwen3-**14B** split50 (20260628_025751) — model upgrade halves the bias and restores the bucket asymmetry
 
 **Date:** 2026-06-28
-**Run:** [`data/output/experiments/20260628_025751/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260628_025751)
+**Run:** [`data/output/experiments/20260628_025751/`](../../data/output/experiments/20260628_025751)
 **Model:** `Qwen/Qwen3-14B` (`llm_provider=local`, vLLM-style endpoint `http://localhost:8000/v1`, `T=0.5`)
 **Config:** **bit-identical to [run_6267094](#v08--qwen3-8b-aire-split50-run_6267094--first-production-run-on-v2-memory--day-0-refactor) except `llm_model` (`Qwen/Qwen3-8B` → `Qwen/Qwen3-14B`).** `n_citizens=50`, `days=5` (alternating `P-A`/`P-B`/`C`), `k_peers_per_day=0`, `communication_mode=package` (all 6 policies), `political_exposure_mode=rule_affinity_rank`, `political_exposure_targets=split50` (→ 25 A-only / 25 B-only), `reach_a=reach_b=1.0`, `day0_anchor=ground_truth_with_rationale`, `debias=True`, `thinking=False`, `random_seed=42`
 
@@ -956,7 +956,7 @@ Every B-only cell collapses toward zero relative to 8B. Two policies (**Carbon T
 ## v0.8 — Qwen3-8B AIRE split50 (run_6267094) — first production run on v2 memory + Day-0 refactor
 
 **Date:** 2026-06-24
-**Run:** [`data/output/experiments/run_6267094/20260624_012156/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6267094/20260624_012156)
+**Run:** [`data/output/experiments/run_6267094/20260624_012156/`](../../data/output/experiments/run_6267094/20260624_012156)
 **AIRE job:** `6267094` (Qwen3-8B via vLLM on a single GPU node)
 **Invocation:** `sbatch scripts/hpc/aire/run.sh --preset r14_canonical --exposure-targets split50`
 **Model:** `Qwen/Qwen3-8B` (`llm_provider=local`, vLLM, `T=0.5`)
@@ -1044,7 +1044,7 @@ Day-0 is perfect by construction (r = 1.0, MAE = 0, bias = 0). By Day 5 the sign
 ## v0.8 — v2 memory smoke on gpt-5-mini (PRE-day0-refactor caveat)
 
 **Date:** 2026-06-23
-**Run:** [`data/output/experiments/20260623_180305/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260623_180305)
+**Run:** [`data/output/experiments/20260623_180305/`](../../data/output/experiments/20260623_180305)
 **Model:** `gpt-5-mini` (`T=0.5`, OpenAI)
 **Config:** `n_citizens=10`, package mode, 4-day alternating `P-A`/`P-B`/`C`, `debias=True`, `day0_anchor="ground_truth_with_rationale"`, `random_seed=42`
 **Test suite at time of doc:** 556 passed, 1 skipped, 21 subtests passed
@@ -1094,8 +1094,8 @@ Pattern matches the v0.7 NB 32 baseline: LLM is more pro-climate than YouGov gro
 ## v0.8 — `sim.py` modular split (refactor only, NB 32 regression-validated)
 
 **Date:** 2026-06-23
-**Pre-refactor baseline:** [`data/output/experiments/20260622_170436/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260622_170436)
-**Post-refactor run:** [`data/output/experiments/20260623_140314/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260623_140314)
+**Pre-refactor baseline:** [`data/output/experiments/20260622_170436/`](../../data/output/experiments/20260622_170436)
+**Post-refactor run:** [`data/output/experiments/20260623_140314/`](../../data/output/experiments/20260623_140314)
 **Notebook:** [`notebooks/32_v06_outputs_smoke.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/32_v06_outputs_smoke.ipynb)
 **Test suite:** 538 passed, 1 skipped, 21 subtests passed (unchanged from end of v0.7)
 
@@ -1134,7 +1134,7 @@ Pattern matches the v0.7 NB 32 baseline: LLM is more pro-climate than YouGov gro
 ## v0.6 outputs expansion + network connectivity defence — NB 32 smoke validation
 
 **Date:** 2026-06-22
-**Result dir:** [`data/output/experiments/20260622_170436/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260622_170436)
+**Result dir:** [`data/output/experiments/20260622_170436/`](../../data/output/experiments/20260622_170436)
 **Notebook:** [`notebooks/32_v06_outputs_smoke.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/32_v06_outputs_smoke.ipynb)
 **Test suite at write time:** 538 passed, 1 skipped (baseline before this work: 495 → +43, of which +30 from outputs expansion and +13 from the 3-layer connectivity tests)
 
@@ -1159,7 +1159,7 @@ Motivation: NB-31's package-mode survey-context bug stayed hidden for two months
 
 #### 2. Network connectivity 3-layer defence
 
-Motivation: the immediately-prior NB 32 smoke run ([`data/output/experiments/20260622_154751/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260622_154751), n=10) opened with `n_connected_components=5, largest_component_size=4` — a textbook silent failure for an opinion-dynamics study. An empirical sweep (`scripts/estimate_connectivity_threshold.py`, n ∈ {10, 20, 50, 100, 200, 500} × `p_inter` ∈ linspace(0.001, 0.15, 30), 100 trials per cell) confirmed that the old SBM default (`p_inter=0.02`) is hopeless at n=10 (0% connectivity at any p ≤ 0.15) and only ~80% reliable at n=50.
+Motivation: the immediately-prior NB 32 smoke run ([`data/output/experiments/20260622_154751/`](../../data/output/experiments/20260622_154751), n=10) opened with `n_connected_components=5, largest_component_size=4` — a textbook silent failure for an opinion-dynamics study. An empirical sweep (`scripts/estimate_connectivity_threshold.py`, n ∈ {10, 20, 50, 100, 200, 500} × `p_inter` ∈ linspace(0.001, 0.15, 30), 100 trials per cell) confirmed that the old SBM default (`p_inter=0.02`) is hopeless at n=10 (0% connectivity at any p ≤ 0.15) and only ~80% reliable at n=50.
 
 - **Defaults updated ([src/cag/abm/networks.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/networks.py), [src/cag/abm/sim.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/sim.py)).** SBM `p_inter` 0.02 → **0.05** (drops the within-to-between ratio from 7.5:1 to 3:1, yielding ~25% cross-cutting exposure — within the Facebook ~24% of Bakshy et al. 2015 *Science* and the Twitter 18–26% of Halberstam & Knight 2016). ER default `p` 0.05 → **0.10** (n=50 connectivity threshold is `ln(50)/50 ≈ 0.078`, so 0.10 sits comfortably above it). Both builder docstrings updated with rationale and the v0.6 (2026-06-22) note. Watts–Strogatz, Barabási–Albert, and homophily_weighted are unchanged (always connected by construction or by attribute density).
 - **Layer 1 — adaptive small-N bump ([src/cag/abm/sim.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/sim.py)).** New `_adjust_network_params_for_small_n(cfg, n_agents)` called in `run_simulation` **before** `nation.create_network`. SBM: `n < 30` → bump `p_inter` to `max(p_inter, 0.10)` and log WARNING; `30 ≤ n < 100` → bump to `max(p_inter, 0.06)` and log INFO. ER: `n < 30` → bump `p` to 0.20; `30 ≤ n < 100` → bump to 0.10. `n ≥ 100` is left alone. Helper only ever raises values, never lowers — explicit higher overrides survive untouched.
@@ -1257,8 +1257,8 @@ The cross-bucket gap-widening narrative does not appear in this run — the buck
 ## Run-14 v2: post-NB-31-fix split50 — first end-to-end validation
 
 **Date:** 2026-06-21
-**Result dir:** [data/output/experiments/run_6214872/20260621_034000/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6214872/20260621_034000)
-**Baseline for comparison:** [data/output/experiments/run_6202348_R14_split50_5day/20260619_192129/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6202348_R14_split50_5day/20260619_192129) (the original R14 split50, pre-fix)
+**Result dir:** [data/output/experiments/run_6214872/20260621_034000/](../../data/output/experiments/run_6214872/20260621_034000)
+**Baseline for comparison:** [data/output/experiments/run_6202348_R14_split50_5day/20260619_192129/](../../data/output/experiments/run_6202348_R14_split50_5day/20260619_192129) (the original R14 split50, pre-fix)
 **AIRE job:** 6214872 (Qwen3-8B via vLLM on a single GPU node)
 
 **TL;DR.** First full-pipeline run after the NB-31 package-mode survey-context fix landed in `main`. Bit-identical configuration to the pre-fix R14 split50 baseline (n=50, days=5, k_peers=0, GT-anchor, debias=True, reach=(1.0,1.0), seed=42, same 50 sampled agents, same A=25 / B=25 split50 bucketing), so the only thing differing between the two runs is the fix itself. **Day-5 cross-bucket gap-widening jumps from +0.053 (pre-fix) to +0.667 (post-fix) — a 12.6× amplification that matches NB-31's surgical-replay prediction (~+0.67 on GPT-5.4-mini) within the noise.** This is the first end-to-end confirmation that the fix produces the predicted bucket-asymmetric persuasion signature in a fresh production simulation, not just in a frozen-state replay. Status: smoke validation of the fix on a small run; **not a publishable result.** The planned production run is n=100, 30 days, with reach / exposure asymmetry levers swept.
@@ -1268,12 +1268,12 @@ The cross-bucket gap-widening narrative does not appear in this run — the buck
 Three small follow-ups landed alongside the NB-31 context fix (full suite 495 passing, 1 skipped):
 
 1. **`k_peers=0` short-circuit in peer messaging.** `run_peer_messaging` and `run_package_peer_messaging` both used to fall through `random.sample(neighbors, 0)` for every citizen and still call `generate_peer_message` on each one before discovering the inbox was empty. The log line `48 citizens generated package messages, 0 citizens reflected` was the visible artefact: 48 LLM generations × 5 days = ~240 wasted Qwen3-8B calls per r14-style run with k_peers=0. New early-return at the top of both functions: `if k_peers == 0: log "peer messaging disabled (k_peers=0), skipping"; return zero-filled dict`. Tests added: `TestPeerMessagingKPeersZeroShortCircuits` in [tests/abm/test_peer_messaging.py](https://github.com/compolis/Climate-Action-GABM/blob/main/tests/abm/test_peer_messaging.py) (asserts `send_chat.assert_not_called()` for both single-policy and package variants).
-2. **Per-day checkpointing now default-on.** Recent r14-family runs accidentally shipped without checkpoints because the new AIRE Quickstart sbatch invocations dropped the `--checkpoint-every-day` flag, while the earlier R14 split50 baseline ([run_6202348](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6202348_R14_split50_5day/checkpoints)) had them. Promoting checkpointing to default-on (`argparse.BooleanOptionalAction, default=True`) means every run is wall-clock-kill-recoverable by default; `--no-checkpoint-every-day` opts out for throwaway smoke tests. Tests added in [tests/abm/test_cli.py](https://github.com/compolis/Climate-Action-GABM/blob/main/tests/abm/test_cli.py) (`test_checkpoint_default_on`, `test_checkpoint_opt_out`).
+2. **Per-day checkpointing now default-on.** Recent r14-family runs accidentally shipped without checkpoints because the new AIRE Quickstart sbatch invocations dropped the `--checkpoint-every-day` flag, while the earlier R14 split50 baseline ([run_6202348](../../data/output/experiments/run_6202348_R14_split50_5day/checkpoints)) had them. Promoting checkpointing to default-on (`argparse.BooleanOptionalAction, default=True`) means every run is wall-clock-kill-recoverable by default; `--no-checkpoint-every-day` opts out for throwaway smoke tests. Tests added in [tests/abm/test_cli.py](https://github.com/compolis/Climate-Action-GABM/blob/main/tests/abm/test_cli.py) (`test_checkpoint_default_on`, `test_checkpoint_opt_out`).
 3. **Docs in sync.** [docs/Aire_Quickstart.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Aire_Quickstart.md) §5 / §7 / §10.6 / §11 updated to reflect both defaults; [scripts/hpc/aire/run.sh](https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/hpc/aire/run.sh) inline examples updated to remove the now-redundant `--checkpoint-every-day` flag.
 
 ### Design
 
-Identical configuration to [run_6202348](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6202348_R14_split50_5day/20260619_192129): `n_citizens=50`, `days=5`, `k_peers_per_day=0`, `communication_mode=package`, `package_policies` = all six, `day0_anchor=ground_truth_with_rationale`, `debias=True`, `thinking=False`, `random_seed=42`, `political_exposure_mode=rule_affinity_rank`, `political_exposure_targets=split50` (= `{A-only:0.50, B-only:0.50, both:0.00, neither:0.00}`), `reach_a=reach_b=1.0`, `llm_model=Qwen/Qwen3-8B`, `llm_provider=local` (vLLM v0.8.5). YouGov seed is shared so the 50 sampled agents are the same in both runs, and `split50` is fully deterministic on the affinity-rank rule, so A=25 / B=25 bucket membership is identical agent-for-agent between pre-fix and post-fix.
+Identical configuration to [run_6202348](../../data/output/experiments/run_6202348_R14_split50_5day/20260619_192129): `n_citizens=50`, `days=5`, `k_peers_per_day=0`, `communication_mode=package`, `package_policies` = all six, `day0_anchor=ground_truth_with_rationale`, `debias=True`, `thinking=False`, `random_seed=42`, `political_exposure_mode=rule_affinity_rank`, `political_exposure_targets=split50` (= `{A-only:0.50, B-only:0.50, both:0.00, neither:0.00}`), `reach_a=reach_b=1.0`, `llm_model=Qwen/Qwen3-8B`, `llm_provider=local` (vLLM v0.8.5). YouGov seed is shared so the 50 sampled agents are the same in both runs, and `split50` is fully deterministic on the affinity-rank rule, so A=25 / B=25 bucket membership is identical agent-for-agent between pre-fix and post-fix.
 
 The only thing differing between the two runs is the code path inside `administer_survey()` and `run_end_of_day_survey()`. Pre-fix, package-mode surveys passed the per-policy id to `assemble_context()` and got an empty context view; post-fix, they pass `context_policy_id=PACKAGE_SCOPE` and get the actual reflections + daily summaries.
 
@@ -1343,8 +1343,8 @@ The bucket-asymmetric signature still holds — Δ-gap-widening is the right qua
 **Date:** 2026-06-20
 **Notebooks:** [notebooks/30_surgical_survey_replay.ipynb](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/30_surgical_survey_replay.ipynb), [notebooks/31_package_mode_fix_validation.ipynb](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/31_package_mode_fix_validation.ipynb)
 **Result dirs:**
-- NB 30 — [data/output/calibration/30_replay_20260620_162106/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/30_replay_20260620_162106)
-- NB 31 — [data/output/calibration/31_pkgfix_20260620_193325/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/31_pkgfix_20260620_193325)
+- NB 30 — [data/output/calibration/30_replay_20260620_162106/](../../data/output/calibration/30_replay_20260620_162106)
+- NB 31 — [data/output/calibration/31_pkgfix_20260620_193325/](../../data/output/calibration/31_pkgfix_20260620_193325)
 
 **TL;DR.** Two-step audit of Run 14's "Qwen3-8B is non-persuasive" finding. NB 30 froze the R14 split50 reflections and daily summaries for 20 stratified agents, replayed the per-policy survey through three frontier models (claude-sonnet-4-6, claude-haiku-4-5, gpt-5.4-mini), and observed that **all four models — including Qwen — plateau from Day 1 onward in lockstep**. That cross-model lockstep ruled out "Qwen-specific lethargy" and surfaced the actual cause: in `package` mode the end-of-day per-policy survey was assembling its system prompt with `policy_id=<one policy>`, but `manage_memory` writes reflections and `daily_summaries` under `PACKAGE_SCOPE`, so `assemble_context()` filtered every package-scoped entry out. Every day's survey context was **bit-identical** across days. NB 31 patched `administer_survey()` to thread `context_policy_id=PACKAGE_SCOPE` for package-mode runs and replayed the same 20 agents under Qwen3-8B (4-bit MLX local) + gpt-5.4-mini. With the fix, **survey answers move in the bucket-asymmetric direction the broadcast assignment predicts**: A-only +0.05 to +0.18 mean signed shift across days, B-only −0.25 to −0.62. The bug was real and material; the Run 14 persuasion finding needs to be re-measured under the fix.
 
@@ -1362,7 +1362,7 @@ The bucket-asymmetric signature still holds — Δ-gap-widening is the right qua
 
 Closest to Qwen is **gpt-5.4-mini** (mean |Δ| = 0.27), which is why NB 31 used it as the second model for the fix verification: a model whose voice already tracks Qwen's gives a cleaner read on what the *fix* changes vs what the model character changes.
 
-**The smoking gun (bucket-mean trajectory, [data/output/calibration/30_replay_20260620_162106/bucket_trajectory.png](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/30_replay_20260620_162106/bucket_trajectory.png)).** Day 1 → Day 3 trajectories for all four models pooled over six policies:
+**The smoking gun (bucket-mean trajectory, [data/output/calibration/30_replay_20260620_162106/bucket_trajectory.png](../../data/output/calibration/30_replay_20260620_162106/bucket_trajectory.png)).** Day 1 → Day 3 trajectories for all four models pooled over six policies:
 
 | bucket | model | Day 1 | Day 2 | Day 3 |
 |---|---|---:|---:|---:|
@@ -1387,7 +1387,7 @@ Diff scope: [src/cag/abm/agent.py](https://github.com/compolis/Climate-Action-GA
 
 ### NB 31 — post-fix validation replay (the fix actually changes the answer)
 
-**Design.** Same 20 agents from NB 30. Now replay the **2-step debias chain with `policy_id=PACKAGE_SCOPE` in the system prompt** — bit-for-bit what the patched production path now does. Two models: **Qwen3-8B (local, 4-bit MLX quant)** and **gpt-5.4-mini** (clean fix-only signal since it's the same model as NB 30 with only the prompt construction changed). Budget: 2 models × 20 agents × 3 days × 6 policies × 2 debias steps = 1,440 calls. Output: [data/output/calibration/31_pkgfix_20260620_193325/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/31_pkgfix_20260620_193325).
+**Design.** Same 20 agents from NB 30. Now replay the **2-step debias chain with `policy_id=PACKAGE_SCOPE` in the system prompt** — bit-for-bit what the patched production path now does. Two models: **Qwen3-8B (local, 4-bit MLX quant)** and **gpt-5.4-mini** (clean fix-only signal since it's the same model as NB 30 with only the prompt construction changed). Budget: 2 models × 20 agents × 3 days × 6 policies × 2 debias steps = 1,440 calls. Output: [data/output/calibration/31_pkgfix_20260620_193325/](../../data/output/calibration/31_pkgfix_20260620_193325).
 
 A md5-hash diagnostic (Cell 6) explicitly asserts that post-fix `get_system_prompt(day, PACKAGE_SCOPE)` differs across days 1/2/3 while pre-fix `get_system_prompt(day, <one policy>)` is bit-identical — passes for every (agent, policy) sampled. The fix demonstrably reaches the prompt.
 
@@ -1459,9 +1459,9 @@ Nearly half of B-only cells moved at least one step. The bucket asymmetry is aga
 **Cluster:** AIRE HPC, GPU node (NVIDIA H100, CUDA 12.6), vLLM 0.8.5 in Apptainer serving `Qwen/Qwen3-8B` (bf16)
 **Slurm jobs:** `6202348` (split50, anchor=GT, 5 days), `6203838` (neither baseline, anchor=GT, 5 days), `6204291` (split50, anchor=LLM, 4 days completed of 5 planned)
 **Result files:**
-- split50 — [data/output/experiments/run_6202348_R14_split50_5day/20260619_192129/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6202348_R14_split50_5day/20260619_192129)
-- neither — [data/output/experiments/run_6203838_R14_neither_5day/20260619_184539/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6203838_R14_neither_5day/20260619_184539)
-- anchor_llm — [data/output/experiments/run_6204291_R14_split50_5day_anchor_llm/checkpoints/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6204291_R14_split50_5day_anchor_llm/checkpoints) (CSVs sit in `checkpoints/` because the wall-clock-killed run never reached the final save step; checkpoint_meta records `last_completed_day = 4`)
+- split50 — [data/output/experiments/run_6202348_R14_split50_5day/20260619_192129/](../../data/output/experiments/run_6202348_R14_split50_5day/20260619_192129)
+- neither — [data/output/experiments/run_6203838_R14_neither_5day/20260619_184539/](../../data/output/experiments/run_6203838_R14_neither_5day/20260619_184539)
+- anchor_llm — [data/output/experiments/run_6204291_R14_split50_5day_anchor_llm/checkpoints/](../../data/output/experiments/run_6204291_R14_split50_5day_anchor_llm/checkpoints) (CSVs sit in `checkpoints/` because the wall-clock-killed run never reached the final save step; checkpoint_meta records `last_completed_day = 4`)
 
 **Analysis script:** `sandbox/ajay_sandbox/run14_split50_analysis.py` (removed with sandbox cleanup)
 
@@ -1573,7 +1573,7 @@ The rank-affinity sort correctly put the 25 most pro-climate agents (by YouGov s
 
 ### Operational notes
 
-- The anchor_llm run was killed by the 2-hour wall time during Day 5's 5th policy survey. CSVs were salvaged from `checkpoints/` (`last_completed_day = 4`). Resume infrastructure (`--resume` CLI flag in [src/cag/__main__.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__main__.py), `RESUME=1`+`OUTDIR=` env-var overrides in [scripts/hpc/aire/smoke.sh](https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/hpc/aire/smoke.sh)) is now wired up for future kills.
+- The anchor_llm run was killed by the 2-hour wall time during Day 5's 5th policy survey. CSVs were salvaged from `checkpoints/` (`last_completed_day = 4`). Resume infrastructure (`--resume` CLI flag in [src/cag/__main__.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__main__.py), `RESUME=1`+`OUTDIR=` env-var overrides in [scripts/hpc/aire/smoke.sh](../../scripts/hpc/aire/smoke.sh)) is now wired up for future kills.
 - Both completed runs (split50, neither) finished under wall time; the neither run is the cheapest baseline available (no broadcasts → ~70% of split50's LLM call count).
 - All three runs reused seed=42, n_citizens=50, Qwen3-8B bf16, llm_temperature=0.5, debias=on, thinking=off — only the three knobs in the configuration table above were changed across runs.
 
@@ -1585,9 +1585,9 @@ The rank-affinity sort correctly put the 25 most pro-climate agents (by YouGov s
 **Cluster:** AIRE HPC, GPU node (NVIDIA H100, CUDA 12.6), vLLM 0.8.5 in Apptainer serving `Qwen/Qwen3-8B` (bf16)
 **Slurm jobs:** `6045935` (S, symmetric), `6046803` (C1, reform-dominant), `6046804` (C3, green-dominant)
 **Result files:**
-- S  — [data/output/experiments/run_6045935_S_symmetric_nopeer/20260617_010957/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6045935_S_symmetric_nopeer/20260617_010957)
-- C1 — [data/output/experiments/run_6046803_C1_reform_dominant_nopeer/20260617_005519/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6046803_C1_reform_dominant_nopeer/20260617_005519)
-- C3 — [data/output/experiments/run_6046804_C3_green_dominant_nopeer/20260617_005418/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_6046804_C3_green_dominant_nopeer/20260617_005418)
+- S  — [data/output/experiments/run_6045935_S_symmetric_nopeer/20260617_010957/](../../data/output/experiments/run_6045935_S_symmetric_nopeer/20260617_010957)
+- C1 — [data/output/experiments/run_6046803_C1_reform_dominant_nopeer/20260617_005519/](../../data/output/experiments/run_6046803_C1_reform_dominant_nopeer/20260617_005519)
+- C3 — [data/output/experiments/run_6046804_C3_green_dominant_nopeer/20260617_005418/](../../data/output/experiments/run_6046804_C3_green_dominant_nopeer/20260617_005418)
 **Analysis script:** `sandbox/ajay_sandbox/run13_nopeer_analysis.py` (removed with sandbox cleanup)
 
 Follow-up to Run 12. Two changes from Run 12: (1) `k_peers_per_day = 0` (peer messaging fully disabled — `run_package_peer_messaging` now early-returns when `k_peers <= 0`); (2) `political_exposure_targets = {A-only: 0.05, B-only: 0.05, both: 0.50, neither: 0.40}` per supervisor recommendation, replacing the previous `committed_minority_symmetric` (11/11/33/45) default. Hypothesis going in: with peers muted, the reach-asymmetry signal should finally show up in the aggregate trajectory. **Hypothesis not supported at the cohort-mean level**, but a cleaner partial signal is now visible inside the conditional-by-exposure-bucket cut (§G).
@@ -1797,9 +1797,9 @@ Cut roughly in half vs Run 12 (~3.4 h). The savings come from (a) no peer-messag
 **Cluster:** AIRE HPC, GPU node (NVIDIA H100, CUDA 12.6), vLLM 0.8.5 in Apptainer serving `Qwen/Qwen3-8B` (bf16)
 **Slurm jobs:** `5985256` (S, symmetric), `5993181` (C1, reform-dominant), `5993232` (C3, green-dominant)
 **Result files:**
-- S  — [data/output/experiments/run_5985256_S_symmetric/20260616_001620/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_5985256_S_symmetric/20260616_001620)
-- C1 — [data/output/experiments/run_5993181_C1_reform_dominant/20260616_043552/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_5993181_C1_reform_dominant/20260616_043552)
-- C3 — [data/output/experiments/run_5993232_C3_green_dominant/20260616_043647/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_5993232_C3_green_dominant/20260616_043647)
+- S  — [data/output/experiments/run_5985256_S_symmetric/20260616_001620/](../../data/output/experiments/run_5985256_S_symmetric/20260616_001620)
+- C1 — [data/output/experiments/run_5993181_C1_reform_dominant/20260616_043552/](../../data/output/experiments/run_5993181_C1_reform_dominant/20260616_043552)
+- C3 — [data/output/experiments/run_5993232_C3_green_dominant/20260616_043647/](../../data/output/experiments/run_5993232_C3_green_dominant/20260616_043647)
 
 First full-scale (n=50, 7 days) reach-asymmetry sweep on the HPC stack with `thinking=False` (per the Run 11 recommendation). The three conditions vary only the broadcast-reach knobs (`reach_a`, `reach_b`); every other dimension — seed, sampled cohort, network, prompts, exposure mode, message pool — is held fixed. **Headline finding: peer messaging swamps the broadcast channel, so muting one political agent to 23 % of its baseline audience produces essentially zero aggregate movement.** The opportunity to extract value from this run is therefore not in the asymmetry effect itself, but in a battery of *quality dimensions* the run lets us check at scale for the first time (see §"Quality of the simulation run", below).
 
@@ -2001,8 +2001,8 @@ S is slightly slower because it has 22 + 22 = 44 broadcast deliveries per day (a
 **Cluster:** AIRE HPC, `gpu018.aire.lee.alces.network` (CUDA 12.6), vLLM 0.8.5 in Apptainer
 **Slurm jobs:** `5957902` (thinking OFF), `5975867` (thinking ON)
 **Result files:**
-- OFF — [data/output/experiments/run_5957902/20260615_145510/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_5957902/20260615_145510)
-- ON  — [data/output/experiments/run_5975867/20260615_185649/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/run_5975867/20260615_185649)
+- OFF — [data/output/experiments/run_5957902/20260615_145510/](../../data/output/experiments/run_5957902/20260615_145510)
+- ON  — [data/output/experiments/run_5975867/20260615_185649/](../../data/output/experiments/run_5975867/20260615_185649)
 
 First true apples-to-apples comparison of `thinking=true` vs `thinking=false` for the integrated `provider="local"` path against a real chat-template-honouring backend (vLLM serving `Qwen/Qwen3-8B` in bf16). Replaces the misattributed NB 24 / NB 25 "thinking helps" claim (see *Correction* at end of this section).
 
@@ -2145,7 +2145,7 @@ Same persona, same broadcasts received, same target peer — ON is slightly more
 
 **Date:** 2026-05-22 (run), 2026-05-24 (fresh-kernel replay of headline metrics)
 **Notebook:** [notebooks/29_canonical_full_smoke.ipynb](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/29_canonical_full_smoke.ipynb)
-**Result files:** [data/output/experiments/20260522_234958/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260522_234958)
+**Result files:** [data/output/experiments/20260522_234958/](../../data/output/experiments/20260522_234958)
 
 NB 29 is the canonical end-to-end smoke reference for the current research default stack: offline political-message pool (`v1`) + local Qwen3 + package mode. The notebook now includes a load-from-disk cell so Section 8 can be rerun in a fresh kernel without rerunning the full simulation.
 
@@ -2277,7 +2277,7 @@ The v0.5 committed-minority audience reframe is structurally sound on the real Y
 
 **Date:** 2026-05-09
 **Notebook:** [notebooks/25_local_llm_integrated_smoke.ipynb](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/25_local_llm_integrated_smoke.ipynb)
-**Result files:** [data/output/local_qwen3_integrated_20260509_182846/20260509_202846/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/local_qwen3_integrated_20260509_182846/20260509_202846)
+**Result files:** [data/output/local_qwen3_integrated_20260509_182846/20260509_202846/](../../data/output/local_qwen3_integrated_20260509_182846/20260509_202846)
 
 NB 24 was the local-LLM proof-of-concept via in-notebook monkey-patching. NB 25 is the same run executed through the **v0.5 integrated `provider="local"`** branch in [src/cag/io/llm.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/llm.py) — no patching, no notebook-side wrapper. The purpose is parity validation before promoting any future local-model work onto the supported path.
 
@@ -2319,7 +2319,7 @@ The NB 24 monkey-patch is now superseded. All future local-model experiments sho
 
 **Date:** 2026-05-09
 **Notebook:** [notebooks/24_local_qwen3_smoke_test.ipynb](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/24_local_qwen3_smoke_test.ipynb)
-**Result files:** [data/output/local_qwen3_smoke_20260509_170007/20260509_174754/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/local_qwen3_smoke_20260509_170007/20260509_174754)
+**Result files:** [data/output/local_qwen3_smoke_20260509_170007/20260509_174754/](../../data/output/local_qwen3_smoke_20260509_170007/20260509_174754)
 
 First end-to-end run of the simulation pipeline with **all** LLM calls (broadcasts, peer messages, reflections, surveys) routed to a **local Qwen3 8B 4-bit** model served by `mlx_lm.server` on M1 16 GB. No `src/` changes — routing is done by monkey-patching `cag.io.llm.send_chat`, the rebound copy in `cag.abm.agent`, and the `load_api_key` rebind in `cag.abm.sim`.
 
@@ -2415,9 +2415,9 @@ Each agent-survey is 2 calls under `debias=True` (reasoning + answer), so 40 sur
 **Notebook:** [`notebooks/21_broadcast_only_asymmetry.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/21_broadcast_only_asymmetry.ipynb)
 
 **Result files:**
-- Seed 43 reference (Run 7): S [`data/output/experiments/20260425_125855/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855), C1 [`20260425_132515/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_132515), C3 [`20260425_135538/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_135538)
-- Seed 47 replication: S [`data/output/experiments/20260426_172247/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_172247), C1 [`20260426_180114/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_180114), C3 [`20260426_182614/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_182614)
-- Seed 53 replication: S [`data/output/experiments/20260426_185644/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_185644), C1 [`20260426_192446/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_192446), C3 [`20260426_202955/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260426_202955)
+- Seed 43 reference (Run 7): S [`data/output/experiments/20260425_125855/`](../../data/output/experiments/20260425_125855), C1 [`20260425_132515/`](../../data/output/experiments/20260425_132515), C3 [`20260425_135538/`](../../data/output/experiments/20260425_135538)
+- Seed 47 replication: S [`data/output/experiments/20260426_172247/`](../../data/output/experiments/20260426_172247), C1 [`20260426_180114/`](../../data/output/experiments/20260426_180114), C3 [`20260426_182614/`](../../data/output/experiments/20260426_182614)
+- Seed 53 replication: S [`data/output/experiments/20260426_185644/`](../../data/output/experiments/20260426_185644), C1 [`20260426_192446/`](../../data/output/experiments/20260426_192446), C3 [`20260426_202955/`](../../data/output/experiments/20260426_202955)
 
 This section is the cross-seed read of NB 21. Run 7 below remains the full single-seed diagnostic write-up for seed 43; the purpose here is to ask whether the same peers-off, audience-capped asymmetry design survives across independently sampled seed-47 and seed-53 cohorts.
 
@@ -2568,7 +2568,7 @@ Run 8 does not replace the current Probe-2 source run in the paper; it supplies 
 
 **Date:** 2026-04-25
 **Notebook:** [`notebooks/23_persona_signal_test.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/23_persona_signal_test.ipynb)
-**Result files:** [`data/output/calibration/20260425_211242_persona/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/20260425_211242_persona) — `calibration_raw.csv`, `per_policy.csv`, `permutation_null.csv`, `null_distributions.npz`, `summary.json`
+**Result files:** [`data/output/calibration/20260425_211242_persona/`](../../data/output/calibration/20260425_211242_persona) — `calibration_raw.csv`, `per_policy.csv`, `permutation_null.csv`, `null_distributions.npz`, `summary.json`
 
 ### Purpose
 
@@ -2622,7 +2622,7 @@ NB 23 is the high-power complement to NB 22. Together they support §5.3 (person
 
 **Date:** 2026-04-25
 **Notebook:** [`notebooks/22_day0_accuracy_sonnet.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/22_day0_accuracy_sonnet.ipynb)
-**Result files:** [`data/output/calibration/20260425_203841/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/calibration/20260425_203841) — `calibration_raw.csv`, `per_agent.csv`, `per_policy.csv`, `permutation_null.csv`, `summary.json`
+**Result files:** [`data/output/calibration/20260425_203841/`](../../data/output/calibration/20260425_203841) — `calibration_raw.csv`, `per_agent.csv`, `per_policy.csv`, `permutation_null.csv`, `summary.json`
 
 ### Purpose
 
@@ -2693,11 +2693,11 @@ NB 22 supplies the n=30 panel of §5.3 (Figure `calib_null_sixpolicy.pdf`) and t
 **Date:** 2026-04-25
 **Notebook:** [`notebooks/21_broadcast_only_asymmetry.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/21_broadcast_only_asymmetry.ipynb)
 **Result files:**
-- S_symmetric: [`data/output/experiments/20260425_125855/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855) — `reach_a=1.0, reach_b=1.0`
-- C1_reform_dominant: [`data/output/experiments/20260425_132515/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_132515) — `reach_a=0.25, reach_b=1.0`
-- C3_green_dominant: [`data/output/experiments/20260425_135538/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_135538) — `reach_a=1.0, reach_b=0.25`
+- S_symmetric: [`data/output/experiments/20260425_125855/`](../../data/output/experiments/20260425_125855) — `reach_a=1.0, reach_b=1.0`
+- C1_reform_dominant: [`data/output/experiments/20260425_132515/`](../../data/output/experiments/20260425_132515) — `reach_a=0.25, reach_b=1.0`
+- C3_green_dominant: [`data/output/experiments/20260425_135538/`](../../data/output/experiments/20260425_135538) — `reach_a=1.0, reach_b=0.25`
 
-Each run produced the standard suite: [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/opinion_trajectories.csv), [`opinion_shares.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/opinion_shares.csv), [`messages.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/messages.csv), [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/reflections.csv), [`survey_reasoning.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/survey_reasoning.csv), [`ground_truth.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/ground_truth.csv), [`timings.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/timings.csv), [`CONDITION.txt`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/CONDITION.txt), and [`opinion_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_125855/opinion_trajectories.png).
+Each run produced the standard suite: [`opinion_trajectories.csv`](../../data/output/experiments/20260425_125855/opinion_trajectories.csv), [`opinion_shares.csv`](../../data/output/experiments/20260425_125855/opinion_shares.csv), [`messages.csv`](../../data/output/experiments/20260425_125855/messages.csv), [`reflections.csv`](../../data/output/experiments/20260425_125855/reflections.csv), [`survey_reasoning.csv`](../../data/output/experiments/20260425_125855/survey_reasoning.csv), [`ground_truth.csv`](../../data/output/experiments/20260425_125855/ground_truth.csv), [`timings.csv`](../../data/output/experiments/20260425_125855/timings.csv), [`CONDITION.txt`](../../data/output/experiments/20260425_125855/CONDITION.txt), and [`opinion_trajectories.png`](../../data/output/experiments/20260425_125855/opinion_trajectories.png).
 
 ### What Changed Since Run 6
 
@@ -2878,19 +2878,19 @@ The trend is unambiguous: removing peers and equalising audiences progressively 
 ## Run 6: 20260425_082317 — NB 20 C1 (Reach Asymmetry Pilot: Reform-Dominant Broadcast)
 
 **Date:** 2026-04-25
-**Result files:** [`data/output/experiments/20260425_082317/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317)
-- [`CONDITION.txt`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/CONDITION.txt) — `C1_reform_dominant`, reach_a=0.25, reach_b=1.0
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/opinion_trajectories.csv) (1,440 rows)
-- [`package_index_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/package_index_trajectories.csv) (240 rows)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/reflections.csv)
-- [`messages.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/messages.csv) (553 rows: 182 broadcast + 371 peer)
-- [`survey_reasoning.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/survey_reasoning.csv) (1,440 rows)
-- Plots: [`opinion_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/opinion_trajectories.png), [`package_index_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/package_index_trajectories.png), [`opinion_shares.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/opinion_shares.png), [`package_index_shares.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/package_index_shares.png)
-- [`timings.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_082317/timings.csv)
+**Result files:** [`data/output/experiments/20260425_082317/`](../../data/output/experiments/20260425_082317)
+- [`CONDITION.txt`](../../data/output/experiments/20260425_082317/CONDITION.txt) — `C1_reform_dominant`, reach_a=0.25, reach_b=1.0
+- [`config.json`](../../data/output/experiments/20260425_082317/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260425_082317/opinion_trajectories.csv) (1,440 rows)
+- [`package_index_trajectories.csv`](../../data/output/experiments/20260425_082317/package_index_trajectories.csv) (240 rows)
+- [`reflections.csv`](../../data/output/experiments/20260425_082317/reflections.csv)
+- [`messages.csv`](../../data/output/experiments/20260425_082317/messages.csv) (553 rows: 182 broadcast + 371 peer)
+- [`survey_reasoning.csv`](../../data/output/experiments/20260425_082317/survey_reasoning.csv) (1,440 rows)
+- Plots: [`opinion_trajectories.png`](../../data/output/experiments/20260425_082317/opinion_trajectories.png), [`package_index_trajectories.png`](../../data/output/experiments/20260425_082317/package_index_trajectories.png), [`opinion_shares.png`](../../data/output/experiments/20260425_082317/opinion_shares.png), [`package_index_shares.png`](../../data/output/experiments/20260425_082317/package_index_shares.png)
+- [`timings.csv`](../../data/output/experiments/20260425_082317/timings.csv)
 
 **Notebook:** [`notebooks/20_reach_asymmetry_pilot.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/20_reach_asymmetry_pilot.ipynb)
-**Comparison baseline:** Run 5 ([`data/output/experiments/20260425_010615/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615), NB 19) — identical config except `reach_a=reach_b=1.0`.
+**Comparison baseline:** Run 5 ([`data/output/experiments/20260425_010615/`](../../data/output/experiments/20260425_010615), NB 19) — identical config except `reach_a=reach_b=1.0`.
 
 ### What Changed Since Run 5
 
@@ -3092,16 +3092,16 @@ Both are addressed by the `audience_cap` knob added in this session (see "Code C
 ## Run 5: 20260425_010615 — NB 19 (Full-Stack Production Run: Package Mode + Day-0 Anchor + Debias)
 
 **Date:** 2026-04-25
-**Result files:** [`data/output/experiments/20260425_010615/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615)
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/opinion_trajectories.csv) (1,440 rows = 30 agents × 6 policies × 8 days)
-- [`package_index_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/package_index_trajectories.csv) (240 rows)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/reflections.csv) (490 rows)
-- [`messages.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/messages.csv) (700 rows: 329 broadcast + 371 peer)
-- [`survey_reasoning.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/survey_reasoning.csv) (1,440 rows)
-- [`ground_truth.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/ground_truth.csv), [`package_ground_truth.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/package_ground_truth.csv)
-- Plots: [`opinion_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/opinion_trajectories.png), [`package_index_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/package_index_trajectories.png), [`opinion_shares.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/opinion_shares.png), [`package_index_shares.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/package_index_shares.png)
-- [`timings.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/timings.csv)
+**Result files:** [`data/output/experiments/20260425_010615/`](../../data/output/experiments/20260425_010615)
+- [`config.json`](../../data/output/experiments/20260425_010615/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260425_010615/opinion_trajectories.csv) (1,440 rows = 30 agents × 6 policies × 8 days)
+- [`package_index_trajectories.csv`](../../data/output/experiments/20260425_010615/package_index_trajectories.csv) (240 rows)
+- [`reflections.csv`](../../data/output/experiments/20260425_010615/reflections.csv) (490 rows)
+- [`messages.csv`](../../data/output/experiments/20260425_010615/messages.csv) (700 rows: 329 broadcast + 371 peer)
+- [`survey_reasoning.csv`](../../data/output/experiments/20260425_010615/survey_reasoning.csv) (1,440 rows)
+- [`ground_truth.csv`](../../data/output/experiments/20260425_010615/ground_truth.csv), [`package_ground_truth.csv`](../../data/output/experiments/20260425_010615/package_ground_truth.csv)
+- Plots: [`opinion_trajectories.png`](../../data/output/experiments/20260425_010615/opinion_trajectories.png), [`package_index_trajectories.png`](../../data/output/experiments/20260425_010615/package_index_trajectories.png), [`opinion_shares.png`](../../data/output/experiments/20260425_010615/opinion_shares.png), [`package_index_shares.png`](../../data/output/experiments/20260425_010615/package_index_shares.png)
+- [`timings.csv`](../../data/output/experiments/20260425_010615/timings.csv)
 
 **Notebook:** [`notebooks/19_full_simulation.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/19_full_simulation.ipynb)
 
@@ -3210,7 +3210,7 @@ The neutral band collapses from 17% to 0–3% by Day 2 and stays there. Mass red
 
 Day-to-day inertia (package index): **41.0% zero-shift** day-pairs, mean abs shift **0.18**, mean signed shift **+0.03**. Zero-shift fractions are not directly comparable to single-policy runs (a 6-policy mean is more granular and harder to keep flat), but the ~+0.03 net drift per day matches the small steady-state bias.
 
-Notable individual cases (manual spot-check of [`package_index_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260425_010615/package_index_trajectories.csv)):
+Notable individual cases (manual spot-check of [`package_index_trajectories.csv`](../../data/output/experiments/20260425_010615/package_index_trajectories.csv)):
 - **Strong supporters lock in:** agents 528, 861, 1450, 1318 stay pinned at +2.5 to +2.83 across all 8 days.
 - **Strong opposers harden:** agent 771 drifts −1.83 → −2, agent 1540 drifts −2.17 → −1.67, agent 174 stays −1.0 to −1.17. The anti-climate broadcast is reinforcing existing opposers, not converting them.
 - **One clear conversion:** agent **1932 moves 0 → −1.33** between Day 0 and Day 1 and stays anti for the rest of the run — a centrist captured by the anti-climate political agent. This is the kind of single-agent flip the research question is interested in.
@@ -3249,11 +3249,11 @@ The structured `messages.csv` instrumentation added in v0.4 makes this the first
 ## Run 4: 20260419_204851 — NB 15 (Claude Sonnet + Debias + Thinking)
 
 **Date:** 2026-04-19  
-**Result files:** [`data/output/experiments/20260419_204851/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_204851)
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_204851/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_204851/opinion_trajectories.csv) (180 rows = 30 agents × 6 days)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_204851/reflections.csv) (359 rows)
-- [`ground_truth.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_204851/ground_truth.csv) (first run with GT saved)
+**Result files:** [`data/output/experiments/20260419_204851/`](../../data/output/experiments/20260419_204851)
+- [`config.json`](../../data/output/experiments/20260419_204851/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260419_204851/opinion_trajectories.csv) (180 rows = 30 agents × 6 days)
+- [`reflections.csv`](../../data/output/experiments/20260419_204851/reflections.csv) (359 rows)
+- [`ground_truth.csv`](../../data/output/experiments/20260419_204851/ground_truth.csv) (first run with GT saved)
 
 **Notebook:** [`notebooks/15_full_simulation_ground_truth.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/15_full_simulation_ground_truth.ipynb)
 
@@ -3445,7 +3445,7 @@ Compared 6 LLM models on the Ban Petrol Cars baseline task (N=30, seed=44). All 
 
 ### NB 12: Third-Person Perspective Shift (2026-04-18)
 
-**Result files:** [`data/output/experiments/20260418_223858_3p_experiment/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260418_223858_3p_experiment)  
+**Result files:** [`data/output/experiments/20260418_223858_3p_experiment/`](../../data/output/experiments/20260418_223858_3p_experiment)  
 **Notebook:** [`notebooks/12_third_person_prompt_experiment.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/12_third_person_prompt_experiment.ipynb)
 
 Tested whether prompting Claude to reason "about this person" (3P) instead of "as this person" (1P) reduces sycophancy. N=30, Ban Petrol Cars.
@@ -3454,7 +3454,7 @@ Tested whether prompting Claude to reason "about this person" (3P) instead of "a
 
 ### NB 13: Four-Condition Bias Mitigation (2026-04-19)
 
-**Result files:** [`data/output/experiments/20260419_002808_mitigation_experiment/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_002808_mitigation_experiment)  
+**Result files:** [`data/output/experiments/20260419_002808_mitigation_experiment/`](../../data/output/experiments/20260419_002808_mitigation_experiment)  
 **Notebook:** [`notebooks/13_bias_mitigation_experiment.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/13_bias_mitigation_experiment.ipynb)
 
 Tested 4 conditions on Ban Petrol Cars (Claude, N=30, seed=44):
@@ -3470,7 +3470,7 @@ Tested 4 conditions on Ban Petrol Cars (Claude, N=30, seed=44):
 
 ### NB 14: Multi-Policy Generalization (2026-04-19)
 
-**Result files:** [`data/output/experiments/20260419_020128_multi_policy_generalization/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260419_020128_multi_policy_generalization)  
+**Result files:** [`data/output/experiments/20260419_020128_multi_policy_generalization/`](../../data/output/experiments/20260419_020128_multi_policy_generalization)  
 **Notebook:** [`notebooks/14_multi_policy_generalization.ipynb`](https://github.com/compolis/Climate-Action-GABM/blob/main/notebooks/14_multi_policy_generalization.ipynb)
 
 Tested whether Condition D generalizes across 3 additional policies (Claude, N=30, seed=44):
@@ -3496,14 +3496,14 @@ Tested whether Condition D generalizes across 3 additional policies (Claude, N=3
 ## Run 3: 20260417_221156
 
 **Date:** 2026-04-17  
-**Result files:** [`data/output/experiments/20260417_221156/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156)
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/opinion_trajectories.csv) (400 rows = 50 agents × 8 days)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/reflections.csv) (686 KB)
-- [`fig_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/fig_trajectories.png)
-- [`fig_trajectories_by_exposure.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/fig_trajectories_by_exposure.png)
-- [`fig_mean_by_exposure.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/fig_mean_by_exposure.png)
-- [`fig_distribution_baseline_vs_final.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_221156/fig_distribution_baseline_vs_final.png)
+**Result files:** [`data/output/experiments/20260417_221156/`](../../data/output/experiments/20260417_221156)
+- [`config.json`](../../data/output/experiments/20260417_221156/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260417_221156/opinion_trajectories.csv) (400 rows = 50 agents × 8 days)
+- [`reflections.csv`](../../data/output/experiments/20260417_221156/reflections.csv) (686 KB)
+- [`fig_trajectories.png`](../../data/output/experiments/20260417_221156/fig_trajectories.png)
+- [`fig_trajectories_by_exposure.png`](../../data/output/experiments/20260417_221156/fig_trajectories_by_exposure.png)
+- [`fig_mean_by_exposure.png`](../../data/output/experiments/20260417_221156/fig_mean_by_exposure.png)
+- [`fig_distribution_baseline_vs_final.png`](../../data/output/experiments/20260417_221156/fig_distribution_baseline_vs_final.png)
 
 ### What Changed Since Run 2
 
@@ -3819,14 +3819,14 @@ Research-backed interventions to reduce the systematic pro-climate bias in LLM-g
 ## Run 2: 20260417_194417
 
 **Date:** 2026-04-17  
-**Result files:** [`data/output/experiments/20260417_194417/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417)
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/opinion_trajectories.csv) (240 rows)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/reflections.csv) (502 rows)
-- [`fig_trajectories.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/fig_trajectories.png)
-- [`fig_trajectories_by_exposure.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/fig_trajectories_by_exposure.png)
-- [`fig_mean_by_exposure.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/fig_mean_by_exposure.png)
-- [`fig_distribution_baseline_vs_final.png`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_194417/fig_distribution_baseline_vs_final.png)
+**Result files:** [`data/output/experiments/20260417_194417/`](../../data/output/experiments/20260417_194417)
+- [`config.json`](../../data/output/experiments/20260417_194417/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260417_194417/opinion_trajectories.csv) (240 rows)
+- [`reflections.csv`](../../data/output/experiments/20260417_194417/reflections.csv) (502 rows)
+- [`fig_trajectories.png`](../../data/output/experiments/20260417_194417/fig_trajectories.png)
+- [`fig_trajectories_by_exposure.png`](../../data/output/experiments/20260417_194417/fig_trajectories_by_exposure.png)
+- [`fig_mean_by_exposure.png`](../../data/output/experiments/20260417_194417/fig_mean_by_exposure.png)
+- [`fig_distribution_baseline_vs_final.png`](../../data/output/experiments/20260417_194417/fig_distribution_baseline_vs_final.png)
 
 ### What Changed Since Run 1
 
@@ -4104,10 +4104,10 @@ Reflections per day: 71-72 (consistent across days).
 ## Run 1: 20260417_163200
 
 **Date:** 2026-04-17  
-**Result files:** [`data/output/experiments/20260417_163200/`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_163200)
-- [`config.json`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_163200/config.json)
-- [`opinion_trajectories.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_163200/opinion_trajectories.csv) (240 rows)
-- [`reflections.csv`](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260417_163200/reflections.csv) (502 rows)
+**Result files:** [`data/output/experiments/20260417_163200/`](../../data/output/experiments/20260417_163200)
+- [`config.json`](../../data/output/experiments/20260417_163200/config.json)
+- [`opinion_trajectories.csv`](../../data/output/experiments/20260417_163200/opinion_trajectories.csv) (240 rows)
+- [`reflections.csv`](../../data/output/experiments/20260417_163200/reflections.csv) (502 rows)
 
 ### What Changed Before This Run
 

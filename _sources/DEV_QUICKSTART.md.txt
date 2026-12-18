@@ -74,18 +74,26 @@ pip install -r requirements.txt -r requirements-dev.txt
 
 `requirements.txt` provides the runtime stack (numpy, pandas, networkx, the LLM clients, …); `requirements-dev.txt` adds the test, docs, and packaging tools.
 
-### Updating an existing checkout to GABM 0.6.0
+### Updating an existing checkout to GABM 0.7.2
 
-The dependency manifests pin `gabm==0.6.0`. In your activated development
-environment, rerun the combined installation command above, then run
-`make test`. The integration tests compare against the retained 0.2.18 golden
-reference; do not regenerate that reference just because the dependency changed.
+The dependency manifests now pin `gabm~=0.7.2`.
 
-GABM 0.6.0 supplies the two-stage survey executor as well as the generic
-network builders, diagnostics, and component repair used by CAG's adapters.
-GABM 0.4.0 lacks the survey executor. No adjacent GABM checkout or source
-override is needed for normal installation and testing. For cross-repository
-development, see the workflow in [DEV_GUIDE.md](DEV_GUIDE.md).
+To isolate this upgrade from existing environments, create and activate a
+dedicated conda environment:
+
+```bash
+conda create --name gabm-0.7.2 python=3.12 -y
+conda activate gabm-0.7.2
+```
+
+Then rerun the combined installation command above and run `make test`. The
+integration tests compare against the retained 0.2.18 golden reference; do not
+regenerate that reference just because the dependency changed.
+
+GABM 0.7.2 adds Enum-backed attribute identifiers while preserving the survey
+executor and generic network/tooling support that CAG relies on. No adjacent
+GABM checkout or source override is needed for normal installation and testing.
+For cross-repository development, see the workflow in [DEV_GUIDE.md](DEV_GUIDE.md).
 
 In notebooks or external scripts, import the survey-specific `PoliticsID`,
 `EthnicityID`, and `FamilyID` from `cag.abm.attributes.politics`,

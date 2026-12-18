@@ -203,7 +203,7 @@
            <div itemprop="articleBody">
              
   <section id="climate-action-gabm-simulation-configuration-guide">
-<span id="climate-action-gabm--simulation-configuration-guide"></span><h1>Climate-Action-GABM — Simulation Configuration Guide<a class="headerlink" href="#climate-action-gabm-simulation-configuration-guide" title="Link to this heading"></a></h1>
+<h1>Climate-Action-GABM — Simulation Configuration Guide<a class="headerlink" href="#climate-action-gabm-simulation-configuration-guide" title="Link to this heading"></a></h1>
 <p>This guide explains the <strong>configuration</strong> of a simulation run: the small dictionary of settings
 you hand to <code class="docutils literal notranslate"><span class="pre">run_simulation(config,</span> <span class="pre">nation)</span></code> to control who is in the model, how many days it runs,
 which AI model speaks for the citizens, and who hears which politician.</p>
@@ -231,7 +231,7 @@ in <a class="reference internal" href="Model_Design.html"><span class="std std-d
 </div></blockquote>
 <hr class="docutils" />
 <section id="what-a-default-run-does">
-<span id="1-what-a-default-run-does"></span><h2>1. What a default run does<a class="headerlink" href="#what-a-default-run-does" title="Link to this heading"></a></h2>
+<h2>1. What a default run does<a class="headerlink" href="#what-a-default-run-does" title="Link to this heading"></a></h2>
 <p>If you run the model with no changes at all, here is what happens.</p>
 <ol class="arabic simple">
 <li><p><strong>The citizens.</strong> The model creates <strong>100 citizens</strong>, each built from a real person’s answers in
@@ -271,7 +271,7 @@ neighbours</strong>.</p></li>
 </section>
 <hr class="docutils" />
 <section id="the-settings-you-ll-most-likely-change">
-<span id="2-the-settings-youll-most-likely-change"></span><h2>2. The settings you’ll most likely change<a class="headerlink" href="#the-settings-you-ll-most-likely-change" title="Link to this heading"></a></h2>
+<h2>2. The settings you’ll most likely change<a class="headerlink" href="#the-settings-you-ll-most-likely-change" title="Link to this heading"></a></h2>
 <p>These are the knobs designed for experiments. Changing them is normal and expected.</p>
 <table class="docutils align-default">
 <thead>
@@ -322,7 +322,7 @@ neighbours</strong>.</p></li>
 </section>
 <hr class="docutils" />
 <section id="the-settings-to-leave-as-is-unless-you-know-why">
-<span id="3-the-settings-to-leave-as-is-unless-you-know-why"></span><h2>3. The settings to leave as-is (unless you know why)<a class="headerlink" href="#the-settings-to-leave-as-is-unless-you-know-why" title="Link to this heading"></a></h2>
+<h2>3. The settings to leave as-is (unless you know why)<a class="headerlink" href="#the-settings-to-leave-as-is-unless-you-know-why" title="Link to this heading"></a></h2>
 <p>Six settings define the research design. They have been chosen and validated deliberately, and
 changing them means your run is no longer comparable to the standard ones. Change them only on
 purpose, and note it when you report results.</p>
@@ -362,20 +362,20 @@ core.</p>
 </section>
 <hr class="docutils" />
 <section id="every-setting-explained">
-<span id="4-every-setting-explained"></span><h2>4. Every setting explained<a class="headerlink" href="#every-setting-explained" title="Link to this heading"></a></h2>
+<h2>4. Every setting explained<a class="headerlink" href="#every-setting-explained" title="Link to this heading"></a></h2>
 <p>This section covers all 37 settings, grouped by what they control. Each entry says what the setting
 does, its default, and whether it’s something you’d normally change.</p>
 <section id="who-is-in-the-simulation">
 <h3>Who is in the simulation<a class="headerlink" href="#who-is-in-the-simulation" title="Link to this heading"></a></h3>
 <section id="n-citizens-default-100">
-<span id="n_citizens--default-100"></span><h4><code class="docutils literal notranslate"><span class="pre">n_citizens</span></code> — default <code class="docutils literal notranslate"><span class="pre">100</span></code><a class="headerlink" href="#n-citizens-default-100" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">n_citizens</span></code> — default <code class="docutils literal notranslate"><span class="pre">100</span></code><a class="headerlink" href="#n-citizens-default-100" title="Link to this heading"></a></h4>
 <p>The maximum number of citizens to create from the YouGov survey. The actual number can be slightly
 lower if some survey rows can’t be used. Smaller runs are faster and cheaper but noisier: below about
 30 citizens the four exposure groups get so small that results swing wildly from run to run, so very
 small sizes are best kept for quick tests. <em>Safe to change.</em></p>
 </section>
 <section id="persona-mode-default-real">
-<span id="persona_mode--default-real"></span><h4><code class="docutils literal notranslate"><span class="pre">persona_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;real&quot;</span></code><a class="headerlink" href="#persona-mode-default-real" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">persona_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;real&quot;</span></code><a class="headerlink" href="#persona-mode-default-real" title="Link to this heading"></a></h4>
 <p>A <strong>manipulation check</strong> on whether the model actually conditions on each agent’s assigned persona. It
 never touches the scoring target (real opinions are always read from the survey), so all three modes
 are scored against the same ground truth:</p>
@@ -408,7 +408,7 @@ run preset (<code class="docutils literal notranslate"><span class="pre">--prese
 <section id="the-daily-schedule">
 <h3>The daily schedule<a class="headerlink" href="#the-daily-schedule" title="Link to this heading"></a></h3>
 <section id="days-default-two-days-politicians-alternating-who-goes-first">
-<span id="days--default-two-days-politicians-alternating-who-goes-first"></span><h4><code class="docutils literal notranslate"><span class="pre">days</span></code> — default: two days, politicians alternating who goes first<a class="headerlink" href="#days-default-two-days-politicians-alternating-who-goes-first" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">days</span></code> — default: two days, politicians alternating who goes first<a class="headerlink" href="#days-default-two-days-politicians-alternating-who-goes-first" title="Link to this heading"></a></h4>
 <p>A list where each entry is one day. The default is:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="s2">"phases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"P-A"</span><span class="p">,</span> <span class="s2">"P-B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">]},</span>
  <span class="p">{</span><span class="s2">"phases"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"P-B"</span><span class="p">,</span> <span class="s2">"P-A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">]}]</span>
@@ -438,13 +438,13 @@ mode, any <code class="docutils literal notranslate"><span class="pre">policy</s
 </div></blockquote>
 </section>
 <section id="k-peers-per-day-default-2">
-<span id="k_peers_per_day--default-2"></span><h4><code class="docutils literal notranslate"><span class="pre">k_peers_per_day</span></code> — default <code class="docutils literal notranslate"><span class="pre">2</span></code><a class="headerlink" href="#k-peers-per-day-default-2" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">k_peers_per_day</span></code> — default <code class="docutils literal notranslate"><span class="pre">2</span></code><a class="headerlink" href="#k-peers-per-day-default-2" title="Link to this heading"></a></h4>
 <p>How many network neighbours each citizen sends a message to during a peer-chat (<code class="docutils literal notranslate"><span class="pre">C</span></code>) phase. Higher
 numbers mean more AI calls (and more cost) per peer phase. If a citizen has fewer neighbours than this
 number, they simply message all of them. <em>Safe to change.</em></p>
 </section>
 <section id="peer-fan-out-letting-well-connected-people-spread-messages-further">
-<span id="peer-fan-out--letting-well-connected-people-spread-messages-further"></span><h4>Peer fan-out — letting well-connected people spread messages further<a class="headerlink" href="#peer-fan-out-letting-well-connected-people-spread-messages-further" title="Link to this heading"></a></h4>
+<h4>Peer fan-out — letting well-connected people spread messages further<a class="headerlink" href="#peer-fan-out-letting-well-connected-people-spread-messages-further" title="Link to this heading"></a></h4>
 <p>By default every citizen passes their view to the <em>same</em> small number of neighbours each day
 (<code class="docutils literal notranslate"><span class="pre">k_peers_per_day</span></code>, above), whether they are a lone voice with two friends or a hub with forty. That
 keeps the peer step simple, but it also means a highly-connected “opinion leader” has no more sway in
@@ -543,7 +543,7 @@ to a wider slice. The flags only apply when <code class="docutils literal notran
 <section id="the-peer-social-network">
 <h3>The peer (social) network<a class="headerlink" href="#the-peer-social-network" title="Link to this heading"></a></h3>
 <section id="network-type-default-stochastic-block">
-<span id="network_type--default-stochastic_block"></span><h4><code class="docutils literal notranslate"><span class="pre">network_type</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;stochastic_block&quot;</span></code><a class="headerlink" href="#network-type-default-stochastic-block" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">network_type</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;stochastic_block&quot;</span></code><a class="headerlink" href="#network-type-default-stochastic-block" title="Link to this heading"></a></h4>
 <p>The shape of the citizen friendship network. There are five options:</p>
 <table class="docutils align-default">
 <thead>
@@ -572,7 +572,7 @@ to a wider slice. The flags only apply when <code class="docutils literal notran
 <p><em>Safe to change.</em></p>
 </section>
 <section id="network-params-default-none">
-<span id="network_params--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">network_params</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#network-params-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">network_params</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#network-params-default-none" title="Link to this heading"></a></h4>
 <p>A small dictionary of settings specific to the chosen <code class="docutils literal notranslate"><span class="pre">network_type</span></code>. Leaving it <code class="docutils literal notranslate"><span class="pre">None</span></code> uses sensible
 built-in values. Examples:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># A small-world network</span>
@@ -587,7 +587,7 @@ built-in values. Examples:</p>
 <p><em>Safe to change.</em></p>
 </section>
 <section id="p-intra-default-0-15-and-p-inter-default-0-05">
-<span id="p_intra--default-015-and-p_inter--default-005"></span><h4><code class="docutils literal notranslate"><span class="pre">p_intra</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.15</span></code>, and <code class="docutils literal notranslate"><span class="pre">p_inter</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.05</span></code><a class="headerlink" href="#p-intra-default-0-15-and-p-inter-default-0-05" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">p_intra</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.15</span></code>, and <code class="docutils literal notranslate"><span class="pre">p_inter</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.05</span></code><a class="headerlink" href="#p-intra-default-0-15-and-p-inter-default-0-05" title="Link to this heading"></a></h4>
 <p>These two apply only to the default <code class="docutils literal notranslate"><span class="pre">stochastic_block</span></code> network. <code class="docutils literal notranslate"><span class="pre">p_intra</span></code> is how likely two citizens
 in the <strong>same</strong> community are to be linked; <code class="docutils literal notranslate"><span class="pre">p_inter</span></code> is how likely two citizens in <strong>different</strong>
 communities are. The defaults give roughly three within-community links for every cross-community
@@ -596,12 +596,12 @@ report (Bakshy et al. 2015; Halberstam &amp; Knight 2016). (Earlier versions use
 cross-community rate, which left small networks broken into disconnected islands.) <em>Safe to change.</em></p>
 </section>
 <section id="block-sizes-default-none">
-<span id="block_sizes--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">block_sizes</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#block-sizes-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">block_sizes</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#block-sizes-default-none" title="Link to this heading"></a></h4>
 <p>For the <code class="docutils literal notranslate"><span class="pre">stochastic_block</span></code> network, the sizes of the two communities. <code class="docutils literal notranslate"><span class="pre">None</span></code> splits the citizens
 evenly. <em>Safe to change.</em></p>
 </section>
 <section id="diagnostics-timeout-s-default-30-0">
-<span id="diagnostics_timeout_s--default-300"></span><h4><code class="docutils literal notranslate"><span class="pre">diagnostics_timeout_s</span></code> — default <code class="docutils literal notranslate"><span class="pre">30.0</span></code><a class="headerlink" href="#diagnostics-timeout-s-default-30-0" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">diagnostics_timeout_s</span></code> — default <code class="docutils literal notranslate"><span class="pre">30.0</span></code><a class="headerlink" href="#diagnostics-timeout-s-default-30-0" title="Link to this heading"></a></h4>
 <p>After building the network the model measures some properties of it (clustering, path lengths). On a
 large network a few of these measurements can be slow, so this is a time limit in seconds for the slow
 ones; the quick measurements always run. Set it to <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code> to skip the slow ones entirely. This
@@ -611,37 +611,37 @@ only affects diagnostics, not the simulation itself. <em>Safe to change for perf
 <section id="the-ai-model">
 <h3>The AI model<a class="headerlink" href="#the-ai-model" title="Link to this heading"></a></h3>
 <section id="llm-model-default-mlx-community-qwen3-8b-4bit">
-<span id="llm_model--default-mlx-communityqwen3-8b-4bit"></span><h4><code class="docutils literal notranslate"><span class="pre">llm_model</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;mlx-community/Qwen3-8B-4bit&quot;</span></code><a class="headerlink" href="#llm-model-default-mlx-community-qwen3-8b-4bit" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">llm_model</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;mlx-community/Qwen3-8B-4bit&quot;</span></code><a class="headerlink" href="#llm-model-default-mlx-community-qwen3-8b-4bit" title="Link to this heading"></a></h4>
 <p>Which AI model writes the citizens’ reflections, messages, and survey answers. For the local model,
 the name is matched against a small built-in list to pick good sampling settings automatically. <em>Part
 of the fixed research core — see <a class="reference internal" href="#the-settings-to-leave-as-is-unless-you-know-why">Section 3</a>.</em></p>
 </section>
 <section id="llm-provider-default-local">
-<span id="llm_provider--default-local"></span><h4><code class="docutils literal notranslate"><span class="pre">llm_provider</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code><a class="headerlink" href="#llm-provider-default-local" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">llm_provider</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code><a class="headerlink" href="#llm-provider-default-local" title="Link to this heading"></a></h4>
 <p>Where the AI model runs. One of <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;openai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;anthropic&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;google&quot;</span></code>. With <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code>,
 the model checks that your local AI server is running at the start and stops the run if it isn’t.
 <em>Part of the fixed research core, but switching to a cloud provider is a documented, supported option
 (see the examples in <a class="reference internal" href="#ready-to-copy-examples">Section 5</a>).</em></p>
 </section>
 <section id="llm-temperature-default-0-5">
-<span id="llm_temperature--default-05"></span><h4><code class="docutils literal notranslate"><span class="pre">llm_temperature</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.5</span></code><a class="headerlink" href="#llm-temperature-default-0-5" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">llm_temperature</span></code> — default <code class="docutils literal notranslate"><span class="pre">0.5</span></code><a class="headerlink" href="#llm-temperature-default-0-5" title="Link to this heading"></a></h4>
 <p>How much randomness the AI uses when generating text (higher = more varied wording). Note: for the
 local model this is usually overridden by the model’s own recommended setting, so to change it for a
 local run you generally pass it through <code class="docutils literal notranslate"><span class="pre">local_extra_body</span></code> instead (see below). <em>Safe to change.</em></p>
 </section>
 <section id="survey-model-default-none">
-<span id="survey_model--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">survey_model</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#survey-model-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">survey_model</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#survey-model-default-none" title="Link to this heading"></a></h4>
 <p>Lets you use a <strong>different</strong> AI model for the end-of-day surveys than for everything else. <code class="docutils literal notranslate"><span class="pre">None</span></code>
 means “use the same model as <code class="docutils literal notranslate"><span class="pre">llm_model</span></code>.” This is handy for messaging with a cheap, fast model but
 surveying with a stronger, more careful one. <em>Safe to change.</em></p>
 </section>
 <section id="survey-provider-default-none">
-<span id="survey_provider--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">survey_provider</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#survey-provider-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">survey_provider</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#survey-provider-default-none" title="Link to this heading"></a></h4>
 <p>The provider that goes with <code class="docutils literal notranslate"><span class="pre">survey_model</span></code> (for example, message locally but survey with Anthropic).
 <code class="docutils literal notranslate"><span class="pre">None</span></code> means “use the same provider as <code class="docutils literal notranslate"><span class="pre">llm_provider</span></code>.” <em>Safe to change.</em></p>
 </section>
 <section id="thinking-default-false">
-<span id="thinking--default-false"></span><h4><code class="docutils literal notranslate"><span class="pre">thinking</span></code> — default <code class="docutils literal notranslate"><span class="pre">False</span></code><a class="headerlink" href="#thinking-default-false" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">thinking</span></code> — default <code class="docutils literal notranslate"><span class="pre">False</span></code><a class="headerlink" href="#thinking-default-false" title="Link to this heading"></a></h4>
 <p>Turns on the AI’s extended “show your working” reasoning mode <strong>for surveys only</strong>. Reflections and
 messages never use it, because they are meant to be short. Survey answers tend to benefit most from
 the extra reasoning. <em>Safe to change.</em></p>
@@ -650,14 +650,14 @@ the extra reasoning. <em>Safe to change.</em></p>
 <section id="what-gets-talked-about">
 <h3>What gets talked about<a class="headerlink" href="#what-gets-talked-about" title="Link to this heading"></a></h3>
 <section id="communication-mode-default-package">
-<span id="communication_mode--default-package"></span><h4><code class="docutils literal notranslate"><span class="pre">communication_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;package&quot;</span></code><a class="headerlink" href="#communication-mode-default-package" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">communication_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;package&quot;</span></code><a class="headerlink" href="#communication-mode-default-package" title="Link to this heading"></a></h4>
 <p>Either <code class="docutils literal notranslate"><span class="pre">&quot;package&quot;</span></code> (all six policies discussed and surveyed together each day) or <code class="docutils literal notranslate"><span class="pre">&quot;single_policy&quot;</span></code>
 (one policy at a time). Package mode is the default because the research is about how opinions on the
 policies move as a set. If you choose <code class="docutils literal notranslate"><span class="pre">single_policy</span></code>, remember every entry in <code class="docutils literal notranslate"><span class="pre">days</span></code> must name its
 policy. <em>Part of the fixed research core.</em></p>
 </section>
 <section id="package-policies-default-all-six-climate-policies">
-<span id="package_policies--default-all-six-climate-policies"></span><h4><code class="docutils literal notranslate"><span class="pre">package_policies</span></code> — default: all six climate policies<a class="headerlink" href="#package-policies-default-all-six-climate-policies" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">package_policies</span></code> — default: all six climate policies<a class="headerlink" href="#package-policies-default-all-six-climate-policies" title="Link to this heading"></a></h4>
 <p>The set of policies covered in package mode. You can narrow it to a subset, for example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"package_policies"</span><span class="p">:</span> <span class="p">(</span><span class="n">ClimatePolicyID</span><span class="o">.</span><span class="n">CARBON_TAX</span><span class="p">,</span> <span class="n">ClimatePolicyID</span><span class="o">.</span><span class="n">RENEWABLE_ENERGY</span><span class="p">)}</span>
 </pre></div>
@@ -668,14 +668,14 @@ policy. <em>Part of the fixed research core.</em></p>
 <section id="the-politicians-messages">
 <h3>The politicians’ messages<a class="headerlink" href="#the-politicians-messages" title="Link to this heading"></a></h3>
 <section id="political-message-source-default-offline">
-<span id="political_message_source--default-offline"></span><h4><code class="docutils literal notranslate"><span class="pre">political_message_source</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;offline&quot;</span></code><a class="headerlink" href="#political-message-source-default-offline" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">political_message_source</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;offline&quot;</span></code><a class="headerlink" href="#political-message-source-default-offline" title="Link to this heading"></a></h4>
 <p>Where the politicians’ broadcast text comes from. <code class="docutils literal notranslate"><span class="pre">&quot;offline&quot;</span></code> uses a curated file of real-world
 political text; <code class="docutils literal notranslate"><span class="pre">&quot;llm&quot;</span></code> has the AI write the political messages live. With <code class="docutils literal notranslate"><span class="pre">&quot;offline&quot;</span></code>, the run checks
 that every needed message exists before it starts and stops immediately if any is missing — there is
 no silent fallback. <em>Part of the fixed research core.</em></p>
 </section>
 <section id="political-message-set-default-v1">
-<span id="political_message_set--default-v1"></span><h4><code class="docutils literal notranslate"><span class="pre">political_message_set</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;v1&quot;</span></code><a class="headerlink" href="#political-message-set-default-v1" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">political_message_set</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;v1&quot;</span></code><a class="headerlink" href="#political-message-set-default-v1" title="Link to this heading"></a></h4>
 <p>Which curated message file to use. This points at
 <code class="docutils literal notranslate"><span class="pre">data/political_messages/messages_v1.csv</span></code> (and its companion sources file). <code class="docutils literal notranslate"><span class="pre">v1</span></code> is the set that ships
 with the project. <em>Safe to change if you have other message sets.</em></p>
@@ -684,7 +684,7 @@ with the project. <em>Safe to change if you have other message sets.</em></p>
 <section id="where-day-0-opinions-come-from">
 <h3>Where Day 0 opinions come from<a class="headerlink" href="#where-day-0-opinions-come-from" title="Link to this heading"></a></h3>
 <section id="day0-anchor-default-ground-truth-with-rationale">
-<span id="day0_anchor--default-ground_truth_with_rationale"></span><h4><code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;ground_truth_with_rationale&quot;</span></code><a class="headerlink" href="#day0-anchor-default-ground-truth-with-rationale" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;ground_truth_with_rationale&quot;</span></code><a class="headerlink" href="#day0-anchor-default-ground-truth-with-rationale" title="Link to this heading"></a></h4>
 <p>How each citizen’s starting opinion is set on Day 0. Three options:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">&quot;ground_truth_with_rationale&quot;</span></code></strong> (default) — use the citizen’s real survey answer as the
@@ -701,13 +701,13 @@ this only when you specifically want to <em>measure</em> the AI’s built-in lea
 <section id="who-hears-the-politicians">
 <h3>Who hears the politicians<a class="headerlink" href="#who-hears-the-politicians" title="Link to this heading"></a></h3>
 <section id="reach-a-default-1-0-and-reach-b-default-1-0">
-<span id="reach_a--default-10-and-reach_b--default-10"></span><h4><code class="docutils literal notranslate"><span class="pre">reach_a</span></code> — default <code class="docutils literal notranslate"><span class="pre">1.0</span></code>, and <code class="docutils literal notranslate"><span class="pre">reach_b</span></code> — default <code class="docutils literal notranslate"><span class="pre">1.0</span></code><a class="headerlink" href="#reach-a-default-1-0-and-reach-b-default-1-0" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">reach_a</span></code> — default <code class="docutils literal notranslate"><span class="pre">1.0</span></code>, and <code class="docutils literal notranslate"><span class="pre">reach_b</span></code> — default <code class="docutils literal notranslate"><span class="pre">1.0</span></code><a class="headerlink" href="#reach-a-default-1-0-and-reach-b-default-1-0" title="Link to this heading"></a></h4>
 <p>The fraction of a politician’s audience that actually receives each broadcast (<code class="docutils literal notranslate"><span class="pre">1.0</span></code> = everyone in the
 audience). <code class="docutils literal notranslate"><span class="pre">reach_a</span></code> is for the pro-climate side, <code class="docutils literal notranslate"><span class="pre">reach_b</span></code> for the anti-climate side. Lowering one
 side models a politician with weaker media presence. Values must be between 0 and 1. <em>Safe to change.</em></p>
 </section>
 <section id="reach-targeting-a-default-random-and-reach-targeting-b-default-random">
-<span id="reach_targeting_a--default-random-and-reach_targeting_b--default-random"></span><h4><code class="docutils literal notranslate"><span class="pre">reach_targeting_a</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">reach_targeting_b</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code><a class="headerlink" href="#reach-targeting-a-default-random-and-reach-targeting-b-default-random" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">reach_targeting_a</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">reach_targeting_b</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code><a class="headerlink" href="#reach-targeting-a-default-random-and-reach-targeting-b-default-random" title="Link to this heading"></a></h4>
 <p>When a side’s <code class="docutils literal notranslate"><span class="pre">reach</span></code> is below <code class="docutils literal notranslate"><span class="pre">1.0</span></code>, this chooses <em>which</em> of its audience the limited reach keeps (it has
 no effect at <code class="docutils literal notranslate"><span class="pre">reach</span> <span class="pre">=</span> <span class="pre">1.0</span></code>, where everyone is kept). Per side, one of:</p>
 <ul class="simple">
@@ -721,14 +721,14 @@ modelling a campaign that spends its reach on swing citizens.</p></li>
 modes need the peer network, which the simulation now builds before applying reach. <em>Safe to change.</em></p>
 </section>
 <section id="audience-cap-default-none">
-<span id="audience_cap--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">audience_cap</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#audience-cap-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">audience_cap</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#audience-cap-default-none" title="Link to this heading"></a></h4>
 <p>An optional hard limit on how many citizens each politician can reach, applied (at random) before
 <code class="docutils literal notranslate"><span class="pre">reach</span></code> is taken into account. <code class="docutils literal notranslate"><span class="pre">None</span></code> means no limit. This is useful at small population sizes, where
 the survey sample can give one side a structurally bigger audience than the other; capping both to the
 same size makes a fair “equal reach” comparison possible. <em>Safe to change.</em></p>
 </section>
 <section id="political-exposure-mode-default-rule-affinity-rank">
-<span id="political_exposure_mode--default-rule_affinity_rank"></span><h4><code class="docutils literal notranslate"><span class="pre">political_exposure_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;rule_affinity_rank&quot;</span></code><a class="headerlink" href="#political-exposure-mode-default-rule-affinity-rank" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">political_exposure_mode</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;rule_affinity_rank&quot;</span></code><a class="headerlink" href="#political-exposure-mode-default-rule-affinity-rank" title="Link to this heading"></a></h4>
 <p>The rule used to sort citizens into the four exposure groups (pro-only, anti-only, both, neither).</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">&quot;rule_affinity_rank&quot;</span></code></strong> (default) — score each citizen’s pull toward each side, then fill the
@@ -766,7 +766,7 @@ become <code class="docutils literal notranslate"><span class="pre">B-only</span
 politically-engaged become <code class="docutils literal notranslate"><span class="pre">both</span></code>, and the 30 least-engaged fall into <code class="docutils literal notranslate"><span class="pre">neither</span></code>.</p>
 </section>
 <section id="political-exposure-targets-default-none">
-<span id="political_exposure_targets--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">political_exposure_targets</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#political-exposure-targets-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">political_exposure_targets</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#political-exposure-targets-default-none" title="Link to this heading"></a></h4>
 <p>The proportions of citizens in each of the four groups. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the <strong>committed-minority
 symmetric</strong> preset. You can name a preset or pass your own four numbers (they must add up to 1).</p>
 <table class="docutils align-default">
@@ -820,7 +820,7 @@ symmetric</strong> preset. You can name a preset or pass your own four numbers (
 <p>A custom example: <code class="docutils literal notranslate"><span class="pre">{&quot;A-only&quot;:</span> <span class="pre">0.2,</span> <span class="pre">&quot;B-only&quot;:</span> <span class="pre">0.2,</span> <span class="pre">&quot;both&quot;:</span> <span class="pre">0.3,</span> <span class="pre">&quot;neither&quot;:</span> <span class="pre">0.3}</span></code>. <em>Safe to change.</em></p>
 </section>
 <section id="affinity-weights-default-none">
-<span id="affinity_weights--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">affinity_weights</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#affinity-weights-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">affinity_weights</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#affinity-weights-default-none" title="Link to this heading"></a></h4>
 <p>How strongly each piece of a citizen’s profile counts when scoring their pull toward each side (see
 “How affinity ranking works” above). <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the <strong>balanced</strong> preset.</p>
 <p>Each preset is a simple <strong>three-tier ladder</strong>: a dominant signal family, the next at a quarter or half,
@@ -870,7 +870,7 @@ to fit against. <em>Safe to change.</em></p>
 <section id="reproducibility">
 <h3>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading"></a></h3>
 <section id="random-seed-default-42">
-<span id="random_seed--default-42"></span><h4><code class="docutils literal notranslate"><span class="pre">random_seed</span></code> — default <code class="docutils literal notranslate"><span class="pre">42</span></code><a class="headerlink" href="#random-seed-default-42" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">random_seed</span></code> — default <code class="docutils literal notranslate"><span class="pre">42</span></code><a class="headerlink" href="#random-seed-default-42" title="Link to this heading"></a></h4>
 <p>The seed for every random choice in the run — which survey rows are sampled, how the network is wired,
 how audiences are thinned, which messages are picked. Keep it fixed to reproduce a run; change it to
 get a different random draw. (AI models are not perfectly deterministic, so text may still vary
@@ -887,18 +887,18 @@ chosen when results are written (the command-line runner uses <code class="docut
 <p>These three apply only when <code class="docutils literal notranslate"><span class="pre">llm_provider=&quot;local&quot;</span></code>. All are optional; left as <code class="docutils literal notranslate"><span class="pre">None</span></code> they fall back to
 environment variables and then to built-in defaults.</p>
 <section id="local-base-url-default-none">
-<span id="local_base_url--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">local_base_url</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-base-url-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">local_base_url</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-base-url-default-none" title="Link to this heading"></a></h4>
 <p>The web address of your local AI server. <code class="docutils literal notranslate"><span class="pre">None</span></code> falls back to the <code class="docutils literal notranslate"><span class="pre">CAG_LOCAL_BASE_URL</span></code> environment
 variable, then to <code class="docutils literal notranslate"><span class="pre">http://localhost:8080/v1</span></code>. <em>Safe to change to match your setup.</em></p>
 </section>
 <section id="local-extra-body-default-none">
-<span id="local_extra_body--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">local_extra_body</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-extra-body-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">local_extra_body</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-extra-body-default-none" title="Link to this heading"></a></h4>
 <p>Extra options sent with every request to the local server — for example to override the sampling
 temperature (<code class="docutils literal notranslate"><span class="pre">{&quot;temperature&quot;:</span> <span class="pre">0.3}</span></code>) or to turn the model’s thinking mode on or off. This is the
 reliable way to change the temperature on a local run. <em>Safe to change.</em></p>
 </section>
 <section id="local-timeout-s-default-none">
-<span id="local_timeout_s--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">local_timeout_s</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-timeout-s-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">local_timeout_s</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#local-timeout-s-default-none" title="Link to this heading"></a></h4>
 <p>How long (in seconds) to wait for the local server to answer before giving up. <code class="docutils literal notranslate"><span class="pre">None</span></code> falls back to
 the <code class="docutils literal notranslate"><span class="pre">CAG_LOCAL_TIMEOUT_S</span></code> environment variable, then to 600 seconds. It is set high because local
 models in thinking mode can take a while. <em>Safe to change.</em></p>
@@ -907,7 +907,7 @@ models in thinking mode can take a while. <em>Safe to change.</em></p>
 <section id="the-detailed-audit-trail">
 <h3>The detailed audit trail<a class="headerlink" href="#the-detailed-audit-trail" title="Link to this heading"></a></h3>
 <section id="timeline-sample-size-default-3">
-<span id="timeline_sample_size--default-3"></span><h4><code class="docutils literal notranslate"><span class="pre">timeline_sample_size</span></code> — default <code class="docutils literal notranslate"><span class="pre">3</span></code><a class="headerlink" href="#timeline-sample-size-default-3" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">timeline_sample_size</span></code> — default <code class="docutils literal notranslate"><span class="pre">3</span></code><a class="headerlink" href="#timeline-sample-size-default-3" title="Link to this heading"></a></h4>
 <p>The model can write a minute-by-minute log for a few sampled citizens — every broadcast they heard,
 every reflection they wrote, every message sent and received, and the exact survey prompt they saw —
 in true order, to <code class="docutils literal notranslate"><span class="pre">agent_timeline.csv</span></code>. Automatic selection uses up to this
@@ -918,7 +918,7 @@ provided. Other checkpoint and result files may still contain sensitive
 survey-derived information. <em>Safe to change.</em></p>
 </section>
 <section id="timeline-sample-agent-ids-default-none">
-<span id="timeline_sample_agent_ids--default-none"></span><h4><code class="docutils literal notranslate"><span class="pre">timeline_sample_agent_ids</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#timeline-sample-agent-ids-default-none" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">timeline_sample_agent_ids</span></code> — default <code class="docutils literal notranslate"><span class="pre">None</span></code><a class="headerlink" href="#timeline-sample-agent-ids-default-none" title="Link to this heading"></a></h4>
 <p>Which specific citizens get the detailed log. <code class="docutils literal notranslate"><span class="pre">None</span></code> selects automatically;
 otherwise pass a list of citizen IDs. When the sample size is positive, the
 list overrides automatic selection and may contain more IDs than that size.
@@ -930,7 +930,7 @@ prompts or survey contexts. <em>Safe to change.</em></p>
 <section id="what-each-citizen-remembers">
 <h3>What each citizen remembers<a class="headerlink" href="#what-each-citizen-remembers" title="Link to this heading"></a></h3>
 <section id="memory-default-default">
-<span id="memory--default-default"></span><h4><code class="docutils literal notranslate"><span class="pre">memory</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code><a class="headerlink" href="#memory-default-default" title="Link to this heading"></a></h4>
+<h4><code class="docutils literal notranslate"><span class="pre">memory</span></code> — default <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code><a class="headerlink" href="#memory-default-default" title="Link to this heading"></a></h4>
 <p>Controls the citizen’s <strong>memory and prompt assembly</strong> — what each citizen is reminded of before it
 writes a message, reflects, or answers a survey. Every prompt is built from the same set of building
 blocks; this setting decides which blocks are switched on and how far back the citizen remembers
@@ -1000,19 +1000,19 @@ stores both the raw <code class="docutils literal notranslate"><span class="pre"
 </section>
 <hr class="docutils" />
 <section id="ready-to-copy-examples">
-<span id="5-ready-to-copy-examples"></span><h2>5. Ready-to-copy examples<a class="headerlink" href="#ready-to-copy-examples" title="Link to this heading"></a></h2>
+<h2>5. Ready-to-copy examples<a class="headerlink" href="#ready-to-copy-examples" title="Link to this heading"></a></h2>
 <p>These are Python API examples using <code class="docutils literal notranslate"><span class="pre">run_simulation(config,</span> <span class="pre">nation)</span></code>. For
 copy/paste CLI run commands, use <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">USER_GUIDE.md</span></a> and
 <a class="reference internal" href="Aire_Quickstart.html"><span class="std std-doc">Aire_Quickstart.md</span></a>.</p>
 <section id="the-standard-research-run">
-<span id="51-the-standard-research-run"></span><h3>5.1 The standard research run<a class="headerlink" href="#the-standard-research-run" title="Link to this heading"></a></h3>
+<h3>5.1 The standard research run<a class="headerlink" href="#the-standard-research-run" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># use all the defaults from Section 1</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">run_simulation</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">nation</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="a-quick-test-run">
-<span id="52-a-quick-test-run"></span><h3>5.2 A quick test run<a class="headerlink" href="#a-quick-test-run" title="Link to this heading"></a></h3>
+<h3>5.2 A quick test run<a class="headerlink" href="#a-quick-test-run" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"n_citizens"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
     <span class="s2">"days"</span><span class="p">:</span> <span class="p">[</span>
@@ -1026,7 +1026,7 @@ copy/paste CLI run commands, use <a class="reference internal" href="USER_GUIDE.
 </div>
 </section>
 <section id="using-a-cloud-ai-model">
-<span id="53-using-a-cloud-ai-model"></span><h3>5.3 Using a cloud AI model<a class="headerlink" href="#using-a-cloud-ai-model" title="Link to this heading"></a></h3>
+<h3>5.3 Using a cloud AI model<a class="headerlink" href="#using-a-cloud-ai-model" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"llm_provider"</span><span class="p">:</span> <span class="s2">"openai"</span><span class="p">,</span>
     <span class="s2">"llm_model"</span><span class="p">:</span> <span class="s2">"gpt-4.1-mini"</span><span class="p">,</span>
@@ -1040,7 +1040,7 @@ copy/paste CLI run commands, use <a class="reference internal" href="USER_GUIDE.
 <p>This needs API keys in <code class="docutils literal notranslate"><span class="pre">data/api_key.csv</span></code> (see <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a>).</p>
 </section>
 <section id="an-unequal-reach-experiment">
-<span id="54-an-unequal-reach-experiment"></span><h3>5.4 An unequal-reach experiment<a class="headerlink" href="#an-unequal-reach-experiment" title="Link to this heading"></a></h3>
+<h3>5.4 An unequal-reach experiment<a class="headerlink" href="#an-unequal-reach-experiment" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"reach_a"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>             <span class="c1"># pro side reaches all of its audience</span>
     <span class="s2">"reach_b"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>             <span class="c1"># anti side reaches only half of its audience</span>
@@ -1050,7 +1050,7 @@ copy/paste CLI run commands, use <a class="reference internal" href="USER_GUIDE.
 </div>
 </section>
 <section id="a-clean-polarisation-test-two-echo-chambers">
-<span id="55-a-clean-polarisation-test-two-echo-chambers"></span><h3>5.5 A clean polarisation test (two echo chambers)<a class="headerlink" href="#a-clean-polarisation-test-two-echo-chambers" title="Link to this heading"></a></h3>
+<h3>5.5 A clean polarisation test (two echo chambers)<a class="headerlink" href="#a-clean-polarisation-test-two-echo-chambers" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"political_exposure_targets"</span><span class="p">:</span> <span class="s2">"split50"</span><span class="p">,</span>   <span class="c1"># half hear only pro, half only anti</span>
 <span class="p">}</span>
@@ -1058,7 +1058,7 @@ copy/paste CLI run commands, use <a class="reference internal" href="USER_GUIDE.
 </div>
 </section>
 <section id="a-memory-ablation-experiment">
-<span id="56-a-memory-ablation-experiment"></span><h3>5.6 A memory-ablation experiment<a class="headerlink" href="#a-memory-ablation-experiment" title="Link to this heading"></a></h3>
+<h3>5.6 A memory-ablation experiment<a class="headerlink" href="#a-memory-ablation-experiment" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Preset: does the Day-0 anchor pin opinions? Turn it off and compare.</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"memory"</span><span class="p">:</span> <span class="s2">"no_anchor"</span><span class="p">}</span>
 
@@ -1077,7 +1077,7 @@ config used is recorded in <code class="docutils literal notranslate"><span clas
 </section>
 <hr class="docutils" />
 <section id="what-the-model-rejects-at-the-start">
-<span id="6-what-the-model-rejects-at-the-start"></span><h2>6. What the model rejects at the start<a class="headerlink" href="#what-the-model-rejects-at-the-start" title="Link to this heading"></a></h2>
+<h2>6. What the model rejects at the start<a class="headerlink" href="#what-the-model-rejects-at-the-start" title="Link to this heading"></a></h2>
 <p>To fail fast rather than waste time, a run checks the configuration before doing anything and stops
 with a clear error if something is wrong:</p>
 <table class="docutils align-default">
@@ -1131,7 +1131,7 @@ with a clear error if something is wrong:</p>
 </section>
 <hr class="docutils" />
 <section id="pausing-and-resuming-a-run">
-<span id="7-pausing-and-resuming-a-run"></span><h2>7. Pausing and resuming a run<a class="headerlink" href="#pausing-and-resuming-a-run" title="Link to this heading"></a></h2>
+<h2>7. Pausing and resuming a run<a class="headerlink" href="#pausing-and-resuming-a-run" title="Link to this heading"></a></h2>
 <p>A run can save its state after each day (when checkpointing is turned on) and pick up later from where
 it stopped. When you resume, the model compares your new configuration against the saved one:</p>
 <ul class="simple">
@@ -1192,7 +1192,7 @@ responses can vary.</p>
 </section>
 <hr class="docutils" />
 <section id="for-developers-and-where-to-look-next">
-<span id="8-for-developers-and-where-to-look-next"></span><h2>8. For developers, and where to look next<a class="headerlink" href="#for-developers-and-where-to-look-next" title="Link to this heading"></a></h2>
+<h2>8. For developers, and where to look next<a class="headerlink" href="#for-developers-and-where-to-look-next" title="Link to this heading"></a></h2>
 <section id="companion-guides">
 <h3>Companion guides<a class="headerlink" href="#companion-guides" title="Link to this heading"></a></h3>
 <ul class="simple">

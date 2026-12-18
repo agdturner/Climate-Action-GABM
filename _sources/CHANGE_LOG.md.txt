@@ -4,6 +4,31 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Enum-backed CAG attribute IDs for GABM 0.7.2 alignment.** Migrated CAG
+  attribute identifier types in
+  [src/cag/abm/attributes/education.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/education.py),
+  [income.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/income.py),
+  [region.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/region.py),
+  [family.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/family.py),
+  [ethnicity.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/ethnicity.py),
+  [politics.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/politics.py),
+  [trait.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/trait.py), and
+  [opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py) to Enum-backed IDs. Removed
+  the temporary keyword-constructor compatibility shim and now require
+  positional Enum construction (for example `PoliticsID(4)`); as a pre-1.0
+  package this intentional API break is accepted. This keeps CAG codebooks and
+  adapters consistent with the GABM 0.7.2 ID model without changing survey
+  code values.
+
+- **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
+  development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
+  developer quickstart guidance to use a dedicated `gabm-0.7.2` conda
+  environment for the migration cycle. Adjusted checkpoint CSV loading to
+  preserve literal citizen IDs like `"NA"`/`"None"` under newer pandas defaults,
+  restored docs link-staging behavior for unresolved authored links, and
+  refreshed integration fixture `saved_files_sha256` values to match the
+  0.7.2 dependency surface.
+
 - **README version line included in bump-version updates.** Added a stable
   version line to [README.md](project_readme.md) and extended
   [.bumpversion.cfg](https://github.com/compolis/Climate-Action-GABM/blob/main/.bumpversion.cfg) so `make bump-version` updates that line
@@ -376,7 +401,7 @@ v0.8 is the **refactor track**: pure structural splits of long-accumulated modul
     - [src/cag/io/plots.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/plots.py) (555 lines) — `save_result_plots` and every per-figure plotter (`plot_package_index_by_bucket`, `plot_opinion_shares_by_bucket`, `plot_gap_widening`, `plot_calibration_by_policy`, `plot_network_graph`, plus the legacy single-policy plotters).
     - [src/cag/io/results.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/results.py) (512 lines) — `save_results`, `_RESULT_CSV_SCHEMAS`, `_write_all_csvs`, `_safe_network_snapshot`, JSON config/diagnostics serialisation.
     - [src/cag/io/checkpoint.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/checkpoint.py) (366 lines) — `_write_checkpoint`, `_load_checkpoint`, `_CHECKPOINT_SKIP_KEYS`, resume-key validation, `sim_step` rehydration logic.
-- **Validation.** End-to-end NB 32 re-run ([data/output/experiments/20260623_140314/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260623_140314)) compared against the pre-refactor baseline ([data/output/experiments/20260622_170436/](https://github.com/compolis/Climate-Action-GABM/blob/main/data/output/experiments/20260622_170436)). All deterministic outputs (`config.json`, `ground_truth.csv`, `package_ground_truth.csv`, `agent_attributes.csv`, `network_snapshot.json`) are **bit-identical**. All 22 LLM-driven CSVs have **identical schemas and row counts**; numeric distributional stats (mean abs_shift, calibration MAE, signed shifts per bucket) match within gpt-5-mini @ T=0.5 stochasticity. Network: 10 nodes, 9 edges, bucket distribution `{A-only:1, B-only:1, both:3, neither:5}` both runs. The refactor preserves the determinism path, the schema contract, and the call-count contract.
+- **Validation.** End-to-end NB 32 re-run ([data/output/experiments/20260623_140314/](data/output/experiments/20260623_140314/)) compared against the pre-refactor baseline ([data/output/experiments/20260622_170436/](data/output/experiments/20260622_170436/)). All deterministic outputs (`config.json`, `ground_truth.csv`, `package_ground_truth.csv`, `agent_attributes.csv`, `network_snapshot.json`) are **bit-identical**. All 22 LLM-driven CSVs have **identical schemas and row counts**; numeric distributional stats (mean abs_shift, calibration MAE, signed shifts per bucket) match within gpt-5-mini @ T=0.5 stochasticity. Network: 10 nodes, 9 edges, bucket distribution `{A-only:1, B-only:1, both:3, neither:5}` both runs. The refactor preserves the determinism path, the schema contract, and the call-count contract.
 - **Test suite** — **556 passed, 1 skipped, 21 subtests passed** (was 538 at end of v0.7; +18 from new v2-memory section-order tests). No tests rewritten; imports updated to the new module paths where symbols moved.
 - **Versioning** — no `__version__` bump. v0.8 is a refactor-only label; the bump is held until the next behaviour change.
 
