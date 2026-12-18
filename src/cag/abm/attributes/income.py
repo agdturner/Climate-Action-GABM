@@ -9,9 +9,8 @@ from typing import Dict
 # Local imports
 from gabm.abm.attributes.income import Income
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class IncomeID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class IncomeID(GABMAttributeID, Enum):
     """Identifier for CAG's survey income categories, not GABM's codebook."""
     UNKNOWN = 0
     UNDER_5000 = 1

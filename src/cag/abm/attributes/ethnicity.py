@@ -6,9 +6,8 @@ from enum import Enum
 from typing import Dict
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class EthnicityID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class EthnicityID(GABMAttributeID, Enum):
     """Identifier for the survey's ethnicity categories."""
     UNKNOWN = 0
     WHITE = 1

@@ -5,9 +5,8 @@ from enum import Enum
 # Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class TraitLevelID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class TraitLevelID(GABMAttributeID, Enum):
     """
     Identifier for trait-level attributes.
 

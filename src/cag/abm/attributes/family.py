@@ -6,9 +6,8 @@ from enum import Enum
 from typing import Dict
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class FamilyID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class FamilyID(GABMAttributeID, Enum):
     """Identifier for the survey's parenthood categories."""
     UNKNOWN = 0
     NOT_PARENT = 1

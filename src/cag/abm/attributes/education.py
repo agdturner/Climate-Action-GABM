@@ -9,9 +9,8 @@ from typing import Dict
 # Local imports
 from gabm.abm.attributes.education import Education
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class EducationID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class EducationID(GABMAttributeID, Enum):
     """Identifier for CAG's survey education categories, not GABM's codebook."""
     UNKNOWN = 0
     NO_FORMAL_QUALIFICATIONS = 1

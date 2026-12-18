@@ -5,10 +5,9 @@ from enum import Enum
 from typing import Dict
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
 
-class PoliticsID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class PoliticsID(GABMAttributeID, Enum):
     """Identifier for the survey's political-spectrum categories."""
     UNKNOWN = 0
     VERY_LEFT_WING = 1

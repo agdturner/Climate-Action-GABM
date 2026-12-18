@@ -9,10 +9,9 @@ from enum import Enum
 import logging
 # Local imports
 from gabm.abm.attributes.opinion import OpinionTopicID
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
 
-class ClimatePolicyID(OpinionTopicID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class ClimatePolicyID(OpinionTopicID, Enum):
     """
     Identifier for the 6 climate policies tracked in the simulation.
     Each maps to a specific YouGov survey column.

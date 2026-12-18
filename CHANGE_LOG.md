@@ -13,14 +13,12 @@ A summary of changes are documented in this file.
   [ethnicity.py](src/cag/abm/attributes/ethnicity.py),
   [politics.py](src/cag/abm/attributes/politics.py),
   [trait.py](src/cag/abm/attributes/trait.py), and
-  [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs while
-  preserving legacy constructor ergonomics via
-  [enum_id.py](src/cag/abm/attributes/enum_id.py) (single-keyword ID
-  construction remains supported). Keyword ID construction is now deprecated in
-  favor of positional Enum construction and emits `DeprecationWarning`; this
-  compatibility shim is intended for future removal after downstream call sites
-  have migrated. This keeps CAG codebooks and adapters consistent with the new
-  GABM ID model without changing survey code values.
+  [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs. Removed
+  the temporary keyword-constructor compatibility shim and now require
+  positional Enum construction (for example `PoliticsID(4)`); as a pre-1.0
+  package this intentional API break is accepted. This keeps CAG codebooks and
+  adapters consistent with the GABM 0.7.2 ID model without changing survey
+  code values.
 
 - **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
   development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed

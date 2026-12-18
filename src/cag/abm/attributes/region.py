@@ -9,9 +9,8 @@ from typing import Dict
 # Local imports
 from gabm.abm.attributes.region import Region
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
-from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class RegionID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
+class RegionID(GABMAttributeID, Enum):
     """Identifier for CAG's survey UK regions, not GABM's generic regions."""
     UNKNOWN = 0
     NORTH_EAST = 1

@@ -44,7 +44,7 @@ def test_survey_attribute_contract(id_type, attribute_type, map_type, size):
     assert mapping.get(id_type(size)) is None
 
 
-def test_attribute_ids_keep_constructor_keyword_names():
+def test_attribute_ids_use_positional_enum_construction():
     assert PoliticsID(4) == PoliticsID.CENTRE
     assert EthnicityID(1) == EthnicityID.WHITE
     assert FamilyID(2) == FamilyID.PARENT
@@ -57,15 +57,6 @@ def test_attribute_ids_keep_constructor_keyword_names():
     assert Family(
         family_id=FamilyID.PARENT, description="a parent",
     ).id == FamilyID.PARENT
-
-
-def test_attribute_id_keyword_construction_is_deprecated_but_supported():
-    with pytest.warns(DeprecationWarning, match="keyword constructor 'politics_id=' is deprecated"):
-        assert PoliticsID(politics_id=4) == PoliticsID.CENTRE
-    with pytest.warns(DeprecationWarning, match="keyword constructor 'ethnicity_id=' is deprecated"):
-        assert EthnicityID(ethnicity_id=1) == EthnicityID.WHITE
-    with pytest.warns(DeprecationWarning, match="keyword constructor 'family_id=' is deprecated"):
-        assert FamilyID(family_id=2) == FamilyID.PARENT
 
 
 def test_place_remains_an_alias_for_framework_name():
