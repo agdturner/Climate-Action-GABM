@@ -1,10 +1,13 @@
 """Trait vocabulary for Climate-Action-GABM persona/value attributes."""
 
+from enum import Enum
+
 # Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
 
-class TraitLevelID(GABMAttributeID):
+class TraitLevelID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
     """
     Identifier for trait-level attributes.
 
@@ -12,6 +15,11 @@ class TraitLevelID(GABMAttributeID):
         id (int):
             The unique identifier.
     """
+    UNKNOWN = 0
+    LOW = 1
+    MODERATE = 2
+    HIGH = 3
+
     def __init__(self, trait_level_id: int):
         """
         Initialize.
@@ -23,10 +31,10 @@ class TraitLevelID(GABMAttributeID):
         super().__init__(trait_level_id)
 
 # Define specific TraitLevelID instances for the survey data.
-UNKNOWN = TraitLevelID(0)
-LOW = TraitLevelID(1)
-MODERATE = TraitLevelID(2)
-HIGH = TraitLevelID(3)
+UNKNOWN = TraitLevelID.UNKNOWN
+LOW = TraitLevelID.LOW
+MODERATE = TraitLevelID.MODERATE
+HIGH = TraitLevelID.HIGH
 
 class TraitLevel(GABMAttribute):
     """
@@ -259,4 +267,3 @@ def rescale_1_7(val : int) -> TraitLevelID:
         return HIGH
     else:
         return UNKNOWN
-

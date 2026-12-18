@@ -4,6 +4,21 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Enum-backed CAG attribute IDs for GABM 0.7.2 alignment.** Migrated CAG
+  attribute identifier types in
+  [src/cag/abm/attributes/education.py](src/cag/abm/attributes/education.py),
+  [income.py](src/cag/abm/attributes/income.py),
+  [region.py](src/cag/abm/attributes/region.py),
+  [family.py](src/cag/abm/attributes/family.py),
+  [ethnicity.py](src/cag/abm/attributes/ethnicity.py),
+  [politics.py](src/cag/abm/attributes/politics.py),
+  [trait.py](src/cag/abm/attributes/trait.py), and
+  [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs while
+  preserving legacy constructor ergonomics via
+  [enum_id.py](src/cag/abm/attributes/enum_id.py) (single-keyword ID
+  construction remains supported). This keeps CAG codebooks and adapters
+  consistent with the new GABM ID model without changing survey code values.
+
 - **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
   development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
   developer quickstart guidance to use a dedicated `gabm-0.7.2` conda

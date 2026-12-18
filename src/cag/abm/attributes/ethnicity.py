@@ -2,10 +2,20 @@
 Ethnicity module for Climate-Action-GABM.
 """
 
-from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
+from enum import Enum
+from typing import Dict
 
-class EthnicityID(GABMAttributeID):
+from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
+from cag.abm.attributes.enum_id import KeywordFriendlyEnumMeta
+
+class EthnicityID(GABMAttributeID, Enum, metaclass=KeywordFriendlyEnumMeta):
     """Identifier for the survey's ethnicity categories."""
+    UNKNOWN = 0
+    WHITE = 1
+    ASIAN = 2
+    BLACK = 3
+    MIXED = 4
+    OTHER = 5
 
     def __init__(self, ethnicity_id: int):
         super().__init__(ethnicity_id)
@@ -15,13 +25,6 @@ class Ethnicity(GABMAttribute):
 
     def __init__(self, ethnicity_id: EthnicityID, description: str):
         super().__init__(ethnicity_id, description)
-
-EthnicityID.UNKNOWN = EthnicityID(0)
-EthnicityID.WHITE = EthnicityID(1)
-EthnicityID.ASIAN = EthnicityID(2)
-EthnicityID.BLACK = EthnicityID(3)
-EthnicityID.MIXED = EthnicityID(4)
-EthnicityID.OTHER = EthnicityID(5)
 
 class SurveyEthnicityMap(GABMAttributeMap):
     """
