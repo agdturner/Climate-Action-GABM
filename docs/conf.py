@@ -24,7 +24,12 @@ author = 'Andy Turner'
 
 extensions = ['sphinx.ext.autodoc', 'myst_parser']
 myst_heading_anchors = 6
-suppress_warnings = ['autodoc.import_object']
+suppress_warnings = [
+	'autodoc.import_object',
+	# Historical analysis/report markdown includes many links to local run artefacts
+	# outside docs/ that are intentionally non-resolvable in Sphinx.
+	'myst.xref_missing',
+]
 HAS_API_DOC_DEPS = all(
 	importlib.util.find_spec(module_name) is not None
 	for module_name in ('pandas', 'gabm')
