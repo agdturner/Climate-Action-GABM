@@ -435,7 +435,7 @@ def _hydrate_checkpoint(nation, checkpoint_dir, meta):
             return pd.DataFrame(columns=_RESULT_CSV_SCHEMAS[name])
         df = pd.read_csv(path, converters={
             "agent_id": str, "sender_id": str, "recipient_id": str,
-        })
+        }, keep_default_na=False, na_values=[""])
         # Replace NaN with None across the frame so str()/json.loads/dict-keys
         # don't see literal 'nan' or float NaN downstream. Critical for
         # messages.csv where package mode leaves policy_id empty.

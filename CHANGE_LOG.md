@@ -4,6 +4,31 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Enum-backed CAG attribute IDs for GABM 0.7.2 alignment.** Migrated CAG
+  attribute identifier types in
+  [src/cag/abm/attributes/education.py](src/cag/abm/attributes/education.py),
+  [income.py](src/cag/abm/attributes/income.py),
+  [region.py](src/cag/abm/attributes/region.py),
+  [family.py](src/cag/abm/attributes/family.py),
+  [ethnicity.py](src/cag/abm/attributes/ethnicity.py),
+  [politics.py](src/cag/abm/attributes/politics.py),
+  [trait.py](src/cag/abm/attributes/trait.py), and
+  [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs. Removed
+  the temporary keyword-constructor compatibility shim and now require
+  positional Enum construction (for example `PoliticsID(4)`); as a pre-1.0
+  package this intentional API break is accepted. This keeps CAG codebooks and
+  adapters consistent with the GABM 0.7.2 ID model without changing survey
+  code values.
+
+- **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
+  development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
+  developer quickstart guidance to use a dedicated `gabm-0.7.2` conda
+  environment for the migration cycle. Adjusted checkpoint CSV loading to
+  preserve literal citizen IDs like `"NA"`/`"None"` under newer pandas defaults,
+  restored docs link-staging behavior for unresolved authored links, and
+  refreshed integration fixture `saved_files_sha256` values to match the
+  0.7.2 dependency surface.
+
 - **README version line included in bump-version updates.** Added a stable
   version line to [README.md](README.md) and extended
   [.bumpversion.cfg](.bumpversion.cfg) so `make bump-version` updates that line

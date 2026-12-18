@@ -78,10 +78,6 @@ def update_links(text, source_file="README.md"):
                 ).replace(os.sep, "/")
                 return f"[{label}]({quote(relative, safe='/')}{suffix})"
         if not source.exists():
-            normalized_parts = [part for part in Path(path).parts if part not in (".", "..")]
-            if normalized_parts:
-                repository_path = quote(Path(*normalized_parts).as_posix(), safe="/")
-                return f"[{label}]({REPOSITORY_URL}{repository_path}{suffix})"
             return match.group(0)
         if source.is_relative_to(Path(DOCS)) and source.suffix in (".md", ".rst"):
             staged = source.relative_to(Path(DOCS)).as_posix()

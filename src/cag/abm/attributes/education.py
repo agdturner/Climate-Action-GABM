@@ -3,36 +3,37 @@ Education module for Climate-Action-GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
+from typing import Dict
 # Local imports
 from gabm.abm.attributes.education import Education
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
 
-class EducationID(GABMAttributeID):
+class EducationID(GABMAttributeID, Enum):
     """Identifier for CAG's survey education categories, not GABM's codebook."""
+    UNKNOWN = 0
+    NO_FORMAL_QUALIFICATIONS = 1
+    YOUTH_TRAINING_CERTIFICATE = 2
+    RECOGNISED_TRADE_APPRENTICESHIP = 3
+    CLERICAL_AND_COMMERCIAL = 4
+    CITY_AND_GUILDS_CERTIFICATE = 5
+    CITY_AND_GUILDS_CERTIFICATE_ADVANCED = 6
+    ONC = 7
+    CSE_GRADES_2_5 = 8
+    CSE_GRADE_1_GCE_O_LEVEL_GCSE_SCHOOL_CERTIFICATE = 9
+    SCOTTISH_ORDINARY_LOWER_CERTIFICATE = 10
+    GCE_A_LEVEL_OR_HIGHER_CERTIFICATE = 11
+    SCOTTISH_HIGHER_CERTIFICATE = 12
+    NURSING_QUALIFICATION = 13
+    TEACHING_QUALIFICATION = 14
+    UNIVERSITY_DIPLOMA = 15
+    UNIVERSITY_OR_CNAA_FIRST_DEGREE = 16
+    UNIVERSITY_OR_CNAA_HIGHER_DEGREE = 17
+    OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION = 18
 
     def __init__(self, education_id: int):
         super().__init__(education_id)
-
-EducationID.UNKNOWN = EducationID(0)
-EducationID.NO_FORMAL_QUALIFICATIONS = EducationID(1)
-EducationID.YOUTH_TRAINING_CERTIFICATE = EducationID(2)
-EducationID.RECOGNISED_TRADE_APPRENTICESHIP = EducationID(3)
-EducationID.CLERICAL_AND_COMMERCIAL = EducationID(4)
-EducationID.CITY_AND_GUILDS_CERTIFICATE = EducationID(5)
-EducationID.CITY_AND_GUILDS_CERTIFICATE_ADVANCED = EducationID(6)
-EducationID.ONC = EducationID(7)
-EducationID.CSE_GRADES_2_5 = EducationID(8)
-EducationID.CSE_GRADE_1_GCE_O_LEVEL_GCSE_SCHOOL_CERTIFICATE = EducationID(9)
-EducationID.SCOTTISH_ORDINARY_LOWER_CERTIFICATE = EducationID(10)
-EducationID.GCE_A_LEVEL_OR_HIGHER_CERTIFICATE = EducationID(11)
-EducationID.SCOTTISH_HIGHER_CERTIFICATE = EducationID(12)
-EducationID.NURSING_QUALIFICATION = EducationID(13)
-EducationID.TEACHING_QUALIFICATION = EducationID(14)
-EducationID.UNIVERSITY_DIPLOMA = EducationID(15)
-EducationID.UNIVERSITY_OR_CNAA_FIRST_DEGREE = EducationID(16)
-EducationID.UNIVERSITY_OR_CNAA_HIGHER_DEGREE = EducationID(17)
-EducationID.OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION = EducationID(18)
 
 class SurveyEducationMap(GABMAttributeMap):
     """

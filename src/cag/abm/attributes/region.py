@@ -3,31 +3,32 @@ Region module for Climate-Action-GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
+from typing import Dict
 # Local imports
 from gabm.abm.attributes.region import Region
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
 
-class RegionID(GABMAttributeID):
+class RegionID(GABMAttributeID, Enum):
     """Identifier for CAG's survey UK regions, not GABM's generic regions."""
+    UNKNOWN = 0
+    NORTH_EAST = 1
+    NORTH_WEST = 2
+    YORKSHIRE_AND_THE_HUMBER = 3
+    EAST_MIDLANDS = 4
+    WEST_MIDLANDS = 5
+    EAST_OF_ENGLAND = 6
+    LONDON = 7
+    SOUTH_EAST = 8
+    SOUTH_WEST = 9
+    WALES = 10
+    SCOTLAND = 11
+    NORTHERN_IRELAND = 12
+    NON_UK = 13
 
     def __init__(self, region_id: int):
         super().__init__(region_id)
-
-RegionID.UNKNOWN = RegionID(0)
-RegionID.NORTH_EAST = RegionID(1)
-RegionID.NORTH_WEST = RegionID(2)
-RegionID.YORKSHIRE_AND_THE_HUMBER = RegionID(3)
-RegionID.EAST_MIDLANDS = RegionID(4)
-RegionID.WEST_MIDLANDS = RegionID(5)
-RegionID.EAST_OF_ENGLAND = RegionID(6)
-RegionID.LONDON = RegionID(7)
-RegionID.SOUTH_EAST = RegionID(8)
-RegionID.SOUTH_WEST = RegionID(9)
-RegionID.WALES = RegionID(10)
-RegionID.SCOTLAND = RegionID(11)
-RegionID.NORTHERN_IRELAND = RegionID(12)
-RegionID.NON_UK = RegionID(13)
 
 class UKRegionMap(GABMAttributeMap):
     """

@@ -3,34 +3,34 @@ Income module for Climate-Action-GABM.
 """
 
 # Standard library imports
+from enum import Enum
 import logging
 from typing import Dict
 # Local imports
 from gabm.abm.attributes.income import Income
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
 
-class IncomeID(GABMAttributeID):
+class IncomeID(GABMAttributeID, Enum):
     """Identifier for CAG's survey income categories, not GABM's codebook."""
+    UNKNOWN = 0
+    UNDER_5000 = 1
+    BETWEEN_5000_AND_9999 = 2
+    BETWEEN_10000_AND_14999 = 3
+    BETWEEN_15000_AND_19999 = 4
+    BETWEEN_20000_AND_24999 = 5
+    BETWEEN_25000_AND_29999 = 6
+    BETWEEN_30000_AND_34999 = 7
+    BETWEEN_35000_AND_39999 = 8
+    BETWEEN_40000_AND_44999 = 9
+    BETWEEN_45000_AND_49999 = 10
+    BETWEEN_50000_AND_59999 = 11
+    BETWEEN_60000_AND_69999 = 12
+    BETWEEN_70000_AND_99999 = 13
+    BETWEEN_100000_AND_149999 = 14
+    OVER_150000 = 15
 
     def __init__(self, income_id: int):
         super().__init__(income_id)
-
-IncomeID.UNKNOWN = IncomeID(0)
-IncomeID.UNDER_5000 = IncomeID(1)
-IncomeID.BETWEEN_5000_AND_9999 = IncomeID(2)
-IncomeID.BETWEEN_10000_AND_14999 = IncomeID(3)
-IncomeID.BETWEEN_15000_AND_19999 = IncomeID(4)
-IncomeID.BETWEEN_20000_AND_24999 = IncomeID(5)
-IncomeID.BETWEEN_25000_AND_29999 = IncomeID(6)
-IncomeID.BETWEEN_30000_AND_34999 = IncomeID(7)
-IncomeID.BETWEEN_35000_AND_39999 = IncomeID(8)
-IncomeID.BETWEEN_40000_AND_44999 = IncomeID(9)
-IncomeID.BETWEEN_45000_AND_49999 = IncomeID(10)
-IncomeID.BETWEEN_50000_AND_59999 = IncomeID(11)
-IncomeID.BETWEEN_60000_AND_69999 = IncomeID(12)
-IncomeID.BETWEEN_70000_AND_99999 = IncomeID(13)
-IncomeID.BETWEEN_100000_AND_149999 = IncomeID(14)
-IncomeID.OVER_150000 = IncomeID(15)
 
 class SurveyIncomeMap(GABMAttributeMap):
     """

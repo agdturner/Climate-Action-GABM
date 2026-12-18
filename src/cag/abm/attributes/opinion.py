@@ -5,26 +5,26 @@ Defines the 6 climate policy survey questions, A-G response scale,
 numeric mapping, and opinion shift clamping function.
 """
 # Standard library imports
+from enum import Enum
 import logging
 # Local imports
 from gabm.abm.attributes.opinion import OpinionTopicID
 
 
-class ClimatePolicyID(OpinionTopicID):
+class ClimatePolicyID(OpinionTopicID, Enum):
     """
     Identifier for the 6 climate policies tracked in the simulation.
     Each maps to a specific YouGov survey column.
     """
+    RENEWABLE_ENERGY = 1
+    BAN_FOSSIL_FUEL = 2
+    BAN_PETROL_CARS = 3
+    GREEN_HOUSING = 4
+    CARBON_TAX = 5
+    CLIMATE_COMPENSATION = 6
+
     def __init__(self, policy_id: int):
         super().__init__(policy_id)
-
-
-ClimatePolicyID.RENEWABLE_ENERGY = ClimatePolicyID(1)
-ClimatePolicyID.BAN_FOSSIL_FUEL = ClimatePolicyID(2)
-ClimatePolicyID.BAN_PETROL_CARS = ClimatePolicyID(3)
-ClimatePolicyID.GREEN_HOUSING = ClimatePolicyID(4)
-ClimatePolicyID.CARBON_TAX = ClimatePolicyID(5)
-ClimatePolicyID.CLIMATE_COMPENSATION = ClimatePolicyID(6)
 
 ALL_CLIMATE_POLICIES = [
     ClimatePolicyID.RENEWABLE_ENERGY,
