@@ -7,7 +7,11 @@ A summary of changes are documented in this file.
 - **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
   development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
   developer quickstart guidance to use a dedicated `gabm-0.7.2` conda
-  environment for the migration cycle.
+  environment for the migration cycle. Adjusted checkpoint CSV loading to
+  preserve literal citizen IDs like `"NA"`/`"None"` under newer pandas defaults,
+  restored docs link-staging behavior for unresolved authored links, and
+  refreshed integration fixture `saved_files_sha256` values to match the
+  0.7.2 dependency surface.
 
 - **README version line included in bump-version updates.** Added a stable
   version line to [README.md](README.md) and extended
