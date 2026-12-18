@@ -2,7 +2,7 @@
 
 **Source:**
 
-Spaiser, V. (2026, May 24). Survey experiment on political psychology response mechanisms to climate change. https://doi.org/10.17605/OSF.IO/F9U2V
+Spaiser, V. (2026, May 24). Survey experiment on political psychology response mechanisms to climate change. <https://doi.org/10.17605/OSF.IO/F9U2V>
 
 
 ---
