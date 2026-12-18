@@ -3,7 +3,7 @@
 #
 #     module load miniforge
 #     conda env create -f environment.yaml
-#     conda activate cag
+#     conda activate gabm-0.7.2
 #
 # Update an existing env after editing this file (the --prune keeps the env
 # from bloating the 65 GB $HOME quota):
@@ -15,7 +15,7 @@
 # scripts/hpc/aire/run.sh and documentation/guides/hpc/Aire_Quickstart.md. The simulation here is
 # only a *client* that talks to that server over HTTP, so it needs no GPU
 # libraries.
-name: cag
+name: gabm-0.7.2
 channels:
   - conda-forge
 dependencies:
@@ -32,7 +32,7 @@ dependencies:
   - pip
   - pip:
       # GABM base framework (PyPI only).
-      - gabm==0.6.0
+      - gabm~=0.7.2
       # LLM provider clients. `openai` is REQUIRED even for the default
       # provider="local" path: the local backend talks to the vLLM server
       # through the openai SDK. `anthropic` is optional (cloud fallback).

@@ -4,6 +4,11 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
+  development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
+  developer quickstart guidance to use a dedicated `gabm-0.7.2` conda
+  environment for the migration cycle.
+
 - **README version line included in bump-version updates.** Added a stable
   version line to [README.md](README.md) and extended
   [.bumpversion.cfg](.bumpversion.cfg) so `make bump-version` updates that line
