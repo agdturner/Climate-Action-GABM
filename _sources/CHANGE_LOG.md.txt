@@ -4,6 +4,14 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **README/PyPI metadata alignment with GABM conventions.** Updated
+  [README.md](project_readme.md) top badges and project links to include both the
+  hosted Sphinx documentation and PyPI package. Refactored
+  [scripts/dev/generate_pypi_readme.py](https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/dev/generate_pypi_readme.py) to
+  derive a PyPI-friendly README from repository docs while stripping
+  self-referential PyPI badges/links, and regenerated
+  [README-pypi.md](https://github.com/compolis/Climate-Action-GABM/blob/main/README-pypi.md).
+
 - **Enum-backed CAG attribute IDs for GABM 0.7.2 alignment.** Migrated CAG
   attribute identifier types in
   [src/cag/abm/attributes/education.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/education.py),

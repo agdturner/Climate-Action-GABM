@@ -15,18 +15,27 @@ orphan: true
 <img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python Version" />
 
   </a>
-  <!--
   <a href="https://compolis.github.io/Climate-Action-GABM/" title="Documentation">
 
 <img src="https://img.shields.io/badge/docs-Sphinx-green" alt="Documentation" />
 
   </a>
-  -->
+  <a href="https://pypi.org/project/climate-action-gabm/" title="PyPI">
+
+<img src="https://img.shields.io/pypi/v/climate-action-gabm" alt="PyPI" />
+
+  </a>
 </p>
 
 # Climate-Action-GABM
 
 Repository: <https://github.com/compolis/Climate-Action-GABM/>
+
+PyPI package: <https://pypi.org/project/climate-action-gabm/>
+
+Documentation: <https://compolis.github.io/Climate-Action-GABM/>
+
+Issue tracker: <https://github.com/compolis/Climate-Action-GABM/issues>
 
 Current stable version: **0.10.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
 
