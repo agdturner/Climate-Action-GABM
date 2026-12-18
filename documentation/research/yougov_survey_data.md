@@ -1,6 +1,9 @@
-# YouGov Survey Data — Ecofascism in the UK (April 2024)
+# YouGov Survey Data
 
-**Source:** "From Climate Crisis to Fascism? An Empirical Examination of Ecofascism in the UK" and its Supplementary Information.
+**Source:**
+
+Spaiser, V. (2026, May 24). Survey experiment on political psychology response mechanisms to climate change. <https://doi.org/10.17605/OSF.IO/F9U2V>
+
 
 ---
 

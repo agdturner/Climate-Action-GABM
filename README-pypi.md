@@ -1,7 +1,7 @@
 <!-- Badges -->
 <p align="left">
-  <a href="https://github.com/agdturner/Climate-Action-GABM/blob/main/LICENSE" title="License">
-    <img src="https://img.shields.io/github/license/agdturner/Climate-Action-GABM" alt="License" />
+  <a href="https://github.com/compolis/Climate-Action-GABM/blob/main/LICENSE" title="License">
+    <img src="https://img.shields.io/github/license/compolis/Climate-Action-GABM" alt="License" />
   </a>
   <a href="https://www.python.org/downloads/release/python-31212/" title="Python Version">
     <img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python Version" />
@@ -10,8 +10,6 @@
     <img src="https://img.shields.io/badge/docs-Sphinx-green" alt="Documentation" />
   </a>
 </p>
-
-# Climate-Action-GABM
 
 **Climate-Action-GABM** is built on the [GABM](https://github.com/compolis/GABM/) framework. It was developed to explore contemporary UK climate-policy opinion dynamics. The models simulate opinions about 6 stated policies on renewable energy, fossil-fuel extraction, fossil-fuelled cars, green housing, carbon taxation, and climate compensation. The models have two competing committed minorities that have fixed and opposing views about the stated policies, and a relatively large majority comprising individuals that may change their opinions about the stated policies.
 
@@ -33,24 +31,126 @@ The committed-minority agents are loosely modelled on **Reform UK** (climate-sce
 - Integration with hosted or local OpenAI-compatible LLM runtimes.
 - Built-in diagnostics, outputs, and plotting workflows for analysis.
 
+## API Keys
+You need a `data/api_key.csv` file with your API keys. This file is not included in the repository for security reasons.
+
+
+Create `data/api_key.csv` yourself in the following CSV format:
+
+
+You must sign up with each LLM provider to obtain an API key:
+
+- **OpenAI:** Go to [platform.openai.com/signup](https://platform.openai.com/signup) and create an account. After logging in, visit [API Keys](https://platform.openai.com/api-keys) to generate a key. Use `openai` as the API name.
+- **DeepSeek:** Register at [deepseek.com](https://deepseek.com/) and follow their documentation to obtain an API key. Use `deepseek` as the API name.
+- **Gemini (Google):** Go to [Google AI Studio](https://aistudio.google.com/) and sign in with your Google account. Create a new API key for the Gemini API. Use `genai` as the API name. This key is required for the new `google-genai` package.
+- **PublicAI (Apertus):** Sign up at [publicai.co](https://publicai.co/) to get your API key. Use `publicai` as the API name.
+
+You can also add your [Hugging Face](https://huggingface.co/) token for downloading private or gated models:
+
 ## Installation
 ```bash
 pip install climate-action-gabm
 ```
 
-## API Keys
-Create `data/api_key.csv` to run LLM-backed simulations. Keep keys private and never commit them.
-See [API_KEYS.md](https://github.com/agdturner/Climate-Action-GABM/blob/main/API_KEYS.md) for provider-specific setup.
+## Run the Main Program
+### Run from the command line
 
-## Quick start
+Validate configuration first (no provider calls):
+
 ```bash
-python3 -m cag --preset smoke --dry-run
-python3 -m cag --preset smoke --outdir data/output/experiments
+PYTHONPATH=src python3 -m cag --preset smoke --dry-run
 ```
 
-## Project links
-- Repository: https://github.com/agdturner/Climate-Action-GABM
-- Documentation: https://compolis.github.io/Climate-Action-GABM/
+Expected result:
+- The command exits successfully and prints resolved configuration JSON
+  (including keys such as `days`, `k_peers_per_day`, and `n_citizens`).
+
+Run the canonical baseline:
+
+```bash
+PYTHONPATH=src python3 -m cag \
+  --preset r14_canonical \
+  --exposure-targets split50 \
+  --provider local \
+  --model qwen3:8b \
+  --base-url http://127.0.0.1:11434/v1 \
+  --outdir "data/output/experiments/$(date +%Y%m%d_%H%M%S)_r14_canonical"
+```
+
+Expected result:
+- A new run directory is created at the `--outdir` path you provide.
+- The run writes CSV/JSON artefacts and plots for analysis.
+- Exact files vary by configuration; see
+  [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md) for the
+  expected bundle.
+
+If you see an error like:
+`Local LLM server not reachable at http://localhost:8080/v1/models`,
+start a local server first (see
+[Local_LLM_Setup_Guide.md](documentation/guides/Local_LLM_Setup_Guide.md)), or
+set a hosted provider explicitly with CLI flags and API keys.
+
+Example (hosted OpenAI path):
+
+```bash
+PYTHONPATH=src python3 -m cag \
+  --preset r14_canonical \
+  --provider openai \
+  --model gpt-4o-mini \
+  --outdir "data/output/experiments/$(date +%Y%m%d_%H%M%S)_r14_openai"
+```
+
+### Run using the Makefile
+
+From the repository root:
+
+```bash
+make run-local
+```
+
+This launches `python3 -m cag` with output rooted at
+`data/output/experiments/`.
+
+For direct CLI runs (without `make run-local`), include `--outdir` on any
+non-inspection run.
+
+### What to check after a run
+
+1. Confirm a new timestamped folder exists under `data/output/experiments/`.
+2. Open `config.json` in that run folder to verify the resolved settings used.
+3. Review key outputs using
+   [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md).
+
+### Configure and interpret runs
+Use [Simulation_Configuration_Guide.md](documentation/guides/Simulation_Configuration_Guide.md)
+as the canonical source of truth for active configuration options and
+interactions.
+
+Use [Run_Output_Guide.md](documentation/guides/Run_Output_Guide.md) to inspect
+generated CSV/JSON/plot artefacts and interpret run outcomes.
+
+### Runtime expectations (rough guidance)
+
+Wall-clock runtime depends heavily on provider latency, queueing/rate limits,
+and whether responses are local or hosted.
+
+Practical guidance:
+- `--preset smoke --dry-run` is usually seconds (config only, no LLM calls).
+- `--preset smoke` is the preferred first full execution check.
+- `--preset r14_canonical` is substantially longer than smoke.
+
+Use the run's own timing line (`sim per agent-day`) to estimate similar runs:
+- runtime ≈ `sim_per_agent_day × n_citizens × (days + 1)`.
+- `days + 1` includes Day 0 baseline survey.
+
+For observed Aire baselines and estimator examples, see
+[Aire_Runtime_Benchmarks.md](documentation/guides/hpc/Aire_Runtime_Benchmarks.md).
+
+If you need fast iteration, validate changes with `--preset smoke` first, then
+run `r14_canonical` once configuration is stable.
+
+## Documentation
+Full documentation: https://compolis.github.io/Climate-Action-GABM/
 
 ## Acknowledgements
 This project was developed with significant assistance from [GitHub Copilot](https://github.com/features/copilot) for code generation, refactoring, and documentation improvements.
