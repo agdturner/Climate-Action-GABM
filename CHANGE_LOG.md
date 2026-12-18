@@ -16,8 +16,11 @@ A summary of changes are documented in this file.
   [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs while
   preserving legacy constructor ergonomics via
   [enum_id.py](src/cag/abm/attributes/enum_id.py) (single-keyword ID
-  construction remains supported). This keeps CAG codebooks and adapters
-  consistent with the new GABM ID model without changing survey code values.
+  construction remains supported). Keyword ID construction is now deprecated in
+  favor of positional Enum construction and emits `DeprecationWarning`; this
+  compatibility shim is intended for future removal after downstream call sites
+  have migrated. This keeps CAG codebooks and adapters consistent with the new
+  GABM ID model without changing survey code values.
 
 - **Dependency-first upgrade path to GABM 0.7.2.** Updated runtime,
   development, packaging, and conda manifests to `gabm~=0.7.2` and refreshed
