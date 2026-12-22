@@ -12,9 +12,25 @@ from gabm.abm.attributes.education import EducationID as GenericEducationID
 from gabm.abm.attributes.income import IncomeID as GenericIncomeID
 from gabm.abm.attributes.region import RegionID as GenericRegionID
 
-from cag.abm.attributes.education import EducationID, SurveyEducationMap
+from cag.abm.attributes.education import (
+    SURVEY_EDUCATION_DESCRIPTIONS,
+    EducationID,
+    SurveyEducationMap,
+)
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.region import RegionID, UKRegionMap
+
+
+def test_survey_education_descriptions_cover_declared_ids():
+    assert list(SURVEY_EDUCATION_DESCRIPTIONS) == list(EducationID)
+    codebook = SurveyEducationMap()
+    assert [
+        (key, value.description) for key, value in codebook.items()
+    ] == list(SURVEY_EDUCATION_DESCRIPTIONS.items())
+    undefined = EducationID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert undefined not in codebook
 
 
 @pytest.mark.parametrize(
