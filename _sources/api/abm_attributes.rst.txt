@@ -40,8 +40,3 @@ Attributes Modules
    :members:
    :undoc-members:
    :show-inheritance:
-
-.. automodule:: cag.abm.attributes.mapping
-   :members:
-   :undoc-members:
-   :show-inheritance:

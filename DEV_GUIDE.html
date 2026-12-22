@@ -79,7 +79,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#staging-authored-content-into-the-site">Staging authored content into the site</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#root-documents">Root documents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#sphinx-documentation">Sphinx Documentation</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#sphinx-api-documentation-and-autosummary">Sphinx API Documentation and Autosummary</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sphinx-api-documentation-navigation">Sphinx API Documentation Navigation</a></li>
 </ul>
 </li>
 </ul>
@@ -87,7 +87,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#packaging-and-deployment">Packaging and Deployment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#branch-protection">Branch Protection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#maintainer-guide">Maintainer Guide</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#pypi-release-process">PyPI Release Process</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#release-process">Release process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#branch-and-documentation-deployment">Branch and Documentation Deployment</a></li>
 </ul>
 </li>
@@ -408,6 +408,14 @@ change. Then update all CAG production manifests, validate the actual PyPI
 artifact without source overrides, and merge the dependent CAG integration.
 Keep the original golden fixtures unless an intentional behaviour change is
 separately approved.</p>
+<p>For the planned GABM 0.8.0 upgrade, note that the current <code class="docutils literal notranslate"><span class="pre">gabm~=0.7.2</span></code>
+constraint does not allow 0.8.0. A Git tag alone does not establish that the
+package is available on PyPI: verify the intended artifact is published before
+making CAG depend on it. Update the relevant runtime, development, packaging,
+and environment manifests together, then check the resolved GABM version and
+import path in a clean environment without an editable install or source
+override. Run focused attribute/codebook tests and the relevant CAG regression
+suite, preserving survey IDs and descriptions unless a change is intentional.</p>
 <p>Update the <a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">refactor plan</span></a> after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;
@@ -780,16 +788,30 @@ after a successful build, including with <code class="docutils literal notransla
 </div>
 <p>This should deploy/update the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch on your origin Fork. If your Fork uses the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch for <a class="reference external" href="https://docs.github.com/en/pages">GitHub Pages</a>, then the documentation should update there.</p>
 <p>If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.</p>
-<section id="sphinx-api-documentation-and-autosummary">
-<h4>Sphinx API Documentation and Autosummary<a class="headerlink" href="#sphinx-api-documentation-and-autosummary" title="Link to this heading"></a></h4>
-<p>Climate-Action-GABM uses Sphinx with the autosummary extension to generate API documentation for all major modules. To document new modules:</p>
+<section id="sphinx-api-documentation-navigation">
+<h4>Sphinx API Documentation Navigation<a class="headerlink" href="#sphinx-api-documentation-navigation" title="Link to this heading"></a></h4>
+<p>Climate-Action-GABM uses explicit maintained API pages for navigation:</p>
 <ul class="simple">
-<li><p>Import the new module in the appropriate <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file so Sphinx can discover it (e.g., add <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.my_module</span> <span class="pre">import</span> <span class="pre">*</span></code>).</p></li>
-<li><p>Add the module to the API Reference toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> (as an <code class="docutils literal notranslate"><span class="pre">_autosummary/</span></code> entry) to ensure it appears in the documentation navigation.</p></li>
-<li><p>You do not need to manually maintain individual <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files for each module; autosummary will generate them automatically during <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>.</p></li>
-<li><p>If you remove or rename modules, update both the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> imports and the API Reference list in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
-<li><p>You may delete stale <code class="docutils literal notranslate"><span class="pre">.rst</span></code> files in <code class="docutils literal notranslate"><span class="pre">_autosummary</span></code> if they are no longer referenced.</p></li>
+<li><p>The API Reference entry point is <code class="docutils literal notranslate"><span class="pre">docs/api.rst</span></code>.</p></li>
+<li><p>The API sidebar/detail structure is controlled by the toctree in
+<code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> (API Reference section) and the API subpage toctree in
+<code class="docutils literal notranslate"><span class="pre">docs/api.rst</span></code>.</p></li>
+<li><p>Module-level API content is authored in <code class="docutils literal notranslate"><span class="pre">docs/api/*.rst</span></code> (for example
+agent/environment/attributes/elections/io pages), each with <code class="docutils literal notranslate"><span class="pre">automodule</span></code>
+directives.</p></li>
 </ul>
+<p>When documenting a new module:</p>
+<ul class="simple">
+<li><p>Add or update an API subpage under <code class="docutils literal notranslate"><span class="pre">docs/api/</span></code> and include the module with
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">automodule::</span></code>.</p></li>
+<li><p>Ensure the page appears in <code class="docutils literal notranslate"><span class="pre">docs/api.rst</span></code>’s toctree.</p></li>
+<li><p>Keep API toctree depth in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> suitable for discoverability
+(<code class="docutils literal notranslate"><span class="pre">maxdepth:</span> <span class="pre">3</span></code> currently).</p></li>
+<li><p>If module paths are renamed, update the corresponding <code class="docutils literal notranslate"><span class="pre">automodule</span></code> directives
+and API toctree entries.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">docs/_autosummary/</span></code> files are generated artifacts and are not maintained as
+authoritative navigation sources in this repository.</p>
 <p>Preview the Sphinx documentation by opening <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in a web browser.</p>
 </section>
 </section>
@@ -830,45 +852,69 @@ This file is preferred over setup.py for static, declarative configuration.</p><
 <section id="maintainer-guide">
 <h2>Maintainer Guide<a class="headerlink" href="#maintainer-guide" title="Link to this heading"></a></h2>
 <p>This section is aimed at developers that are maintainers. Developers that are not maintainers are requested to refrain from publishing releases to PyPI so maintainers can ensure project integrity and security.</p>
-<section id="pypi-release-process">
-<h3>PyPI Release Process<a class="headerlink" href="#pypi-release-process" title="Link to this heading"></a></h3>
-<p>To release a new version of Climate-Action-GABM to <a class="reference external" href="https://pypi.org/">PyPI</a>, follow these steps:</p>
+<section id="release-process">
+<h3>Release process<a class="headerlink" href="#release-process" title="Link to this heading"></a></h3>
+<p>A Git tag identifies a commit, a GitHub Release is a separate page with release
+notes, and PyPI publication is a separate package upload. None of these steps
+automatically performs the others. Maintainers should:</p>
 <ol class="arabic">
-<li><p><strong>Update Version</strong>: Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> to update the version everywhere (including <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/setup.cfg">setup.cfg</a>, <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/pyproject.toml">pyproject.toml</a>, and <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/__init__.py">src/cag/<strong>init</strong>.py</a>). Use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span> <span class="pre">part=minor</span></code> or <code class="docutils literal notranslate"><span class="pre">part=major</span></code> for non-patch bumps. Commit and push the changes before continuing.</p></li>
-<li><p><strong>Build the Package</strong>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build
+<li><p><strong>Prepare the release.</strong> On a feature branch, update <code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code> with the
+version and release notes. Run <code class="docutils literal notranslate"><span class="pre">bump2version</span> <span class="pre">--no-tag</span> <span class="pre">--list</span> <span class="pre">patch</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">minor</span></code> / <code class="docutils literal notranslate"><span class="pre">major</span></code>) to update the files listed in <code class="docutils literal notranslate"><span class="pre">.bumpversion.cfg</span></code> and
+create the configured version commit without a premature tag. Review and
+commit any remaining changes, then push and merge via a PR. Sync local
+<code class="docutils literal notranslate"><span class="pre">main</span></code> with the intended merged release commit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bump-version</span></code> uses <code class="docutils literal notranslate"><span class="pre">--allow-dirty</span></code> and creates both a commit and a
+local tag. CAG’s current release script always attempts to create its own
+tag, so an existing local tag will make it fail even if it points to the
+desired commit. Inspect existing local and remote tags before proceeding;
+never delete or move a published tag without a deliberate recovery decision.</p>
+</li>
+<li><p><strong>Validate.</strong> Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>, and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code>, and
+resolve failures before releasing. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">build-test</span></code> builds distributions,
+installs the wheel in a fresh environment and checks the import; it does not
+run the test suite. Its CLI help check is optional and may only warn on
+failure, so investigate any warning separately. Build targets run
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-prep</span></code>, which syncs dependency metadata and regenerates
+<code class="docutils literal notranslate"><span class="pre">README-pypi.md</span></code>; review any resulting changes.</p></li>
+<li><p><strong>Tag the merged commit.</strong> From a clean worktree on the intended <code class="docutils literal notranslate"><span class="pre">main</span></code>
+commit, create and inspect a release branch before running the tag target:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>release/X.Y.Z
+git<span class="w"> </span>show<span class="w"> </span>--no-patch<span class="w"> </span>--oneline<span class="w"> </span>HEAD
+git<span class="w"> </span>tag<span class="w"> </span>-l<span class="w"> </span><span class="s1">'vX.Y.Z'</span>
+git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>origin<span class="w"> </span><span class="s1">'refs/tags/vX.Y.Z'</span>
+git<span class="w"> </span>ls-remote<span class="w"> </span>--tags<span class="w"> </span>upstream<span class="w"> </span><span class="s1">'refs/tags/vX.Y.Z'</span>
+make<span class="w"> </span>release<span class="w"> </span><span class="nv">VERSION</span><span class="o">=</span>X.Y.Z<span class="w"> </span><span class="nv">BRANCH</span><span class="o">=</span>release/X.Y.Z
 </pre></div>
 </div>
-<p>This runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-prep</span></code> (sync requirements metadata + regenerate <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/README-pypi.md">README-pypi.md</a>) and then creates <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code> and <code class="docutils literal notranslate"><span class="pre">.whl</span></code> files in <code class="docutils literal notranslate"><span class="pre">dist/</span></code>.</p>
+<p>The current target does <strong>not</strong> sync or rebase the branch first. Its script
+checks out the requested branch and, if checkout fails, attempts to create it
+from the current commit. It creates an annotated tag and pushes it to
+<strong>both</strong> <code class="docutils literal notranslate"><span class="pre">origin</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream</span></code>; it does not push the branch, create a
+GitHub Release, or publish to PyPI. A push can fail after one remote has
+succeeded; inspect both before retrying. Do not use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">delete-release</span></code> as
+routine cleanup: it deletes the tag locally and from both remotes.</p>
 </li>
-<li><p><strong>Test the Build</strong>:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>build-test
+<li><p><strong>Optionally draft a GitHub Release.</strong> With <code class="docutils literal notranslate"><span class="pre">gh</span></code> installed and authenticated
+for the intended repository, create a draft from the existing remote tag:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>vX.Y.Z<span class="w"> </span>--repo<span class="w"> </span>compolis/Climate-Action-GABM<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--verify-tag<span class="w"> </span>--draft<span class="w"> </span>--generate-notes
 </pre></div>
 </div>
-<p>This installs the built package in a clean environment and runs the test suite.</p>
+<p>Select the repository explicitly; a release on upstream does not create one
+on a fork. Review the generated notes against <code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code>, then publish
+the draft deliberately in GitHub. CAG does not currently have a dedicated
+Makefile target for this step.</p>
 </li>
-<li><p><strong>Upload to TestPyPI (optional but recommended):</strong></p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>testpypi-release
-</pre></div>
-</div>
-<p>This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span>climate-action-gabm
-</pre></div>
-</div>
-<p>You will need to have an account on https://test.pypi.org and have created an API key for this to work.</p>
-</li>
-<li><p><strong>Upload to PyPI:</strong></p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>pypi-release
-</pre></div>
-</div>
-<p>This uploads the package to the official PyPI repository.
-You will need to have an account on https://pypi.org and have created an API key for this to work.</p>
-</li>
-<li><p><strong>Verify Release:</strong></p>
-<ul class="simple">
-<li><p>Check the PyPI page and test installation as a user ensuring the instructions in the <a class="reference internal" href="USER_GUIDE.html"><span class="std std-doc">User Guide</span></a> work.</p></li>
-</ul>
-</li>
+<li><p><strong>Publish to PyPI.</strong> Optionally run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">testpypi-release</span></code> and test
+installation from TestPyPI first. Then run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">pypi-release</span></code> with the
+appropriate credentials. Both targets build and upload packages; publication
+is separate from tagging and should be deliberate.</p></li>
+<li><p><strong>Verify.</strong> Check both remote tags, the GitHub Release if created, and the
+PyPI package. Install the released <code class="docutils literal notranslate"><span class="pre">climate-action-gabm</span></code> version in a clean
+environment, confirm the resolved GABM version and import path, and verify
+the published documentation if it changed.</p></li>
 </ol>
 <p>For more details, see the <a class="reference external" href="https://packaging.python.org/">Python Packaging User Guide</a>.</p>
 </section>

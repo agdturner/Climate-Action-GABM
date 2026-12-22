@@ -4,6 +4,8 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+## [v0.11.0]
+
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,
   packaging, and environment manifests from `gabm~=0.7.2` to `gabm~=0.8.0`,
   and refreshed [DEV_QUICKSTART.md](DEV_QUICKSTART.md) upgrade guidance to use
@@ -96,7 +98,7 @@ A summary of changes are documented in this file.
   explicitly that changes should be made on feature branches and merged via PR
   (no direct commits to `main`) to keep `main` stable.
 
-## [0.10.0]
+## [v0.10.0]
 
 - **PyPI release automation parity with GABM.** Added
   Makefile-driven packaging preparation via `make pypi-prep`, wired
@@ -108,10 +110,10 @@ A summary of changes are documented in this file.
   metadata is regenerated from repository sources before build/upload.
 
 - **CAG→GABM attribute compatibility adapters.** Added explicit
-  mapping helpers in [src/cag/abm/attributes/mapping.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/mapping.py)
+  mapping helpers in [src/cag/abm/attributes/mapping.py](src/cag/abm/attributes/mapping.py)
   for education, income, and region survey IDs to coarse GABM IDs, with
   unknown/out-of-range inputs mapping to `UNKNOWN`. Added contract coverage in
-  [tests/abm/attributes/test_attribute_compat_contracts.py](https://github.com/compolis/Climate-Action-GABM/blob/main/tests/abm/attributes/test_attribute_compat_contracts.py)
+  [tests/abm/attributes/test_attribute_compat_contracts.py](tests/abm/attributes/test_attribute_compat_contracts.py)
   and API reference exposure in [docs/api.rst](api.rst).
 
 - **PyPI README enrichment.** The generated

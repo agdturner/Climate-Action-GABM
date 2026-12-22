@@ -37,7 +37,7 @@ Documentation: <https://compolis.github.io/Climate-Action-GABM/>
 
 Issue tracker: <https://github.com/compolis/Climate-Action-GABM/issues>
 
-Current stable version: **0.10.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
+Current stable version: **0.11.0** (see [CHANGE_LOG.md](CHANGE_LOG.md)).
 
 
 ## Overview
