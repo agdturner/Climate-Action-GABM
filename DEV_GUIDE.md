@@ -252,6 +252,15 @@ artifact without source overrides, and merge the dependent CAG integration.
 Keep the original golden fixtures unless an intentional behaviour change is
 separately approved.
 
+For the planned GABM 0.8.0 upgrade, note that the current `gabm~=0.7.2`
+constraint does not allow 0.8.0. A Git tag alone does not establish that the
+package is available on PyPI: verify the intended artifact is published before
+making CAG depend on it. Update the relevant runtime, development, packaging,
+and environment manifests together, then check the resolved GABM version and
+import path in a clean environment without an editable install or source
+override. Run focused attribute/codebook tests and the relevant CAG regression
+suite, preserving survey IDs and descriptions unless a change is intentional.
+
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;
@@ -610,37 +619,76 @@ The gh-pages branch is protected from deletion.
 This section is aimed at developers that are maintainers. Developers that are not maintainers are requested to refrain from publishing releases to PyPI so maintainers can ensure project integrity and security.
 
 
-### PyPI Release Process
-To release a new version of Climate-Action-GABM to [PyPI](https://pypi.org/), follow these steps:
+### Release process
 
-1. **Update Version**: Run `make bump-version` to update the version everywhere (including [setup.cfg](setup.cfg), [pyproject.toml](pyproject.toml), and [src/cag/__init__.py](src/cag/__init__.py)). Use `make bump-version part=minor` or `part=major` for non-patch bumps. Commit and push the changes before continuing.
-2. **Build the Package**:
-	```sh
-	make build
-	```
-	This runs `make pypi-prep` (sync requirements metadata + regenerate [README-pypi.md](README-pypi.md)) and then creates `.tar.gz` and `.whl` files in `dist/`.
-3. **Test the Build**:
-	```sh
-	make build-test
-	```
-	This installs the built package in a clean environment and runs the test suite.
-4. **Upload to TestPyPI (optional but recommended):**
-	```sh
-	make testpypi-release
-	```
-	This uploads the package to TestPyPI. Test installation from TestPyPI in a clean environment:
-	```sh
-	pip install --index-url https://test.pypi.org/simple/ climate-action-gabm
-	```
-	You will need to have an account on https://test.pypi.org and have created an API key for this to work.
-5. **Upload to PyPI:**
-	```sh
-	make pypi-release
-	```
-	This uploads the package to the official PyPI repository.
-	You will need to have an account on https://pypi.org and have created an API key for this to work.
-6. **Verify Release:**
-	- Check the PyPI page and test installation as a user ensuring the instructions in the [User Guide](USER_GUIDE.md) work.
+A Git tag identifies a commit, a GitHub Release is a separate page with release
+notes, and PyPI publication is a separate package upload. None of these steps
+automatically performs the others. Maintainers should:
+
+1. **Prepare the release.** On a feature branch, update `CHANGE_LOG.md` with the
+   version and release notes. Run `bump2version --no-tag --list patch` (or
+   `minor` / `major`) to update the files listed in `.bumpversion.cfg` and
+   create the configured version commit without a premature tag. Review and
+   commit any remaining changes, then push and merge via a PR. Sync local
+   `main` with the intended merged release commit.
+
+   `make bump-version` uses `--allow-dirty` and creates both a commit and a
+   local tag. CAG's current release script always attempts to create its own
+   tag, so an existing local tag will make it fail even if it points to the
+   desired commit. Inspect existing local and remote tags before proceeding;
+   never delete or move a published tag without a deliberate recovery decision.
+
+2. **Validate.** Run `make test`, `make docs`, and `make build-test`, and
+   resolve failures before releasing. `make build-test` builds distributions,
+   installs the wheel in a fresh environment and checks the import; it does not
+   run the test suite. Its CLI help check is optional and may only warn on
+   failure, so investigate any warning separately. Build targets run
+   `make pypi-prep`, which syncs dependency metadata and regenerates
+   `README-pypi.md`; review any resulting changes.
+
+3. **Tag the merged commit.** From a clean worktree on the intended `main`
+   commit, create and inspect a release branch before running the tag target:
+
+   ```sh
+   git switch main
+   git switch -c release/X.Y.Z
+   git show --no-patch --oneline HEAD
+   git tag -l 'vX.Y.Z'
+   git ls-remote --tags origin 'refs/tags/vX.Y.Z'
+   git ls-remote --tags upstream 'refs/tags/vX.Y.Z'
+   make release VERSION=X.Y.Z BRANCH=release/X.Y.Z
+   ```
+
+   The current target does **not** sync or rebase the branch first. Its script
+   checks out the requested branch and, if checkout fails, attempts to create it
+   from the current commit. It creates an annotated tag and pushes it to
+   **both** `origin` and `upstream`; it does not push the branch, create a
+   GitHub Release, or publish to PyPI. A push can fail after one remote has
+   succeeded; inspect both before retrying. Do not use `make delete-release` as
+   routine cleanup: it deletes the tag locally and from both remotes.
+
+4. **Optionally draft a GitHub Release.** With `gh` installed and authenticated
+   for the intended repository, create a draft from the existing remote tag:
+
+   ```sh
+   gh release create vX.Y.Z --repo compolis/Climate-Action-GABM \
+     --verify-tag --draft --generate-notes
+   ```
+
+   Select the repository explicitly; a release on upstream does not create one
+   on a fork. Review the generated notes against `CHANGE_LOG.md`, then publish
+   the draft deliberately in GitHub. CAG does not currently have a dedicated
+   Makefile target for this step.
+
+5. **Publish to PyPI.** Optionally run `make testpypi-release` and test
+   installation from TestPyPI first. Then run `make pypi-release` with the
+   appropriate credentials. Both targets build and upload packages; publication
+   is separate from tagging and should be deliberate.
+
+6. **Verify.** Check both remote tags, the GitHub Release if created, and the
+   PyPI package. Install the released `climate-action-gabm` version in a clean
+   environment, confirm the resolved GABM version and import path, and verify
+   the published documentation if it changed.
 
 For more details, see the [Python Packaging User Guide](https://packaging.python.org/).
 
