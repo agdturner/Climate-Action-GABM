@@ -4,8 +4,6 @@ Region module for Climate-Action-GABM.
 
 # Standard library imports
 from enum import Enum
-import logging
-from typing import Dict
 # Local imports
 from gabm.abm.attributes.region import Region
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
@@ -27,51 +25,29 @@ class RegionID(GABMAttributeID, Enum):
     NORTHERN_IRELAND = 12
     NON_UK = 13
 
-    def __init__(self, region_id: int):
-        super().__init__(region_id)
+SURVEY_REGION_DESCRIPTIONS: dict[RegionID, str] = {
+    RegionID.UNKNOWN: "unknown",
+    RegionID.NORTH_EAST: "North East",
+    RegionID.NORTH_WEST: "North West",
+    RegionID.YORKSHIRE_AND_THE_HUMBER: "Yorkshire and the Humber",
+    RegionID.EAST_MIDLANDS: "East Midlands",
+    RegionID.WEST_MIDLANDS: "West Midlands",
+    RegionID.EAST_OF_ENGLAND: "East of England",
+    RegionID.LONDON: "London",
+    RegionID.SOUTH_EAST: "South East",
+    RegionID.SOUTH_WEST: "South West",
+    RegionID.WALES: "Wales",
+    RegionID.SCOTLAND: "Scotland",
+    RegionID.NORTHERN_IRELAND: "Northern Ireland",
+    RegionID.NON_UK: "Non UK",
+}
+
 
 class UKRegionMap(GABMAttributeMap):
-    """
-    A mapping of RegionIds to Region.
+    """A mapping of survey Region IDs to Region attributes."""
 
-    By default, the map is initialized as follows::
-
-        items: Dict[RegionID, Region] = {
-            RegionID.UNKNOWN: Region(RegionID.UNKNOWN, "unknown"),
-            RegionID.NORTH_EAST: Region(RegionID.NORTH_EAST, "North East"),
-            RegionID.NORTH_WEST: Region(RegionID.NORTH_WEST, "North West"),
-            RegionID.YORKSHIRE_AND_THE_HUMBER: Region(RegionID.YORKSHIRE_AND_THE_HUMBER, "Yorkshire and the Humber"),
-            RegionID.EAST_MIDLANDS: Region(RegionID.EAST_MIDLANDS, "East Midlands"),
-            RegionID.WEST_MIDLANDS: Region(RegionID.WEST_MIDLANDS, "West Midlands"),
-            RegionID.EAST_OF_ENGLAND: Region(RegionID.EAST_OF_ENGLAND, "East of England"),
-            RegionID.LONDON: Region(RegionID.LONDON, "London"),
-            RegionID.SOUTH_EAST: Region(RegionID.SOUTH_EAST, "South East"),
-            RegionID.SOUTH_WEST: Region(RegionID.SOUTH_WEST, "South West"),
-            RegionID.WALES: Region(RegionID.WALES, "Wales"),
-            RegionID.SCOTLAND: Region(RegionID.SCOTLAND, "Scotland"),
-            RegionID.NORTHERN_IRELAND: Region(RegionID.NORTHERN_IRELAND, "Northern Ireland"),
-            RegionID.NON_UK: Region(RegionID.NON_UK, "Non UK")
-        }
-        super().__init__(items)
-    """
     def __init__(self):
-        """
-        Initialize.
-        """
-        items: Dict[RegionID, Region] = {
-            RegionID.UNKNOWN: Region(RegionID.UNKNOWN, "unknown"),
-            RegionID.NORTH_EAST: Region(RegionID.NORTH_EAST, "North East"),
-            RegionID.NORTH_WEST: Region(RegionID.NORTH_WEST, "North West"),
-            RegionID.YORKSHIRE_AND_THE_HUMBER: Region(RegionID.YORKSHIRE_AND_THE_HUMBER, "Yorkshire and the Humber"),
-            RegionID.EAST_MIDLANDS: Region(RegionID.EAST_MIDLANDS, "East Midlands"),
-            RegionID.WEST_MIDLANDS: Region(RegionID.WEST_MIDLANDS, "West Midlands"),
-            RegionID.EAST_OF_ENGLAND: Region(RegionID.EAST_OF_ENGLAND, "East of England"),
-            RegionID.LONDON: Region(RegionID.LONDON, "London"),
-            RegionID.SOUTH_EAST: Region(RegionID.SOUTH_EAST, "South East"),
-            RegionID.SOUTH_WEST: Region(RegionID.SOUTH_WEST, "South West"),
-            RegionID.WALES: Region(RegionID.WALES, "Wales"),
-            RegionID.SCOTLAND: Region(RegionID.SCOTLAND, "Scotland"),
-            RegionID.NORTHERN_IRELAND: Region(RegionID.NORTHERN_IRELAND, "Northern Ireland"),
-            RegionID.NON_UK: Region(RegionID.NON_UK, "Non UK")
-        }
-        super().__init__(items)
+        super().__init__({
+            region_id: Region(region_id, description)
+            for region_id, description in SURVEY_REGION_DESCRIPTIONS.items()
+        })

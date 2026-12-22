@@ -3,7 +3,6 @@ Family module for Climate-Action-GABM.
 """
 
 from enum import Enum
-from typing import Dict
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
@@ -13,35 +12,24 @@ class FamilyID(GABMAttributeID, Enum):
     NOT_PARENT = 1
     PARENT = 2
 
-    def __init__(self, family_id: int):
-        super().__init__(family_id)
-
 class Family(GABMAttribute):
     """A parenthood category and its persona description."""
 
     def __init__(self, family_id: FamilyID, description: str):
         super().__init__(family_id, description)
 
+SURVEY_FAMILY_DESCRIPTIONS: dict[FamilyID, str] = {
+    FamilyID.UNKNOWN: "unknown",
+    FamilyID.NOT_PARENT: "not a parent",
+    FamilyID.PARENT: "a parent",
+}
+
+
 class SurveyFamilyMap(GABMAttributeMap):
-    """
-    A mapping of FamilyIds to Families.
+    """A mapping of survey family IDs to Family attributes."""
 
-    By default, the map is initialized as follows::
-
-        items: Dict[FamilyID, Family] = {
-            FamilyID.UNKNOWN: Family(FamilyID.UNKNOWN, "unknown"),
-            FamilyID.NOT_PARENT: Family(FamilyID.NOT_PARENT, "not a parent"),
-            FamilyID.PARENT: Family(FamilyID.PARENT, "a parent")
-        }
-        super().__init__(items)
-    """
     def __init__(self):
-        """
-        Initialize.
-        """
-        items: Dict[FamilyID, Family] = {
-            FamilyID.UNKNOWN: Family(FamilyID.UNKNOWN, "unknown"),
-            FamilyID.NOT_PARENT: Family(FamilyID.NOT_PARENT, "not a parent"),
-            FamilyID.PARENT: Family(FamilyID.PARENT, "a parent")
-        }
-        super().__init__(items)
+        super().__init__({
+            family_id: Family(family_id, description)
+            for family_id, description in SURVEY_FAMILY_DESCRIPTIONS.items()
+        })

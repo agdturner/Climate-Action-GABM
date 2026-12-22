@@ -17,8 +17,31 @@ from cag.abm.attributes.education import (
     EducationID,
     SurveyEducationMap,
 )
-from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
-from cag.abm.attributes.region import RegionID, UKRegionMap
+from cag.abm.attributes.ethnicity import (
+    SURVEY_ETHNICITY_DESCRIPTIONS,
+    EthnicityID,
+    SurveyEthnicityMap,
+)
+from cag.abm.attributes.family import (
+    SURVEY_FAMILY_DESCRIPTIONS,
+    FamilyID,
+    SurveyFamilyMap,
+)
+from cag.abm.attributes.income import (
+    SURVEY_INCOME_DESCRIPTIONS,
+    IncomeID,
+    SurveyIncomeMap,
+)
+from cag.abm.attributes.politics import (
+    SURVEY_POLITICS_DESCRIPTIONS,
+    PoliticsID,
+    SurveyPoliticsMap,
+)
+from cag.abm.attributes.region import (
+    SURVEY_REGION_DESCRIPTIONS,
+    RegionID,
+    UKRegionMap,
+)
 
 
 def test_survey_education_descriptions_cover_declared_ids():
@@ -31,6 +54,24 @@ def test_survey_education_descriptions_cover_declared_ids():
     assert undefined.id == 999
     assert undefined.name is None
     assert undefined not in codebook
+
+
+@pytest.mark.parametrize(
+    ("id_type", "catalog", "map_type"),
+    [
+        (IncomeID, SURVEY_INCOME_DESCRIPTIONS, SurveyIncomeMap),
+        (RegionID, SURVEY_REGION_DESCRIPTIONS, UKRegionMap),
+        (EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS, SurveyEthnicityMap),
+        (FamilyID, SURVEY_FAMILY_DESCRIPTIONS, SurveyFamilyMap),
+        (PoliticsID, SURVEY_POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
+    ],
+)
+def test_survey_description_catalogs_cover_declared_ids(id_type, catalog, map_type):
+    assert list(catalog) == list(id_type)
+    codebook = map_type()
+    assert [
+        (key, value.description) for key, value in codebook.items()
+    ] == list(catalog.items())
 
 
 @pytest.mark.parametrize(
