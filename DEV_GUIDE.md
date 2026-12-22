@@ -562,16 +562,30 @@ This should deploy/update the `gh-pages` branch on your origin Fork. If your For
 
 If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.
 
-#### Sphinx API Documentation and Autosummary
+#### Sphinx API Documentation Navigation
 
+Climate-Action-GABM uses explicit maintained API pages for navigation:
 
-Climate-Action-GABM uses Sphinx with the autosummary extension to generate API documentation for all major modules. To document new modules:
+- The API Reference entry point is `docs/api.rst`.
+- The API sidebar/detail structure is controlled by the toctree in
+  `docs/index.md` (API Reference section) and the API subpage toctree in
+  `docs/api.rst`.
+- Module-level API content is authored in `docs/api/*.rst` (for example
+  agent/environment/attributes/elections/io pages), each with `automodule`
+  directives.
 
-- Import the new module in the appropriate `__init__.py` file so Sphinx can discover it (e.g., add `from .my_module import *`).
-- Add the module to the API Reference toctree in `docs/index.md` (as an `_autosummary/` entry) to ensure it appears in the documentation navigation.
-- You do not need to manually maintain individual `.rst` files for each module; autosummary will generate them automatically during `make docs`.
-- If you remove or rename modules, update both the `__init__.py` imports and the API Reference list in `docs/index.md`.
-- You may delete stale `.rst` files in `_autosummary` if they are no longer referenced.
+When documenting a new module:
+
+- Add or update an API subpage under `docs/api/` and include the module with
+  `.. automodule::`.
+- Ensure the page appears in `docs/api.rst`'s toctree.
+- Keep API toctree depth in `docs/index.md` suitable for discoverability
+  (`maxdepth: 3` currently).
+- If module paths are renamed, update the corresponding `automodule` directives
+  and API toctree entries.
+
+`docs/_autosummary/` files are generated artifacts and are not maintained as
+authoritative navigation sources in this repository.
 
 Preview the Sphinx documentation by opening `docs/_build/html/index.html` in a web browser.
 

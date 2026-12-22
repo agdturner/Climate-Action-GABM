@@ -43,6 +43,7 @@ autodoc_default_options = {
 	'undoc-members': True,
 	'show-inheritance': True,
 }
+autodoc_member_order = 'bysource'
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', '_autosummary', '_extra', 'Thumbs.db', '.DS_Store', 'index.rst', 'README.md']
