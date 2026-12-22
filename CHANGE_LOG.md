@@ -4,6 +4,18 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,
+  packaging, and environment manifests from `gabm~=0.7.2` to `gabm~=0.8.0`,
+  and refreshed [DEV_QUICKSTART.md](DEV_QUICKSTART.md) upgrade guidance to use
+  a dedicated `gabm-0.8.0` environment.
+
+- **Typed survey codebook catalogs across CAG attributes.** Extended the
+  explicit ID-to-description catalog pattern from education to income, region,
+  ethnicity, family, and politics attribute modules, preserving survey IDs,
+  descriptions, and lookup behavior while centralizing map construction from
+  typed catalogs. Added compatibility assertions in
+  [tests/abm/attributes/test_attribute_codebooks.py](tests/abm/attributes/test_attribute_codebooks.py).
+
 - **README/PyPI metadata alignment with GABM conventions.** Updated
   [README.md](README.md) top badges and project links to include both the
   hosted Sphinx documentation and PyPI package. Refactored
