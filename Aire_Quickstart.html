@@ -91,7 +91,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#common-errors-and-fixes">12. Common errors and fixes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#updating-the-repo-on-aire-later">13. Updating the repo on Aire later</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#re-clone-the-repo-from-scratch">14. Re-clone the repo from scratch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#appendix-a-flag-reference">Appendix A. Flag reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#appendix-a-flag-reference-every-sim-config-knob">Appendix A. Flag reference</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#worked-examples">Worked examples</a></li>
 </ul>
 </li>
@@ -140,7 +140,7 @@
            <div itemprop="articleBody">
              
   <section id="aire-quickstart-run-climate-action-gabm-on-leeds-s-hpc">
-<h1>Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC<a class="headerlink" href="#aire-quickstart-run-climate-action-gabm-on-leeds-s-hpc" title="Link to this heading"></a></h1>
+<span id="aire-quickstart--run-climate-action-gabm-on-leedss-hpc"></span><h1>Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC<a class="headerlink" href="#aire-quickstart-run-climate-action-gabm-on-leeds-s-hpc" title="Link to this heading"></a></h1>
 <p>A repo-specific, copy-pasteable recipe for running Climate-Action-GABM on Leeds’s <a class="reference external" href="https://arc.leeds.ac.uk/aire/">Aire</a> HPC: from a fresh account to a completed <strong>smoke</strong> job and a canonical <strong>split50 Run-14</strong>, then results back on your laptop.</p>
 <p>For Calder-specific launch commands, use <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/guides/hpc/Calder_Quickstart.md">Calder_Quickstart.md</a>.
 For launcher controls and compatibility rules, use
@@ -226,7 +226,7 @@ example:</p>
 </section>
 <hr class="docutils" />
 <section id="prerequisites">
-<h2>1. Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<span id="1-prerequisites"></span><h2>1. Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>You need</p></th>
@@ -257,7 +257,7 @@ example:</p>
 </section>
 <hr class="docutils" />
 <section id="ssh-into-aire">
-<h2>2. SSH into Aire<a class="headerlink" href="#ssh-into-aire" title="Link to this heading"></a></h2>
+<span id="2-ssh-into-aire"></span><h2>2. SSH into Aire<a class="headerlink" href="#ssh-into-aire" title="Link to this heading"></a></h2>
 <p>From your laptop:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>&lt;your-username&gt;@&lt;aire-login-host&gt;
 </pre></div>
@@ -278,19 +278,19 @@ route. Authentication and gateway requirements remain those of the service.</p>
 </section>
 <hr class="docutils" />
 <section id="one-time-prep-on-aire">
-<h2>3. One-time prep on Aire<a class="headerlink" href="#one-time-prep-on-aire" title="Link to this heading"></a></h2>
+<span id="3-one-time-prep-on-aire"></span><h2>3. One-time prep on Aire<a class="headerlink" href="#one-time-prep-on-aire" title="Link to this heading"></a></h2>
 <p>Do these once per Aire account. If you later re-clone the repo, you only repeat §3.3 (clone) and possibly §3.4 (env) — see §14.</p>
 <blockquote>
 <div><p><strong>⚠ Every new login shell needs <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">miniforge</span></code>.</strong> Aire does <strong>not</strong> auto-load conda — in a fresh shell <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span> <span class="pre">cag</span></code> gives <code class="docutils literal notranslate"><span class="pre">conda:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code> until you load the module. Same for <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">add</span> <span class="pre">apptainer</span></code> before re-pulling the SIF. To make it automatic, append <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">miniforge</span></code> to <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>.</p>
 </div></blockquote>
 <section id="move-to-your-home-directory">
-<h3>3.1 Move to your home directory<a class="headerlink" href="#move-to-your-home-directory" title="Link to this heading"></a></h3>
+<span id="31-move-to-your-home-directory"></span><h3>3.1 Move to your home directory<a class="headerlink" href="#move-to-your-home-directory" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
 </pre></div>
 </div>
 </section>
 <section id="generate-an-ssh-key-and-add-it-to-github">
-<h3>3.2 Generate an SSH key and add it to GitHub<a class="headerlink" href="#generate-an-ssh-key-and-add-it-to-github" title="Link to this heading"></a></h3>
+<span id="32-generate-an-ssh-key-and-add-it-to-github"></span><h3>3.2 Generate an SSH key and add it to GitHub<a class="headerlink" href="#generate-an-ssh-key-and-add-it-to-github" title="Link to this heading"></a></h3>
 <p>For SSH cloning, register a GitHub key on Aire. This key authenticates <strong>to
 GitHub</strong>, not to the Aire login service; private repository access depends on
 your GitHub permissions. Check for an existing key before generating one and
@@ -340,7 +340,7 @@ shell history, a script, or repository configuration.</p>
 </details>
 </section>
 <section id="clone-the-repo">
-<h3>3.3 Clone the repo<a class="headerlink" href="#clone-the-repo" title="Link to this heading"></a></h3>
+<span id="33-clone-the-repo"></span><h3>3.3 Clone the repo<a class="headerlink" href="#clone-the-repo" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:compolis/Climate-Action-GABM.git
 <span class="nb">cd</span><span class="w"> </span>Climate-Action-GABM
 </pre></div>
@@ -359,7 +359,7 @@ git<span class="w"> </span>config<span class="w"> </span>core.sshCommand<span cl
 </details>
 </section>
 <section id="build-the-conda-environment">
-<h3>3.4 Build the conda environment<a class="headerlink" href="#build-the-conda-environment" title="Link to this heading"></a></h3>
+<span id="34-build-the-conda-environment"></span><h3>3.4 Build the conda environment<a class="headerlink" href="#build-the-conda-environment" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>load<span class="w"> </span>miniforge
 conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yaml
 </pre></div>
@@ -370,7 +370,7 @@ documentation toolchain. Build times vary. Keep dependency manifests aligned;
 update with <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">env</span> <span class="pre">update</span> <span class="pre">-f</span> <span class="pre">environment.yaml</span> <span class="pre">--prune</span></code> from the repo.</p>
 </section>
 <section id="hugging-face-token">
-<h3>3.5 Hugging Face token<a class="headerlink" href="#hugging-face-token" title="Link to this heading"></a></h3>
+<span id="35-hugging-face-token"></span><h3>3.5 Hugging Face token<a class="headerlink" href="#hugging-face-token" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run.sh</span></code> uses <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> first, otherwise
 <code class="docutils literal notranslate"><span class="pre">${HF_HOME:-$HOME/.cache/huggingface}/token</span></code>. The default file survives logins.
 Use a <strong>read</strong> token from <a class="reference external" href="https://huggingface.co/settings/tokens">https://huggingface.co/settings/tokens</a>. Check the
@@ -400,7 +400,7 @@ finished. Do not save it in a tracked file or a literal shell-history command.</
 </details>
 </section>
 <section id="pull-the-vllm-container">
-<h3>3.6 Pull the vLLM container<a class="headerlink" href="#pull-the-vllm-container" title="Link to this heading"></a></h3>
+<span id="36-pull-the-vllm-container"></span><h3>3.6 Pull the vLLM container<a class="headerlink" href="#pull-the-vllm-container" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">scripts/hpc/aire/run.sh</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">$HOME/vllm-openai_v0.11.0.sif</span></code> — pulled once,
 then reused for compatible deployments. Pinned at <code class="docutils literal notranslate"><span class="pre">v0.11.0</span></code> for reproducibility.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
@@ -419,7 +419,7 @@ Those historical multi-GPU settings are not a drop-in replacement for this
 one-GPU Aire recipe.</p>
 </section>
 <section id="cache-model-weights-before-submitting">
-<h3>3.7 Cache model weights before submitting<a class="headerlink" href="#cache-model-weights-before-submitting" title="Link to this heading"></a></h3>
+<span id="37-cache-model-weights-before-submitting"></span><h3>3.7 Cache model weights before submitting<a class="headerlink" href="#cache-model-weights-before-submitting" title="Link to this heading"></a></h3>
 <p>Avoid relying on a compute job to download weights: compute-node network access
 was not verified in this review, and downloads consume the readiness timeout.
 Follow Research IT’s approved download route. If downloads/container execution
@@ -448,7 +448,7 @@ ensure its cache is compatible with the container’s <code class="docutils lite
 </section>
 <hr class="docutils" />
 <section id="free-sanity-checks-no-gpu">
-<h2>4. Free sanity checks (no GPU)<a class="headerlink" href="#free-sanity-checks-no-gpu" title="Link to this heading"></a></h2>
+<span id="4-free-sanity-checks-no-gpu"></span><h2>4. Free sanity checks (no GPU)<a class="headerlink" href="#free-sanity-checks-no-gpu" title="Link to this heading"></a></h2>
 <p>Confirm the environment and CLI before spending GPU time. These lightweight
 checks do not call an LLM or execute a simulation; startup time varies:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/Climate-Action-GABM
@@ -484,7 +484,7 @@ r14_canonical
 </section>
 <hr class="docutils" />
 <section id="first-sbatch-the-smoke-job">
-<h2>5. First sbatch — the smoke job<a class="headerlink" href="#first-sbatch-the-smoke-job" title="Link to this heading"></a></h2>
+<span id="5-first-sbatch--the-smoke-job"></span><h2>5. First sbatch — the smoke job<a class="headerlink" href="#first-sbatch-the-smoke-job" title="Link to this heading"></a></h2>
 <p>A 10-agent, 2-day run that exercises the basic server/client, surveys, CSV, and
 plot path. It does not cover every branch: peer messaging is disabled. Use it
 as a small canary before a real run.</p>
@@ -516,7 +516,7 @@ in the submission directory; apply the same scratch-log overrides to them.</p></
 </section>
 <hr class="docutils" />
 <section id="first-real-experiment-split50-run-14">
-<h2>6. First real experiment — split50 Run-14<a class="headerlink" href="#first-real-experiment-split50-run-14" title="Link to this heading"></a></h2>
+<span id="6-first-real-experiment--split50-run-14"></span><h2>6. First real experiment — split50 Run-14<a class="headerlink" href="#first-real-experiment-split50-run-14" title="Link to this heading"></a></h2>
 <p>Once the smoke succeeds, submit the canonical research run. Same <code class="docutils literal notranslate"><span class="pre">run.sh</span></code>, different flags.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sbatch<span class="w"> </span>scripts/hpc/aire/run.sh<span class="w"> </span>--preset<span class="w"> </span>r14_canonical<span class="w"> </span>--exposure-targets<span class="w"> </span>split50
 </pre></div>
@@ -582,7 +582,7 @@ does not guarantee recoverable state, and exact replay has known limitations.</p
 </section>
 <hr class="docutils" />
 <section id="reading-the-output">
-<h2>7. Reading the output<a class="headerlink" href="#reading-the-output" title="Link to this heading"></a></h2>
+<span id="7-reading-the-output"></span><h2>7. Reading the output<a class="headerlink" href="#reading-the-output" title="Link to this heading"></a></h2>
 <p>Each run lands in <code class="docutils literal notranslate"><span class="pre">${WORKING_DIR}/cag_runs/run_&lt;jobid&gt;[_&lt;label&gt;]/</span></code>. When a run finishes, check these four first:</p>
 <ol class="arabic simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">run.log</span></code> final TIMING block</strong> — simulation time, per-agent-day cost, no late crashes.</p></li>
@@ -626,7 +626,7 @@ days 0 through 5. The five simulated days are 1-indexed; Day 0 is the anchor.</p
 </section>
 <hr class="docutils" />
 <section id="pull-results-back-to-your-laptop">
-<h2>8. Pull results back to your laptop<a class="headerlink" href="#pull-results-back-to-your-laptop" title="Link to this heading"></a></h2>
+<span id="8-pull-results-back-to-your-laptop"></span><h2>8. Pull results back to your laptop<a class="headerlink" href="#pull-results-back-to-your-laptop" title="Link to this heading"></a></h2>
 <blockquote>
 <div><p><strong>⚠ Run this on your LAPTOP, not inside the Aire ssh session.</strong> The destination path lives on your laptop; if you run <code class="docutils literal notranslate"><span class="pre">rsync</span></code> while still ssh’d into Aire you’ll get <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">failed:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>. Either <code class="docutils literal notranslate"><span class="pre">exit</span></code> the Aire shell first, or open a fresh terminal on your laptop.</p>
 </div></blockquote>
@@ -693,7 +693,7 @@ authentication requirements as interactive access.</p></li>
 </section>
 <hr class="docutils" />
 <section id="monitoring-and-cancelling-jobs">
-<h2>9. Monitoring and cancelling jobs<a class="headerlink" href="#monitoring-and-cancelling-jobs" title="Link to this heading"></a></h2>
+<span id="9-monitoring-and-cancelling-jobs"></span><h2>9. Monitoring and cancelling jobs<a class="headerlink" href="#monitoring-and-cancelling-jobs" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>squeue<span class="w"> </span>--me<span class="w">                                  </span><span class="c1"># all your queued/running jobs</span>
 squeue<span class="w"> </span>-j<span class="w"> </span>&lt;jobid&gt;<span class="w">                            </span><span class="c1"># one job</span>
 tail<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$SCRATCH</span><span class="s2">/cag/slurm/LLM-cag-run_&lt;jobid&gt;.out"</span><span class="w">   </span><span class="c1"># golden-path scratch logs</span>
@@ -721,7 +721,7 @@ submission directory instead.</p>
 </section>
 <hr class="docutils" />
 <section id="resume-a-killed-job">
-<h2>10. Resume a killed job<a class="headerlink" href="#resume-a-killed-job" title="Link to this heading"></a></h2>
+<span id="10-resume-a-killed-job"></span><h2>10. Resume a killed job<a class="headerlink" href="#resume-a-killed-job" title="Link to this heading"></a></h2>
 <p>If a valid completed checkpoint exists, continuation can start after its
 last completed day. Use the same run configuration and a directory under
 scratch. Checkpointing defaults on, but <strong>exact fresh-process replay is not
@@ -756,7 +756,7 @@ changes can still alter research results even when only a warning is emitted.</p
 </section>
 <hr class="docutils" />
 <section id="multi-job-sweep">
-<h2>11. Multi-job sweep<a class="headerlink" href="#multi-job-sweep" title="Link to this heading"></a></h2>
+<span id="11-multi-job-sweep"></span><h2>11. Multi-job sweep<a class="headerlink" href="#multi-job-sweep" title="Link to this heading"></a></h2>
 <p>For ≥3 related jobs (different exposure targets, different reach values, etc.), use the sweep wrapper: one text file lists the per-job flag suffix on each line, the wrapper submits one <code class="docutils literal notranslate"><span class="pre">sbatch</span></code> per line.</p>
 <p>The shipped example, <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/scripts/hpc/aire/sweeps/r14_v2.txt">scripts/hpc/aire/sweeps/r14_v2.txt</a>:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>--preset r14_canonical --exposure-targets split50
@@ -792,7 +792,7 @@ and unquoted, unlike JSON passed directly from an interactive shell:</p>
 </section>
 <hr class="docutils" />
 <section id="common-errors-and-fixes">
-<h2>12. Common errors and fixes<a class="headerlink" href="#common-errors-and-fixes" title="Link to this heading"></a></h2>
+<span id="12-common-errors-and-fixes"></span><h2>12. Common errors and fixes<a class="headerlink" href="#common-errors-and-fixes" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symptom (in <code class="docutils literal notranslate"><span class="pre">LLM-cag-run_&lt;jobid&gt;.err</span></code> or <code class="docutils literal notranslate"><span class="pre">.out</span></code>)</p></th>
@@ -839,7 +839,7 @@ and unquoted, unlike JSON passed directly from an interactive shell:</p>
 </section>
 <hr class="docutils" />
 <section id="updating-the-repo-on-aire-later">
-<h2>13. Updating the repo on Aire later<a class="headerlink" href="#updating-the-repo-on-aire-later" title="Link to this heading"></a></h2>
+<span id="13-updating-the-repo-on-aire-later"></span><h2>13. Updating the repo on Aire later<a class="headerlink" href="#updating-the-repo-on-aire-later" title="Link to this heading"></a></h2>
 <p>The repo will change. To pull updates into your Aire clone:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/Climate-Action-GABM
 git<span class="w"> </span>pull
@@ -854,7 +854,7 @@ conda<span class="w"> </span>env<span class="w"> </span>update<span class="w"> <
 </section>
 <hr class="docutils" />
 <section id="re-clone-the-repo-from-scratch">
-<h2>14. Re-clone the repo from scratch<a class="headerlink" href="#re-clone-the-repo-from-scratch" title="Link to this heading"></a></h2>
+<span id="14-re-clone-the-repo-from-scratch"></span><h2>14. Re-clone the repo from scratch<a class="headerlink" href="#re-clone-the-repo-from-scratch" title="Link to this heading"></a></h2>
 <p>Sometimes a <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> (§13) isn’t enough — a rebased or force-pushed history, a wedged working tree, or you just want a clean slate. This <strong>backs up</strong> the old clone rather than deleting it (in case you left uncommitted run configs or notes in there), clones fresh, then re-points at the conda env and Hugging Face token — both of which live <strong>outside</strong> the repo tree and survive untouched.</p>
 <blockquote>
 <div><p><strong>What survives a reclone (all outside <code class="docutils literal notranslate"><span class="pre">~/Climate-Action-GABM</span></code>):</strong> the <code class="docutils literal notranslate"><span class="pre">cag</span></code> conda env, the model weights cache (<code class="docutils literal notranslate"><span class="pre">$SCRATCH/HF_cache</span></code>), the vLLM <code class="docutils literal notranslate"><span class="pre">.sif</span></code> container, and the HF token file (<code class="docutils literal notranslate"><span class="pre">~/.cache/huggingface/token</span></code>). You normally only re-verify these, not rebuild them.</p>
@@ -893,8 +893,8 @@ do not use wildcard deletion of all backups.</p>
 <p><strong>Next:</strong> you’re back to a working clone. Run the free sanity checks in <a class="reference internal" href="#free-sanity-checks-no-gpu">§4</a> before submitting any job.</p>
 <hr class="docutils" />
 </section>
-<section id="appendix-a-flag-reference">
-<span id="appendix-a-flag-reference-every-sim-config-knob"></span><h2>Appendix A. Flag reference<a class="headerlink" href="#appendix-a-flag-reference" title="Link to this heading"></a></h2>
+<section id="appendix-a-flag-reference-every-sim-config-knob">
+<span id="appendix-a-flag-reference"></span><h2>Appendix A. Flag reference<a class="headerlink" href="#appendix-a-flag-reference-every-sim-config-knob" title="Link to this heading"></a></h2>
 <p>Use the maintained <a class="reference internal" href="Simulation_Configuration_Guide.html"><span class="std std-doc">Simulation Configuration Guide</span></a>
 for research settings and the current checkout’s CLI for exact supported flags:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>cag<span class="w"> </span>--help

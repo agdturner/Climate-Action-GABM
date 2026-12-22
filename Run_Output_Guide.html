@@ -167,7 +167,7 @@
            <div itemprop="articleBody">
              
   <section id="climate-action-gabm-run-output-guide">
-<h1>Climate-Action-GABM — Run Output Guide<a class="headerlink" href="#climate-action-gabm-run-output-guide" title="Link to this heading"></a></h1>
+<span id="climate-action-gabm--run-output-guide"></span><h1>Climate-Action-GABM — Run Output Guide<a class="headerlink" href="#climate-action-gabm-run-output-guide" title="Link to this heading"></a></h1>
 <p>A walk-through of the artefacts produced by a single simulation run, written so a reviewer can open the run directory cold and qualitatively check what the LLM agents said and did.</p>
 <p>This guide is keyed to the run at:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">/</span><span class="n">output</span><span class="o">/</span><span class="n">experiments</span><span class="o">/</span><span class="mi">20260623_140314</span><span class="o">/</span>
@@ -176,7 +176,7 @@
 <p>…but the schema applies to every run produced by <code class="docutils literal notranslate"><span class="pre">save_results()</span></code> and <code class="docutils literal notranslate"><span class="pre">save_result_plots()</span></code> (defined in <code class="docutils literal notranslate"><span class="pre">cag.io.results</span></code> / <code class="docutils literal notranslate"><span class="pre">cag.io.plots</span></code>, with the per-table aggregators in <code class="docutils literal notranslate"><span class="pre">cag.io.aggregators</span></code>; all three are re-exported from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code> for backwards compatibility).</p>
 <hr class="docutils" />
 <section id="quick-orientation">
-<h2>1. Quick orientation<a class="headerlink" href="#quick-orientation" title="Link to this heading"></a></h2>
+<span id="1-quick-orientation"></span><h2>1. Quick orientation<a class="headerlink" href="#quick-orientation" title="Link to this heading"></a></h2>
 <p>Every run directory holds five kinds of artefact:</p>
 <table class="docutils align-default">
 <thead>
@@ -218,7 +218,7 @@
 </section>
 <hr class="docutils" />
 <section id="the-simulation-in-one-paragraph">
-<h2>2. The simulation in one paragraph<a class="headerlink" href="#the-simulation-in-one-paragraph" title="Link to this heading"></a></h2>
+<span id="2-the-simulation-in-one-paragraph"></span><h2>2. The simulation in one paragraph<a class="headerlink" href="#the-simulation-in-one-paragraph" title="Link to this heading"></a></h2>
 <p>Each simulated day has up to three phases, run in the order given by <code class="docutils literal notranslate"><span class="pre">config.json</span> <span class="pre">→</span> <span class="pre">days</span></code>:</p>
 <ul class="simple">
 <li><p><strong>P-A — Pro-climate political broadcast.</strong> A <code class="docutils literal notranslate"><span class="pre">pro_climate</span></code> political agent emits a public message that all <em>exposed</em> citizens read; each exposed citizen produces a <em>reflection</em> (Phase A reflection) updating their stated opinion.</p></li>
@@ -230,7 +230,7 @@
 </section>
 <hr class="docutils" />
 <section id="the-6-climate-policies-the-opinion-scale">
-<h2>3. The 6 climate policies &amp; the opinion scale<a class="headerlink" href="#the-6-climate-policies-the-opinion-scale" title="Link to this heading"></a></h2>
+<span id="3-the-6-climate-policies--the-opinion-scale"></span><h2>3. The 6 climate policies &amp; the opinion scale<a class="headerlink" href="#the-6-climate-policies-the-opinion-scale" title="Link to this heading"></a></h2>
 <p>Throughout the CSVs, policies appear as the string <code class="docutils literal notranslate"><span class="pre">ClimatePolicyID(N)</span></code> where <code class="docutils literal notranslate"><span class="pre">N</span></code> is 1–6. Mapping (from <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py"><code class="docutils literal notranslate"><span class="pre">src/cag/abm/attributes/opinion.py</span></code></a>):</p>
 <table class="docutils align-default">
 <thead>
@@ -309,7 +309,7 @@
 </section>
 <hr class="docutils" />
 <section id="political-exposure-affinity-read-this-once">
-<h2>4. Political exposure &amp; affinity (read this once)<a class="headerlink" href="#political-exposure-affinity-read-this-once" title="Link to this heading"></a></h2>
+<span id="4-political-exposure--affinity-read-this-once"></span><h2>4. Political exposure &amp; affinity (read this once)<a class="headerlink" href="#political-exposure-affinity-read-this-once" title="Link to this heading"></a></h2>
 <p>Several of the new tables are sliced by a citizen’s <strong>political-exposure bucket</strong>, so it helps to understand it up front. Before Day 0, each citizen is assigned — by the rule named in <code class="docutils literal notranslate"><span class="pre">political_exposure_mode</span></code> — to exactly one of four buckets describing <em>which</em> political broadcasts they are eligible to receive:</p>
 <table class="docutils align-default">
 <thead>
@@ -342,7 +342,7 @@
 </section>
 <hr class="docutils" />
 <section id="config-json">
-<h2>5. <code class="docutils literal notranslate"><span class="pre">config.json</span></code><a class="headerlink" href="#config-json" title="Link to this heading"></a></h2>
+<span id="5-configjson"></span><h2>5. <code class="docutils literal notranslate"><span class="pre">config.json</span></code><a class="headerlink" href="#config-json" title="Link to this heading"></a></h2>
 <p>The exact config dict that produced the run (enums serialised to strings). Grouped by what they control:</p>
 <p><strong>Population &amp; schedule</strong></p>
 <table class="docutils align-default">
@@ -459,9 +459,9 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </section>
 <hr class="docutils" />
 <section id="ground-truth-files">
-<h2>6. Ground-truth files<a class="headerlink" href="#ground-truth-files" title="Link to this heading"></a></h2>
+<span id="6-ground-truth-files"></span><h2>6. Ground-truth files<a class="headerlink" href="#ground-truth-files" title="Link to this heading"></a></h2>
 <section id="ground-truth-csv-per-policy-per-agent">
-<h3><code class="docutils literal notranslate"><span class="pre">ground_truth.csv</span></code> — per-policy, per-agent<a class="headerlink" href="#ground-truth-csv-per-policy-per-agent" title="Link to this heading"></a></h3>
+<span id="ground_truthcsv--per-policy-per-agent"></span><h3><code class="docutils literal notranslate"><span class="pre">ground_truth.csv</span></code> — per-policy, per-agent<a class="headerlink" href="#ground-truth-csv-per-policy-per-agent" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Column</p></th>
@@ -483,7 +483,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Rows = <code class="docutils literal notranslate"><span class="pre">n_citizens</span> <span class="pre">×</span> <span class="pre">6</span></code>. This is the YouGov “truth” for each (agent, policy) pair.</p>
 </section>
 <section id="package-ground-truth-csv-per-agent">
-<h3><code class="docutils literal notranslate"><span class="pre">package_ground_truth.csv</span></code> — per-agent<a class="headerlink" href="#package-ground-truth-csv-per-agent" title="Link to this heading"></a></h3>
+<span id="package_ground_truthcsv--per-agent"></span><h3><code class="docutils literal notranslate"><span class="pre">package_ground_truth.csv</span></code> — per-agent<a class="headerlink" href="#package-ground-truth-csv-per-agent" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Column</p></th>
@@ -508,9 +508,9 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </section>
 <hr class="docutils" />
 <section id="trajectory-files-numeric">
-<h2>7. Trajectory files (numeric)<a class="headerlink" href="#trajectory-files-numeric" title="Link to this heading"></a></h2>
+<span id="7-trajectory-files-numeric"></span><h2>7. Trajectory files (numeric)<a class="headerlink" href="#trajectory-files-numeric" title="Link to this heading"></a></h2>
 <section id="opinion-trajectories-csv">
-<h3><code class="docutils literal notranslate"><span class="pre">opinion_trajectories.csv</span></code><a class="headerlink" href="#opinion-trajectories-csv" title="Link to this heading"></a></h3>
+<span id="opinion_trajectoriescsv"></span><h3><code class="docutils literal notranslate"><span class="pre">opinion_trajectories.csv</span></code><a class="headerlink" href="#opinion-trajectories-csv" title="Link to this heading"></a></h3>
 <p>The per-policy time series. One row per (agent, day, policy).</p>
 <table class="docutils align-default">
 <thead>
@@ -536,7 +536,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Rows = <code class="docutils literal notranslate"><span class="pre">n_citizens</span> <span class="pre">×</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">n_days)</span> <span class="pre">×</span> <span class="pre">6</span></code>.</p>
 </section>
 <section id="package-index-trajectories-csv">
-<h3><code class="docutils literal notranslate"><span class="pre">package_index_trajectories.csv</span></code><a class="headerlink" href="#package-index-trajectories-csv" title="Link to this heading"></a></h3>
+<span id="package_index_trajectoriescsv"></span><h3><code class="docutils literal notranslate"><span class="pre">package_index_trajectories.csv</span></code><a class="headerlink" href="#package-index-trajectories-csv" title="Link to this heading"></a></h3>
 <p>Same time series collapsed to one number per (agent, day) — the package index.</p>
 <table class="docutils align-default">
 <thead>
@@ -568,11 +568,11 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </section>
 <hr class="docutils" />
 <section id="aggregated-diagnostic-tables">
-<h2>8. Aggregated diagnostic tables<a class="headerlink" href="#aggregated-diagnostic-tables" title="Link to this heading"></a></h2>
+<span id="8-aggregated-diagnostic-tables"></span><h2>8. Aggregated diagnostic tables<a class="headerlink" href="#aggregated-diagnostic-tables" title="Link to this heading"></a></h2>
 <p>These collapse the per-agent numbers into population-level summaries. The first two existed before; the rest are new in v0.7.0 and are sliced by political-exposure bucket (§4) so you can watch the two sides diverge.</p>
 <p>All “share” tables bin the <code class="docutils literal notranslate"><span class="pre">-3</span> <span class="pre">…</span> <span class="pre">+3</span></code> opinion into three bands — <strong>support (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code>)</strong>, <strong>neutral (<code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">0</span></code>)</strong>, <strong>against (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0</span></code>)</strong> — and report counts and percentages.</p>
 <section id="opinion-shares-csv-per-policy-whole-population">
-<h3><code class="docutils literal notranslate"><span class="pre">opinion_shares.csv</span></code> — per policy, whole population<a class="headerlink" href="#opinion-shares-csv-per-policy-whole-population" title="Link to this heading"></a></h3>
+<span id="opinion_sharescsv--per-policy-whole-population"></span><h3><code class="docutils literal notranslate"><span class="pre">opinion_shares.csv</span></code> — per policy, whole population<a class="headerlink" href="#opinion-shares-csv-per-policy-whole-population" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Column</p></th>
@@ -603,11 +603,11 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Rows = <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">×</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">n_days)</span></code>. Plotted as <code class="docutils literal notranslate"><span class="pre">opinion_shares.png</span></code>.</p>
 </section>
 <section id="package-index-shares-csv-package-index-whole-population">
-<h3><code class="docutils literal notranslate"><span class="pre">package_index_shares.csv</span></code> — package index, whole population<a class="headerlink" href="#package-index-shares-csv-package-index-whole-population" title="Link to this heading"></a></h3>
+<span id="package_index_sharescsv--package-index-whole-population"></span><h3><code class="docutils literal notranslate"><span class="pre">package_index_shares.csv</span></code> — package index, whole population<a class="headerlink" href="#package-index-shares-csv-package-index-whole-population" title="Link to this heading"></a></h3>
 <p>Same schema with <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> replaced by <code class="docutils literal notranslate"><span class="pre">index_name</span></code> + <code class="docutils literal notranslate"><span class="pre">package_scope</span></code>, applied to the package index. Rows = <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">n_days</span></code>. Plotted as <code class="docutils literal notranslate"><span class="pre">package_index_shares.png</span></code>.</p>
 </section>
 <section id="opinion-shares-by-bucket-csv-per-policy-split-by-exposure-bucket">
-<h3><code class="docutils literal notranslate"><span class="pre">opinion_shares_by_bucket.csv</span></code> — per policy, split by exposure bucket<a class="headerlink" href="#opinion-shares-by-bucket-csv-per-policy-split-by-exposure-bucket" title="Link to this heading"></a></h3>
+<span id="opinion_shares_by_bucketcsv--per-policy-split-by-exposure-bucket"></span><h3><code class="docutils literal notranslate"><span class="pre">opinion_shares_by_bucket.csv</span></code> — per policy, split by exposure bucket<a class="headerlink" href="#opinion-shares-by-bucket-csv-per-policy-split-by-exposure-bucket" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">opinion_shares</span></code> breakdown, additionally grouped by <code class="docutils literal notranslate"><span class="pre">political_exposure</span></code>.</p>
 <table class="docutils align-default">
 <thead>
@@ -639,7 +639,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Plotted as <code class="docutils literal notranslate"><span class="pre">opinion_shares_by_bucket.png</span></code>.</p>
 </section>
 <section id="package-index-by-bucket-csv-package-index-distribution-per-bucket">
-<h3><code class="docutils literal notranslate"><span class="pre">package_index_by_bucket.csv</span></code> — package index distribution per bucket<a class="headerlink" href="#package-index-by-bucket-csv-package-index-distribution-per-bucket" title="Link to this heading"></a></h3>
+<span id="package_index_by_bucketcsv--package-index-distribution-per-bucket"></span><h3><code class="docutils literal notranslate"><span class="pre">package_index_by_bucket.csv</span></code> — package index distribution per bucket<a class="headerlink" href="#package-index-by-bucket-csv-package-index-distribution-per-bucket" title="Link to this heading"></a></h3>
 <p>The headline “are A-only and B-only drifting apart?” table: the package index within each exposure bucket per day.</p>
 <table class="docutils align-default">
 <thead>
@@ -668,7 +668,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Plotted as <code class="docutils literal notranslate"><span class="pre">package_index_by_bucket.png</span></code>; the A-only-vs-B-only mean gap over time is plotted separately as <code class="docutils literal notranslate"><span class="pre">gap_widening.png</span></code>.</p>
 </section>
 <section id="day0-vs-dayn-shifts-csv-net-opinion-movement-per-agent-policy">
-<h3><code class="docutils literal notranslate"><span class="pre">day0_vs_dayN_shifts.csv</span></code> — net opinion movement per agent × policy<a class="headerlink" href="#day0-vs-dayn-shifts-csv-net-opinion-movement-per-agent-policy" title="Link to this heading"></a></h3>
+<span id="day0_vs_dayn_shiftscsv--net-opinion-movement-per-agent--policy"></span><h3><code class="docutils literal notranslate"><span class="pre">day0_vs_dayN_shifts.csv</span></code> — net opinion movement per agent × policy<a class="headerlink" href="#day0-vs-dayn-shifts-csv-net-opinion-movement-per-agent-policy" title="Link to this heading"></a></h3>
 <p>How far each citizen moved from their first surveyed day to their last.</p>
 <table class="docutils align-default">
 <thead>
@@ -703,7 +703,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Rows = <code class="docutils literal notranslate"><span class="pre">n_citizens</span> <span class="pre">×</span> <span class="pre">6</span></code>.</p>
 </section>
 <section id="calibration-csv-agent-opinions-vs-yougov-ground-truth">
-<h3><code class="docutils literal notranslate"><span class="pre">calibration.csv</span></code> — agent opinions vs. YouGov ground truth<a class="headerlink" href="#calibration-csv-agent-opinions-vs-yougov-ground-truth" title="Link to this heading"></a></h3>
+<span id="calibrationcsv--agent-opinions-vs-yougov-ground-truth"></span><h3><code class="docutils literal notranslate"><span class="pre">calibration.csv</span></code> — agent opinions vs. YouGov ground truth<a class="headerlink" href="#calibration-csv-agent-opinions-vs-yougov-ground-truth" title="Link to this heading"></a></h3>
 <p>How well agent opinions track the real survey, per policy per day. Day 0 should be near-perfect when the GT anchor is on; later days show whether the LLM dynamics preserve or erode that calibration.</p>
 <table class="docutils align-default">
 <thead>
@@ -735,7 +735,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>Plotted as <code class="docutils literal notranslate"><span class="pre">calibration_by_policy.png</span></code>.</p>
 </section>
 <section id="message-flow-csv-message-volume-diagnostics">
-<h3><code class="docutils literal notranslate"><span class="pre">message_flow.csv</span></code> — message volume diagnostics<a class="headerlink" href="#message-flow-csv-message-volume-diagnostics" title="Link to this heading"></a></h3>
+<span id="message_flowcsv--message-volume-diagnostics"></span><h3><code class="docutils literal notranslate"><span class="pre">message_flow.csv</span></code> — message volume diagnostics<a class="headerlink" href="#message-flow-csv-message-volume-diagnostics" title="Link to this heading"></a></h3>
 <p>Who talked to whom, and how much. Useful for confirming broadcasts reached the right buckets and that peer messaging actually fired.</p>
 <table class="docutils align-default">
 <thead>
@@ -766,7 +766,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </table>
 </section>
 <section id="bucket-summary-csv-one-row-per-run-exposure-bucket-cross-run-seed">
-<h3><code class="docutils literal notranslate"><span class="pre">bucket_summary.csv</span></code> — one row per run × exposure bucket (cross-run seed)<a class="headerlink" href="#bucket-summary-csv-one-row-per-run-exposure-bucket-cross-run-seed" title="Link to this heading"></a></h3>
+<span id="bucket_summarycsv--one-row-per-run--exposure-bucket-cross-run-seed"></span><h3><code class="docutils literal notranslate"><span class="pre">bucket_summary.csv</span></code> — one row per run × exposure bucket (cross-run seed)<a class="headerlink" href="#bucket-summary-csv-one-row-per-run-exposure-bucket-cross-run-seed" title="Link to this heading"></a></h3>
 <p>An end-of-run collapse designed so many run directories concatenate straight into a dose-response / targeting figure. One row per bucket, plus a <code class="docutils literal notranslate"><span class="pre">TOTAL</span></code> row.</p>
 <table class="docutils align-default">
 <thead>
@@ -806,7 +806,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </table>
 </section>
 <section id="targeting-diagnostics-csv-did-reach-targeting-select-who-it-should">
-<h3><code class="docutils literal notranslate"><span class="pre">targeting_diagnostics.csv</span></code> — did reach-targeting select who it should?<a class="headerlink" href="#targeting-diagnostics-csv-did-reach-targeting-select-who-it-should" title="Link to this heading"></a></h3>
+<span id="targeting_diagnosticscsv--did-reach-targeting-select-who-it-should"></span><h3><code class="docutils literal notranslate"><span class="pre">targeting_diagnostics.csv</span></code> — did reach-targeting select who it should?<a class="headerlink" href="#targeting-diagnostics-csv-did-reach-targeting-select-who-it-should" title="Link to this heading"></a></h3>
 <p>One row per political side, confirming that <code class="docutils literal notranslate"><span class="pre">reach_targeting</span></code> bit. For <code class="docutils literal notranslate"><span class="pre">persuadable</span></code>, <code class="docutils literal notranslate"><span class="pre">reached_mean_absgt</span></code> should be <em>below</em> <code class="docutils literal notranslate"><span class="pre">dropped_mean_absgt</span></code>.</p>
 <table class="docutils align-default">
 <thead>
@@ -837,9 +837,9 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </section>
 <hr class="docutils" />
 <section id="the-qualitative-review-files-the-important-ones">
-<h2>9. The qualitative-review files (the important ones)<a class="headerlink" href="#the-qualitative-review-files-the-important-ones" title="Link to this heading"></a></h2>
+<span id="9-the-qualitative-review-files-the-important-ones"></span><h2>9. The qualitative-review files (the important ones)<a class="headerlink" href="#the-qualitative-review-files-the-important-ones" title="Link to this heading"></a></h2>
 <section id="messages-csv-every-message-produced-by-anyone">
-<h3>9.1 <code class="docutils literal notranslate"><span class="pre">messages.csv</span></code> — every message produced by anyone<a class="headerlink" href="#messages-csv-every-message-produced-by-anyone" title="Link to this heading"></a></h3>
+<span id="91-messagescsv--every-message-produced-by-anyone"></span><h3>9.1 <code class="docutils literal notranslate"><span class="pre">messages.csv</span></code> — every message produced by anyone<a class="headerlink" href="#messages-csv-every-message-produced-by-anyone" title="Link to this heading"></a></h3>
 <p>One row per LLM-generated message. This is the social discourse layer.</p>
 <table class="docutils align-default">
 <thead>
@@ -896,7 +896,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p><strong>For qualitative review:</strong> filter by <code class="docutils literal notranslate"><span class="pre">phase</span></code> to read political broadcasts vs. peer messages; filter by <code class="docutils literal notranslate"><span class="pre">sender_side</span></code> to compare pro- vs. anti-climate framing; filter by <code class="docutils literal notranslate"><span class="pre">sender_id</span></code> to follow one citizen’s voice across days.</p>
 </section>
 <section id="reflections-csv-what-each-citizen-privately-concluded">
-<h3>9.2 <code class="docutils literal notranslate"><span class="pre">reflections.csv</span></code> — what each citizen privately concluded<a class="headerlink" href="#reflections-csv-what-each-citizen-privately-concluded" title="Link to this heading"></a></h3>
+<span id="92-reflectionscsv--what-each-citizen-privately-concluded"></span><h3>9.2 <code class="docutils literal notranslate"><span class="pre">reflections.csv</span></code> — what each citizen privately concluded<a class="headerlink" href="#reflections-csv-what-each-citizen-privately-concluded" title="Link to this heading"></a></h3>
 <p>After receiving messages in any phase, the citizen writes an internal <em>reflection</em> — a per-policy or per-package summary of how they now see things. This is the “interior monologue” produced by the messaging LLM.</p>
 <table class="docutils align-default">
 <thead>
@@ -940,7 +940,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>A reflection only fires for citizens who actually <em>received at least one message</em> in that phase. In a small-N run with sparse <code class="docutils literal notranslate"><span class="pre">p_intra</span></code> / <code class="docutils literal notranslate"><span class="pre">p_inter</span></code>, many citizens have no peer neighbours, so Phase C reflections will be sparse — that is expected, not a bug. For political broadcasts, only citizens whose exposure bucket (§4) includes that side receive a message, so P-A and P-B reflection counts will not equal <code class="docutils literal notranslate"><span class="pre">n_citizens</span></code> either.</p>
 </section>
 <section id="survey-reasoning-csv-why-each-survey-response-was-given">
-<h3>9.3 <code class="docutils literal notranslate"><span class="pre">survey_reasoning.csv</span></code> — why each survey response was given<a class="headerlink" href="#survey-reasoning-csv-why-each-survey-response-was-given" title="Link to this heading"></a></h3>
+<span id="93-survey_reasoningcsv--why-each-survey-response-was-given"></span><h3>9.3 <code class="docutils literal notranslate"><span class="pre">survey_reasoning.csv</span></code> — why each survey response was given<a class="headerlink" href="#survey-reasoning-csv-why-each-survey-response-was-given" title="Link to this heading"></a></h3>
 <p>End-of-day surveys ask the citizen to (1) reason briefly and (2) pick a letter A–G. The reasoning is captured here; the chosen letter ends up in <code class="docutils literal notranslate"><span class="pre">opinion_trajectories.csv</span></code>.</p>
 <table class="docutils align-default">
 <thead>
@@ -970,7 +970,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 <p>When <code class="docutils literal notranslate"><span class="pre">debias</span> <span class="pre">=</span> <span class="pre">True</span></code>, Day ≥ 1 reasoning entries are the Step-1 anti-sycophancy reasoning from the two-step Condition-B survey.</p>
 </section>
 <section id="survey-raw-response-csv-the-llm-s-raw-chosen-answer">
-<h3>9.4 <code class="docutils literal notranslate"><span class="pre">survey_raw_response.csv</span></code> — the LLM’s raw chosen answer<a class="headerlink" href="#survey-raw-response-csv-the-llm-s-raw-chosen-answer" title="Link to this heading"></a></h3>
+<span id="94-survey_raw_responsecsv--the-llms-raw-chosen-answer"></span><h3>9.4 <code class="docutils literal notranslate"><span class="pre">survey_raw_response.csv</span></code> — the LLM’s raw chosen answer<a class="headerlink" href="#survey-raw-response-csv-the-llm-s-raw-chosen-answer" title="Link to this heading"></a></h3>
 <p>The literal answer string the survey LLM returned, before it was parsed into a numeric opinion. Pair it with <code class="docutils literal notranslate"><span class="pre">survey_reasoning.csv</span></code> to check the parser never silently misread a response.</p>
 <table class="docutils align-default">
 <thead>
@@ -998,7 +998,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </table>
 </section>
 <section id="survey-assembled-context-csv-exactly-what-the-survey-llm-saw">
-<h3>9.5 <code class="docutils literal notranslate"><span class="pre">survey_assembled_context.csv</span></code> — exactly what the survey LLM saw<a class="headerlink" href="#survey-assembled-context-csv-exactly-what-the-survey-llm-saw" title="Link to this heading"></a></h3>
+<span id="95-survey_assembled_contextcsv--exactly-what-the-survey-llm-saw"></span><h3>9.5 <code class="docutils literal notranslate"><span class="pre">survey_assembled_context.csv</span></code> — exactly what the survey LLM saw<a class="headerlink" href="#survey-assembled-context-csv-exactly-what-the-survey-llm-saw" title="Link to this heading"></a></h3>
 <p>The full context block handed to the survey LLM for each (agent, day, policy) — persona, memory, and the messages the agent had been exposed to. This is the audit surface for “why did the model answer that?”.</p>
 <table class="docutils align-default">
 <thead>
@@ -1029,7 +1029,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </div></blockquote>
 </section>
 <section id="daily-summaries-csv-optional-end-of-day-note-often-empty">
-<h3>9.6 <code class="docutils literal notranslate"><span class="pre">daily_summaries.csv</span></code> — optional end-of-day note (often empty)<a class="headerlink" href="#daily-summaries-csv-optional-end-of-day-note-often-empty" title="Link to this heading"></a></h3>
+<span id="96-daily_summariescsv--optional-end-of-day-note-often-empty"></span><h3>9.6 <code class="docutils literal notranslate"><span class="pre">daily_summaries.csv</span></code> — optional end-of-day note (often empty)<a class="headerlink" href="#daily-summaries-csv-optional-end-of-day-note-often-empty" title="Link to this heading"></a></h3>
 <p>Reserved for an optional end-of-day per-(agent, policy) summary that some memory configurations write (typically only from Day ≥ 2). It is header-only in runs that don’t enable that step (as in the example run).</p>
 <table class="docutils align-default">
 <thead>
@@ -1057,7 +1057,7 @@ See §10 and the <a class="reference internal" href="Simulation_Configuration_Gu
 </table>
 </section>
 <section id="agent-prompts-csv-every-prompt-a-sampled-agent-saw-v0-9">
-<h3>9.7 <code class="docutils literal notranslate"><span class="pre">agent_prompts.csv</span></code> — every prompt a sampled agent saw (v0.9)<a class="headerlink" href="#agent-prompts-csv-every-prompt-a-sampled-agent-saw-v0-9" title="Link to this heading"></a></h3>
+<span id="97-agent_promptscsv--every-prompt-a-sampled-agent-saw-v09"></span><h3>9.7 <code class="docutils literal notranslate"><span class="pre">agent_prompts.csv</span></code> — every prompt a sampled agent saw (v0.9)<a class="headerlink" href="#agent-prompts-csv-every-prompt-a-sampled-agent-saw-v0-9" title="Link to this heading"></a></h3>
 <p>For each sampled agent call recorded through the agent’s prompt-log wrapper,
 this records the system prompt, task prompt, and response. Calls outside that
 wrapper, including memory compression and political-agent generation, are not
@@ -1107,9 +1107,9 @@ for compatibility, privacy, and storage implications.</p>
 </section>
 <hr class="docutils" />
 <section id="per-agent-audit-trail">
-<h2>10. Per-agent audit trail<a class="headerlink" href="#per-agent-audit-trail" title="Link to this heading"></a></h2>
+<span id="10-per-agent-audit-trail"></span><h2>10. Per-agent audit trail<a class="headerlink" href="#per-agent-audit-trail" title="Link to this heading"></a></h2>
 <section id="agent-attributes-csv-who-each-citizen-is">
-<h3>10.1 <code class="docutils literal notranslate"><span class="pre">agent_attributes.csv</span></code> — who each citizen is<a class="headerlink" href="#agent-attributes-csv-who-each-citizen-is" title="Link to this heading"></a></h3>
+<span id="101-agent_attributescsv--who-each-citizen-is"></span><h3>10.1 <code class="docutils literal notranslate"><span class="pre">agent_attributes.csv</span></code> — who each citizen is<a class="headerlink" href="#agent-attributes-csv-who-each-citizen-is" title="Link to this heading"></a></h3>
 <p>A one-row-per-citizen snapshot of demographics, the assigned exposure bucket, and the affinity scores that produced it (§4).</p>
 <table class="docutils align-default">
 <thead>
@@ -1141,7 +1141,7 @@ for compatibility, privacy, and storage implications.</p>
 <p>Rows = <code class="docutils literal notranslate"><span class="pre">n_citizens</span></code>.</p>
 </section>
 <section id="agent-timeline-csv-a-sampled-per-event-replay">
-<h3>10.2 <code class="docutils literal notranslate"><span class="pre">agent_timeline.csv</span></code> — a sampled per-event replay<a class="headerlink" href="#agent-timeline-csv-a-sampled-per-event-replay" title="Link to this heading"></a></h3>
+<span id="102-agent_timelinecsv--a-sampled-per-event-replay"></span><h3>10.2 <code class="docutils literal notranslate"><span class="pre">agent_timeline.csv</span></code> — a sampled per-event replay<a class="headerlink" href="#agent-timeline-csv-a-sampled-per-event-replay" title="Link to this heading"></a></h3>
 <p>A long-format, fully ordered event log for a small <strong>sample</strong> of agents (default 3, set by <code class="docutils literal notranslate"><span class="pre">timeline_sample_size</span></code> / <code class="docutils literal notranslate"><span class="pre">timeline_sample_agent_ids</span></code>). It is the single best file for following one citizen’s full experience — every message received, reflection written, and survey answered — in execution order, without joining five other CSVs. It is sampled because writing it for every agent would be huge.</p>
 <table class="docutils align-default">
 <thead>
@@ -1186,9 +1186,9 @@ for compatibility, privacy, and storage implications.</p>
 </section>
 <hr class="docutils" />
 <section id="network-files-json">
-<h2>11. Network files (JSON)<a class="headerlink" href="#network-files-json" title="Link to this heading"></a></h2>
+<span id="11-network-files-json"></span><h2>11. Network files (JSON)<a class="headerlink" href="#network-files-json" title="Link to this heading"></a></h2>
 <section id="network-diagnostics-json-summary-statistics-of-the-peer-graph">
-<h3>11.1 <code class="docutils literal notranslate"><span class="pre">network_diagnostics.json</span></code> — summary statistics of the peer graph<a class="headerlink" href="#network-diagnostics-json-summary-statistics-of-the-peer-graph" title="Link to this heading"></a></h3>
+<span id="111-network_diagnosticsjson--summary-statistics-of-the-peer-graph"></span><h3>11.1 <code class="docutils literal notranslate"><span class="pre">network_diagnostics.json</span></code> — summary statistics of the peer graph<a class="headerlink" href="#network-diagnostics-json-summary-statistics-of-the-peer-graph" title="Link to this heading"></a></h3>
 <p>A compact health check of the citizen network the SBM produced.</p>
 <table class="docutils align-default">
 <thead>
@@ -1219,13 +1219,13 @@ for compatibility, privacy, and storage implications.</p>
 </table>
 </section>
 <section id="network-snapshot-json-the-graph-itself">
-<h3>11.2 <code class="docutils literal notranslate"><span class="pre">network_snapshot.json</span></code> — the graph itself<a class="headerlink" href="#network-snapshot-json-the-graph-itself" title="Link to this heading"></a></h3>
+<span id="112-network_snapshotjson--the-graph-itself"></span><h3>11.2 <code class="docutils literal notranslate"><span class="pre">network_snapshot.json</span></code> — the graph itself<a class="headerlink" href="#network-snapshot-json-the-graph-itself" title="Link to this heading"></a></h3>
 <p>The raw structure, for re-drawing or custom analysis. <code class="docutils literal notranslate"><span class="pre">nodes</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">{id,</span> <span class="pre">bucket,</span> <span class="pre">degree}</span></code>; <code class="docutils literal notranslate"><span class="pre">edges</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">[u,</span> <span class="pre">v]</span></code> ID pairs. This is what <code class="docutils literal notranslate"><span class="pre">network_graph.png</span></code> is rendered from.</p>
 </section>
 </section>
 <hr class="docutils" />
 <section id="plots">
-<h2>12. Plots<a class="headerlink" href="#plots" title="Link to this heading"></a></h2>
+<span id="12-plots"></span><h2>12. Plots<a class="headerlink" href="#plots" title="Link to this heading"></a></h2>
 <p>Each <code class="docutils literal notranslate"><span class="pre">*.png</span></code> is generated from the matching <code class="docutils literal notranslate"><span class="pre">*.csv</span></code> by <code class="docutils literal notranslate"><span class="pre">save_result_plots(results,</span> <span class="pre">out_path)</span></code> (in <code class="docutils literal notranslate"><span class="pre">cag.io.plots</span></code>, re-exported from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code>). They are deterministic given the CSVs and are written only when the underlying data is present, so a given run may have fewer than those listed below. The trajectory plots also render <strong>Day 0 as a distinct ground-truth-anchor marker</strong> (not joined to the line) when <code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code> is a ground-truth mode.</p>
 <table class="docutils align-default">
 <thead>
@@ -1308,7 +1308,7 @@ for compatibility, privacy, and storage implications.</p>
 </section>
 <hr class="docutils" />
 <section id="a-suggested-qualitative-review-workflow">
-<h2>13. A suggested qualitative-review workflow<a class="headerlink" href="#a-suggested-qualitative-review-workflow" title="Link to this heading"></a></h2>
+<span id="13-a-suggested-qualitative-review-workflow"></span><h2>13. A suggested qualitative-review workflow<a class="headerlink" href="#a-suggested-qualitative-review-workflow" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
 <li><p>Open <code class="docutils literal notranslate"><span class="pre">config.json</span></code> and skim it — note <code class="docutils literal notranslate"><span class="pre">n_citizens</span></code>, <code class="docutils literal notranslate"><span class="pre">days</span></code>, <code class="docutils literal notranslate"><span class="pre">communication_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code>, <code class="docutils literal notranslate"><span class="pre">political_exposure_mode</span></code>, the messaging vs. survey LLM, whether <code class="docutils literal notranslate"><span class="pre">thinking</span></code> is on, and the <code class="docutils literal notranslate"><span class="pre">memory</span></code> preset (with <code class="docutils literal notranslate"><span class="pre">memory_resolved</span></code> for the exact section toggles).</p></li>
 <li><p>Open <code class="docutils literal notranslate"><span class="pre">messages.csv</span></code>. Filter <code class="docutils literal notranslate"><span class="pre">message_type</span> <span class="pre">==</span> <span class="pre">&quot;political_broadcast&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">sender_side</span> <span class="pre">==</span> <span class="pre">&quot;pro_climate&quot;</span></code> — read those, then the <code class="docutils literal notranslate"><span class="pre">anti_climate</span></code> ones. Are they on-message, distinct, and persuasive in the way you’d expect?</p></li>
@@ -1321,7 +1321,7 @@ for compatibility, privacy, and storage implications.</p>
 </section>
 <hr class="docutils" />
 <section id="checkpointing-resume">
-<h2>14. Checkpointing &amp; Resume<a class="headerlink" href="#checkpointing-resume" title="Link to this heading"></a></h2>
+<span id="14-checkpointing--resume"></span><h2>14. Checkpointing &amp; Resume<a class="headerlink" href="#checkpointing-resume" title="Link to this heading"></a></h2>
 <p>Long runs (50+ agents × 10+ days) can make hundreds of LLM calls. To make them crash-resilient and forkable, <code class="docutils literal notranslate"><span class="pre">run_simulation()</span></code> accepts three optional parameters:</p>
 <table class="docutils align-default">
 <thead>

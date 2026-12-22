@@ -56,7 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pre-requisits">Pre-requisits</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#fork-and-clone">1. Fork and Clone</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#install-dependencies">2. Install Dependencies</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#updating-an-existing-checkout-to-gabm-0-7-2">Updating an existing checkout to GABM 0.7.2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#updating-an-existing-checkout-to-gabm-0-8-0">Updating an existing checkout to GABM 0.8.0</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#set-up-llm-api-keys">3. Set Up LLM API Keys</a></li>
@@ -175,7 +175,7 @@
 <p>With the pre-requisites in place, the following steps should have you set up in a matter of minutes.</p>
 </section>
 <section id="fork-and-clone">
-<h2>1. Fork and Clone<a class="headerlink" href="#fork-and-clone" title="Link to this heading"></a></h2>
+<span id="1-fork-and-clone"></span><h2>1. Fork and Clone<a class="headerlink" href="#fork-and-clone" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Fork from the <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM">Climate-Action-GABM Repository</a> to your own GitHub account using the “Fork” button to “Create a new fork”.</p></li>
 <li><p>Clone your fork locally using the following command and by replacing “<your-GitHub-username>” with your actual GitHub username:</p></li>
@@ -189,25 +189,25 @@
 </div>
 </section>
 <section id="install-dependencies">
-<h2>2. Install Dependencies<a class="headerlink" href="#install-dependencies" title="Link to this heading"></a></h2>
+<span id="2-install-dependencies"></span><h2>2. Install Dependencies<a class="headerlink" href="#install-dependencies" title="Link to this heading"></a></h2>
 <p>Change into the project directory. From the project root, install the runtime and development/documentation dependencies together:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> provides the runtime stack (numpy, pandas, networkx, the LLM clients, …); <code class="docutils literal notranslate"><span class="pre">requirements-dev.txt</span></code> adds the test, docs, and packaging tools.</p>
-<section id="updating-an-existing-checkout-to-gabm-0-7-2">
-<h3>Updating an existing checkout to GABM 0.7.2<a class="headerlink" href="#updating-an-existing-checkout-to-gabm-0-7-2" title="Link to this heading"></a></h3>
-<p>The dependency manifests now pin <code class="docutils literal notranslate"><span class="pre">gabm~=0.7.2</span></code>.</p>
+<section id="updating-an-existing-checkout-to-gabm-0-8-0">
+<span id="updating-an-existing-checkout-to-gabm-080"></span><h3>Updating an existing checkout to GABM 0.8.0<a class="headerlink" href="#updating-an-existing-checkout-to-gabm-0-8-0" title="Link to this heading"></a></h3>
+<p>The dependency manifests now pin <code class="docutils literal notranslate"><span class="pre">gabm~=0.8.0</span></code>.</p>
 <p>To isolate this upgrade from existing environments, create and activate a
 dedicated conda environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>gabm-0.7.2<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
-conda<span class="w"> </span>activate<span class="w"> </span>gabm-0.7.2
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>gabm-0.8.0<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
+conda<span class="w"> </span>activate<span class="w"> </span>gabm-0.8.0
 </pre></div>
 </div>
 <p>Then rerun the combined installation command above and run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code>. The
 integration tests compare against the retained 0.2.18 golden reference; do not
 regenerate that reference just because the dependency changed.</p>
-<p>GABM 0.7.2 adds Enum-backed attribute identifiers while preserving the survey
+<p>GABM 0.8.0 keeps Enum-backed attribute identifiers while preserving the survey
 executor and generic network/tooling support that CAG relies on. No adjacent
 GABM checkout or source override is needed for normal installation and testing.
 For cross-repository development, see the workflow in <a class="reference internal" href="DEV_GUIDE.html"><span class="std std-doc">DEV_GUIDE.md</span></a>.</p>
@@ -231,11 +231,11 @@ the default ethnicity-map alignment, and existing checkpoint replay limitations.
 </section>
 </section>
 <section id="set-up-llm-api-keys">
-<h2>3. Set Up LLM API Keys<a class="headerlink" href="#set-up-llm-api-keys" title="Link to this heading"></a></h2>
+<span id="3-set-up-llm-api-keys"></span><h2>3. Set Up LLM API Keys<a class="headerlink" href="#set-up-llm-api-keys" title="Link to this heading"></a></h2>
 <p>The simulation talks to an LLM provider. For cloud providers (OpenAI, Anthropic, Google GenAI), create an API-key file as described in <a class="reference internal" href="API_KEYS.html"><span class="std std-doc">API_KEYS.md</span></a>. If you are running fully local (previous step), no API key is needed.</p>
 </section>
 <section id="run-tests-and-build-documentation">
-<h2>4. Run Tests and Build Documentation<a class="headerlink" href="#run-tests-and-build-documentation" title="Link to this heading"></a></h2>
+<span id="4-run-tests-and-build-documentation"></span><h2>4. Run Tests and Build Documentation<a class="headerlink" href="#run-tests-and-build-documentation" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Run tests:</p></li>
 </ul>
@@ -253,7 +253,7 @@ the default ethnicity-map alignment, and existing checkpoint replay limitations.
 </ul>
 </section>
 <section id="operator-run-ladder">
-<h2>5. Operator Run Ladder<a class="headerlink" href="#operator-run-ladder" title="Link to this heading"></a></h2>
+<span id="5-operator-run-ladder"></span><h2>5. Operator Run Ladder<a class="headerlink" href="#operator-run-ladder" title="Link to this heading"></a></h2>
 <p>For reproducible evidence and fast iteration, use this order:</p>
 <ol class="arabic simple">
 <li><p><strong>Config canary (local):</strong><br />
