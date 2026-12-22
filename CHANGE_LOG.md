@@ -4,6 +4,8 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+## [v0.11.0]
+
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,
   packaging, and environment manifests from `gabm~=0.7.2` to `gabm~=0.8.0`,
   and refreshed [DEV_QUICKSTART.md](DEV_QUICKSTART.md) upgrade guidance to use
@@ -96,7 +98,7 @@ A summary of changes are documented in this file.
   explicitly that changes should be made on feature branches and merged via PR
   (no direct commits to `main`) to keep `main` stable.
 
-## [0.10.0]
+## [v0.10.0]
 
 - **PyPI release automation parity with GABM.** Added
   Makefile-driven packaging preparation via `make pypi-prep`, wired
