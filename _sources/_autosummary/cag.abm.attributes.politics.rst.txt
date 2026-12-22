@@ -1,0 +1,14 @@
+cag.abm.attributes.politics
+===========================
+
+.. automodule:: cag.abm.attributes.politics
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Politics
+      PoliticsID
+      SurveyPoliticsMap
+   

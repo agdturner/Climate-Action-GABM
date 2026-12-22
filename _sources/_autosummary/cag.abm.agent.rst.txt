@@ -8,5 +8,6 @@ cag.abm.agent
 
    .. autosummary::
    
+      PoliticalAgent
       SurveyedCitizen
    

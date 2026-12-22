@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cag.abm.config.exposure &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.abm.config.memory" href="cag.abm.config.memory.html" />
+    <link rel="prev" title="cag.abm.config" href="cag.abm.config.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.config.html">cag.abm.config</a></li>
+      <li class="breadcrumb-item active">cag.abm.config.exposure</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/cag.abm.config.exposure.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.abm.config.exposure">
+<span id="cag-abm-config-exposure"></span><h1>cag.abm.config.exposure<a class="headerlink" href="#module-cag.abm.config.exposure" title="Link to this heading"></a></h1>
+<p>Political-exposure vocabularies: target marginals + affinity weights.</p>
+<p>Relocated from <a class="reference internal" href="cag.abm.environment.html#module-cag.abm.environment" title="cag.abm.environment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.environment</span></code></a> (v0.8) so the exposure
+vocabularies live in one discoverable place alongside the other
+subsystem configs (see <a class="reference internal" href="cag.abm.config.html#module-cag.abm.config" title="cag.abm.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config</span></code></a>). The affinity <em>scoring</em> and
+<em>assignment</em> logic (<code class="docutils literal notranslate"><span class="pre">_green_affinity_score</span></code> / <code class="docutils literal notranslate"><span class="pre">_reform_affinity_score</span></code>
+/ <code class="docutils literal notranslate"><span class="pre">assign_political_exposure</span></code>) remains in <code class="docutils literal notranslate"><span class="pre">environment.py</span></code> and imports
+the data from here. <code class="docutils literal notranslate"><span class="pre">environment.py</span></code> also re-exports every public name
+below for backward compatibility, so existing
+<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">cag.abm.environment</span> <span class="pre">import</span> <span class="pre">TARGET_PRESETS</span></code> imports keep working.</p>
+<p>This block supports three selection modes consumed by
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.assign_political_exposure()</span></code>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>“rule_priority_chain”   : legacy v0.5 rule (kept for reproducibility)</p></li>
+<li><p>“rule_signal_count”     : reserved (alias of priority_chain for now)</p></li>
+<li><p>“rule_affinity_rank”    : NEW default; deterministic top-K on affinity</p></li>
+</ul>
+</div></blockquote>
+<p>Design notes (see documentation/research/Model_Design.md §18 and
+docs/Literature_Political_Exposure.md §6-§7 for full reasoning):</p>
+<p>WHY target marginals are not inherited from the YouGov sample. The
+YouGov panel is recruited politically-engaged; left to its own devices
+the four-cell split is ~A 27 / B 19 / both 49 / neither 5, which inverts
+the UK media-reality asymmetry (B &gt; A) and under-counts the disengaged
+tier by an order of magnitude. We therefore calibrate the targets to
+UK population-level evidence and re-sample the YouGov pool to hit them.</p>
+<p>WHY a committed-minority symmetric default (45 % “neither”). Reuters
+DNR 2024 selective news avoidance is 46 %; Hansard Audit of Political
+Engagement 16 (2019) reports ~40 % “not much / not at all” interested in
+politics; Britain Talks Climate disengaged segments together ~25-30 %.
+The lit-supported band for “no party-attributed broadcast receipt” is
+35-60 %. We adopt 45 % as a compromise between the lit (50-60 %) and
+the user’s earlier 30-40 % intuition; this is documented in
+Literature_Political_Exposure.md §6.2.</p>
+<p>WHY symmetric default with the April-2024 asymmetric preset as a named
+override. Symmetric reach is the cleanest counter-factual for studying
+committed-minority dynamics in isolation; asymmetry is then an
+<em>experimental control</em>, not an embedded assumption. The April-2024
+anchor uses JL Partners’ GB News viewer panel (15-22 Apr 2024, n=518:
+Con 39 % / Reform 20 % / Lab 8 %) for Reform reach, and the comparable
+absence of any Green broadcast vehicle for the A side.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.abm.config.html" class="btn btn-neutral float-left" title="cag.abm.config" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.config.memory.html" class="btn btn-neutral float-right" title="cag.abm.config.memory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -18,7 +18,9 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" /> 
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.abm.memory" href="cag.abm.memory.html" />
+    <link rel="prev" title="cag.abm.config.memory" href="cag.abm.config.memory.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -72,7 +74,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data — Ecofascism in the UK (April 2024)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
 </ul>
@@ -95,6 +97,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm</a></li>
       <li class="breadcrumb-item active">cag.abm.environment</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/_autosummary/cag.abm.environment.rst.txt" rel="nofollow"> View page source</a>
@@ -105,14 +109,355 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="cag-abm-environment">
-<h1>cag.abm.environment<a class="headerlink" href="#cag-abm-environment" title="Link to this heading"></a></h1>
+  <section id="module-cag.abm.environment">
+<span id="cag-abm-environment"></span><h1>cag.abm.environment<a class="headerlink" href="#module-cag.abm.environment" title="Link to this heading"></a></h1>
+<p>Environment module for Climate-Action-GABM.</p>
+<p class="rubric">Classes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.environment.SurveyedNation" title="cag.abm.environment.SurveyedNation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SurveyedNation</span></code></a>([year, place, gender_map, ...])</p></td>
+<td><p>A Surveyed Nation environment class for Climate-Action-GABM, inheriting from the GABM Nation class.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.environment.</span></span><span class="sig-name descname"><span class="pre">SurveyedNation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2026</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">place</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'UK'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">GenderMap</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opinions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">OpinionTopicID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Opinion</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">region_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.region.html#cag.abm.attributes.region.UKRegionMap" title="cag.abm.attributes.region.UKRegionMap"><span class="pre">UKRegionMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">education_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.education.html#cag.abm.attributes.education.SurveyEducationMap" title="cag.abm.attributes.education.SurveyEducationMap"><span class="pre">SurveyEducationMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ethnicity_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.ethnicity.html#cag.abm.attributes.ethnicity.SurveyEthnicityMap" title="cag.abm.attributes.ethnicity.SurveyEthnicityMap"><span class="pre">SurveyEthnicityMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">income_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.income.html#cag.abm.attributes.income.SurveyIncomeMap" title="cag.abm.attributes.income.SurveyIncomeMap"><span class="pre">SurveyIncomeMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">politics_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.politics.html#cag.abm.attributes.politics.SurveyPoliticsMap" title="cag.abm.attributes.politics.SurveyPoliticsMap"><span class="pre">SurveyPoliticsMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.family.html#cag.abm.attributes.family.SurveyFamilyMap" title="cag.abm.attributes.family.SurveyFamilyMap"><span class="pre">SurveyFamilyMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ukge2019_vote_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.democracy.elections.ukge2019.html#cag.abm.democracy.elections.ukge2019.UKGE2019VoteMap" title="cag.abm.democracy.elections.ukge2019.UKGE2019VoteMap"><span class="pre">UKGE2019VoteMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brexit_vote_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.democracy.elections.brexit.html#cag.abm.democracy.elections.brexit.BrexitVoteMap" title="cag.abm.democracy.elections.brexit.BrexitVoteMap"><span class="pre">BrexitVoteMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selftransc_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selfenh_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">openness_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conformtrad_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sdo_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edo_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rwa_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="cag.abm.attributes.trait.html#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Nation</span></code></p>
+<p>A Surveyed Nation environment class for Climate-Action-GABM, inheriting from the GABM Nation class.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Inherits all attributes from <code class="xref py py-class docutils literal notranslate"><span class="pre">Nation</span></code>.</p>
+</div>
+<dl class="simple">
+<dt>Attributes:</dt><dd><dl class="simple">
+<dt>region_map (UKRegionMap):</dt><dd><p>A UKRegionMap instance for region attribute lookups.</p>
+</dd>
+<dt>education_map (SurveyEducationMap):</dt><dd><p>A SurveyEducationMap instance for education attribute lookups.</p>
+</dd>
+<dt>ethnicity_map (SurveyEthnicityMap):</dt><dd><p>A SurveyEthnicityMap instance for ethnicity attribute lookups.</p>
+</dd>
+<dt>income_map (SurveyIncomeMap):</dt><dd><p>A SurveyIncomeMap instance for income attribute lookups.</p>
+</dd>
+<dt>politics_map (SurveyPoliticsMap):</dt><dd><p>A SurveyPoliticsMap instance for politics attribute lookups.</p>
+</dd>
+<dt>family_map (SurveyFamilyMap):</dt><dd><p>A SurveyFamilyMap instance for family attribute lookups.</p>
+</dd>
+<dt>ukge2019_vote_map (UKGE2019VoteMap):</dt><dd><p>A UKGE2019VoteMap instance for UK General Election 2019 vote attribute lookups.</p>
+</dd>
+<dt>brexit_vote_map (BrexitVoteMap):</dt><dd><p>A BrexitVoteMap instance for Brexit referendum vote attribute lookups.</p>
+</dd>
+<dt>selftransc_map (TraitLevelMap):</dt><dd><p>A trait-level map for self-transcendence value lookups.</p>
+</dd>
+<dt>selfenh_map (TraitLevelMap):</dt><dd><p>A trait-level map for self-enhancement value lookups.</p>
+</dd>
+<dt>openness_map (TraitLevelMap):</dt><dd><p>A trait-level map for openness lookups.</p>
+</dd>
+<dt>conformtrad_map (TraitLevelMap):</dt><dd><p>A trait-level map for conformity-tradition lookups.</p>
+</dd>
+<dt>sdo_map (TraitLevelMap):</dt><dd><p>A trait-level map for social dominance orientation lookups.</p>
+</dd>
+<dt>edo_map (TraitLevelMap):</dt><dd><p>A trait-level map for environmental dominance orientation lookups.</p>
+</dd>
+<dt>rwa_map (TraitLevelMap):</dt><dd><p>A trait-level map for right-wing authoritarianism lookups.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.place">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">place</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.place" title="Link to this definition"></a></dt>
+<dd><p>CAG’s historical spelling of the GABM environment name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_baseline">
+<span class="sig-name descname"><span class="pre">run_baseline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_agents</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_baseline" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_end_of_day_survey">
+<span class="sig-name descname"><span class="pre">run_end_of_day_survey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">policy_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_policy_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_end_of_day_survey" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.assign_political_exposure">
+<span class="sig-name descname"><span class="pre">assign_political_exposure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.assign_political_exposure" title="Link to this definition"></a></dt>
+<dd><p>Assign political exposure cells and populate broadcast audiences.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mode</span></code> selects the rule:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rule_priority_chain</span></code>: legacy v0.5 vote-based rule; <code class="docutils literal notranslate"><span class="pre">targets</span></code> ignored.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rule_signal_count</span></code>: alias of <code class="docutils literal notranslate"><span class="pre">rule_priority_chain</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code> (default): deterministic top-K affinity allocation.</p></li>
+</ul>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>mode<span class="classifier">str | None</span></dt><dd><p>One of <code class="xref py py-data docutils literal notranslate"><span class="pre">VALID_EXPOSURE_MODES</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> falls back to
+<code class="docutils literal notranslate"><span class="pre">rule_affinity_rank</span></code>.</p>
+</dd>
+<dt>targets<span class="classifier">dict | str | None</span></dt><dd><p>Target cell proportions keyed by <code class="docutils literal notranslate"><span class="pre">A-only</span></code>, <code class="docutils literal notranslate"><span class="pre">B-only</span></code>, <code class="docutils literal notranslate"><span class="pre">both</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">neither</span></code>; a preset name from <code class="xref py py-data docutils literal notranslate"><span class="pre">TARGET_PRESETS</span></code>; or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> for defaults. Ignored for priority-chain modes.</p>
+</dd>
+<dt>weights<span class="classifier">dict | str | None</span></dt><dd><p>Affinity weights or preset name from
+<code class="xref py py-data docutils literal notranslate"><span class="pre">AFFINITY_WEIGHT_PRESETS</span></code>. <code class="docutils literal notranslate"><span class="pre">None</span></code> uses
+<code class="xref py py-data docutils literal notranslate"><span class="pre">DEFAULT_AFFINITY_WEIGHTS</span></code>.</p>
+</dd>
+<dt>seed<span class="classifier">int</span></dt><dd><p>Base random seed (reserved for future probabilistic modes).</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.apply_audience_cap">
+<span class="sig-name descname"><span class="pre">apply_audience_cap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.apply_audience_cap" title="Link to this definition"></a></dt>
+<dd><p>Cap each political agent’s audience to at most <code class="docutils literal notranslate"><span class="pre">cap</span></code> citizens by
+uniform random subsampling.</p>
+<p>Must be called <em>after</em> <a class="reference internal" href="#cag.abm.environment.SurveyedNation.assign_political_exposure" title="cag.abm.environment.SurveyedNation.assign_political_exposure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign_political_exposure()</span></code></a> and
+<em>before</em> <a class="reference internal" href="#cag.abm.environment.SurveyedNation.apply_reach_subsample" title="cag.abm.environment.SurveyedNation.apply_reach_subsample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply_reach_subsample()</span></code></a> so that <code class="docutils literal notranslate"><span class="pre">reach</span></code> is then
+a fraction of the <em>capped</em> (canonical) audience.</p>
+<p>Use this to neutralise the structural audience asymmetry that
+<a class="reference internal" href="#cag.abm.environment.SurveyedNation.assign_political_exposure" title="cag.abm.environment.SurveyedNation.assign_political_exposure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign_political_exposure()</span></code></a> produces from the YouGov panel
+(e.g. A-audience = 27 vs B-audience = 20 at N=30) by setting
+<code class="docutils literal notranslate"><span class="pre">cap</span> <span class="pre">=</span> <span class="pre">min(|A|,</span> <span class="pre">|B|)</span></code>. With both audiences capped to the same
+size, <code class="docutils literal notranslate"><span class="pre">reach_a</span> <span class="pre">=</span> <span class="pre">reach_b</span> <span class="pre">=</span> <span class="pre">1.0</span></code> becomes a genuine symmetric
+baseline and (C1, C3) become true mirror conditions.</p>
+<p>Citizens are dropped uniformly at random from each agent’s
+<code class="docutils literal notranslate"><span class="pre">connected_citizens</span></code> (independent draws per agent) using
+<code class="docutils literal notranslate"><span class="pre">numpy.random.default_rng</span></code> seeded by <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">100</span></code> (agent A)
+and <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">101</span></code> (agent B). Per-citizen <code class="docutils literal notranslate"><span class="pre">political_exposure</span></code>
+labels are unchanged. Peer messaging is unaffected.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>cap: maximum audience size for each political agent. If</dt><dd><p><code class="docutils literal notranslate"><span class="pre">None</span></code> or larger than the current audience, that side
+is left unchanged. Must be a non-negative integer.</p>
+</dd>
+<dt>seed: base random seed; agent A draws use <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">100</span></code>,</dt><dd><p>agent B draws use <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">101</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.apply_reach_subsample">
+<span class="sig-name descname"><span class="pre">apply_reach_subsample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reach_a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reach_b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targeting_a</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targeting_b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'random'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.apply_reach_subsample" title="Link to this definition"></a></dt>
+<dd><p>Subsample each political agent’s audience to model broadcast reach
+asymmetry.</p>
+<p>Must be called <em>after</em> <a class="reference internal" href="#cag.abm.environment.SurveyedNation.assign_political_exposure" title="cag.abm.environment.SurveyedNation.assign_political_exposure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">assign_political_exposure()</span></code></a>. Replaces
+<code class="docutils literal notranslate"><span class="pre">political_agent_{a,b}.connected_citizens</span></code> with a deterministic
+subset of size <code class="docutils literal notranslate"><span class="pre">floor(reach</span> <span class="pre">*</span> <span class="pre">len(connected))</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">targeting_{a,b}</span></code> mode controls <em>which</em> subset is kept when
+<code class="docutils literal notranslate"><span class="pre">reach</span> <span class="pre">&lt;</span> <span class="pre">1.0</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code> (default): citizens are chosen uniformly without
+replacement using NumPy’s <code class="docutils literal notranslate"><span class="pre">default_rng</span></code> seeded by <code class="docutils literal notranslate"><span class="pre">seed</span></code>
+(agent A) and <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">1</span></code> (agent B), so the two sides draw
+independently and the result is reproducible.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;persuadable&quot;</span></code>: hard-rank the audience by persuadability –
+closeness to the neutral midpoint of the package index
+(<code class="docutils literal notranslate"><span class="pre">|get_real_package_index()|</span></code> smallest = most undecided) – and
+keep the <code class="docutils literal notranslate"><span class="pre">floor(reach</span> <span class="pre">*</span> <span class="pre">n)</span></code> most-undecided citizens.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;degree&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;betweenness&quot;</span></code>: hard-rank the audience by network
+centrality on the peer graph (<code class="docutils literal notranslate"><span class="pre">self.network</span></code>) and keep the
+<code class="docutils literal notranslate"><span class="pre">floor(reach</span> <span class="pre">*</span> <span class="pre">n)</span></code> most-central citizens – degree = most direct
+neighbours, betweenness = most bridging between clusters. Requires
+<a class="reference internal" href="#cag.abm.environment.SurveyedNation.create_network" title="cag.abm.environment.SurveyedNation.create_network"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_network()</span></code></a> to have been called first.</p></li>
+</ul>
+<p>For every non-random mode, ties are broken by a seeded permutation
+(the <em>same</em> seed as the random arm) so the result is reproducible
+and the modes differ only by the selection criterion, not by a
+different random draw. All modes are a <strong>no-op at ``reach = 1.0``</strong>
+(the whole audience is kept regardless of mode). <code class="docutils literal notranslate"><span class="pre">political_exposure</span></code>
+labels on citizens are <em>not</em> changed; only the broadcast audience
+that each political agent will address is narrowed. Peer-messaging is
+unaffected.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><dl class="simple">
+<dt>reach_a: fraction in [0.0, 1.0] of A-audience reached by</dt><dd><p>pro-climate political agent broadcasts.</p>
+</dd>
+<dt>reach_b: fraction in [0.0, 1.0] of B-audience reached by</dt><dd><p>anti-climate political agent broadcasts.</p>
+</dd>
+<dt>seed: base random seed; agent A uses <code class="docutils literal notranslate"><span class="pre">seed</span></code>, agent B uses</dt><dd><p><code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p>
+</dd>
+<dt>targeting_a: audience-selection mode for agent A, one of</dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;persuadable&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;degree&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;betweenness&quot;</span></code>.</p>
+</dd>
+<dt>targeting_b: audience-selection mode for agent B, one of</dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;random&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;persuadable&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;degree&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;betweenness&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.apply_persona_mode">
+<span class="sig-name descname"><span class="pre">apply_persona_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'real'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.apply_persona_mode" title="Link to this definition"></a></dt>
+<dd><p>Apply persona ablation mode across all active citizens.</p>
+<p>The ground-truth survey target remains unchanged in all modes.</p>
+<section id="id1">
+<h2>Parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>mode<span class="classifier">str</span></dt><dd><p>One of <code class="xref py py-data docutils literal notranslate"><span class="pre">VALID_PERSONA_MODES</span></code>:
+<code class="docutils literal notranslate"><span class="pre">real</span></code> keeps original personas, <code class="docutils literal notranslate"><span class="pre">shuffled</span></code> applies a
+deterministic derangement-based swap, and <code class="docutils literal notranslate"><span class="pre">neutral</span></code> applies
+<code class="xref py py-data docutils literal notranslate"><span class="pre">cag.abm.agent.NEUTRAL_PERSONA_TEXT</span></code>.</p>
+</dd>
+<dt>seed<span class="classifier">int</span></dt><dd><p>Seed used for shuffled permutation.</p>
+</dd>
+</dl>
+</section>
+<section id="returns">
+<h2>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>dict</dt><dd><p>Mapping from each <code class="docutils literal notranslate"><span class="pre">agent_id</span></code> to its persona source
+(self, another agent, or <code class="docutils literal notranslate"><span class="pre">NEUTRAL</span></code>).</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.create_network">
+<span class="sig-name descname"><span class="pre">create_network</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">network_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'stochastic_block'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_intra</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_inter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.create_network" title="Link to this definition"></a></dt>
+<dd><p>Create the peer-messaging network using the pluggable factory.</p>
+<p>Must call assign_political_exposure() before this method.</p>
+<section id="id2">
+<h2>Parameters<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>network_type<span class="classifier">str</span></dt><dd><p>One of <code class="xref py py-data docutils literal notranslate"><span class="pre">cag.abm.networks.NETWORK_TYPES</span></code>.
+Default <code class="docutils literal notranslate"><span class="pre">&quot;stochastic_block&quot;</span></code> preserves v0.5 behaviour.</p>
+</dd>
+<dt>network_params<span class="classifier">dict | None</span></dt><dd><p>Type-specific parameters. See <a class="reference internal" href="cag.abm.networks.html#module-cag.abm.networks" title="cag.abm.networks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.networks</span></code></a> for each
+builder’s accepted keys.</p>
+</dd>
+<dt>seed<span class="classifier">int</span></dt><dd><p>Random seed.</p>
+</dd>
+<dt>n_blocks, p_intra, p_inter<span class="classifier">optional</span></dt><dd><p>Deprecated flat-keyword form for <code class="docutils literal notranslate"><span class="pre">stochastic_block</span></code> only.
+If provided, they are folded into <code class="docutils literal notranslate"><span class="pre">network_params</span></code> and a
+DeprecationWarning is logged.</p>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h2>Returns<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>nx.Graph</dt><dd><p>The created graph, also stored as <code class="docutils literal notranslate"><span class="pre">self.network</span></code>.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.assign_network_blocks">
+<span class="sig-name descname"><span class="pre">assign_network_blocks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.assign_network_blocks" title="Link to this definition"></a></dt>
+<dd><p>Populate each citizen’s network_neighbors from the graph adjacency.</p>
+<p>Must call create_network() before this method.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_political_broadcast">
+<span class="sig-name descname"><span class="pre">run_political_broadcast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message_pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_political_broadcast" title="Link to this definition"></a></dt>
+<dd><p>Run a political broadcast phase (P-A or P-B).</p>
+<p>The selected political agent delivers one persuasive message about
+the target policy to all its connected citizens. When
+<code class="docutils literal notranslate"><span class="pre">message_pool</span></code> is supplied (offline mode, the simulator default)
+the message is drawn from the pre-authored set and the LLM is not
+invoked for the broadcast text; the cell cursor advances by one.
+When <code class="docutils literal notranslate"><span class="pre">message_pool</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> the message is generated live
+via <code class="docutils literal notranslate"><span class="pre">agent.generate_message</span></code>. Receiving citizens always produce
+a private reflection via the LLM.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>phase: “P-A” or “P-B”.
+policy_id: The target ClimatePolicyID.
+day: Current simulation day number.
+api_key: LLM API key.
+model: LLM model identifier.
+provider: LLM provider (“openai” or “genai”).
+temperature: Sampling temperature.
+message_pool: Optional <code class="docutils literal notranslate"><span class="pre">MessagePool</span></code> for offline messages.</p>
+</dd>
+<dt>Returns:</dt><dd><p>dict with keys “message”, “reflections_count”, “sample_reflections”.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_package_broadcast">
+<span class="sig-name descname"><span class="pre">run_package_broadcast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">phase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">policy_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message_pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_package_broadcast" title="Link to this definition"></a></dt>
+<dd><p>Run a bundled political broadcast over a package of policies.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">message_pool</span></code> is supplied the PACKAGE-cell text is drawn
+from the pre-authored set; otherwise the message is generated by
+<code class="docutils literal notranslate"><span class="pre">agent.generate_package_message</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_peer_messaging">
+<span class="sig-name descname"><span class="pre">run_peer_messaging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">policy_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_peers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_budget</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'additive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_kmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_peer_messaging" title="Link to this definition"></a></dt>
+<dd><p>Run peer messaging phase C with simultaneous message generation.</p>
+<p>Each sender chooses neighbors using <code class="xref py py-meth docutils literal notranslate"><span class="pre">_compute_peer_fanout()</span></code>,
+all messages are generated first, then recipient reflections are run.</p>
+<section id="id4">
+<h2>Parameters<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>policy_id<span class="classifier">ClimatePolicyID</span></dt><dd><p>Target policy for message generation/reflection.</p>
+</dd>
+<dt>day<span class="classifier">int</span></dt><dd><p>Simulation day number.</p>
+</dd>
+<dt>k_peers<span class="classifier">int</span></dt><dd><p>Baseline peer relay count.</p>
+</dd>
+<dt>api_key<span class="classifier">str | None</span></dt><dd><p>LLM API key.</p>
+</dd>
+<dt>model<span class="classifier">str</span></dt><dd><p>LLM model identifier.</p>
+</dd>
+<dt>provider<span class="classifier">str</span></dt><dd><p>LLM provider name.</p>
+</dd>
+<dt>temperature<span class="classifier">float</span></dt><dd><p>LLM sampling temperature.</p>
+</dd>
+<dt>thinking<span class="classifier">bool</span></dt><dd><p>Whether to enable provider-specific reasoning mode.</p>
+</dd>
+<dt>fanout_mode<span class="classifier">str</span></dt><dd><p>Fan-out rule. Supported values include <code class="docutils literal notranslate"><span class="pre">constant</span></code>, <code class="docutils literal notranslate"><span class="pre">degree</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">betweenness</span></code>.</p>
+</dd>
+<dt>fanout_budget<span class="classifier">str</span></dt><dd><p>Non-constant fan-out budget mode (for example <code class="docutils literal notranslate"><span class="pre">additive</span></code> or
+<code class="docutils literal notranslate"><span class="pre">preserve</span></code>).</p>
+</dd>
+<dt>fanout_kmax<span class="classifier">int</span></dt><dd><p>Per-citizen fan-out cap for non-constant modes.</p>
+</dd>
+</dl>
+</section>
+<section id="id5">
+<h2>Returns<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>dict</dt><dd><p>Summary containing counts and sampled messages/reflections.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cag.abm.environment.SurveyedNation.run_package_peer_messaging">
+<span class="sig-name descname"><span class="pre">run_package_peer_messaging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">policy_ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k_peers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_budget</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'additive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fanout_kmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.environment.SurveyedNation.run_package_peer_messaging" title="Link to this definition"></a></dt>
+<dd><p>Run simultaneous peer messaging about a bundled policy package.</p>
+<p>Peer fan-out is controlled by <code class="docutils literal notranslate"><span class="pre">fanout_mode</span></code> / <code class="docutils literal notranslate"><span class="pre">fanout_budget</span></code> /
+<code class="docutils literal notranslate"><span class="pre">fanout_kmax</span></code> exactly as in <a class="reference internal" href="#cag.abm.environment.SurveyedNation.run_peer_messaging" title="cag.abm.environment.SurveyedNation.run_peer_messaging"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run_peer_messaging()</span></code></a>
+(see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_compute_peer_fanout()</span></code>).</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.abm.config.memory.html" class="btn btn-neutral float-left" title="cag.abm.config.memory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.memory.html" class="btn btn-neutral float-right" title="cag.abm.memory" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

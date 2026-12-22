@@ -1,0 +1,16 @@
+cag.io.llm
+==========
+
+.. automodule:: cag.io.llm
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      configure_local
+      load_api_key
+      parse_letter_response
+      ping_local
+      send_chat
+   

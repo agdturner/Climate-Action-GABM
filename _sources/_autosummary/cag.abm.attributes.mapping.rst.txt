@@ -1,0 +1,14 @@
+cag.abm.attributes.mapping
+==========================
+
+.. automodule:: cag.abm.attributes.mapping
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      to_gabm_education_id
+      to_gabm_income_id
+      to_gabm_region_id
+   

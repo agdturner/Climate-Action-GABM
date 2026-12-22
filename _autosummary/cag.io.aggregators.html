@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cag.io.aggregators &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.io.checkpoint" href="cag.io.checkpoint.html" />
+    <link rel="prev" title="cag.io" href="cag.io.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.io.html">cag.io</a></li>
+      <li class="breadcrumb-item active">cag.io.aggregators</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/cag.io.aggregators.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.io.aggregators">
+<span id="cag-io-aggregators"></span><h1>cag.io.aggregators<a class="headerlink" href="#module-cag.io.aggregators" title="Link to this heading"></a></h1>
+<p>Result aggregators for Climate-Action-GABM.</p>
+<p>Pure DataFrame transforms over the dict returned by <code class="docutils literal notranslate"><span class="pre">_collect_results</span></code>.
+Extracted from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code> in the 2026-06-22 refactor. All names are
+re-exported from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code> for backwards compatibility.</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.aggregators.build_agent_timeline" title="cag.io.aggregators.build_agent_timeline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_agent_timeline</span></code></a>(results, sample_ids)</p></td>
+<td><p>Long-format per-event timeline for the sampled agents.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.aggregators.build_bucket_summary" title="cag.io.aggregators.build_bucket_summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_bucket_summary</span></code></a>(results)</p></td>
+<td><p>One row per (run, bucket) end-of-run summary -- the cross-run seed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.aggregators.build_calibration_table" title="cag.io.aggregators.build_calibration_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_calibration_table</span></code></a>(results)</p></td>
+<td><p>Per (policy, day) calibration of LLM opinion vs ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.aggregators.build_day0_vs_dayN_shifts" title="cag.io.aggregators.build_day0_vs_dayN_shifts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_day0_vs_dayN_shifts</span></code></a>(results)</p></td>
+<td><p>Per (agent, policy) signed shift from the first to last surveyed day.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.aggregators.build_message_flow" title="cag.io.aggregators.build_message_flow"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_message_flow</span></code></a>(results)</p></td>
+<td><p>Aggregate message counts per (day, phase, sender_side, recipient_bucket).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.aggregators.build_opinion_shares" title="cag.io.aggregators.build_opinion_shares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_opinion_shares</span></code></a>(results)</p></td>
+<td><p>Aggregate support, neutral, and against shares by policy and day.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.aggregators.build_opinion_shares_by_bucket" title="cag.io.aggregators.build_opinion_shares_by_bucket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_opinion_shares_by_bucket</span></code></a>(results)</p></td>
+<td><p>Support/neutral/against shares per (policy, day, bucket).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.aggregators.build_package_index_by_bucket" title="cag.io.aggregators.build_package_index_by_bucket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_package_index_by_bucket</span></code></a>(results)</p></td>
+<td><p>Mean/std/quantiles of the package index per (day, bucket).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.aggregators.build_package_index_shares" title="cag.io.aggregators.build_package_index_shares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_package_index_shares</span></code></a>(results)</p></td>
+<td><p>Aggregate support, neutral, and against shares for the package index by day.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.aggregators.build_targeting_diagnostics" title="cag.io.aggregators.build_targeting_diagnostics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_targeting_diagnostics</span></code></a>(results)</p></td>
+<td><p>Per-side reach-targeting diagnostic: did targeting select who we meant?</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_opinion_shares">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_opinion_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_opinion_shares" title="Link to this definition"></a></dt>
+<dd><p>Aggregate support, neutral, and against shares by policy and day.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_package_index_shares">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_package_index_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_package_index_shares" title="Link to this definition"></a></dt>
+<dd><p>Aggregate support, neutral, and against shares for the package index by day.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_package_index_by_bucket">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_package_index_by_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_package_index_by_bucket" title="Link to this definition"></a></dt>
+<dd><p>Mean/std/quantiles of the package index per (day, bucket).</p>
+<p>Source of truth for the Run-14 v2 headline numbers; equivalent to a
+<code class="docutils literal notranslate"><span class="pre">groupby(['day','political_exposure'])</span></code> over package_index_trajectories.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_bucket_summary">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_bucket_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_bucket_summary" title="Link to this definition"></a></dt>
+<dd><p>One row per (run, bucket) end-of-run summary – the cross-run seed.</p>
+<p>Columns: run_label, political_exposure, n_agents, day0_gt_mean, end_mean,
+drift, mae, rank_rho, reached_a, reached_b. A final <code class="docutils literal notranslate"><span class="pre">TOTAL</span></code> row pools
+all agents. Deliberately one-row-per-run-per-bucket so many run dirs
+concatenate straight into the dose-response / targeting figures.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_targeting_diagnostics">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_targeting_diagnostics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_targeting_diagnostics" title="Link to this definition"></a></dt>
+<dd><p>Per-side reach-targeting diagnostic: did targeting select who we meant?</p>
+<p>For each political side, compares the reached audience against the
+side’s structural-audience members who were NOT reached, on mean
+<a href="#id1"><span class="problematic" id="id2">|ground-truth package index|</span></a> (persuadable targeting keeps the smaller
+<a href="#id3"><span class="problematic" id="id4">|GT|</span></a>; a random/full-reach side shows an empty dropped set). One row per
+side; empty when there is no reach data.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_opinion_shares_by_bucket">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_opinion_shares_by_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_opinion_shares_by_bucket" title="Link to this definition"></a></dt>
+<dd><p>Support/neutral/against shares per (policy, day, bucket).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_day0_vs_dayN_shifts">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_day0_vs_dayN_shifts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_day0_vs_dayN_shifts" title="Link to this definition"></a></dt>
+<dd><p>Per (agent, policy) signed shift from the first to last surveyed day.</p>
+<p>Handles partial / checkpointed runs: per-agent-per-policy, uses
+<code class="docutils literal notranslate"><span class="pre">min(day)</span></code> and <code class="docutils literal notranslate"><span class="pre">max(day)</span></code> in the actual trajectory rather than
+assuming 0 and N. Rows with only one day surveyed report <code class="docutils literal notranslate"><span class="pre">signed_shift=0</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_calibration_table">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_calibration_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_calibration_table" title="Link to this definition"></a></dt>
+<dd><p>Per (policy, day) calibration of LLM opinion vs ground truth.</p>
+<p>Reports <code class="docutils literal notranslate"><span class="pre">n</span></code>, Pearson r, Spearman rho, MAE, and mean signed bias.
+Calibration is the standard diagnostic for “is the LLM tracking real
+population structure?” — formerly recomputed per notebook.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_message_flow">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_message_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_message_flow" title="Link to this definition"></a></dt>
+<dd><p>Aggregate message counts per (day, phase, sender_side, recipient_bucket).</p>
+<p>The recipient bucket is joined from <code class="docutils literal notranslate"><span class="pre">agent_attributes</span></code> so this also
+surfaces “did political-side X actually reach bucket Y” — would have
+flagged the k_peers=0 wasted-LLM case before it shipped.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.aggregators.build_agent_timeline">
+<span class="sig-prename descclassname"><span class="pre">cag.io.aggregators.</span></span><span class="sig-name descname"><span class="pre">build_agent_timeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.aggregators.build_agent_timeline" title="Link to this definition"></a></dt>
+<dd><p>Long-format per-event timeline for the sampled agents.</p>
+<p>Rows are sortable by <code class="docutils literal notranslate"><span class="pre">(agent_id,</span> <span class="pre">sim_step)</span></code> to reproduce true
+execution order regardless of how the daily phase plan is configured
+(so changing AABC -&gt; ABCA -&gt; AABCA etc. just changes which rows appear,
+not how they sort). Captures: broadcasts received, broadcast/peer
+reflections, peer messages sent, the EXACT assembled survey context,
+debias reasoning, raw survey response, parsed numeric, daily summary.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.io.html" class="btn btn-neutral float-left" title="cag.io" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.io.checkpoint.html" class="btn btn-neutral float-right" title="cag.io.checkpoint" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

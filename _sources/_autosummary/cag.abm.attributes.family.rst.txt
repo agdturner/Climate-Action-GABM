@@ -1,0 +1,14 @@
+cag.abm.attributes.family
+=========================
+
+.. automodule:: cag.abm.attributes.family
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Family
+      FamilyID
+      SurveyFamilyMap
+   

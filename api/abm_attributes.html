@@ -1,0 +1,821 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attributes Modules &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Democracy/Elections Modules" href="abm_democracy_elections.html" />
+    <link rel="prev" title="Environment Module" href="abm_environment.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Attributes Modules</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/abm_attributes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.abm.attributes.family">
+<span id="attributes-modules"></span><h1>Attributes Modules<a class="headerlink" href="#module-cag.abm.attributes.family" title="Link to this heading"></a></h1>
+<p>Family module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">FamilyID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for the survey’s parenthood categories.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID.NOT_PARENT">
+<span class="sig-name descname"><span class="pre">NOT_PARENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID.NOT_PARENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID.PARENT">
+<span class="sig-name descname"><span class="pre">PARENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID.PARENT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.Family">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">Family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.family.FamilyID" title="cag.abm.attributes.family.FamilyID"><span class="pre">FamilyID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.family.Family" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></p>
+<p>A parenthood category and its persona description.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.SurveyFamilyMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">SurveyFamilyMap</span></span><a class="headerlink" href="#cag.abm.attributes.family.SurveyFamilyMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of survey family IDs to Family attributes.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.education">Education module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.education.</span></span><span class="sig-name descname"><span class="pre">EducationID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.education.EducationID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for CAG’s survey education categories, not GABM’s codebook.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.NO_FORMAL_QUALIFICATIONS">
+<span class="sig-name descname"><span class="pre">NO_FORMAL_QUALIFICATIONS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.NO_FORMAL_QUALIFICATIONS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.YOUTH_TRAINING_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">YOUTH_TRAINING_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.YOUTH_TRAINING_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.RECOGNISED_TRADE_APPRENTICESHIP">
+<span class="sig-name descname"><span class="pre">RECOGNISED_TRADE_APPRENTICESHIP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.RECOGNISED_TRADE_APPRENTICESHIP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.CLERICAL_AND_COMMERCIAL">
+<span class="sig-name descname"><span class="pre">CLERICAL_AND_COMMERCIAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.CLERICAL_AND_COMMERCIAL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.CITY_AND_GUILDS_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">CITY_AND_GUILDS_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.CITY_AND_GUILDS_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.CITY_AND_GUILDS_CERTIFICATE_ADVANCED">
+<span class="sig-name descname"><span class="pre">CITY_AND_GUILDS_CERTIFICATE_ADVANCED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.CITY_AND_GUILDS_CERTIFICATE_ADVANCED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.ONC">
+<span class="sig-name descname"><span class="pre">ONC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.ONC" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.CSE_GRADES_2_5">
+<span class="sig-name descname"><span class="pre">CSE_GRADES_2_5</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.CSE_GRADES_2_5" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.CSE_GRADE_1_GCE_O_LEVEL_GCSE_SCHOOL_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">CSE_GRADE_1_GCE_O_LEVEL_GCSE_SCHOOL_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.CSE_GRADE_1_GCE_O_LEVEL_GCSE_SCHOOL_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.SCOTTISH_ORDINARY_LOWER_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">SCOTTISH_ORDINARY_LOWER_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.SCOTTISH_ORDINARY_LOWER_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.GCE_A_LEVEL_OR_HIGHER_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">GCE_A_LEVEL_OR_HIGHER_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.GCE_A_LEVEL_OR_HIGHER_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.SCOTTISH_HIGHER_CERTIFICATE">
+<span class="sig-name descname"><span class="pre">SCOTTISH_HIGHER_CERTIFICATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.SCOTTISH_HIGHER_CERTIFICATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.NURSING_QUALIFICATION">
+<span class="sig-name descname"><span class="pre">NURSING_QUALIFICATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.NURSING_QUALIFICATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.TEACHING_QUALIFICATION">
+<span class="sig-name descname"><span class="pre">TEACHING_QUALIFICATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.TEACHING_QUALIFICATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.UNIVERSITY_DIPLOMA">
+<span class="sig-name descname"><span class="pre">UNIVERSITY_DIPLOMA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.UNIVERSITY_DIPLOMA" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.UNIVERSITY_OR_CNAA_FIRST_DEGREE">
+<span class="sig-name descname"><span class="pre">UNIVERSITY_OR_CNAA_FIRST_DEGREE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.UNIVERSITY_OR_CNAA_FIRST_DEGREE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.UNIVERSITY_OR_CNAA_HIGHER_DEGREE">
+<span class="sig-name descname"><span class="pre">UNIVERSITY_OR_CNAA_HIGHER_DEGREE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">17</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.UNIVERSITY_OR_CNAA_HIGHER_DEGREE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.EducationID.OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION">
+<span class="sig-name descname"><span class="pre">OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">18</span></span><a class="headerlink" href="#cag.abm.attributes.education.EducationID.OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.education.SurveyEducationMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.education.</span></span><span class="sig-name descname"><span class="pre">SurveyEducationMap</span></span><a class="headerlink" href="#cag.abm.attributes.education.SurveyEducationMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of EducationIds to Education.</p>
+<p>Defaults are defined in <code class="docutils literal notranslate"><span class="pre">SURVEY_EDUCATION_DESCRIPTIONS</span></code>.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.trait">Trait vocabulary for Climate-Action-GABM persona/value attributes.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitLevelID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for trait-level attributes.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><dl class="simple">
+<dt>id (int):</dt><dd><p>The unique identifier.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID.LOW">
+<span class="sig-name descname"><span class="pre">LOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID.LOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID.MODERATE">
+<span class="sig-name descname"><span class="pre">MODERATE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID.MODERATE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID.HIGH">
+<span class="sig-name descname"><span class="pre">HIGH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID.HIGH" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trait_level_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevel" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></p>
+<p>Represents one trait-level descriptor.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><dl class="simple">
+<dt>id (TraitLevelID):</dt><dd><p>The unique identifier for the trait level.</p>
+</dd>
+<dt>description (str):</dt><dd><p>A description of the trait level.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitLevelMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.level_to_trait">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">level_to_trait</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">trait_topic_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">TraitTopicID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><span class="pre">TraitLevelMap</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Trait</span></span></span><a class="headerlink" href="#cag.abm.attributes.trait.level_to_trait" title="Link to this definition"></a></dt>
+<dd><p>Adapt one CAG trait level to a GABM Trait object.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.build_trait_profile">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">build_trait_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">selftransc_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selfenh_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">openness_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conformtrad_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sdo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rwa_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">TraitLevelID(0)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">TraitTopicID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Trait</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#cag.abm.attributes.trait.build_trait_profile" title="Link to this definition"></a></dt>
+<dd><p>Build a GABM-style Trait profile from existing CAG trait levels.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.rescale_1_6">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">rescale_1_6</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a></span></span><a class="headerlink" href="#cag.abm.attributes.trait.rescale_1_6" title="Link to this definition"></a></dt>
+<dd><p>Utility function to rescale 1-6 to 1-3 (1-2 -&gt; 1, 3-4 -&gt; 2, 5-6 -&gt; 3)</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>val (int): The value to rescale, expected to be in the range 1-6.</p>
+</dd>
+<dt>Returns:</dt><dd><p>TraitLevelID: The rescaled value in the range 1-3, or 0 if the input is outside the expected range.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.trait.rescale_1_7">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">rescale_1_7</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><span class="pre">TraitLevelID</span></a></span></span><a class="headerlink" href="#cag.abm.attributes.trait.rescale_1_7" title="Link to this definition"></a></dt>
+<dd><p>Utility function to rescale 1-7 to 1-3 (1-3 -&gt; 1, 4-5 -&gt; 2, 6-7 -&gt; 3)</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>val (int): The value to rescale, expected to be in the range 1-7.</p>
+</dd>
+<dt>Returns:</dt><dd><p>TraitLevelID: The rescaled value in the range 1-3, or <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code> if the input is outside the expected range.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.opinion">Opinion module for Climate-Action-GABM.</p>
+<p>Defines the 6 climate policy survey questions, A-G response scale,
+numeric mapping, and opinion shift clamping function.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">ClimatePolicyID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">OpinionTopicID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for the 6 climate policies tracked in the simulation.
+Each maps to a specific YouGov survey column.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.RENEWABLE_ENERGY">
+<span class="sig-name descname"><span class="pre">RENEWABLE_ENERGY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.RENEWABLE_ENERGY" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.BAN_FOSSIL_FUEL">
+<span class="sig-name descname"><span class="pre">BAN_FOSSIL_FUEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.BAN_FOSSIL_FUEL" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.BAN_PETROL_CARS">
+<span class="sig-name descname"><span class="pre">BAN_PETROL_CARS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.BAN_PETROL_CARS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.GREEN_HOUSING">
+<span class="sig-name descname"><span class="pre">GREEN_HOUSING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.GREEN_HOUSING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.CARBON_TAX">
+<span class="sig-name descname"><span class="pre">CARBON_TAX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.CARBON_TAX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ClimatePolicyID.CLIMATE_COMPENSATION">
+<span class="sig-name descname"><span class="pre">CLIMATE_COMPENSATION</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ClimatePolicyID.CLIMATE_COMPENSATION" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.survey_to_numeric">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">survey_to_numeric</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#cag.abm.attributes.opinion.survey_to_numeric" title="Link to this definition"></a></dt>
+<dd><p>Convert the survey’s 1-7 scale to the model’s centered -3 to +3 scale.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.numeric_to_survey">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">numeric_to_survey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numeric_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#cag.abm.attributes.opinion.numeric_to_survey" title="Link to this definition"></a></dt>
+<dd><p>Convert the model’s centered -3 to +3 scale back to the survey’s 1-7 scale.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.compute_package_index">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">compute_package_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numeric_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centered</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#cag.abm.attributes.opinion.compute_package_index" title="Link to this definition"></a></dt>
+<dd><p>Average policy responses into a package-level support index.</p>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>numeric_values<span class="classifier">list[int]</span></dt><dd><p>Climate policy responses on the model scale (-3..+3).</p>
+</dd>
+<dt>centered<span class="classifier">bool</span></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">True</span></code>, return centered scale average (-3..+3).
+If <code class="docutils literal notranslate"><span class="pre">False</span></code>, return survey-aligned average (1..7).</p>
+</dd>
+</dl>
+</section>
+<section id="returns">
+<h2>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>float</dt><dd><p>Arithmetic mean of the supplied policy responses.</p>
+</dd>
+</dl>
+</section>
+<section id="raises">
+<h2>Raises<a class="headerlink" href="#raises" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>ValueError</dt><dd><p>If no values are supplied.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.clamp_opinion_shift">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">clamp_opinion_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">previous</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#cag.abm.attributes.opinion.clamp_opinion_shift" title="Link to this definition"></a></dt>
+<dd><p>Clamp the opinion shift to a maximum magnitude per day.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>previous: Previous day’s opinion (-3 to +3).
+new: LLM’s raw survey response (-3 to +3).
+max_shift: Maximum allowed shift magnitude (default: 1 scale point).</p>
+</dd>
+<dt>Returns:</dt><dd><p>Clamped opinion value (-3 to +3).</p>
+</dd>
+<dt>Raises:</dt><dd><p>ValueError: If max_shift is negative.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.opinion.ordinal_score">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.opinion.</span></span><span class="sig-name descname"><span class="pre">ordinal_score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">llm_numeric</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">real_numeric</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#cag.abm.attributes.opinion.ordinal_score" title="Link to this definition"></a></dt>
+<dd><p>Distance-based accuracy score between an LLM response and the real survey response.</p>
+<p>Returns a float in [0.0, 1.0] where 1.0 is an exact match and 0.0 is the
+maximum possible distance on the scale.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>llm_numeric: LLM’s numeric opinion value.
+real_numeric: Real survey respondent’s numeric value.
+scale_min: Minimum value on the scale (default: -3).
+scale_max: Maximum value on the scale (default: 3).</p>
+</dd>
+<dt>Returns:</dt><dd><p>Ordinal accuracy score between 0.0 and 1.0.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.ethnicity">Ethnicity module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.ethnicity.</span></span><span class="sig-name descname"><span class="pre">EthnicityID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for the survey’s ethnicity categories.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.WHITE">
+<span class="sig-name descname"><span class="pre">WHITE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.WHITE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.ASIAN">
+<span class="sig-name descname"><span class="pre">ASIAN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.ASIAN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.BLACK">
+<span class="sig-name descname"><span class="pre">BLACK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.BLACK" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.MIXED">
+<span class="sig-name descname"><span class="pre">MIXED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.MIXED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.EthnicityID.OTHER">
+<span class="sig-name descname"><span class="pre">OTHER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.EthnicityID.OTHER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.Ethnicity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.ethnicity.</span></span><span class="sig-name descname"><span class="pre">Ethnicity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ethnicity_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.ethnicity.EthnicityID" title="cag.abm.attributes.ethnicity.EthnicityID"><span class="pre">EthnicityID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.ethnicity.Ethnicity" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></p>
+<p>An ethnicity category and its persona description.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.ethnicity.SurveyEthnicityMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.ethnicity.</span></span><span class="sig-name descname"><span class="pre">SurveyEthnicityMap</span></span><a class="headerlink" href="#cag.abm.attributes.ethnicity.SurveyEthnicityMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of survey ethnicity IDs to Ethnicity attributes.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.politics">Politics module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.politics.</span></span><span class="sig-name descname"><span class="pre">PoliticsID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for the survey’s political-spectrum categories.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.VERY_LEFT_WING">
+<span class="sig-name descname"><span class="pre">VERY_LEFT_WING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.VERY_LEFT_WING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.FAIRLY_LEFT_WING">
+<span class="sig-name descname"><span class="pre">FAIRLY_LEFT_WING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.FAIRLY_LEFT_WING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.SLIGHTLY_LEFT_OF_CENTRE">
+<span class="sig-name descname"><span class="pre">SLIGHTLY_LEFT_OF_CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.SLIGHTLY_LEFT_OF_CENTRE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.CENTRE">
+<span class="sig-name descname"><span class="pre">CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.CENTRE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.SLIGHTLY_RIGHT_OF_CENTRE">
+<span class="sig-name descname"><span class="pre">SLIGHTLY_RIGHT_OF_CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.SLIGHTLY_RIGHT_OF_CENTRE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.FAIRLY_RIGHT_WING">
+<span class="sig-name descname"><span class="pre">FAIRLY_RIGHT_WING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.FAIRLY_RIGHT_WING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.VERY_RIGHT_WING">
+<span class="sig-name descname"><span class="pre">VERY_RIGHT_WING</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.VERY_RIGHT_WING" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.PoliticsID.DONT_KNOW">
+<span class="sig-name descname"><span class="pre">DONT_KNOW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#cag.abm.attributes.politics.PoliticsID.DONT_KNOW" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.Politics">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.politics.</span></span><span class="sig-name descname"><span class="pre">Politics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">politics_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.politics.PoliticsID" title="cag.abm.attributes.politics.PoliticsID"><span class="pre">PoliticsID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.politics.Politics" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></p>
+<p>A political-spectrum category and its persona description.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.politics.SurveyPoliticsMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.politics.</span></span><span class="sig-name descname"><span class="pre">SurveyPoliticsMap</span></span><a class="headerlink" href="#cag.abm.attributes.politics.SurveyPoliticsMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of survey politics IDs to Politics attributes.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.income">Income module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">IncomeID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for CAG’s survey income categories, not GABM’s codebook.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.UNDER_5000">
+<span class="sig-name descname"><span class="pre">UNDER_5000</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.UNDER_5000" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_5000_AND_9999">
+<span class="sig-name descname"><span class="pre">BETWEEN_5000_AND_9999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_5000_AND_9999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_10000_AND_14999">
+<span class="sig-name descname"><span class="pre">BETWEEN_10000_AND_14999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_10000_AND_14999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_15000_AND_19999">
+<span class="sig-name descname"><span class="pre">BETWEEN_15000_AND_19999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_15000_AND_19999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_20000_AND_24999">
+<span class="sig-name descname"><span class="pre">BETWEEN_20000_AND_24999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_20000_AND_24999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_25000_AND_29999">
+<span class="sig-name descname"><span class="pre">BETWEEN_25000_AND_29999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_25000_AND_29999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_30000_AND_34999">
+<span class="sig-name descname"><span class="pre">BETWEEN_30000_AND_34999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_30000_AND_34999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_35000_AND_39999">
+<span class="sig-name descname"><span class="pre">BETWEEN_35000_AND_39999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_35000_AND_39999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_40000_AND_44999">
+<span class="sig-name descname"><span class="pre">BETWEEN_40000_AND_44999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_40000_AND_44999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_45000_AND_49999">
+<span class="sig-name descname"><span class="pre">BETWEEN_45000_AND_49999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_45000_AND_49999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_50000_AND_59999">
+<span class="sig-name descname"><span class="pre">BETWEEN_50000_AND_59999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_50000_AND_59999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_60000_AND_69999">
+<span class="sig-name descname"><span class="pre">BETWEEN_60000_AND_69999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_60000_AND_69999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_70000_AND_99999">
+<span class="sig-name descname"><span class="pre">BETWEEN_70000_AND_99999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_70000_AND_99999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.BETWEEN_100000_AND_149999">
+<span class="sig-name descname"><span class="pre">BETWEEN_100000_AND_149999</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.BETWEEN_100000_AND_149999" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.OVER_150000">
+<span class="sig-name descname"><span class="pre">OVER_150000</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.OVER_150000" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.SurveyIncomeMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">SurveyIncomeMap</span></span><a class="headerlink" href="#cag.abm.attributes.income.SurveyIncomeMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of survey Income IDs to Income attributes.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.region">Region module for Climate-Action-GABM.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.region.</span></span><span class="sig-name descname"><span class="pre">RegionID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.region.RegionID" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Identifier for CAG’s survey UK regions, not GABM’s generic regions.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.NORTH_EAST">
+<span class="sig-name descname"><span class="pre">NORTH_EAST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.NORTH_EAST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.NORTH_WEST">
+<span class="sig-name descname"><span class="pre">NORTH_WEST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.NORTH_WEST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.YORKSHIRE_AND_THE_HUMBER">
+<span class="sig-name descname"><span class="pre">YORKSHIRE_AND_THE_HUMBER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.YORKSHIRE_AND_THE_HUMBER" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.EAST_MIDLANDS">
+<span class="sig-name descname"><span class="pre">EAST_MIDLANDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.EAST_MIDLANDS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.WEST_MIDLANDS">
+<span class="sig-name descname"><span class="pre">WEST_MIDLANDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.WEST_MIDLANDS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.EAST_OF_ENGLAND">
+<span class="sig-name descname"><span class="pre">EAST_OF_ENGLAND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.EAST_OF_ENGLAND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.LONDON">
+<span class="sig-name descname"><span class="pre">LONDON</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.LONDON" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.SOUTH_EAST">
+<span class="sig-name descname"><span class="pre">SOUTH_EAST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.SOUTH_EAST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.SOUTH_WEST">
+<span class="sig-name descname"><span class="pre">SOUTH_WEST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.SOUTH_WEST" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.WALES">
+<span class="sig-name descname"><span class="pre">WALES</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.WALES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.SCOTLAND">
+<span class="sig-name descname"><span class="pre">SCOTLAND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.SCOTLAND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.NORTHERN_IRELAND">
+<span class="sig-name descname"><span class="pre">NORTHERN_IRELAND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.NORTHERN_IRELAND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.RegionID.NON_UK">
+<span class="sig-name descname"><span class="pre">NON_UK</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#cag.abm.attributes.region.RegionID.NON_UK" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="cag.abm.attributes.region.UKRegionMap">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.region.</span></span><span class="sig-name descname"><span class="pre">UKRegionMap</span></span><a class="headerlink" href="#cag.abm.attributes.region.UKRegionMap" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
+<p>A mapping of survey Region IDs to Region attributes.</p>
+</dd></dl>
+
+<p id="module-cag.abm.attributes.mapping">Adapters from CAG survey codebooks to coarse GABM codebooks.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.mapping.to_gabm_education_id">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.mapping.</span></span><span class="sig-name descname"><span class="pre">to_gabm_education_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.education.EducationID" title="cag.abm.attributes.education.EducationID"><span class="pre">EducationID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">EducationID</span></span></span><a class="headerlink" href="#cag.abm.attributes.mapping.to_gabm_education_id" title="Link to this definition"></a></dt>
+<dd><p>Map a CAG survey education level into the coarse GABM education bands.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.mapping.to_gabm_income_id">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.mapping.</span></span><span class="sig-name descname"><span class="pre">to_gabm_income_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.income.IncomeID" title="cag.abm.attributes.income.IncomeID"><span class="pre">IncomeID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">IncomeID</span></span></span><a class="headerlink" href="#cag.abm.attributes.mapping.to_gabm_income_id" title="Link to this definition"></a></dt>
+<dd><p>Map a CAG survey income band into the coarse GABM income bands.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.mapping.to_gabm_region_id">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.mapping.</span></span><span class="sig-name descname"><span class="pre">to_gabm_region_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.region.RegionID" title="cag.abm.attributes.region.RegionID"><span class="pre">RegionID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">RegionID</span></span></span><a class="headerlink" href="#cag.abm.attributes.mapping.to_gabm_region_id" title="Link to this definition"></a></dt>
+<dd><p>Map a CAG UK-focused region into the coarse GABM generic region grid.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="abm_environment.html" class="btn btn-neutral float-left" title="Environment Module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="abm_democracy_elections.html" class="btn btn-neutral float-right" title="Democracy/Elections Modules" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

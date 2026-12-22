@@ -1,0 +1,21 @@
+cag.io.aggregators
+==================
+
+.. automodule:: cag.io.aggregators
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_agent_timeline
+      build_bucket_summary
+      build_calibration_table
+      build_day0_vs_dayN_shifts
+      build_message_flow
+      build_opinion_shares
+      build_opinion_shares_by_bucket
+      build_package_index_by_bucket
+      build_package_index_shares
+      build_targeting_diagnostics
+   

@@ -1,4 +1,4 @@
-﻿cag.io.survey
+cag.io.survey
 =============
 
 .. automodule:: cag.io.survey

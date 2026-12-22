@@ -1,0 +1,320 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cag.io.plots &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.io.results" href="cag.io.results.html" />
+    <link rel="prev" title="cag.io.llm" href="cag.io.llm.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.io.html">cag.io</a></li>
+      <li class="breadcrumb-item active">cag.io.plots</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/cag.io.plots.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.io.plots">
+<span id="cag-io-plots"></span><h1>cag.io.plots<a class="headerlink" href="#module-cag.io.plots" title="Link to this heading"></a></h1>
+<p>Result plots for Climate-Action-GABM.</p>
+<p>Extracted from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code> in the 2026-06-22 refactor. All names are
+re-exported from <code class="docutils literal notranslate"><span class="pre">cag.abm.sim</span></code> for backwards compatibility — notebooks
+and tests can keep importing from either location.</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_calibration_before_after" title="cag.io.plots.plot_calibration_before_after"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_calibration_before_after</span></code></a>(results[, ...])</p></td>
+<td><p>Package index vs GT at Day 0 (anchored) and Day N (drifted).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_calibration_by_policy" title="cag.io.plots.plot_calibration_by_policy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_calibration_by_policy</span></code></a>(results[, ...])</p></td>
+<td><p>Per-policy scatter of last-day LLM opinion vs ground truth + diagonal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_drift_from_gt" title="cag.io.plots.plot_drift_from_gt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_drift_from_gt</span></code></a>(results[, output_path])</p></td>
+<td><p>Mean(index - ground truth) over time, overall + per bucket.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_gap_widening" title="cag.io.plots.plot_gap_widening"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_gap_widening</span></code></a>(results[, output_path])</p></td>
+<td><p>Bold package-index (A_mean - B_mean) line, thin per-policy traces.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_network_before_after" title="cag.io.plots.plot_network_before_after"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_network_before_after</span></code></a>(results[, output_path])</p></td>
+<td><p>Two-panel peer graph coloured by opinion at Day 0 vs Day N.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_network_graph" title="cag.io.plots.plot_network_graph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_network_graph</span></code></a>(results[, output_path])</p></td>
+<td><p>Render the peer graph from network_snapshot, coloured by bucket.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_opinion_ridgeline" title="cag.io.plots.plot_opinion_ridgeline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_opinion_ridgeline</span></code></a>(results[, output_path])</p></td>
+<td><p>Joyplot: the package-index distribution for each day (Day 0 -&gt; Day N).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_opinion_shares" title="cag.io.plots.plot_opinion_shares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_opinion_shares</span></code></a>(results[, output_path])</p></td>
+<td><p>Plot support, neutral, and against shares over time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_opinion_shares_by_bucket" title="cag.io.plots.plot_opinion_shares_by_bucket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_opinion_shares_by_bucket</span></code></a>(results[, ...])</p></td>
+<td><p>Grid of (policy x bucket) panels: support/neutral/against lines.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_opinion_trajectories" title="cag.io.plots.plot_opinion_trajectories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_opinion_trajectories</span></code></a>(results[, output_path])</p></td>
+<td><p>Plot opinion trajectories over time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_opinion_trajectories_by_bucket" title="cag.io.plots.plot_opinion_trajectories_by_bucket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_opinion_trajectories_by_bucket</span></code></a>(results)</p></td>
+<td><p>Per-policy figure: bucket MEAN opinion lines + per-bucket GT refs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_package_index_by_bucket" title="cag.io.plots.plot_package_index_by_bucket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_package_index_by_bucket</span></code></a>(results[, ...])</p></td>
+<td><p>2x2-style panel grid: package-index spaghetti+mean per bucket.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_package_index_shares" title="cag.io.plots.plot_package_index_shares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_package_index_shares</span></code></a>(results[, output_path])</p></td>
+<td><p>Plot support, neutral, and against shares for the package index over time.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_package_index_trajectories" title="cag.io.plots.plot_package_index_trajectories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_package_index_trajectories</span></code></a>(results[, ...])</p></td>
+<td><p>Plot package-index trajectories over time when package data is present.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_polarization" title="cag.io.plots.plot_polarization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_polarization</span></code></a>(results[, output_path])</p></td>
+<td><p>Std of the package index over time (dispersion / polarization).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.plot_reach_qc" title="cag.io.plots.plot_reach_qc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_reach_qc</span></code></a>(results[, output_path])</p></td>
+<td><p>QC bar: actually-reached counts (per side) against bucket sizes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.plots.plot_targeting_mechanism" title="cag.io.plots.plot_targeting_mechanism"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_targeting_mechanism</span></code></a>(results[, output_path])</p></td>
+<td><p>Two-step flow: end drift from GT for reached vs unreached agents.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.plots.save_result_plots" title="cag.io.plots.save_result_plots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">save_result_plots</span></code></a>(results, out_path)</p></td>
+<td><p>Write the standard PNG outputs for a completed run.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_opinion_trajectories">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_opinion_trajectories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_opinion_trajectories" title="Link to this definition"></a></dt>
+<dd><p>Plot opinion trajectories over time.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_opinion_shares">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_opinion_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_opinion_shares" title="Link to this definition"></a></dt>
+<dd><p>Plot support, neutral, and against shares over time.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_package_index_trajectories">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_package_index_trajectories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_package_index_trajectories" title="Link to this definition"></a></dt>
+<dd><p>Plot package-index trajectories over time when package data is present.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_package_index_shares">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_package_index_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_package_index_shares" title="Link to this definition"></a></dt>
+<dd><p>Plot support, neutral, and against shares for the package index over time.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_package_index_by_bucket">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_package_index_by_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_package_index_by_bucket" title="Link to this definition"></a></dt>
+<dd><p>2x2-style panel grid: package-index spaghetti+mean per bucket.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_opinion_shares_by_bucket">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_opinion_shares_by_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_opinion_shares_by_bucket" title="Link to this definition"></a></dt>
+<dd><p>Grid of (policy x bucket) panels: support/neutral/against lines.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_gap_widening">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_gap_widening</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_gap_widening" title="Link to this definition"></a></dt>
+<dd><p>Bold package-index (A_mean - B_mean) line, thin per-policy traces.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_network_graph">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_network_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_network_graph" title="Link to this definition"></a></dt>
+<dd><p>Render the peer graph from network_snapshot, coloured by bucket.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_calibration_by_policy">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_calibration_by_policy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_calibration_by_policy" title="Link to this definition"></a></dt>
+<dd><p>Per-policy scatter of last-day LLM opinion vs ground truth + diagonal.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_opinion_trajectories_by_bucket">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_opinion_trajectories_by_bucket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_opinion_trajectories_by_bucket" title="Link to this definition"></a></dt>
+<dd><p>Per-policy figure: bucket MEAN opinion lines + per-bucket GT refs.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_polarization">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_polarization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_polarization" title="Link to this definition"></a></dt>
+<dd><p>Std of the package index over time (dispersion / polarization).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_drift_from_gt">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_drift_from_gt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_drift_from_gt" title="Link to this definition"></a></dt>
+<dd><p>Mean(index - ground truth) over time, overall + per bucket.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_opinion_ridgeline">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_opinion_ridgeline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_opinion_ridgeline" title="Link to this definition"></a></dt>
+<dd><p>Joyplot: the package-index distribution for each day (Day 0 -&gt; Day N).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_network_before_after">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_network_before_after</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_network_before_after" title="Link to this definition"></a></dt>
+<dd><p>Two-panel peer graph coloured by opinion at Day 0 vs Day N.</p>
+<p>Node colour = package index, size = degree, black ring = reached by a
+political agent. The money shot for centrality-targeting runs.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_targeting_mechanism">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_targeting_mechanism</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_targeting_mechanism" title="Link to this definition"></a></dt>
+<dd><p>Two-step flow: end drift from GT for reached vs unreached agents.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_reach_qc">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_reach_qc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_reach_qc" title="Link to this definition"></a></dt>
+<dd><p>QC bar: actually-reached counts (per side) against bucket sizes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.plot_calibration_before_after">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">plot_calibration_before_after</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.plot_calibration_before_after" title="Link to this definition"></a></dt>
+<dd><p>Package index vs GT at Day 0 (anchored) and Day N (drifted).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.plots.save_result_plots">
+<span class="sig-prename descclassname"><span class="pre">cag.io.plots.</span></span><span class="sig-name descname"><span class="pre">save_result_plots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.plots.save_result_plots" title="Link to this definition"></a></dt>
+<dd><p>Write the standard PNG outputs for a completed run.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.io.llm.html" class="btn btn-neutral float-left" title="cag.io.llm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.io.results.html" class="btn btn-neutral float-right" title="cag.io.results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

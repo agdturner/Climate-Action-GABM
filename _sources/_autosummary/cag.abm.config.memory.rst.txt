@@ -1,0 +1,17 @@
+cag.abm.config.memory
+=====================
+
+.. automodule:: cag.abm.config.memory
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      compression_target_day
+      resolve_memory_config
+      resolve_stage_memory
+      summary_upper_exclusive
+      validate_memory_config
+      verbatim_days
+   

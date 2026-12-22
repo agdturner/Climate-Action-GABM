@@ -1,0 +1,26 @@
+cag.abm.political\_messages
+===========================
+
+.. automodule:: cag.abm.political_messages
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_message_pool
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      MessagePool
+      MessageRecord
+      SourceRecord
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      MessagePoolError
+   

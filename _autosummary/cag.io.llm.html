@@ -1,0 +1,328 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cag.io.llm &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.io.plots" href="cag.io.plots.html" />
+    <link rel="prev" title="cag.io.checkpoint" href="cag.io.checkpoint.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.io.html">cag.io</a></li>
+      <li class="breadcrumb-item active">cag.io.llm</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/cag.io.llm.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.io.llm">
+<span id="cag-io-llm"></span><h1>cag.io.llm<a class="headerlink" href="#module-cag.io.llm" title="Link to this heading"></a></h1>
+<p>Thin wrapper for sending chat-style prompts to LLM providers.</p>
+<dl class="simple">
+<dt>Provides three functions:</dt><dd><p>send_chat          — send a system + user message pair and get a response string
+load_api_key       — read an API key from CSV or environment variable
+parse_letter_response — extract a single A-G letter from free-text LLM output</p>
+</dd>
+</dl>
+<p>Supported providers: <code class="docutils literal notranslate"><span class="pre">openai</span></code>, <code class="docutils literal notranslate"><span class="pre">genai</span></code>, <code class="docutils literal notranslate"><span class="pre">anthropic</span></code>, <code class="docutils literal notranslate"><span class="pre">local</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">local</span></code> provider routes calls to any OpenAI-compatible HTTP server
+(mlx-lm, Ollama, vLLM, sglang, llama.cpp/llama-server, LM Studio, …).
+Server location and per-call quirks are configured via <a class="reference internal" href="#cag.io.llm.configure_local" title="cag.io.llm.configure_local"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_local()</span></code></a>
+or environment variables — see that function’s docstring for details.</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.llm.configure_local" title="cag.io.llm.configure_local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">configure_local</span></code></a>([base_url, extra_body, ...])</p></td>
+<td><p>Set process-wide defaults for the <code class="docutils literal notranslate"><span class="pre">local</span></code> provider.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.llm.load_api_key" title="cag.io.llm.load_api_key"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_api_key</span></code></a>(provider[, csv_path])</p></td>
+<td><p>Load an API key from the project CSV or an environment variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.llm.parse_letter_response" title="cag.io.llm.parse_letter_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_letter_response</span></code></a>(response)</p></td>
+<td><p>Extract a single letter A-G from a free-text LLM response.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.io.llm.ping_local" title="cag.io.llm.ping_local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ping_local</span></code></a>([base_url, timeout])</p></td>
+<td><p>Check that the configured local LLM server is reachable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.io.llm.send_chat" title="cag.io.llm.send_chat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">send_chat</span></code></a>(system_prompt, user_prompt[, ...])</p></td>
+<td><p>Send a chat completion request and return the assistant's text.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.llm.configure_local">
+<span class="sig-prename descclassname"><span class="pre">cag.io.llm.</span></span><span class="sig-name descname"><span class="pre">configure_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_body</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.llm.configure_local" title="Link to this definition"></a></dt>
+<dd><p>Set process-wide defaults for the <code class="docutils literal notranslate"><span class="pre">local</span></code> provider.</p>
+<p>Called once by <code class="docutils literal notranslate"><span class="pre">sim.py</span></code> at simulation start. Any value left as <code class="docutils literal notranslate"><span class="pre">None</span></code>
+falls back to (in order): the matching <code class="docutils literal notranslate"><span class="pre">CAG_LOCAL_*</span></code> environment
+variable, then a built-in default.</p>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>base_url<span class="classifier">str or None</span></dt><dd><p>OpenAI-compatible endpoint, e.g. <code class="docutils literal notranslate"><span class="pre">http://localhost:8080/v1</span></code>.</p>
+</dd>
+<dt>extra_body<span class="classifier">dict or None</span></dt><dd><p>Extra request-body keys merged on top of the model registry entry.
+Use this to override sampling presets or pass server-specific knobs
+(e.g. <code class="docutils literal notranslate"><span class="pre">{&quot;chat_template_kwargs&quot;:</span> <span class="pre">{&quot;enable_thinking&quot;:</span> <span class="pre">False}}</span></code>).</p>
+</dd>
+<dt>timeout_s<span class="classifier">float or None</span></dt><dd><p>Per-call HTTP timeout in seconds. Local thinking calls can run for
+90+ s, so the default is much higher than the OpenAI client default.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.llm.send_chat">
+<span class="sig-prename descclassname"><span class="pre">cag.io.llm.</span></span><span class="sig-name descname"><span class="pre">send_chat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">system_prompt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_prompt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpt-5-mini'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'openai'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thinking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.llm.send_chat" title="Link to this definition"></a></dt>
+<dd><p>Send a chat completion request and return the assistant’s text.</p>
+<section id="id1">
+<h2>Parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>system_prompt<span class="classifier">str</span></dt><dd><p>The system message (persona / context).</p>
+</dd>
+<dt>user_prompt<span class="classifier">str</span></dt><dd><p>The user message (task / question).</p>
+</dd>
+<dt>api_key<span class="classifier">str</span></dt><dd><p>API key for the provider.</p>
+</dd>
+<dt>model<span class="classifier">str</span></dt><dd><p>Model identifier (e.g. “gpt-5-mini”, “gemini-2.0-flash”).</p>
+</dd>
+<dt>provider<span class="classifier">str</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;openai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;genai&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;anthropic&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;local&quot;</span></code>. Raises
+ValueError for anything else. The <code class="docutils literal notranslate"><span class="pre">local</span></code> provider routes to any
+OpenAI-compatible HTTP server — see <a class="reference internal" href="#cag.io.llm.configure_local" title="cag.io.llm.configure_local"><code class="xref py py-func docutils literal notranslate"><span class="pre">configure_local()</span></code></a>.</p>
+</dd>
+<dt>temperature<span class="classifier">float</span></dt><dd><p>Sampling temperature (default 0.5).</p>
+</dd>
+<dt>thinking<span class="classifier">bool</span></dt><dd><p>Enable model thinking / reasoning when supported (default False).
+If a model does not support thinking, the call automatically falls
+back to a standard (non-thinking) request — no hardcoded model
+lists required.</p>
+</dd>
+</dl>
+</section>
+<section id="returns">
+<h2>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>str</dt><dd><p>The assistant’s text response.</p>
+</dd>
+</dl>
+</section>
+<section id="raises">
+<h2>Raises<a class="headerlink" href="#raises" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>ValueError</dt><dd><p>If <em>provider</em> is not supported, or if <em>api_key</em> is missing/empty.</p>
+</dd>
+<dt>RuntimeError</dt><dd><p>If the API call fails.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.llm.ping_local">
+<span class="sig-prename descclassname"><span class="pre">cag.io.llm.</span></span><span class="sig-name descname"><span class="pre">ping_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.llm.ping_local" title="Link to this definition"></a></dt>
+<dd><p>Check that the configured local LLM server is reachable.</p>
+<p>Performs a <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">{base_url}/models</span></code> request. Raises <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> with
+a remediation message on failure. Returns the parsed JSON response on
+success.</p>
+<p>Call this at simulation start when <code class="docutils literal notranslate"><span class="pre">provider=&quot;local&quot;</span></code> to fail fast
+instead of mid-run.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.llm.load_api_key">
+<span class="sig-prename descclassname"><span class="pre">cag.io.llm.</span></span><span class="sig-name descname"><span class="pre">load_api_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">provider</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">csv_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/home/geoagdt/src/gabm/Climate-Action-GABM/data/api_key.csv')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.llm.load_api_key" title="Link to this definition"></a></dt>
+<dd><p>Load an API key from the project CSV or an environment variable.</p>
+<p>The CSV file has two columns (api, key) with no header row.  Each row
+maps a provider name to its key.</p>
+<p>If the CSV cannot be read the function falls back to environment
+variables: OPENAI_API_KEY for openai, GENAI_API_KEY for genai,
+ANTHROPIC_API_KEY for anthropic.</p>
+<section id="id2">
+<h2>Parameters<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>provider<span class="classifier">str</span></dt><dd><p>Provider name (e.g. “openai”, “genai”).</p>
+</dd>
+<dt>csv_path<span class="classifier">str</span></dt><dd><p>Path to the API-key CSV file.</p>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h2>Returns<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>str</dt><dd><p>The API key.</p>
+</dd>
+</dl>
+</section>
+<section id="id4">
+<h2>Raises<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>ValueError</dt><dd><p>If no key is found from either source.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.io.llm.parse_letter_response">
+<span class="sig-prename descclassname"><span class="pre">cag.io.llm.</span></span><span class="sig-name descname"><span class="pre">parse_letter_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.io.llm.parse_letter_response" title="Link to this definition"></a></dt>
+<dd><p>Extract a single letter A-G from a free-text LLM response.</p>
+<dl class="simple">
+<dt>Handles common patterns:</dt><dd><p>“B”
+“B.”  /  “B,”
+“My answer is B - Somewhat oppose”
+“E. I slightly support…”
+“GnnI strongly support…”</p>
+</dd>
+</dl>
+<section id="id5">
+<h2>Parameters<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>response<span class="classifier">str</span></dt><dd><p>Raw text returned by the LLM.</p>
+</dd>
+</dl>
+</section>
+<section id="id6">
+<h2>Returns<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>str</dt><dd><p>A single uppercase letter A-G.</p>
+</dd>
+</dl>
+</section>
+<section id="id7">
+<h2>Raises<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>ValueError</dt><dd><p>If no valid letter can be extracted.</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.io.checkpoint.html" class="btn btn-neutral float-left" title="cag.io.checkpoint" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.io.plots.html" class="btn btn-neutral float-right" title="cag.io.plots" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+cag.abm.networks
+================
+
+.. automodule:: cag.abm.networks
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_network
+      compute_diagnostics
+   

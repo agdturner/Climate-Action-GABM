@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cag.abm.config.memory &mdash; Climate-Action-GABM  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.abm.environment" href="cag.abm.environment.html" />
+    <link rel="prev" title="cag.abm.config.exposure" href="cag.abm.config.exposure.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Climate-Action-GABM
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Project Documents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_index.html">Documentation Index</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LICENSE.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CODE_OF_CONDUCT.html">Contributor Covenant Code of Conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTORS.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../USER_GUIDE.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_GUIDE.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEV_QUICKSTART.html">Developer Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements-dev.html">Requirements (Developer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../requirements.html">Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API_KEYS.html">API Key Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ROADMAP.html">Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GABM_Refactor_Plan.html">CAG to GABM Refactor Plan</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGE_LOG.html">Change Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../DEVELOPMENT_HISTORY.html">Development History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Simulation_Configuration_Guide.html">Climate-Action-GABM — Simulation Configuration Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Code_Tour.html">Code Tour — <code class="docutils literal notranslate"><span class="pre">src/cag/</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Local_LLM_Setup_Guide.html">Local LLM Setup Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Prompts_and_Personas_Guide_v2.html">Climate-Action-GABM — Prompts &amp; Personas Guide (V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Run_Output_Guide.html">Climate-Action-GABM — Run Output Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Sample_Output_Snapshots.html">Sample Output Snapshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Running_On_HPC_Systems.html">Running on HPC Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Aire_Quickstart.html">Aire Quickstart — run Climate-Action-GABM on Leeds’s HPC</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SECURITY.html">Security and Code of Conduct Reporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTACT.html">Contact</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research records, design history, and supplementary working notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Model_Design.html">Generative Agent-Based Model of Climate Policy Opinion Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../research_notes.html">Research Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../result_report.html">Experiment Result Report</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../yougov_survey_data.html">YouGov Survey Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Literature_Political_Exposure.html">Literature Survey — Direct Political-Agent Exposure on UK Climate Policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Climate-Action-GABM</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.config.html">cag.abm.config</a></li>
+      <li class="breadcrumb-item active">cag.abm.config.memory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/_autosummary/cag.abm.config.memory.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-cag.abm.config.memory">
+<span id="cag-abm-config-memory"></span><h1>cag.abm.config.memory<a class="headerlink" href="#module-cag.abm.config.memory" title="Link to this heading"></a></h1>
+<p>Agent memory / prompt-assembly configuration.</p>
+<p>Introduced in v0.8 to make the citizen prompt-assembly pipeline
+(<code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.assemble_context</span></code>) modular and ablatable for
+scientific testing. Historically the six context sections (persona,
+Day-0 anchor, daily summaries, recent reflections, own reasoning,
+today-so-far) were hard-wired, and the “last two days” verbatim window
+was duplicated across four call sites (two verbatim sections, the daily
+summary cut-off, and <code class="docutils literal notranslate"><span class="pre">manage_memory</span></code> compression). This module lifts
+all of that into a single declarative config so social scientists can
+toggle sections on/off, widen/shrink the verbatim window, and override
+any of it per prompt stage – without editing agent code.</p>
+<p>Shared shape (see <a class="reference internal" href="cag.abm.config.html#module-cag.abm.config" title="cag.abm.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config</span></code></a>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DEFAULT_MEMORY_CONFIG</span>        <span class="c1"># reproduces current v0.5 behaviour exactly</span>
+<span class="n">MEMORY_PRESETS</span>               <span class="c1"># {name: partial-override dict}</span>
+<span class="n">resolve_memory_config</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>  <span class="c1"># None | preset-name | dict -&gt; full config</span>
+<span class="n">validate_memory_config</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>  <span class="c1"># raise ValueError on an incoherent config</span>
+</pre></div>
+</div>
+<p>The default MUST reproduce the previous hard-wired behaviour bit-for-bit
+(guarded by golden regression tests); every preset here is expressed as a
+<em>partial override</em> deep-merged onto <code class="docutils literal notranslate"><span class="pre">DEFAULT_MEMORY_CONFIG</span></code>.</p>
+<section id="config-schema">
+<h2>Config schema<a class="headerlink" href="#config-schema" title="Link to this heading"></a></h2>
+<p>Top-level keys:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">section</span><span class="o">&gt;</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">...</span><span class="p">}</span>   <span class="c1"># one entry per context section</span>
+<span class="n">verbatim_window_days</span><span class="p">:</span> <span class="nb">int</span><span class="o">&gt;=</span><span class="mi">1</span> <span class="o">|</span> <span class="kc">None</span>  <span class="c1"># shared window W (None = unbounded)</span>
+<span class="n">stages</span><span class="p">:</span> <span class="p">{</span><span class="n">stage</span><span class="p">:</span> <span class="p">{</span><span class="n">section</span><span class="p">:</span> <span class="p">{</span><span class="n">param</span><span class="p">:</span> <span class="n">value</span><span class="p">}}}</span>  <span class="c1"># per-stage overrides</span>
+</pre></div>
+</div>
+<p>Sections (<code class="docutils literal notranslate"><span class="pre">MEMORY_SECTIONS</span></code>): <code class="docutils literal notranslate"><span class="pre">persona</span></code>, <code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code>,
+<code class="docutils literal notranslate"><span class="pre">daily_summaries</span></code>, <code class="docutils literal notranslate"><span class="pre">recent_reflections</span></code>, <code class="docutils literal notranslate"><span class="pre">own_reasoning</span></code>,
+<code class="docutils literal notranslate"><span class="pre">today_so_far</span></code>, <code class="docutils literal notranslate"><span class="pre">opinion_trajectory</span></code>. All take <code class="docutils literal notranslate"><span class="pre">enabled</span></code>;
+<code class="docutils literal notranslate"><span class="pre">day0_anchor</span></code> additionally takes <code class="docutils literal notranslate"><span class="pre">ttl_days</span></code> (None = anchor never
+expires; int N = drop the anchor once <code class="docutils literal notranslate"><span class="pre">day</span> <span class="pre">&gt;</span> <span class="pre">N</span></code>).</p>
+<p>The shared <code class="docutils literal notranslate"><span class="pre">verbatim_window_days</span></code> (W) couples four places that MUST
+agree: recent reflections keep days <code class="docutils literal notranslate"><span class="pre">{day-W+1</span> <span class="pre">..</span> <span class="pre">day}</span></code>; own reasoning
+keeps the same window; daily summaries cover the <em>compressed</em> remainder
+<code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">&lt;</span> <span class="pre">day-W+1</span></code>; and <code class="docutils literal notranslate"><span class="pre">manage_memory</span></code> compresses day <code class="docutils literal notranslate"><span class="pre">day-W</span></code> once
+<code class="docutils literal notranslate"><span class="pre">day</span> <span class="pre">&gt;</span> <span class="pre">W</span></code>. Exposing them as one knob is deliberate – separate per-section
+windows would silently create gaps or overlaps between the verbatim and
+summarised tiers. <code class="docutils literal notranslate"><span class="pre">None</span></code> means “unbounded verbatim / never compress”.</p>
+<p>Stages (<code class="docutils literal notranslate"><span class="pre">MEMORY_STAGES</span></code>): <code class="docutils literal notranslate"><span class="pre">peer_message</span></code> (generating a peer message),
+<code class="docutils literal notranslate"><span class="pre">reflection</span></code> (end-of-broadcast and end-of-peer reflections), <code class="docutils literal notranslate"><span class="pre">survey</span></code>
+(end-of-day survey). <code class="docutils literal notranslate"><span class="pre">resolve_stage_memory(cfg,</span> <span class="pre">stage)</span></code> deep-merges a
+stage’s overrides onto the global sections.</p>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.config.memory.compression_target_day" title="cag.abm.config.memory.compression_target_day"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compression_target_day</span></code></a>(window, day)</p></td>
+<td><p>Day to compress at the start of <code class="docutils literal notranslate"><span class="pre">day</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if none.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.config.memory.resolve_memory_config" title="cag.abm.config.memory.resolve_memory_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_memory_config</span></code></a>([spec])</p></td>
+<td><p>Normalise a memory-config <code class="docutils literal notranslate"><span class="pre">spec</span></code> into a full, validated config.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.config.memory.resolve_stage_memory" title="cag.abm.config.memory.resolve_stage_memory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_stage_memory</span></code></a>(cfg, stage)</p></td>
+<td><p>Return the effective per-stage config: globals merged with a stage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.config.memory.summary_upper_exclusive" title="cag.abm.config.memory.summary_upper_exclusive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">summary_upper_exclusive</span></code></a>(window, day)</p></td>
+<td><p>Daily summaries cover days <code class="docutils literal notranslate"><span class="pre">d</span></code> with <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">d</span> <span class="pre">&lt;</span> <span class="pre">&lt;this</span> <span class="pre">bound&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.config.memory.validate_memory_config" title="cag.abm.config.memory.validate_memory_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_memory_config</span></code></a>(cfg)</p></td>
+<td><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if <code class="docutils literal notranslate"><span class="pre">cfg</span></code> is not a coherent memory config.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.config.memory.verbatim_days" title="cag.abm.config.memory.verbatim_days"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verbatim_days</span></code></a>(window, day)</p></td>
+<td><p>Day-numbers shown verbatim at <code class="docutils literal notranslate"><span class="pre">day</span></code> for window <code class="docutils literal notranslate"><span class="pre">window</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.resolve_memory_config">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">resolve_memory_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.resolve_memory_config" title="Link to this definition"></a></dt>
+<dd><p>Normalise a memory-config <code class="docutils literal notranslate"><span class="pre">spec</span></code> into a full, validated config.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">spec</span></code> may be:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code>  -&gt; a deepcopy of <code class="xref py py-data docutils literal notranslate"><span class="pre">DEFAULT_MEMORY_CONFIG</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>   -&gt; a name in <code class="xref py py-data docutils literal notranslate"><span class="pre">MEMORY_PRESETS</span></code>, merged onto the default;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code>  -&gt; a partial override deep-merged onto the default.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The result is always a fresh, fully-populated dict (never a shared
+reference to a preset) and is validated before return.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.validate_memory_config">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">validate_memory_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.validate_memory_config" title="Link to this definition"></a></dt>
+<dd><p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if <code class="docutils literal notranslate"><span class="pre">cfg</span></code> is not a coherent memory config.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.resolve_stage_memory">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">resolve_stage_memory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cfg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.resolve_stage_memory" title="Link to this definition"></a></dt>
+<dd><p>Return the effective per-stage config: globals merged with a stage.</p>
+<p>The returned dict has the same section/<code class="docutils literal notranslate"><span class="pre">verbatim_window_days</span></code> layout
+as <code class="docutils literal notranslate"><span class="pre">cfg</span></code> minus the <code class="docutils literal notranslate"><span class="pre">stages</span></code> key, with <code class="docutils literal notranslate"><span class="pre">cfg['stages'][stage]</span></code>
+deep-merged over the global sections. Section params are flat, so a
+per-section update is sufficient.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.verbatim_days">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">verbatim_days</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.verbatim_days" title="Link to this definition"></a></dt>
+<dd><p>Day-numbers shown verbatim at <code class="docutils literal notranslate"><span class="pre">day</span></code> for window <code class="docutils literal notranslate"><span class="pre">window</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">window</span></code> int W -&gt; <code class="docutils literal notranslate"><span class="pre">{day-W+1</span> <span class="pre">..</span> <span class="pre">day}</span></code> (lower-clamped to 0, so Day-0
+entries can fall in the window; recent reflections keep Day-0, own
+reasoning drops it via its own <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> filter since Day-0 reasoning
+lives in the anchor section).
+<code class="docutils literal notranslate"><span class="pre">window</span></code> None  -&gt; every day <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">..</span> <span class="pre">day</span></code> (unbounded / never compress).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.summary_upper_exclusive">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">summary_upper_exclusive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.summary_upper_exclusive" title="Link to this definition"></a></dt>
+<dd><p>Daily summaries cover days <code class="docutils literal notranslate"><span class="pre">d</span></code> with <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">d</span> <span class="pre">&lt;</span> <span class="pre">&lt;this</span> <span class="pre">bound&gt;</span></code>.</p>
+<p>This is the lower edge of the verbatim window: <code class="docutils literal notranslate"><span class="pre">day-W+1</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">window=None</span></code> (unbounded verbatim) the bound is 1, so no day is
+summarised.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.config.memory.compression_target_day">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.config.memory.</span></span><span class="sig-name descname"><span class="pre">compression_target_day</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">day</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.config.memory.compression_target_day" title="Link to this definition"></a></dt>
+<dd><p>Day to compress at the start of <code class="docutils literal notranslate"><span class="pre">day</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if none.</p>
+<p>Mirrors the verbatim window: once <code class="docutils literal notranslate"><span class="pre">day</span> <span class="pre">&gt;</span> <span class="pre">W</span></code> the day falling out of
+the window (<code class="docutils literal notranslate"><span class="pre">day</span> <span class="pre">-</span> <span class="pre">W</span></code>) is compressed. <code class="docutils literal notranslate"><span class="pre">window=None</span></code> never compresses.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.abm.config.exposure.html" class="btn btn-neutral float-left" title="cag.abm.config.exposure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.environment.html" class="btn btn-neutral float-right" title="cag.abm.environment" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Climate-Action-GABM contributors, University of Leeds.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

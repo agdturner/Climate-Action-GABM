@@ -1,0 +1,15 @@
+cag.abm.democracy.elections.brexit
+==================================
+
+.. automodule:: cag.abm.democracy.elections.brexit
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Brexit
+      BrexitVote
+      BrexitVoteID
+      BrexitVoteMap
+   

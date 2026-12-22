@@ -219,11 +219,65 @@
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api.html#module-cag.abm.agent">Agent Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#module-cag.abm.environment">Environment Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#module-cag.io.survey">Survey IO Module</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#module-cag.abm.attributes.family">Attributes Modules</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#module-cag.abm.democracy.elections.ukge2019">Democracy/Elections Modules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/abm_agent.html">Agent Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_agent.html#cag.abm.agent.SurveyedCitizen"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_agent.html#cag.abm.agent.PoliticalAgent"><code class="docutils literal notranslate"><span class="pre">PoliticalAgent</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/abm_environment.html">Environment Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_environment.html#cag.abm.environment.SurveyedNation"><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/abm_attributes.html">Attributes Modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.family.FamilyID"><code class="docutils literal notranslate"><span class="pre">FamilyID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.family.Family"><code class="docutils literal notranslate"><span class="pre">Family</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.family.SurveyFamilyMap"><code class="docutils literal notranslate"><span class="pre">SurveyFamilyMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.education.EducationID"><code class="docutils literal notranslate"><span class="pre">EducationID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.education.SurveyEducationMap"><code class="docutils literal notranslate"><span class="pre">SurveyEducationMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.TraitLevelID"><code class="docutils literal notranslate"><span class="pre">TraitLevelID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.TraitLevel"><code class="docutils literal notranslate"><span class="pre">TraitLevel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.TraitLevelMap"><code class="docutils literal notranslate"><span class="pre">TraitLevelMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.level_to_trait"><code class="docutils literal notranslate"><span class="pre">level_to_trait()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.build_trait_profile"><code class="docutils literal notranslate"><span class="pre">build_trait_profile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.rescale_1_6"><code class="docutils literal notranslate"><span class="pre">rescale_1_6()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.trait.rescale_1_7"><code class="docutils literal notranslate"><span class="pre">rescale_1_7()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.ClimatePolicyID"><code class="docutils literal notranslate"><span class="pre">ClimatePolicyID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.survey_to_numeric"><code class="docutils literal notranslate"><span class="pre">survey_to_numeric()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.numeric_to_survey"><code class="docutils literal notranslate"><span class="pre">numeric_to_survey()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.compute_package_index"><code class="docutils literal notranslate"><span class="pre">compute_package_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.clamp_opinion_shift"><code class="docutils literal notranslate"><span class="pre">clamp_opinion_shift()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.opinion.ordinal_score"><code class="docutils literal notranslate"><span class="pre">ordinal_score()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.ethnicity.EthnicityID"><code class="docutils literal notranslate"><span class="pre">EthnicityID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.ethnicity.Ethnicity"><code class="docutils literal notranslate"><span class="pre">Ethnicity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.ethnicity.SurveyEthnicityMap"><code class="docutils literal notranslate"><span class="pre">SurveyEthnicityMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.politics.PoliticsID"><code class="docutils literal notranslate"><span class="pre">PoliticsID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.politics.Politics"><code class="docutils literal notranslate"><span class="pre">Politics</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.politics.SurveyPoliticsMap"><code class="docutils literal notranslate"><span class="pre">SurveyPoliticsMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.income.IncomeID"><code class="docutils literal notranslate"><span class="pre">IncomeID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.income.SurveyIncomeMap"><code class="docutils literal notranslate"><span class="pre">SurveyIncomeMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.region.RegionID"><code class="docutils literal notranslate"><span class="pre">RegionID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.region.UKRegionMap"><code class="docutils literal notranslate"><span class="pre">UKRegionMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.mapping.to_gabm_education_id"><code class="docutils literal notranslate"><span class="pre">to_gabm_education_id()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.mapping.to_gabm_income_id"><code class="docutils literal notranslate"><span class="pre">to_gabm_income_id()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_attributes.html#cag.abm.attributes.mapping.to_gabm_region_id"><code class="docutils literal notranslate"><span class="pre">to_gabm_region_id()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/abm_democracy_elections.html">Democracy/Elections Modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.ukge2019.UKGE2019VoteID"><code class="docutils literal notranslate"><span class="pre">UKGE2019VoteID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.ukge2019.UKGE2019Vote"><code class="docutils literal notranslate"><span class="pre">UKGE2019Vote</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.ukge2019.UKGE2019VoteMap"><code class="docutils literal notranslate"><span class="pre">UKGE2019VoteMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.ukge2019.UKGE2019"><code class="docutils literal notranslate"><span class="pre">UKGE2019</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.brexit.BrexitVoteID"><code class="docutils literal notranslate"><span class="pre">BrexitVoteID</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.brexit.BrexitVote"><code class="docutils literal notranslate"><span class="pre">BrexitVote</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.brexit.BrexitVoteMap"><code class="docutils literal notranslate"><span class="pre">BrexitVoteMap</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/abm_democracy_elections.html#cag.abm.democracy.elections.brexit.Brexit"><code class="docutils literal notranslate"><span class="pre">Brexit</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/io_survey.html">Survey IO Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/io_survey.html#cag.io.survey.load"><code class="docutils literal notranslate"><span class="pre">load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/io_survey.html#cag.io.survey.get_narrative"><code class="docutils literal notranslate"><span class="pre">get_narrative()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

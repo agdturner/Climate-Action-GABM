@@ -1,0 +1,29 @@
+cag.io.plots
+============
+
+.. automodule:: cag.io.plots
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_calibration_before_after
+      plot_calibration_by_policy
+      plot_drift_from_gt
+      plot_gap_widening
+      plot_network_before_after
+      plot_network_graph
+      plot_opinion_ridgeline
+      plot_opinion_shares
+      plot_opinion_shares_by_bucket
+      plot_opinion_trajectories
+      plot_opinion_trajectories_by_bucket
+      plot_package_index_by_bucket
+      plot_package_index_shares
+      plot_package_index_trajectories
+      plot_polarization
+      plot_reach_qc
+      plot_targeting_mechanism
+      save_result_plots
+   

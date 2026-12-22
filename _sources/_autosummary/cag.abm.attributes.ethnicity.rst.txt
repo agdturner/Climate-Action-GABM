@@ -1,0 +1,14 @@
+cag.abm.attributes.ethnicity
+============================
+
+.. automodule:: cag.abm.attributes.ethnicity
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Ethnicity
+      EthnicityID
+      SurveyEthnicityMap
+   

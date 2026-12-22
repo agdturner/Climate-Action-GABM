@@ -1,0 +1,13 @@
+cag.abm.attributes.education
+============================
+
+.. automodule:: cag.abm.attributes.education
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      EducationID
+      SurveyEducationMap
+   

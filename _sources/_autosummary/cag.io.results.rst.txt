@@ -1,0 +1,15 @@
+cag.io.results
+==============
+
+.. automodule:: cag.io.results
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      collect_agent_attributes
+      collect_ground_truth
+      collect_package_ground_truth
+      save_results
+   

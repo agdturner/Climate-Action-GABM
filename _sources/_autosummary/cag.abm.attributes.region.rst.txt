@@ -1,0 +1,13 @@
+cag.abm.attributes.region
+=========================
+
+.. automodule:: cag.abm.attributes.region
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      RegionID
+      UKRegionMap
+   

@@ -1,0 +1,13 @@
+cag.abm.sim
+===========
+
+.. automodule:: cag.abm.sim
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_phases
+      run_simulation
+   

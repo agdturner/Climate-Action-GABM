@@ -1,0 +1,15 @@
+cag.abm.democracy.elections.ukge2019
+====================================
+
+.. automodule:: cag.abm.democracy.elections.ukge2019
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      UKGE2019
+      UKGE2019Vote
+      UKGE2019VoteID
+      UKGE2019VoteMap
+   

@@ -1,0 +1,12 @@
+cag.abm.population
+==================
+
+.. automodule:: cag.abm.population
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      citizen_from_survey_row
+   

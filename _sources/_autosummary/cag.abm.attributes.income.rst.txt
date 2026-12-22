@@ -1,0 +1,13 @@
+cag.abm.attributes.income
+=========================
+
+.. automodule:: cag.abm.attributes.income
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      IncomeID
+      SurveyIncomeMap
+   
