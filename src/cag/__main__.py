@@ -59,7 +59,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 # ── Agent / attribute imports ─────────────────────────────────────
-from gabm.abm.attributes.gender import GenderMap, GenderID
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.democracy.election import ElectionID
 
 from cag.io.survey import load
@@ -230,7 +230,7 @@ def build_nation(data, year=2026):
 
     sn = SurveyedNation(
         year=year, place="UK",
-        gender_map=GenderMap(),
+        gender_descriptions=GENDER_DESCRIPTIONS,
         region_map=UKRegionMap(),
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,

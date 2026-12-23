@@ -16,7 +16,7 @@ import networkx as nx
 import pandas as pd
 import pytest
 
-from gabm.abm.attributes.gender import GenderID, GenderMap
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.education import EducationID, EDUCATION_DESCRIPTIONS
@@ -64,7 +64,7 @@ def _digest(value):
 def _make_nation():
     nation = SurveyedNation(
         year=2026, place="UK",
-        gender_map=GenderMap(), region_map=UKRegionMap(),
+        gender_descriptions=GENDER_DESCRIPTIONS, region_map=UKRegionMap(),
         education_descriptions=EDUCATION_DESCRIPTIONS, ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_descriptions=INCOME_DESCRIPTIONS, politics_map=SurveyPoliticsMap(),
         family_descriptions=FAMILY_DESCRIPTIONS,

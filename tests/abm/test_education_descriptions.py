@@ -2,7 +2,7 @@
 
 import pytest
 
-from gabm.abm.attributes.gender import GenderID, GenderMap
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.education import (
@@ -33,7 +33,7 @@ def _nation_with_education(education_descriptions):
     return SurveyedNation(
         year=2026,
         place="UK",
-        gender_map=GenderMap(),
+        gender_descriptions=GENDER_DESCRIPTIONS,
         region_map=UKRegionMap(),
         education_descriptions=education_descriptions,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,

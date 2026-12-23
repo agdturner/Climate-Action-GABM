@@ -44,6 +44,15 @@ A summary of changes are documented in this file.
   its constructor; callers must pass `income_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
 
+- **Gender mapping simplification (breaking, CAG + local GABM integration).**
+  CAG now uses a single canonical gender codebook interface:
+  `SurveyedNation.gender_descriptions: Mapping[GenderID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs.
+  **Migration note:** `SurveyedNation` no longer accepts `gender_map=` in
+  its constructor; callers must pass `gender_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,

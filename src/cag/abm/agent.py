@@ -216,7 +216,7 @@ class SurveyedCitizen():
         Returns a string representation of the SurveyedCitizen agent.
         """
         sn = self.environment
-        r = f"year_of_birth={self.year_of_birth}, gender={sn.gender_map.get(self.gender_id).description}, opinions={self.opinions}"
+        r = f"year_of_birth={self.year_of_birth}, gender={sn.gender_descriptions[self.gender_id]}, opinions={self.opinions}"
         r += f", region={sn.region_map.get(self.region_id).description}"
         r += f", education={sn.education_descriptions[self.education_id]}"
         r += f", ethnicity={sn.ethnicity_descriptions[self.ethnicity_id]}"
@@ -272,7 +272,7 @@ class SurveyedCitizen():
         """
         sn = self.environment
         age = date.today().year - self.year_of_birth
-        gender = sn.gender_map.get(self.gender_id).description
+        gender = sn.gender_descriptions[self.gender_id]
         region = sn.region_map.get(self.region_id).description
         ethnicity = sn.ethnicity_descriptions[self.ethnicity_id]
         education = sn.education_descriptions[self.education_id]

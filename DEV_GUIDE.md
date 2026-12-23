@@ -329,6 +329,25 @@ Breaking-change policy for income mappings:
   in every mapping. If a caller omits an ID that is later rendered, direct
   lookup raises `KeyError` clearly.
 
+For CAG gender specifically, the intended runtime representation is a typed
+`Mapping[GenderID, str]` (custom mappings supported), exposed as
+`SurveyedNation.gender_descriptions`. This is now the sole supported public
+gender mapping field in CAG.
+
+Breaking-change policy for gender mappings:
+- `SurveyedNation` no longer accepts `gender_map=` as a constructor
+  parameter.
+- Pass `gender_descriptions=` when constructing `SurveyedNation`.
+- Persona/rendering code looks up descriptions directly by `GenderID`;
+  missing IDs raise `KeyError` (no silent fallback text).
+- Survey decoding remains unchanged in CAG (`male_dummy == 1` maps to
+  `GenderID.MALE`; all other values map to `GenderID.FEMALE`).
+- Network defaults remain unchanged (`DEFAULT_HOMOPHILY_ATTRIBUTES` does not
+  include gender).
+- There is no separate runtime invariant that any specific key must be present
+  in every mapping. If a caller omits an ID that is later rendered, direct
+  lookup raises `KeyError` clearly.
+
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;

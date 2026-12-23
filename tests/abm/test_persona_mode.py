@@ -22,7 +22,7 @@ from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteID, BrexitVoteMap
-from gabm.abm.attributes.gender import GenderID, GenderMap
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from cag.abm.attributes.ethnicity import EthnicityID
 from cag.abm.attributes.income import IncomeID
 from cag.abm.attributes.politics import PoliticsID
@@ -58,7 +58,7 @@ def _make_env():
     return SurveyedNation(
         year=2026,
         place="UK",
-        gender_map=GenderMap(),
+        gender_descriptions=GENDER_DESCRIPTIONS,
         region_map=UKRegionMap(),
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,

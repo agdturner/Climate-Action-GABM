@@ -11,7 +11,7 @@ from typing import Dict
 import networkx as nx
 # GABM imports
 from gabm.abm.environment import Nation
-from gabm.abm.attributes.gender import GenderMap
+from gabm.abm.attributes.gender import GenderID
 from cag.abm.attributes.politics import PoliticsID
 # Local imports
 from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
@@ -301,7 +301,7 @@ class SurveyedNation(Nation):
             A trait-level map for right-wing authoritarianism lookups.
     """
     def __init__(self, year: int = 2026, place: str = "UK", 
-        gender_map: GenderMap = None,
+        gender_descriptions: Mapping[GenderID, str] | None = None,
         opinions: Dict[OpinionTopicID, Opinion] = None,
         region_map: UKRegionMap = None,
         education_descriptions: Mapping[EducationID, str] | None = None,
@@ -325,8 +325,8 @@ class SurveyedNation(Nation):
                 The current year in the simulation.
             place (str):
                 The name of the nation.
-            gender_map (GenderMap):
-                A GenderMap instance for gender attribute lookups.
+            gender_descriptions (Mapping[GenderID, str]):
+                Gender description mapping used by CAG persona rendering.
             opinions (Dict[OpinionTopicID, Opinion]):
                 A dictionary of opinions, where the key is an OpinionTopicID and the value is an Opinion object.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
@@ -373,7 +373,7 @@ class SurveyedNation(Nation):
         family_descriptions = ensure_family_descriptions(
             family_descriptions,
         )
-        super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
+        super().__init__(year=year, name=place, gender_descriptions=gender_descriptions, opinions=opinions,
             region_map=region_map, education_descriptions=education_descriptions,
             income_descriptions=income_descriptions)
         self.education_descriptions = education_descriptions

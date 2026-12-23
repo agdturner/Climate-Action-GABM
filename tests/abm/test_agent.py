@@ -11,7 +11,7 @@ from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteID, BrexitVoteMap
-from gabm.abm.attributes.gender import GenderID, GenderMap
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from cag.abm.attributes.ethnicity import EthnicityID
 from cag.abm.attributes.income import IncomeID
 from cag.abm.attributes.politics import PoliticsID
@@ -41,7 +41,7 @@ from gabm.abm.attributes.trait import Trait, TraitTopicID
 
 class TestSurveyedCitizen(unittest.TestCase):
     def setUp(self):
-        self.gender_map = GenderMap()
+        self.gender_descriptions = GENDER_DESCRIPTIONS
         self.region_map = UKRegionMap()
         self.education_descriptions = EDUCATION_DESCRIPTIONS
         self.ethnicity_descriptions = ETHNICITY_DESCRIPTIONS
@@ -60,7 +60,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.env = SurveyedNation(
             year=2026,
             place="UK",
-            gender_map=self.gender_map,
+            gender_descriptions=self.gender_descriptions,
             region_map=self.region_map,
             education_descriptions=self.education_descriptions,
             ethnicity_descriptions=self.ethnicity_descriptions,

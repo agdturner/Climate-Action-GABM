@@ -3,6 +3,7 @@
 import pytest
 
 from gabm.abm.attribute import GABMAttribute, GABMAttributeID, GABMAttributeMap
+from gabm.abm.attributes.gender import GENDER_DESCRIPTIONS, GenderID
 from gabm.abm.environment import Nation
 
 from cag.abm.attributes.ethnicity import (
@@ -67,21 +68,25 @@ def test_place_remains_an_alias_for_framework_name():
 
 
 def test_nation_preserves_supplied_survey_mappings():
+    gender_descriptions = dict(GENDER_DESCRIPTIONS)
     ethnicity_descriptions = dict(ETHNICITY_DESCRIPTIONS)
     family_descriptions = dict(FAMILY_DESCRIPTIONS)
     income_descriptions = dict(INCOME_DESCRIPTIONS)
     politics = SurveyPoliticsMap()
     nation = SurveyedNation(
+        gender_descriptions=gender_descriptions,
         ethnicity_descriptions=ethnicity_descriptions,
         family_descriptions=family_descriptions,
         income_descriptions=income_descriptions,
         politics_map=politics,
     )
+    assert nation.gender_descriptions is gender_descriptions
     assert nation.ethnicity_descriptions is ethnicity_descriptions
     assert nation.family_descriptions is family_descriptions
     assert nation.income_descriptions is income_descriptions
     assert nation.politics_map is politics
     assert nation.ethnicity_descriptions[EthnicityID.ASIAN] == "asian"
+    assert nation.gender_descriptions[GenderID.FEMALE] == "female"
     assert nation.income_descriptions[IncomeID.UNDER_5000] == "under £5,000 per year"
 
 
@@ -101,3 +106,9 @@ def test_default_income_descriptions_use_cag_survey_categories():
     nation = SurveyedNation()
     assert nation.income_descriptions[IncomeID.UNDER_5000] == "under £5,000 per year"
     assert nation.income_descriptions[IncomeID.OVER_150000] == "£150,000 and over"
+
+
+def test_default_gender_descriptions_use_framework_categories():
+    nation = SurveyedNation()
+    assert nation.gender_descriptions[GenderID.FEMALE] == "female"
+    assert nation.gender_descriptions[GenderID.MALE] == "male"
