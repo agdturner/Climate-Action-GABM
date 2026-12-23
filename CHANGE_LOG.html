@@ -104,7 +104,11 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/abm_agent.html">Agent Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/abm_environment.html">Environment Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/abm_attributes.html">Attributes Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/abm_democracy_elections.html">Democracy/Elections Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/io_survey.html">Survey IO Module</a></li>
 </ul>
 
         </div>
@@ -202,7 +206,7 @@ convert Mermaid fences to plain-text fences for Sphinx compatibility, and
 rewrite unresolved staged links to repository blob links to prevent large
 <code class="docutils literal notranslate"><span class="pre">myst.xref_missing</span></code> bursts. Added <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/docs/_static/.gitkeep">docs/_static/.gitkeep</a>
 to satisfy <code class="docutils literal notranslate"><span class="pre">html_static_path</span></code>, reduced autosummary noise in
-<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py">docs/conf.py</a>, made <a class="reference internal" href="api.html"><span class="std std-doc">docs/api.rst</span></a> resilient when
+<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py">docs/conf.py</a>, made <a class="reference external" href="docs/api.rst"><span class="xref myst">docs/api.rst</span></a> resilient when
 optional API-doc dependencies are unavailable, and fixed stale heading/TOC
 issues in <a class="reference internal" href="DEVELOPMENT_HISTORY.html"><span class="std std-doc">documentation/history/DEVELOPMENT_HISTORY.md</span></a>
 and <a class="reference internal" href="supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><span class="std std-doc">documentation/research/Climate Policy Research for Agent-Based Model.md</span></a>.
@@ -239,7 +243,7 @@ mapping helpers in <a class="reference external" href="src/cag/abm/attributes/ma
 for education, income, and region survey IDs to coarse GABM IDs, with
 unknown/out-of-range inputs mapping to <code class="docutils literal notranslate"><span class="pre">UNKNOWN</span></code>. Added contract coverage in
 <a class="reference external" href="tests/abm/attributes/test_attribute_compat_contracts.py"><span class="xref myst">tests/abm/attributes/test_attribute_compat_contracts.py</span></a>
-and API reference exposure in <a class="reference internal" href="api.html"><span class="std std-doc">docs/api.rst</span></a>.</p></li>
+and API reference exposure in <a class="reference external" href="docs/api.rst"><span class="xref myst">docs/api.rst</span></a>.</p></li>
 <li><p><strong>PyPI README enrichment.</strong> The generated
 <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/README-pypi.md">README-pypi.md</a> now includes badges, feature bullets,
 API-key setup signposting, and acknowledgements, and uses package

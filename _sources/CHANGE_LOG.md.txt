@@ -76,7 +76,7 @@ A summary of changes are documented in this file.
   rewrite unresolved staged links to repository blob links to prevent large
   `myst.xref_missing` bursts. Added [docs/_static/.gitkeep](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/_static/.gitkeep)
   to satisfy `html_static_path`, reduced autosummary noise in
-  [docs/conf.py](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py), made [docs/api.rst](api.rst) resilient when
+  [docs/conf.py](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py), made [docs/api.rst](docs/api.rst) resilient when
   optional API-doc dependencies are unavailable, and fixed stale heading/TOC
   issues in [documentation/history/DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md)
   and [documentation/research/Climate Policy Research for Agent-Based Model.md](supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.md).
@@ -114,7 +114,7 @@ A summary of changes are documented in this file.
   for education, income, and region survey IDs to coarse GABM IDs, with
   unknown/out-of-range inputs mapping to `UNKNOWN`. Added contract coverage in
   [tests/abm/attributes/test_attribute_compat_contracts.py](tests/abm/attributes/test_attribute_compat_contracts.py)
-  and API reference exposure in [docs/api.rst](api.rst).
+  and API reference exposure in [docs/api.rst](docs/api.rst).
 
 - **PyPI README enrichment.** The generated
   [README-pypi.md](https://github.com/compolis/Climate-Action-GABM/blob/main/README-pypi.md) now includes badges, feature bullets,
