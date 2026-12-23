@@ -1,5 +1,5 @@
 """
-Income module.
+Income attribute definitions.
 """
 
 # Standard library imports

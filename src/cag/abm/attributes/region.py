@@ -1,5 +1,5 @@
 """
-Region module for Climate-Action-GABM.
+Region attribute definitions.
 """
 
 # Standard library imports
@@ -9,7 +9,6 @@ from enum import Enum
 from gabm.abm.attribute import GABMAttributeID
 
 class RegionID(GABMAttributeID, Enum):
-    """Identifier for CAG's survey UK regions, not GABM's generic regions."""
     UNKNOWN = 0
     NORTH_EAST = 1
     NORTH_WEST = 2

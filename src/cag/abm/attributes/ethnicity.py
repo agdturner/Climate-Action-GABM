@@ -1,14 +1,14 @@
 """
-Ethnicity module for Climate-Action-GABM.
+Ethnicity attribute definitions.
 """
 
 from collections.abc import Mapping
 from enum import Enum
 
+# Local imports
 from gabm.abm.attribute import GABMAttributeID
 
 class EthnicityID(GABMAttributeID, Enum):
-    """Identifier for the survey's ethnicity categories."""
     UNKNOWN = 0
     WHITE = 1
     ASIAN = 2

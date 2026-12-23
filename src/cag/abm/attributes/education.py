@@ -1,5 +1,5 @@
 """
-Education module for Climate-Action-GABM.
+Education attribute definitions.
 """
 
 # Standard library imports
@@ -9,7 +9,6 @@ from enum import Enum
 from gabm.abm.attribute import GABMAttributeID
 
 class EducationID(GABMAttributeID, Enum):
-    """Identifier for CAG's survey education categories, not GABM's codebook."""
     UNKNOWN = 0
     NO_FORMAL_QUALIFICATIONS = 1
     YOUTH_TRAINING_CERTIFICATE = 2

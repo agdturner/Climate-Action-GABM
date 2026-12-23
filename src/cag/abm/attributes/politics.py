@@ -1,13 +1,13 @@
 """
-Politics module for Climate-Action-GABM.
+Politics attribute definitions.
 """
 from enum import Enum
 
+# Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
 
 
 class PoliticsID(GABMAttributeID, Enum):
-    """Identifier for the survey's political-spectrum categories."""
     UNKNOWN = 0
     VERY_LEFT_WING = 1
     FAIRLY_LEFT_WING = 2

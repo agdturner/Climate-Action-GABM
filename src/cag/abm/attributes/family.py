@@ -1,14 +1,14 @@
 """
-Family module for Climate-Action-GABM.
+Family attribute definitions.
 """
 
 from collections.abc import Mapping
 from enum import Enum
 
+# Local imports
 from gabm.abm.attribute import GABMAttributeID
 
 class FamilyID(GABMAttributeID, Enum):
-    """Identifier for the survey's parenthood categories."""
     UNKNOWN = 0
     NOT_PARENT = 1
     PARENT = 2
