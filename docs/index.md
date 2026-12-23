@@ -56,5 +56,9 @@ supplementary_docs/Climate Policy Research for Agent-Based Model.md
 :maxdepth: 3
 :caption: API Reference
 
-api
+api/abm_agent
+api/abm_environment
+api/abm_attributes
+api/abm_democracy_elections
+api/io_survey
 ```

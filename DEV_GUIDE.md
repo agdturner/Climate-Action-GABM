@@ -375,7 +375,7 @@ build products:
 |---|---|---|
 | [docs/conf.py](docs/conf.py): Sphinx configuration | Yes | Yes |
 | [docs/index.md](docs/index.md): site navigation/toctrees | Yes | Yes |
-| [docs/api.rst](docs/api.rst): maintained API directives | Yes | Yes |
+| [docs/api/\*.rst](docs/api/): maintained API module pages | Yes | Yes |
 | Intentionally maintained Sphinx templates or site assets, if added | Yes | Yes |
 | Copies staged from the root or `documentation/`, including renamed pages | No; edit the authoritative source | No |
 | Dependency mirrors generated from the root requirements | No; edit the requirements | No |
@@ -385,9 +385,7 @@ build products:
 
 Some autosummary stubs are tracked legacy generated files. Leave unrelated
 changes to them out of commits; deliberately update/remove tracked stubs only
-when changing their API/navigation ownership. The historical
-[docs/index.rst](docs/index.rst) is excluded from the build and is not the active
-site index.
+when changing their API/navigation ownership.
 
 **Practical rule:** to change instructions, research prose, or a presentation,
 edit its root or `documentation/` source. To change how the site is built or
@@ -449,7 +447,7 @@ not generated copies or `docs/_build/`.
 The project README is staged as `docs/project_readme.md`, using `STAGED_NAMES`
 in the shared manifest. The separate authored documentation index lives in
 `documentation/README.md`. Sphinx uses `docs/index.md`;
-the historical `docs/index.rst` placeholder is excluded from the build.
+this is the active site index.
 
 Staging resolves links relative to each authored source, including nested
 guides. Links to other staged documents
@@ -469,10 +467,11 @@ test; account-specific access, image/model compatibility, and scheduled smoke
 validation remain required.
 
 Autosummary does not overwrite existing stubs during ordinary builds. New
-generated stubs are ignored by Git; explicit API directives in `docs/api.rst`
-remain the maintained API reference. Some stubs are still tracked legacy
-generated files; avoid incidental changes to them and migrate their ownership
-deliberately. Requirement mirrors are temporary generated files.
+generated stubs are ignored by Git. Maintained API navigation lives in
+`docs/index.md`, and maintained API module pages live under `docs/api/*.rst`.
+Some stubs are still tracked legacy generated files; avoid incidental changes
+to them and migrate their ownership deliberately. Requirement mirrors are
+temporary generated files.
 
 Default pytest discovery is limited to `tests/` by `pytest.ini`. This prevents
 Python test examples downloaded into Sphinx's HTML output from being collected
@@ -510,7 +509,7 @@ Markdown files in the root directory, each serving a specific purpose:
   - [CHANGE_LOG.md](CHANGE_LOG.md): Delivered changes and updates organised by release.
   - [DEVELOPMENT_HISTORY.md](documentation/history/DEVELOPMENT_HISTORY.md): Dated development milestones, context, and reflections.
 
-- Add API docs via `docs/index.md` or `docs/api.rst`.
+- Add API docs via `docs/index.md` and `docs/api/*.rst`.
 
 
 ### Sphinx Documentation
@@ -575,10 +574,8 @@ If it all looks good. Please submit a PR to incorporate documentation changes in
 
 Climate-Action-GABM uses explicit maintained API pages for navigation:
 
-- The API Reference entry point is `docs/api.rst`.
-- The API sidebar/detail structure is controlled by the toctree in
-  `docs/index.md` (API Reference section) and the API subpage toctree in
-  `docs/api.rst`.
+- The API sidebar/detail structure is controlled directly by the API Reference
+  toctree in `docs/index.md`.
 - Module-level API content is authored in `docs/api/*.rst` (for example
   agent/environment/attributes/elections/io pages), each with `automodule`
   directives.
@@ -587,7 +584,7 @@ When documenting a new module:
 
 - Add or update an API subpage under `docs/api/` and include the module with
   `.. automodule::`.
-- Ensure the page appears in `docs/api.rst`'s toctree.
+- Ensure the page appears in the API Reference toctree in `docs/index.md`.
 - Keep API toctree depth in `docs/index.md` suitable for discoverability
   (`maxdepth: 3` currently).
 - If module paths are renamed, update the corresponding `automodule` directives
