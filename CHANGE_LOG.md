@@ -4,19 +4,36 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
-- **Trait adapter alignment with simplified GABM trait state (breaking
-  profile-description contract).** CAG now adapts trait levels to
-  `Trait(topic_id, value)` and no longer embeds level descriptions inside
-  trait profile objects. Trait descriptions remain external CAG mappings
-  (`selftransc_map`, `selfenh_map`, `openness_map`, `conformtrad_map`,
+- **Prepared CAG for published GABM 0.9.0.** Updated runtime, development,
+  packaging, and environment manifests from `gabm~=0.8.0` to `gabm~=0.9.0`,
+  including quickstart/developer guidance for validating against the published
+  PyPI artifact in a clean non-editable environment.
+
+- **Survey-profile API replacement (breaking API change).** CAG now exposes
+  survey construct levels through `SurveyedCitizen.get_survey_profile()`,
+  returning a new dictionary snapshot with keys `selftransc`, `selfenh`,
+  `openness`, `conformtrad`, `sdo`, `edo`, and `rwa`. Values are exported
+  exactly as stored ordinal-level fields (including enum members, integers,
+  `None`, and arbitrary numerics). Trait descriptions remain external CAG
+  mappings (`selftransc_map`, `selfenh_map`, `openness_map`, `conformtrad_map`,
   `sdo_map`, `edo_map`, `rwa_map`) used by persona rendering.
-  **Migration note:** code that previously relied on
-  `agent.get_trait_profile()[topic_id].get_description()` without an explicit
-  description mapping must switch to the CAG level-description maps.
-  **Validation note:** targeted trait and integration checks passed as
-  **106 passed, 2 subtests passed** against local editable CAG and GABM
-  checkouts with unrelated uncommitted edits present (dirty working trees),
-  not clean committed snapshots.
+  **Migration note:** `SurveyedCitizen.get_trait_profile()` and bridge-only
+  trait-topic IDs/functions were removed; callers must switch to
+  `get_survey_profile()` and, where needed, consume level-description maps
+  explicitly.
+  **Compatibility note:** this release documents an API break; it does not
+  guarantee compatibility for externally serialized bridge-return structures or
+  for all external pickle workflows.
+  **RWA documentation note:** processed survey documentation labels the derived
+  RWA index as continuous 1–6, but item-level derivation is not independently
+  verified here.
+  **Validation note:** this survey-profile change most recently passed targeted
+  and integration checks as **110 passed, 2 subtests passed** against local
+  editable CAG and GABM checkouts with unrelated uncommitted edits present
+  (dirty working trees), not clean committed snapshots. This is distinct from
+  the earlier survey-profile validation run (**108 passed, 2 subtests passed**)
+  and from the prior trait-migration validation result (**106 passed, 2
+  subtests passed**).
 
 - **Opinion module responsibility split (breaking import-path change).**
   Opinion concerns are now split into:

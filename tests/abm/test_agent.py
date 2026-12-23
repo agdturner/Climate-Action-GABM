@@ -29,18 +29,10 @@ from cag.abm.attributes.trait import (
     HIGH,
     LOW,
     MODERATE,
-    SELFTRANSC_TRAIT_TOPIC_ID,
-    SELFENH_TRAIT_TOPIC_ID,
-    OPENNESS_TRAIT_TOPIC_ID,
-    CONFORMTRAD_TRAIT_TOPIC_ID,
-    SDO_TRAIT_TOPIC_ID,
-    EDO_TRAIT_TOPIC_ID,
-    RWA_TRAIT_TOPIC_ID,
     TraitLevel,
     TraitLevelMap,
     UNKNOWN,
 )
-from gabm.abm.attributes.trait import Trait, TraitTopicID
 
 class TestSurveyedCitizen(unittest.TestCase):
     def setUp(self):
@@ -151,7 +143,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.assertIn("Unknown", s)
         self.assertIn("Unknown", persona)
 
-    def test_get_trait_profile_exports_gabm_trait_shape(self):
+    def test_get_survey_profile_exports_snapshot_of_stored_levels(self):
         agent = SurveyedCitizen(
             agent_id=3,
             environment=self.env,
@@ -173,28 +165,80 @@ class TestSurveyedCitizen(unittest.TestCase):
             edo_id=MODERATE,
             rwa_id=LOW,
         )
-        profile = agent.get_trait_profile()
+        profile = agent.get_survey_profile()
         assert set(profile.keys()) == {
-            SELFTRANSC_TRAIT_TOPIC_ID,
-            SELFENH_TRAIT_TOPIC_ID,
-            OPENNESS_TRAIT_TOPIC_ID,
-            CONFORMTRAD_TRAIT_TOPIC_ID,
-            SDO_TRAIT_TOPIC_ID,
-            EDO_TRAIT_TOPIC_ID,
-            RWA_TRAIT_TOPIC_ID,
+            "selftransc",
+            "selfenh",
+            "openness",
+            "conformtrad",
+            "sdo",
+            "edo",
+            "rwa",
         }
-        for topic_id, trait in profile.items():
-            assert isinstance(topic_id, TraitTopicID)
-            assert isinstance(trait, Trait)
-            assert trait.id == topic_id
-            assert trait.get_description() is None
-        assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
-        assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
-        assert profile[OPENNESS_TRAIT_TOPIC_ID].value == MODERATE.id
-        assert profile[CONFORMTRAD_TRAIT_TOPIC_ID].value == LOW.id
-        assert profile[SDO_TRAIT_TOPIC_ID].value == HIGH.id
-        assert profile[EDO_TRAIT_TOPIC_ID].value == MODERATE.id
-        assert profile[RWA_TRAIT_TOPIC_ID].value == LOW.id
+        assert profile["selftransc"] == LOW
+        assert profile["selfenh"] == HIGH
+        assert profile["openness"] == MODERATE
+        assert profile["conformtrad"] == LOW
+        assert profile["sdo"] == HIGH
+        assert profile["edo"] == MODERATE
+        assert profile["rwa"] == LOW
+
+    def test_get_survey_profile_preserves_arbitrary_and_none_levels(self):
+        agent = SurveyedCitizen(
+            agent_id=33,
+            environment=self.env,
+            selftransc_id=999,
+            selfenh_id=None,
+            openness_id=LOW,
+            conformtrad_id=MODERATE,
+            sdo_id=HIGH,
+            edo_id=UNKNOWN,
+            rwa_id=2,
+        )
+        profile = agent.get_survey_profile()
+        assert profile["selftransc"] == 999
+        assert profile["selfenh"] is None
+        assert profile["rwa"] == 2
+
+    def test_get_survey_profile_returns_enum_members_unchanged(self):
+        agent = SurveyedCitizen(
+            agent_id=34,
+            environment=self.env,
+            selftransc_id=LOW,
+            selfenh_id=HIGH,
+            openness_id=MODERATE,
+            conformtrad_id=LOW,
+            sdo_id=HIGH,
+            edo_id=MODERATE,
+            rwa_id=LOW,
+        )
+        profile = agent.get_survey_profile()
+        assert profile["selftransc"] is LOW
+        assert profile["selfenh"] is HIGH
+        assert profile["openness"] is MODERATE
+
+    def test_get_survey_profile_is_snapshot_not_live_view(self):
+        agent = SurveyedCitizen(
+            agent_id=35,
+            environment=self.env,
+            selftransc_id=LOW,
+            selfenh_id=HIGH,
+            openness_id=MODERATE,
+            conformtrad_id=LOW,
+            sdo_id=HIGH,
+            edo_id=MODERATE,
+            rwa_id=LOW,
+        )
+        first = agent.get_survey_profile()
+        first["selftransc"] = 999
+        first["selfenh"] = None
+
+        assert agent.selftransc_id is LOW
+        assert agent.selfenh_id is HIGH
+
+        second = agent.get_survey_profile()
+        assert second["selftransc"] is LOW
+        assert second["selfenh"] is HIGH
 
     def test_custom_trait_descriptions_appear_in_persona_with_exact_values_order(self):
         self.env.selftransc_map = self._make_trait_map(

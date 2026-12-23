@@ -38,7 +38,6 @@ from cag.abm.survey import (
     response_options_block,
     run_two_stage_question,
 )
-from cag.abm.attributes.trait import build_trait_profile
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.ethnicity import EthnicityID
 from cag.abm.attributes.family import FamilyID
@@ -335,21 +334,23 @@ class SurveyedCitizen():
             return ""
         return "When it comes to my core values and worldview: " + " ".join(descriptions)
 
-    def get_trait_profile(self):
-        """Return this agent's value-profile as numeric GABM-style traits.
+    def get_survey_profile(self) -> dict[str, object]:
+        """Return a snapshot of stored survey-construct ordinal levels.
 
-        Trait descriptions remain in the environment's CAG level-description
-        maps used by persona rendering.
+        The exported values are the citizen's currently stored ordinal-level
+        fields and are returned unchanged (for example: enum members, integers,
+        ``None``, or arbitrary numeric values). They are not transformed from
+        original continuous survey scores.
         """
-        return build_trait_profile(
-            selftransc_id=self.selftransc_id,
-            selfenh_id=self.selfenh_id,
-            openness_id=self.openness_id,
-            conformtrad_id=self.conformtrad_id,
-            sdo_id=self.sdo_id,
-            edo_id=self.edo_id,
-            rwa_id=self.rwa_id,
-        )
+        return {
+            "selftransc": self.selftransc_id,
+            "selfenh": self.selfenh_id,
+            "openness": self.openness_id,
+            "conformtrad": self.conformtrad_id,
+            "sdo": self.sdo_id,
+            "edo": self.edo_id,
+            "rwa": self.rwa_id,
+        }
 
     def get_system_prompt(self, day=0, policy_id=None, target_policy_id=None, stage="survey") -> str:
         """Delegates to assemble_context.

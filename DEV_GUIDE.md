@@ -170,16 +170,19 @@ Imports from the old `cag.abm.attributes.opinion` path are no longer supported.
 Externally created pickle artifacts that persisted `ClimatePolicyID` objects
 from the old module path may require migration before deserialization.
 
-### Trait adapter contract
+### Survey profile contract
 
-CAG trait profile adapters now return numeric GABM trait state only
-(`Trait(topic_id, value)`), with trait descriptions kept in CAG's nation
-level-description mappings (`selftransc_map`, `selfenh_map`, `openness_map`,
-`conformtrad_map`, `sdo_map`, `edo_map`, `rwa_map`).
+CAG now exposes survey-construct levels via
+`SurveyedCitizen.get_survey_profile()`, which returns a new dictionary
+snapshot with seven string keys:
+`selftransc`, `selfenh`, `openness`, `conformtrad`, `sdo`, `edo`, `rwa`.
 
-Imports that depended on removed GABM classes (`TraitTopic`, `TraitValue`,
-`TraitValueMap`) must be updated. Callers must not assume
-`get_trait_profile()` includes embedded description text.
+Each exported value is the stored ordinal-level field value unchanged
+(including enum members, integers, `None`, and arbitrary numerics). These are
+stored ordinal levels, not original continuous survey scores.
+
+`SurveyedCitizen.get_trait_profile()` and bridge-only topic IDs/functions were
+removed. Update imports and callers accordingly.
 
 For work that moves reusable CAG capabilities into GABM, follow the
 [CAG to GABM Refactor Plan](documentation/planning/GABM_Refactor_Plan.md). It records the published
@@ -274,14 +277,13 @@ artifact without source overrides, and merge the dependent CAG integration.
 Keep the original golden fixtures unless an intentional behaviour change is
 separately approved.
 
-For the planned GABM 0.8.0 upgrade, note that the current `gabm~=0.7.2`
-constraint does not allow 0.8.0. A Git tag alone does not establish that the
-package is available on PyPI: verify the intended artifact is published before
-making CAG depend on it. Update the relevant runtime, development, packaging,
-and environment manifests together, then check the resolved GABM version and
-import path in a clean environment without an editable install or source
-override. Run focused attribute/codebook tests and the relevant CAG regression
-suite, preserving survey IDs and descriptions unless a change is intentional.
+For published-dependency upgrades (for example to GABM 0.9.0), verify the
+intended artifact is available on PyPI before changing CAG constraints. Update
+the relevant runtime, development, packaging, and environment manifests
+together, then check the resolved GABM version and import path in a clean
+environment without an editable install or source override. Run focused
+attribute/codebook tests and the relevant CAG regression suite, preserving
+survey IDs and descriptions unless a change is intentional.
 For CAG education specifically, the intended runtime representation is now a
 typed `Mapping[EducationID, str]` (custom mappings supported), exposed as
 `SurveyedNation.education_descriptions`. This is now the sole supported public
