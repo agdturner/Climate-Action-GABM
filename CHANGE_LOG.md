@@ -4,6 +4,19 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Education mapping simplification (breaking, CAG-only).** CAG now uses a
+  single canonical education codebook interface:
+  `SurveyedNation.education_descriptions: Mapping[EducationID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs. Unknown-education suppression is now ID-based
+  (`EducationID.UNKNOWN`), not description-text based.
+  **Migration note:** `SurveyedNation` no longer accepts `education_map=` in
+  its constructor; callers must pass `education_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+  `SurveyedNation` still inherits a base `education_map` attribute from GABM
+  `Nation`, but CAG treats `education_descriptions` as canonical and does not
+  synchronize later reassignment between those fields.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,

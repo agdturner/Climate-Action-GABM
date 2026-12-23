@@ -8,14 +8,13 @@ import sys
 import pytest
 
 from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
-from gabm.abm.attributes.education import EducationID as GenericEducationID
 from gabm.abm.attributes.income import IncomeID as GenericIncomeID
 from gabm.abm.attributes.region import RegionID as GenericRegionID
 
 from cag.abm.attributes.education import (
     SURVEY_EDUCATION_DESCRIPTIONS,
     EducationID,
-    SurveyEducationMap,
+    ensure_education_descriptions,
 )
 from cag.abm.attributes.ethnicity import (
     SURVEY_ETHNICITY_DESCRIPTIONS,
@@ -46,14 +45,20 @@ from cag.abm.attributes.region import (
 
 def test_survey_education_descriptions_cover_declared_ids():
     assert list(SURVEY_EDUCATION_DESCRIPTIONS) == list(EducationID)
-    codebook = SurveyEducationMap()
-    assert [
-        (key, value.description) for key, value in codebook.items()
-    ] == list(SURVEY_EDUCATION_DESCRIPTIONS.items())
     undefined = EducationID(999)
     assert undefined.id == 999
     assert undefined.name is None
-    assert undefined not in codebook
+    assert undefined not in SURVEY_EDUCATION_DESCRIPTIONS
+
+
+def test_education_descriptions_default_to_module_catalog():
+    assert ensure_education_descriptions() is SURVEY_EDUCATION_DESCRIPTIONS
+
+
+def test_education_descriptions_support_custom_mapping():
+    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "custom value"
+    assert ensure_education_descriptions(custom)[EducationID.NO_FORMAL_QUALIFICATIONS] == "custom value"
 
 
 @pytest.mark.parametrize(
@@ -77,8 +82,6 @@ def test_survey_description_catalogs_cover_declared_ids(id_type, catalog, map_ty
 @pytest.mark.parametrize(
     ("id_type", "generic_id_type", "map_type", "size", "fingerprint"),
     [
-        (EducationID, GenericEducationID, SurveyEducationMap, 19,
-         "3e46478070704b5fb88415db4dac3b88ae8eca04ae0f7d33b74f0983d042c16b"),
         (IncomeID, GenericIncomeID, SurveyIncomeMap, 16,
          "db539f1192abfd2d422f84a05c7ceec9791bbf1f09d168308e0f6bbac17993d6"),
         (RegionID, GenericRegionID, UKRegionMap, 14,
@@ -113,8 +116,10 @@ def test_cag_and_gabm_codebooks_coexist_independently_of_import_order(cag_first)
     script = """
 import importlib
 import json
+import pathlib
 import sys
 from gabm.abm.attribute import GABMAttributeID
+sys.path.insert(0, str(pathlib.Path.cwd() / "src"))
 
 def snapshot(module, id_name, map_name):
     id_type = getattr(module, id_name)

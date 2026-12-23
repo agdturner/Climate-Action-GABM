@@ -37,6 +37,7 @@ from cag.abm.survey import (
     run_two_stage_question,
 )
 from cag.abm.attributes.trait import build_trait_profile
+from cag.abm.attributes.education import EducationID
 
 # ── Debias prompt templates (Condition B from NB 13) ────────────────────────
 
@@ -214,7 +215,7 @@ class SurveyedCitizen():
         sn = self.environment
         r = f"year_of_birth={self.year_of_birth}, gender={sn.gender_map.get(self.gender_id).description}, opinions={self.opinions}"
         r += f", region={sn.region_map.get(self.region_id).description}"
-        r += f", education={sn.education_map.get(self.education_id).description}"
+        r += f", education={sn.education_descriptions[self.education_id]}"
         r += f", ethnicity={sn.ethnicity_map.get(self.ethnicity_id).description}"
         r += f", income={sn.income_map.get(self.income_id).description}"
         r += f", politics={sn.politics_map.get(self.politics_id).description}"
@@ -271,7 +272,7 @@ class SurveyedCitizen():
         gender = sn.gender_map.get(self.gender_id).description
         region = sn.region_map.get(self.region_id).description
         ethnicity = sn.ethnicity_map.get(self.ethnicity_id).description
-        education = sn.education_map.get(self.education_id).description
+        education = sn.education_descriptions[self.education_id]
         income = sn.income_map.get(self.income_id).description
         politics = sn.politics_map.get(self.politics_id).description
         family = sn.family_map.get(self.family_id).description
@@ -288,7 +289,7 @@ class SurveyedCitizen():
         r: str = f"I am a {age} year old {gender} living in the {region}. "
         if ethnicity != "unknown" and ethnicity != "other":
             r += f"My ethnicity is {ethnicity}. "
-        if education != "unknown":
+        if self.education_id != EducationID.UNKNOWN:
             r += f"I have a {education}. "
         if income != "unknown":
             r += f"My gross household income is {income}. "

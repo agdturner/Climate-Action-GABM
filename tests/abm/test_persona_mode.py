@@ -15,7 +15,7 @@ import unittest
 from cag.abm.agent import SurveyedCitizen, NEUTRAL_PERSONA_TEXT
 from cag.abm.environment import SurveyedNation, VALID_PERSONA_MODES
 from cag.abm.attributes.region import UKRegionMap
-from cag.abm.attributes.education import SurveyEducationMap
+from cag.abm.attributes.education import SURVEY_EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import SurveyEthnicityMap
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
@@ -60,7 +60,7 @@ def _make_env():
         place="UK",
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
-        education_map=SurveyEducationMap(),
+        education_descriptions=SURVEY_EDUCATION_DESCRIPTIONS,
         ethnicity_map=SurveyEthnicityMap(),
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),

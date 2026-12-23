@@ -5,6 +5,7 @@ Environment module for Climate-Action-GABM.
 # Standard library imports
 import logging
 import random
+from collections.abc import Mapping
 import pandas as pd
 from typing import Dict
 import networkx as nx
@@ -18,7 +19,10 @@ from cag.abm.agent import PoliticalAgent, NEUTRAL_PERSONA_TEXT
 from cag.abm.democracy.elections.brexit import BrexitVoteID
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID
 from cag.abm.attributes.region import RegionID, UKRegionMap
-from cag.abm.attributes.education import EducationID, SurveyEducationMap
+from cag.abm.attributes.education import (
+    EducationID,
+    ensure_education_descriptions,
+)
 from cag.abm.attributes.ethnicity import SurveyEthnicityMap
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
@@ -267,8 +271,13 @@ class SurveyedNation(Nation):
     Attributes:
         region_map (UKRegionMap):
             A UKRegionMap instance for region attribute lookups.
-        education_map (SurveyEducationMap):
-            A SurveyEducationMap instance for education attribute lookups.
+        education_descriptions (Mapping[EducationID, str]):
+            Education description mapping used for persona rendering.
+        education_map (Mapping[EducationID, str]):
+            Inherited from :class:`Nation` and set during base construction.
+            In CAG this field is non-authoritative legacy state: use
+            ``education_descriptions`` for behavior, and do not assume the two
+            fields remain synchronized after reassignment.
         ethnicity_map (SurveyEthnicityMap):
             A SurveyEthnicityMap instance for ethnicity attribute lookups.
         income_map (SurveyIncomeMap):
@@ -300,7 +309,7 @@ class SurveyedNation(Nation):
         gender_map: GenderMap = None,
         opinions: Dict[OpinionTopicID, Opinion] = None,
         region_map: UKRegionMap = None,
-        education_map: SurveyEducationMap = None,
+        education_descriptions: Mapping[EducationID, str] | None = None,
         ethnicity_map: SurveyEthnicityMap = None,
         income_map: SurveyIncomeMap = None,
         politics_map: SurveyPoliticsMap = None,
@@ -328,8 +337,8 @@ class SurveyedNation(Nation):
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
             region_map (UKRegionMap):
                 A UKRegionMap instance for region attribute lookups.
-            education_map (SurveyEducationMap):
-                A SurveyEducationMap instance for education attribute lookups.
+            education_descriptions (Mapping[EducationID, str]):
+                Education description mapping used by CAG persona rendering.
             ethnicity_map (SurveyEthnicityMap):
                 A SurveyEthnicityMap instance for ethnicity attribute lookups.
             income_map (SurveyIncomeMap):
@@ -357,9 +366,13 @@ class SurveyedNation(Nation):
             rwa_map (TraitLevelMap):
                 A trait-level map for right-wing authoritarianism lookups.
         """
+        education_descriptions = ensure_education_descriptions(
+            education_descriptions,
+        )
         super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
-            region_map=region_map, education_map=education_map,
+            region_map=region_map, education_map=education_descriptions,
             income_map=income_map)
+        self.education_descriptions = education_descriptions
         self.ethnicity_map = ethnicity_map if ethnicity_map is not None else SurveyEthnicityMap()
         self.politics_map = politics_map
         self.family_map = family_map

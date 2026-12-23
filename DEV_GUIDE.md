@@ -260,6 +260,27 @@ and environment manifests together, then check the resolved GABM version and
 import path in a clean environment without an editable install or source
 override. Run focused attribute/codebook tests and the relevant CAG regression
 suite, preserving survey IDs and descriptions unless a change is intentional.
+For CAG education specifically, the intended runtime representation is now a
+typed `Mapping[EducationID, str]` (custom mappings supported), exposed as
+`SurveyedNation.education_descriptions`. This is now the sole supported public
+education mapping field in CAG.
+
+Breaking-change policy for education mappings:
+- `SurveyedNation` no longer accepts `education_map=` as a constructor
+  parameter.
+- Pass `education_descriptions=` when constructing `SurveyedNation`.
+- Persona/rendering code looks up descriptions directly by `EducationID`;
+  missing IDs raise `KeyError` (no silent fallback text).
+- Unknown-education suppression is ID-based (`EducationID.UNKNOWN`), not
+  description-text based.
+- There is no separate runtime invariant that `EducationID.UNKNOWN` must be
+  present in every mapping. If a caller omits it and then renders a citizen
+  with `education_id == EducationID.UNKNOWN`, the direct lookup raises
+  `KeyError` clearly.
+- `SurveyedNation` still inherits a base `education_map` attribute from GABM
+  `Nation` (set during base construction). Treat it as non-canonical legacy
+  state. It is not synchronized with later reassignments of
+  `education_descriptions`.
 
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact

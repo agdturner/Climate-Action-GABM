@@ -3,10 +3,10 @@ Education module for Climate-Action-GABM.
 """
 
 # Standard library imports
+from collections.abc import Mapping
 from enum import Enum
 # Local imports
-from gabm.abm.attributes.education import Education
-from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
+from gabm.abm.attribute import GABMAttributeID
 
 class EducationID(GABMAttributeID, Enum):
     """Identifier for CAG's survey education categories, not GABM's codebook."""
@@ -54,13 +54,8 @@ SURVEY_EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
 }
 
 
-class SurveyEducationMap(GABMAttributeMap):
-    """A mapping of EducationIds to Education.
-
-    Defaults are defined in ``SURVEY_EDUCATION_DESCRIPTIONS``.
-    """
-    def __init__(self):
-        super().__init__({
-            education_id: Education(education_id, description)
-            for education_id, description in SURVEY_EDUCATION_DESCRIPTIONS.items()
-        })
+def ensure_education_descriptions(
+    descriptions: Mapping[EducationID, str] | None = None,
+) -> Mapping[EducationID, str]:
+    """Return the canonical education description mapping."""
+    return SURVEY_EDUCATION_DESCRIPTIONS if descriptions is None else descriptions
