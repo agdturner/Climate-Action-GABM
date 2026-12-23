@@ -76,7 +76,6 @@ instance/
 
 # Sphinx documentation
 docs/_build/
-docs/_autosummary/
 docs/project_readme.md
 docs/Aire_Quickstart.md
 docs/Code_Tour.md

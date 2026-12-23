@@ -1,5 +1,5 @@
-cag.abm.environment
-===================
+cag.abm.environment module
+==========================
 
 .. automodule:: cag.abm.environment
 
