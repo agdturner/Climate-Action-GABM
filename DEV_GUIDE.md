@@ -277,10 +277,6 @@ Breaking-change policy for education mappings:
   present in every mapping. If a caller omits it and then renders a citizen
   with `education_id == EducationID.UNKNOWN`, the direct lookup raises
   `KeyError` clearly.
-- `SurveyedNation` still inherits a base `education_map` attribute from GABM
-  `Nation` (set during base construction). Treat it as non-canonical legacy
-  state. It is not synchronized with later reassignments of
-  `education_descriptions`.
 
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact

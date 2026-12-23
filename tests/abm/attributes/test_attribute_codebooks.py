@@ -121,42 +121,52 @@ import sys
 from gabm.abm.attribute import GABMAttributeID
 sys.path.insert(0, str(pathlib.Path.cwd() / "src"))
 
-def snapshot(module, id_name, map_name):
+def snapshot(module, id_name, source_name, source_kind):
     id_type = getattr(module, id_name)
     constants = {
         name: value.id for name, value in vars(id_type).items()
         if isinstance(value, GABMAttributeID)
     }
-    entries = [
-        (key.id, attribute.id.id, attribute.description)
-        for key, attribute in getattr(module, map_name)().items()
-    ]
+    if source_kind == "map":
+        entries = [
+            (key.id, attribute.id.id, attribute.description)
+            for key, attribute in getattr(module, source_name)().items()
+        ]
+    else:
+        entries = [
+            (key.id, description)
+            for key, description in getattr(module, source_name).items()
+        ]
     return constants, entries
 
 specs = [
-    ("education", "EducationID", "EducationMap"),
-    ("income", "IncomeID", "IncomeMap"),
-    ("region", "RegionID", "RegionMap"),
+    ("education", "EducationID", "EDUCATION_DESCRIPTIONS", "descriptions"),
+    ("income", "IncomeID", "IncomeMap", "map"),
+    ("region", "RegionID", "RegionMap", "map"),
 ]
 mode = sys.argv[1]
 before = {}
-for name, id_name, map_name in specs:
+for name, id_name, source_name, source_kind in specs:
     if mode == "before":
         if mode == "after":
             importlib.import_module("cag.abm.attributes." + name)
     module = importlib.import_module("gabm.abm.attributes." + name)
-    before[name] = snapshot(module, id_name, map_name)
+    before[name] = snapshot(module, id_name, source_name, source_kind)
     original_constants = {
         key: value for key, value in vars(getattr(module, id_name)).items()
         if isinstance(value, GABMAttributeID)
     }
-    existing_map = getattr(module, map_name)()
+    existing_source = getattr(module, source_name)
+    existing_map = existing_source() if source_kind == "map" else dict(existing_source)
     importlib.import_module("cag.abm.attributes." + name)
-    assert snapshot(module, id_name, map_name) == before[name]
+    assert snapshot(module, id_name, source_name, source_kind) == before[name]
     for key, value in original_constants.items():
         assert getattr(getattr(module, id_name), key) is value
-    for key, attribute in existing_map.items():
-        assert getattr(module, map_name)()[key].description == attribute.description
+    if source_kind == "map":
+        for key, attribute in existing_map.items():
+            assert getattr(module, source_name)()[key].description == attribute.description
+    else:
+        assert dict(getattr(module, source_name)) == existing_map
 print(json.dumps(before, sort_keys=True))
 """
     actual = subprocess.run(

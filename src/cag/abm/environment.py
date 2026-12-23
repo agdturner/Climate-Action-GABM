@@ -273,11 +273,6 @@ class SurveyedNation(Nation):
             A UKRegionMap instance for region attribute lookups.
         education_descriptions (Mapping[EducationID, str]):
             Education description mapping used for persona rendering.
-        education_map (Mapping[EducationID, str]):
-            Inherited from :class:`Nation` and set during base construction.
-            In CAG this field is non-authoritative legacy state: use
-            ``education_descriptions`` for behavior, and do not assume the two
-            fields remain synchronized after reassignment.
         ethnicity_map (SurveyEthnicityMap):
             A SurveyEthnicityMap instance for ethnicity attribute lookups.
         income_map (SurveyIncomeMap):
@@ -370,7 +365,7 @@ class SurveyedNation(Nation):
             education_descriptions,
         )
         super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
-            region_map=region_map, education_map=education_descriptions,
+            region_map=region_map, education_descriptions=education_descriptions,
             income_map=income_map)
         self.education_descriptions = education_descriptions
         self.ethnicity_map = ethnicity_map if ethnicity_map is not None else SurveyEthnicityMap()

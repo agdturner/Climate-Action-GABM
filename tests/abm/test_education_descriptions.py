@@ -146,11 +146,9 @@ def test_removing_unknown_from_live_custom_mapping_fails_when_unknown_is_rendere
 def test_reassigning_education_descriptions_changes_rendering():
     nation = _nation_with_education(SURVEY_EDUCATION_DESCRIPTIONS)
     citizen = _citizen(nation)
-    original_map = nation.education_map
     custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "reassigned descriptions label"
 
     nation.education_descriptions = custom
 
-    assert nation.education_map is original_map
     assert "reassigned descriptions label" in citizen.get_persona()

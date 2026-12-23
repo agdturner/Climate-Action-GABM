@@ -13,9 +13,6 @@ A summary of changes are documented in this file.
   **Migration note:** `SurveyedNation` no longer accepts `education_map=` in
   its constructor; callers must pass `education_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
-  `SurveyedNation` still inherits a base `education_map` attribute from GABM
-  `Nation`, but CAG treats `education_descriptions` as canonical and does not
-  synchronize later reassignment between those fields.
 
 ## [v0.11.0]
 
