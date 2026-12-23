@@ -10,4 +10,9 @@
    :toctree:
    :recursive:
 
+   aggregators
+   checkpoint
+   llm
+   plots
+   results
    survey

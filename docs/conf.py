@@ -22,7 +22,8 @@ author = 'Andy Turner'
 
 # -- General configuration ---------------------------------------------------
 
-extensions = ['sphinx.ext.autodoc', 'myst_parser']
+extensions = ['sphinx.ext.autodoc', 'sphinx.ext.autosummary', 'myst_parser']
+autosummary_generate = True
 myst_heading_anchors = 6
 suppress_warnings = [
 	'autodoc.import_object',
@@ -46,7 +47,15 @@ autodoc_default_options = {
 autodoc_member_order = 'bysource'
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', '_autosummary', '_extra', 'Thumbs.db', '.DS_Store', 'index.rst', 'README.md']
+exclude_patterns = [
+	'_build',
+	'Thumbs.db',
+	'.DS_Store',
+	'_autosummary/modules.rst',
+	'_autosummary/cag.rst',
+	'_extra',
+	'README.md',
+]
 
 # -- Options for HTML output -------------------------------------------------
 

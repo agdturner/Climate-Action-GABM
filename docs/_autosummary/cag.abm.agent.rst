@@ -1,4 +1,4 @@
-cag.abm.agent
+﻿cag.abm.agent
 =============
 
 .. automodule:: cag.abm.agent
@@ -8,5 +8,6 @@ cag.abm.agent
 
    .. autosummary::
    
+      PoliticalAgent
       SurveyedCitizen
    
