@@ -19,8 +19,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="cag.io.survey" href="cag.io.survey.html" />
-    <link rel="prev" title="cag.abm.democracy.elections" href="cag.abm.democracy.elections.html" /> 
+    <link rel="next" title="cag.io.aggregators" href="cag.io.aggregators.html" />
+    <link rel="prev" title="cag.abm.survey" href="cag.abm.survey.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -79,8 +79,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a></li>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="cag.abm.html">cag.abm</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">cag.io</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.aggregators.html">cag.io.aggregators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.checkpoint.html">cag.io.checkpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.llm.html">cag.io.llm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.plots.html">cag.io.plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.results.html">cag.io.results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.io.survey.html">cag.io.survey</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -97,7 +106,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../api.html">API Reference</a></li>
       <li class="breadcrumb-item active">cag.io</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/_autosummary/cag.io.rst.txt" rel="nofollow"> View page source</a>
@@ -111,14 +119,37 @@
   <section id="module-cag.io">
 <span id="cag-io"></span><h1>cag.io<a class="headerlink" href="#module-cag.io" title="Link to this heading"></a></h1>
 <p>I/O subpackage for Climate-Action-GABM (LLM, results, checkpoints, plots).</p>
+<p class="rubric">Modules</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="cag.io.aggregators.html#module-cag.io.aggregators" title="cag.io.aggregators"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aggregators</span></code></a></p></td>
+<td><p>Result aggregators for Climate-Action-GABM.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cag.io.checkpoint.html#module-cag.io.checkpoint" title="cag.io.checkpoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">checkpoint</span></code></a></p></td>
+<td><p>Per-day checkpoint write / resume validation / load for Climate-Action-GABM.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cag.io.llm.html#module-cag.io.llm" title="cag.io.llm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">llm</span></code></a></p></td>
+<td><p>Thin wrapper for sending chat-style prompts to LLM providers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cag.io.plots.html#module-cag.io.plots" title="cag.io.plots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plots</span></code></a></p></td>
+<td><p>Result plots for Climate-Action-GABM.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="cag.io.results.html#module-cag.io.results" title="cag.io.results"><code class="xref py py-obj docutils literal notranslate"><span class="pre">results</span></code></a></p></td>
+<td><p>Result collection and CSV/JSON output for Climate-Action-GABM.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="cag.io.survey.html#module-cag.io.survey" title="cag.io.survey"><code class="xref py py-obj docutils literal notranslate"><span class="pre">survey</span></code></a></p></td>
+<td><p>Loader for loading survey data for the Climate-Action-GABM application.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="cag.abm.democracy.elections.html" class="btn btn-neutral float-left" title="cag.abm.democracy.elections" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="cag.io.survey.html" class="btn btn-neutral float-right" title="cag.io.survey" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="cag.abm.survey.html" class="btn btn-neutral float-left" title="cag.abm.survey" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.io.aggregators.html" class="btn btn-neutral float-right" title="cag.io.aggregators" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

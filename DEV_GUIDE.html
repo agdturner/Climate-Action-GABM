@@ -126,11 +126,8 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/abm_agent.html">Agent Module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/abm_environment.html">Environment Module</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/abm_attributes.html">Attributes Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/abm_democracy_elections.html">Democracy/Elections Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api/io_survey.html">Survey IO Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/cag.abm.html">cag.abm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/cag.io.html">cag.io</a></li>
 </ul>
 
         </div>
@@ -596,31 +593,27 @@ build products:</p>
 <td><p>Yes</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/docs/api">docs/api/*.rst</a>: maintained API module pages</p></td>
+<tr class="row-even"><td><p>Intentionally maintained Sphinx templates or site assets, if added</p></td>
 <td><p>Yes</p></td>
 <td><p>Yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>Intentionally maintained Sphinx templates or site assets, if added</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Copies staged from the root or <code class="docutils literal notranslate"><span class="pre">documentation/</span></code>, including renamed pages</p></td>
+<tr class="row-odd"><td><p>Copies staged from the root or <code class="docutils literal notranslate"><span class="pre">documentation/</span></code>, including renamed pages</p></td>
 <td><p>No; edit the authoritative source</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p>Dependency mirrors generated from the root requirements</p></td>
+<tr class="row-even"><td><p>Dependency mirrors generated from the root requirements</p></td>
 <td><p>No; edit the requirements</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p>Newly generated <code class="docutils literal notranslate"><span class="pre">docs/_autosummary/</span></code> stubs</p></td>
+<tr class="row-odd"><td><p>Newly generated <code class="docutils literal notranslate"><span class="pre">docs/_autosummary/</span></code> stubs</p></td>
 <td><p>No, not as prose sources</p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-odd"><td><p>Staged presentation assets in <code class="docutils literal notranslate"><span class="pre">docs/_extra/</span></code></p></td>
+<tr class="row-even"><td><p>Staged presentation assets in <code class="docutils literal notranslate"><span class="pre">docs/_extra/</span></code></p></td>
 <td><p>No; edit <code class="docutils literal notranslate"><span class="pre">documentation/presentations/</span></code></p></td>
 <td><p>No</p></td>
 </tr>
-<tr class="row-even"><td><p>Rendered HTML and other build output in <code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code></p></td>
+<tr class="row-odd"><td><p>Rendered HTML and other build output in <code class="docutils literal notranslate"><span class="pre">docs/_build/</span></code></p></td>
 <td><p>No</p></td>
 <td><p>No</p></td>
 </tr>
@@ -704,10 +697,10 @@ test; account-specific access, image/model compatibility, and scheduled smoke
 validation remain required.</p>
 <p>Autosummary does not overwrite existing stubs during ordinary builds. New
 generated stubs are ignored by Git. Maintained API navigation lives in
-<code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>, and maintained API module pages live under <code class="docutils literal notranslate"><span class="pre">docs/api/*.rst</span></code>.
-Some stubs are still tracked legacy generated files; avoid incidental changes
-to them and migrate their ownership deliberately. Requirement mirrors are
-temporary generated files.</p>
+<code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> as package-level <code class="docutils literal notranslate"><span class="pre">_autosummary/...</span></code> entries. Some stubs are
+still tracked legacy generated files; avoid incidental changes to them and
+migrate their ownership deliberately. Requirement mirrors are temporary
+generated files.</p>
 <p>Default pytest discovery is limited to <code class="docutils literal notranslate"><span class="pre">tests/</span></code> by <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code>. This prevents
 Python test examples downloaded into Sphinx’s HTML output from being collected
 as a second test suite after a documentation build.</p>
@@ -744,7 +737,7 @@ and progress evidence. Link them from the roadmap instead of repeating them.</p>
 <li><p><a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">GABM_Refactor_Plan.md</span></a>: Maintained plan and acceptance gates for extracting reusable CAG capabilities into GABM.</p></li>
 <li><p><a class="reference internal" href="CHANGE_LOG.html"><span class="std std-doc">CHANGE_LOG.md</span></a>: Delivered changes and updates organised by release.</p></li>
 <li><p><a class="reference internal" href="DEVELOPMENT_HISTORY.html"><span class="std std-doc">DEVELOPMENT_HISTORY.md</span></a>: Dated development milestones, context, and reflections.</p></li>
-<li><p>Add API docs via <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/api/*.rst</span></code>.</p></li>
+<li><p>Add API docs via <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> API Reference entries.</p></li>
 </ul>
 </section>
 <section id="sphinx-documentation">
@@ -793,23 +786,23 @@ after a successful build, including with <code class="docutils literal notransla
 <p>If it all looks good. Please submit a PR to incorporate documentation changes into main. A maintainer will subsequently update the upstream repository gh-pages branch.</p>
 <section id="sphinx-api-documentation-navigation">
 <h4>Sphinx API Documentation Navigation<a class="headerlink" href="#sphinx-api-documentation-navigation" title="Link to this heading"></a></h4>
-<p>Climate-Action-GABM uses explicit maintained API pages for navigation:</p>
+<p>Climate-Action-GABM uses Sphinx autosummary for API navigation, mirroring GABM:</p>
 <ul class="simple">
-<li><p>The API sidebar/detail structure is controlled directly by the API Reference
-toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
-<li><p>Module-level API content is authored in <code class="docutils literal notranslate"><span class="pre">docs/api/*.rst</span></code> (for example
-agent/environment/attributes/elections/io pages), each with <code class="docutils literal notranslate"><span class="pre">automodule</span></code>
-directives.</p></li>
+<li><p>The API sidebar/detail structure is controlled by package-level
+<code class="docutils literal notranslate"><span class="pre">_autosummary/...</span></code> entries in the API Reference toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
+<li><p>Detailed module/class/function pages are generated by autosummary from
+package exports.</p></li>
 </ul>
 <p>When documenting a new module:</p>
 <ul class="simple">
-<li><p>Add or update an API subpage under <code class="docutils literal notranslate"><span class="pre">docs/api/</span></code> and include the module with
-<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">automodule::</span></code>.</p></li>
-<li><p>Ensure the page appears in the API Reference toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
+<li><p>Ensure the module is importable from the relevant package namespace so
+autosummary can discover it.</p></li>
+<li><p>Ensure the relevant package <code class="docutils literal notranslate"><span class="pre">_autosummary/...</span></code> entry remains present in the
+API Reference toctree in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code>.</p></li>
 <li><p>Keep API toctree depth in <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> suitable for discoverability
-(<code class="docutils literal notranslate"><span class="pre">maxdepth:</span> <span class="pre">3</span></code> currently).</p></li>
-<li><p>If module paths are renamed, update the corresponding <code class="docutils literal notranslate"><span class="pre">automodule</span></code> directives
-and API toctree entries.</p></li>
+(<code class="docutils literal notranslate"><span class="pre">maxdepth:</span> <span class="pre">2</span></code> currently).</p></li>
+<li><p>If module paths are renamed, update package exports and any affected
+<code class="docutils literal notranslate"><span class="pre">_autosummary/...</span></code> toctree entries.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">docs/_autosummary/</span></code> files are generated artifacts and are not maintained as
 authoritative navigation sources in this repository.</p>

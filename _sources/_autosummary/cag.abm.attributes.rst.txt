@@ -4,3 +4,17 @@
 .. automodule:: cag.abm.attributes
 
    
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   education
+   ethnicity
+   family
+   income
+   opinion
+   politics
+   region
+   trait

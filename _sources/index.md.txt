@@ -50,15 +50,10 @@ supplementary_docs/Climate Policy Research for Agent-Based Model.md
 
 ---
 
-<a href="cag_handover_deck.html">Open the standalone code and HPC handover deck</a>.
-
 ```{toctree}
-:maxdepth: 3
+:maxdepth: 2
 :caption: API Reference
 
-api/abm_agent
-api/abm_environment
-api/abm_attributes
-api/abm_democracy_elections
-api/io_survey
+_autosummary/cag.abm
+_autosummary/cag.io
 ```
