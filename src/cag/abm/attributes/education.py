@@ -31,7 +31,7 @@ class EducationID(GABMAttributeID, Enum):
     OTHER_TECHNICAL_PROFESSIONAL_OR_HIGHER_QUALIFICATION = 18
 
 
-SURVEY_EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
+EDUCATION_DESCRIPTIONS: dict[EducationID, str] = {
     EducationID.UNKNOWN: "unknown",
     EducationID.NO_FORMAL_QUALIFICATIONS: "no formal qualifications",
     EducationID.YOUTH_TRAINING_CERTIFICATE: "youth training certificate/skillseekers",
@@ -58,4 +58,4 @@ def ensure_education_descriptions(
     descriptions: Mapping[EducationID, str] | None = None,
 ) -> Mapping[EducationID, str]:
     """Return the canonical education description mapping."""
-    return SURVEY_EDUCATION_DESCRIPTIONS if descriptions is None else descriptions
+    return EDUCATION_DESCRIPTIONS if descriptions is None else descriptions

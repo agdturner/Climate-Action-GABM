@@ -16,7 +16,7 @@ class EthnicityID(GABMAttributeID, Enum):
     MIXED = 4
     OTHER = 5
 
-SURVEY_ETHNICITY_DESCRIPTIONS: dict[EthnicityID, str] = {
+ETHNICITY_DESCRIPTIONS: dict[EthnicityID, str] = {
     EthnicityID.UNKNOWN: "unknown",
     EthnicityID.WHITE: "white",
     EthnicityID.ASIAN: "asian",
@@ -30,4 +30,4 @@ def ensure_ethnicity_descriptions(
     descriptions: Mapping[EthnicityID, str] | None = None,
 ) -> Mapping[EthnicityID, str]:
     """Return the canonical ethnicity description mapping."""
-    return SURVEY_ETHNICITY_DESCRIPTIONS if descriptions is None else descriptions
+    return ETHNICITY_DESCRIPTIONS if descriptions is None else descriptions

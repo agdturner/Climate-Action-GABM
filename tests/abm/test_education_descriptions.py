@@ -7,9 +7,9 @@ from gabm.abm.attributes.gender import GenderID, GenderMap
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.education import (
     EducationID,
-    SURVEY_EDUCATION_DESCRIPTIONS,
+    EDUCATION_DESCRIPTIONS,
 )
-from cag.abm.attributes.ethnicity import EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS
+from cag.abm.attributes.ethnicity import EthnicityID, ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
@@ -36,7 +36,7 @@ def _nation_with_education(education_descriptions):
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
         education_descriptions=education_descriptions,
-        ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
+        ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
         family_descriptions=FAMILY_DESCRIPTIONS,
@@ -77,7 +77,7 @@ def _citizen(environment, education_id=EducationID.NO_FORMAL_QUALIFICATIONS):
 
 
 def test_default_education_mapping_renders_expected_persona_text():
-    nation = _nation_with_education(SURVEY_EDUCATION_DESCRIPTIONS)
+    nation = _nation_with_education(EDUCATION_DESCRIPTIONS)
     citizen = _citizen(nation)
 
     assert "no formal qualifications" in citizen.get_persona()
@@ -85,7 +85,7 @@ def test_default_education_mapping_renders_expected_persona_text():
 
 
 def test_custom_education_mapping_renders_custom_persona_text():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "custom education label"
     nation = _nation_with_education(custom)
     citizen = _citizen(nation)
@@ -95,7 +95,7 @@ def test_custom_education_mapping_renders_custom_persona_text():
 
 
 def test_custom_unknown_label_is_suppressed_by_unknown_id():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     custom[EducationID.UNKNOWN] = "prefer not to say"
     nation = _nation_with_education(custom)
     citizen = _citizen(nation, education_id=EducationID.UNKNOWN)
@@ -105,7 +105,7 @@ def test_custom_unknown_label_is_suppressed_by_unknown_id():
 
 
 def test_non_unknown_id_with_unknown_text_is_not_suppressed():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "unknown"
     nation = _nation_with_education(custom)
     citizen = _citizen(nation, education_id=EducationID.NO_FORMAL_QUALIFICATIONS)
@@ -126,7 +126,7 @@ def test_missing_education_mapping_key_fails_with_keyerror():
 
 
 def test_custom_dict_mapping_remains_live_after_environment_construction():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     nation = _nation_with_education(custom)
     citizen = _citizen(nation)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "edited after init"
@@ -135,7 +135,7 @@ def test_custom_dict_mapping_remains_live_after_environment_construction():
 
 
 def test_removing_unknown_from_live_custom_mapping_fails_when_unknown_is_rendered():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     nation = _nation_with_education(custom)
     citizen = _citizen(nation, education_id=EducationID.UNKNOWN)
     custom.pop(EducationID.UNKNOWN)
@@ -144,9 +144,9 @@ def test_removing_unknown_from_live_custom_mapping_fails_when_unknown_is_rendere
         citizen.get_persona()
 
 def test_reassigning_education_descriptions_changes_rendering():
-    nation = _nation_with_education(SURVEY_EDUCATION_DESCRIPTIONS)
+    nation = _nation_with_education(EDUCATION_DESCRIPTIONS)
     citizen = _citizen(nation)
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "reassigned descriptions label"
 
     nation.education_descriptions = custom

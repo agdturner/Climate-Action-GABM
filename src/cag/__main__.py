@@ -69,11 +69,11 @@ from cag.abm.population import citizen_from_survey_row
 from cag.abm.attributes.opinion import ALL_CLIMATE_POLICIES, ClimatePolicyID
 from cag.abm.attributes.region import UKRegionMap, RegionID
 from cag.abm.attributes.education import (
-    SURVEY_EDUCATION_DESCRIPTIONS,
+    EDUCATION_DESCRIPTIONS,
     EducationID,
 )
 from cag.abm.attributes.ethnicity import (
-    SURVEY_ETHNICITY_DESCRIPTIONS,
+    ETHNICITY_DESCRIPTIONS,
     EthnicityID,
 )
 from cag.abm.attributes.income import SurveyIncomeMap, IncomeID
@@ -232,8 +232,8 @@ def build_nation(data, year=2026):
         year=year, place="UK",
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
-        education_descriptions=SURVEY_EDUCATION_DESCRIPTIONS,
-        ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
+        education_descriptions=EDUCATION_DESCRIPTIONS,
+        ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
         family_descriptions=FAMILY_DESCRIPTIONS,

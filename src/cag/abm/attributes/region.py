@@ -25,7 +25,7 @@ class RegionID(GABMAttributeID, Enum):
     NORTHERN_IRELAND = 12
     NON_UK = 13
 
-SURVEY_REGION_DESCRIPTIONS: dict[RegionID, str] = {
+REGION_DESCRIPTIONS: dict[RegionID, str] = {
     RegionID.UNKNOWN: "unknown",
     RegionID.NORTH_EAST: "North East",
     RegionID.NORTH_WEST: "North West",
@@ -49,5 +49,5 @@ class UKRegionMap(GABMAttributeMap):
     def __init__(self):
         super().__init__({
             region_id: Region(region_id, description)
-            for region_id, description in SURVEY_REGION_DESCRIPTIONS.items()
+            for region_id, description in REGION_DESCRIPTIONS.items()
         })

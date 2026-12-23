@@ -12,12 +12,12 @@ from gabm.abm.attributes.income import IncomeID as GenericIncomeID
 from gabm.abm.attributes.region import RegionID as GenericRegionID
 
 from cag.abm.attributes.education import (
-    SURVEY_EDUCATION_DESCRIPTIONS,
+    EDUCATION_DESCRIPTIONS,
     EducationID,
     ensure_education_descriptions,
 )
 from cag.abm.attributes.ethnicity import (
-    SURVEY_ETHNICITY_DESCRIPTIONS,
+    ETHNICITY_DESCRIPTIONS,
     EthnicityID,
     ensure_ethnicity_descriptions,
 )
@@ -27,54 +27,54 @@ from cag.abm.attributes.family import (
     ensure_family_descriptions,
 )
 from cag.abm.attributes.income import (
-    SURVEY_INCOME_DESCRIPTIONS,
+    INCOME_DESCRIPTIONS,
     IncomeID,
     SurveyIncomeMap,
 )
 from cag.abm.attributes.politics import (
-    SURVEY_POLITICS_DESCRIPTIONS,
+    POLITICS_DESCRIPTIONS,
     PoliticsID,
     SurveyPoliticsMap,
 )
 from cag.abm.attributes.region import (
-    SURVEY_REGION_DESCRIPTIONS,
+    REGION_DESCRIPTIONS,
     RegionID,
     UKRegionMap,
 )
 
 
 def test_survey_education_descriptions_cover_declared_ids():
-    assert list(SURVEY_EDUCATION_DESCRIPTIONS) == list(EducationID)
+    assert list(EDUCATION_DESCRIPTIONS) == list(EducationID)
     undefined = EducationID(999)
     assert undefined.id == 999
     assert undefined.name is None
-    assert undefined not in SURVEY_EDUCATION_DESCRIPTIONS
+    assert undefined not in EDUCATION_DESCRIPTIONS
 
 
 def test_education_descriptions_default_to_module_catalog():
-    assert ensure_education_descriptions() is SURVEY_EDUCATION_DESCRIPTIONS
+    assert ensure_education_descriptions() is EDUCATION_DESCRIPTIONS
 
 
 def test_education_descriptions_support_custom_mapping():
-    custom = dict(SURVEY_EDUCATION_DESCRIPTIONS)
+    custom = dict(EDUCATION_DESCRIPTIONS)
     custom[EducationID.NO_FORMAL_QUALIFICATIONS] = "custom value"
     assert ensure_education_descriptions(custom)[EducationID.NO_FORMAL_QUALIFICATIONS] == "custom value"
 
 
 def test_survey_ethnicity_descriptions_cover_declared_ids():
-    assert list(SURVEY_ETHNICITY_DESCRIPTIONS) == list(EthnicityID)
+    assert list(ETHNICITY_DESCRIPTIONS) == list(EthnicityID)
     undefined = EthnicityID(999)
     assert undefined.id == 999
     assert undefined.name is None
-    assert undefined not in SURVEY_ETHNICITY_DESCRIPTIONS
+    assert undefined not in ETHNICITY_DESCRIPTIONS
 
 
 def test_ethnicity_descriptions_default_to_module_catalog():
-    assert ensure_ethnicity_descriptions() is SURVEY_ETHNICITY_DESCRIPTIONS
+    assert ensure_ethnicity_descriptions() is ETHNICITY_DESCRIPTIONS
 
 
 def test_ethnicity_descriptions_support_custom_mapping():
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     custom[EthnicityID.WHITE] = "custom ethnicity"
     assert ensure_ethnicity_descriptions(custom)[EthnicityID.WHITE] == "custom ethnicity"
 
@@ -100,9 +100,9 @@ def test_family_descriptions_support_custom_mapping():
 @pytest.mark.parametrize(
     ("id_type", "catalog", "map_type"),
     [
-        (IncomeID, SURVEY_INCOME_DESCRIPTIONS, SurveyIncomeMap),
-        (RegionID, SURVEY_REGION_DESCRIPTIONS, UKRegionMap),
-        (PoliticsID, SURVEY_POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
+        (IncomeID, INCOME_DESCRIPTIONS, SurveyIncomeMap),
+        (RegionID, REGION_DESCRIPTIONS, UKRegionMap),
+        (PoliticsID, POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
     ],
 )
 def test_survey_description_catalogs_cover_declared_ids(id_type, catalog, map_type):

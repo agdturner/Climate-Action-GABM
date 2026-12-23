@@ -7,7 +7,7 @@ from gabm.abm.environment import Nation
 
 from cag.abm.attributes.ethnicity import (
     EthnicityID,
-    SURVEY_ETHNICITY_DESCRIPTIONS,
+    ETHNICITY_DESCRIPTIONS,
 )
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.politics import Politics, PoliticsID, SurveyPoliticsMap
@@ -66,7 +66,7 @@ def test_place_remains_an_alias_for_framework_name():
 
 
 def test_nation_preserves_supplied_survey_mappings():
-    ethnicity_descriptions = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    ethnicity_descriptions = dict(ETHNICITY_DESCRIPTIONS)
     family_descriptions = dict(FAMILY_DESCRIPTIONS)
     politics = SurveyPoliticsMap()
     nation = SurveyedNation(

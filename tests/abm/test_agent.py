@@ -4,8 +4,8 @@ from unittest import mock
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation
 from cag.abm.attributes.region import UKRegionMap
-from cag.abm.attributes.education import SURVEY_EDUCATION_DESCRIPTIONS
-from cag.abm.attributes.ethnicity import SURVEY_ETHNICITY_DESCRIPTIONS
+from cag.abm.attributes.education import EDUCATION_DESCRIPTIONS
+from cag.abm.attributes.ethnicity import ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
@@ -43,8 +43,8 @@ class TestSurveyedCitizen(unittest.TestCase):
     def setUp(self):
         self.gender_map = GenderMap()
         self.region_map = UKRegionMap()
-        self.education_descriptions = SURVEY_EDUCATION_DESCRIPTIONS
-        self.ethnicity_descriptions = SURVEY_ETHNICITY_DESCRIPTIONS
+        self.education_descriptions = EDUCATION_DESCRIPTIONS
+        self.ethnicity_descriptions = ETHNICITY_DESCRIPTIONS
         self.income_map = SurveyIncomeMap()
         self.politics_map = SurveyPoliticsMap()
         self.family_descriptions = FAMILY_DESCRIPTIONS

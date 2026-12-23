@@ -27,7 +27,7 @@ class IncomeID(GABMAttributeID, Enum):
     BETWEEN_100000_AND_149999 = 14
     OVER_150000 = 15
 
-SURVEY_INCOME_DESCRIPTIONS: dict[IncomeID, str] = {
+INCOME_DESCRIPTIONS: dict[IncomeID, str] = {
     IncomeID.UNKNOWN: "unknown",
     IncomeID.UNDER_5000: "under £5,000 per year",
     IncomeID.BETWEEN_5000_AND_9999: "£5,000 - £9,999 per year",
@@ -53,5 +53,5 @@ class SurveyIncomeMap(GABMAttributeMap):
     def __init__(self):
         super().__init__({
             income_id: Income(income_id, description)
-            for income_id, description in SURVEY_INCOME_DESCRIPTIONS.items()
+            for income_id, description in INCOME_DESCRIPTIONS.items()
         })

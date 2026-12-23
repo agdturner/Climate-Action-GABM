@@ -5,8 +5,8 @@ import pytest
 from gabm.abm.attributes.gender import GenderID, GenderMap
 
 from cag.abm.agent import SurveyedCitizen
-from cag.abm.attributes.education import EducationID, SURVEY_EDUCATION_DESCRIPTIONS
-from cag.abm.attributes.ethnicity import EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS
+from cag.abm.attributes.education import EducationID, EDUCATION_DESCRIPTIONS
+from cag.abm.attributes.ethnicity import EthnicityID, ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
@@ -32,7 +32,7 @@ def _nation_with_ethnicity(ethnicity_descriptions):
         place="UK",
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
-        education_descriptions=SURVEY_EDUCATION_DESCRIPTIONS,
+        education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ethnicity_descriptions,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
@@ -74,7 +74,7 @@ def _citizen(environment, ethnicity_id=EthnicityID.WHITE):
 
 
 def test_default_ethnicity_mapping_renders_expected_persona_text():
-    nation = _nation_with_ethnicity(SURVEY_ETHNICITY_DESCRIPTIONS)
+    nation = _nation_with_ethnicity(ETHNICITY_DESCRIPTIONS)
     citizen = _citizen(nation)
 
     assert "ethnicity=white" in str(citizen)
@@ -82,7 +82,7 @@ def test_default_ethnicity_mapping_renders_expected_persona_text():
 
 
 def test_custom_ethnicity_mapping_renders_custom_persona_text():
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     custom[EthnicityID.WHITE] = "custom ethnicity label"
     nation = _nation_with_ethnicity(custom)
     citizen = _citizen(nation)
@@ -93,7 +93,7 @@ def test_custom_ethnicity_mapping_renders_custom_persona_text():
 
 @pytest.mark.parametrize("ethnicity_id", [EthnicityID.UNKNOWN, EthnicityID.OTHER])
 def test_custom_labels_for_suppressed_ids_remain_suppressed(ethnicity_id):
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     custom[EthnicityID.UNKNOWN] = "prefer not to say"
     custom[EthnicityID.OTHER] = "another background"
     nation = _nation_with_ethnicity(custom)
@@ -106,7 +106,7 @@ def test_custom_labels_for_suppressed_ids_remain_suppressed(ethnicity_id):
 
 
 def test_unknown_or_other_labels_on_non_suppressed_ids_are_not_suppressed():
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     custom[EthnicityID.WHITE] = "unknown"
     custom[EthnicityID.ASIAN] = "other"
 
@@ -139,7 +139,7 @@ def test_explicit_empty_mapping_is_supported_and_fails_only_on_lookup():
 
 
 def test_custom_dict_mapping_remains_live_after_environment_construction():
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     nation = _nation_with_ethnicity(custom)
     citizen = _citizen(nation)
     custom[EthnicityID.WHITE] = "edited after init"
@@ -148,9 +148,9 @@ def test_custom_dict_mapping_remains_live_after_environment_construction():
 
 
 def test_reassigning_ethnicity_descriptions_changes_rendering():
-    nation = _nation_with_ethnicity(SURVEY_ETHNICITY_DESCRIPTIONS)
+    nation = _nation_with_ethnicity(ETHNICITY_DESCRIPTIONS)
     citizen = _citizen(nation)
-    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom = dict(ETHNICITY_DESCRIPTIONS)
     custom[EthnicityID.WHITE] = "reassigned ethnicity label"
 
     nation.ethnicity_descriptions = custom
