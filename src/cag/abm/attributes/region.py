@@ -3,10 +3,10 @@ Region module for Climate-Action-GABM.
 """
 
 # Standard library imports
+from collections.abc import Mapping
 from enum import Enum
 # Local imports
-from gabm.abm.attributes.region import Region
-from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
+from gabm.abm.attribute import GABMAttributeID
 
 class RegionID(GABMAttributeID, Enum):
     """Identifier for CAG's survey UK regions, not GABM's generic regions."""
@@ -42,12 +42,12 @@ REGION_DESCRIPTIONS: dict[RegionID, str] = {
     RegionID.NON_UK: "Non UK",
 }
 
-
-class UKRegionMap(GABMAttributeMap):
-    """A mapping of survey Region IDs to Region attributes."""
-
-    def __init__(self):
-        super().__init__({
-            region_id: Region(region_id, description)
-            for region_id, description in REGION_DESCRIPTIONS.items()
-        })
+def ensure_region_descriptions(
+    region_descriptions: Mapping[RegionID, str] | None = None,
+) -> Mapping[RegionID, str]:
+    """Return region descriptions, defaulting to the canonical survey catalog."""
+    return (
+        REGION_DESCRIPTIONS
+        if region_descriptions is None
+        else region_descriptions
+    )

@@ -217,7 +217,7 @@ class SurveyedCitizen():
         """
         sn = self.environment
         r = f"year_of_birth={self.year_of_birth}, gender={sn.gender_descriptions[self.gender_id]}, opinions={self.opinions}"
-        r += f", region={sn.region_map.get(self.region_id).description}"
+        r += f", region={sn.region_descriptions[self.region_id]}"
         r += f", education={sn.education_descriptions[self.education_id]}"
         r += f", ethnicity={sn.ethnicity_descriptions[self.ethnicity_id]}"
         r += f", income={sn.income_descriptions[self.income_id]}"
@@ -273,7 +273,7 @@ class SurveyedCitizen():
         sn = self.environment
         age = date.today().year - self.year_of_birth
         gender = sn.gender_descriptions[self.gender_id]
-        region = sn.region_map.get(self.region_id).description
+        region = sn.region_descriptions[self.region_id]
         ethnicity = sn.ethnicity_descriptions[self.ethnicity_id]
         education = sn.education_descriptions[self.education_id]
         income = sn.income_descriptions[self.income_id]

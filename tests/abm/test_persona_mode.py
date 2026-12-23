@@ -14,7 +14,7 @@ import unittest
 
 from cag.abm.agent import SurveyedCitizen, NEUTRAL_PERSONA_TEXT
 from cag.abm.environment import SurveyedNation, VALID_PERSONA_MODES
-from cag.abm.attributes.region import UKRegionMap
+from cag.abm.attributes.region import REGION_DESCRIPTIONS
 from cag.abm.attributes.education import EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import INCOME_DESCRIPTIONS
@@ -59,7 +59,7 @@ def _make_env():
         year=2026,
         place="UK",
         gender_descriptions=GENDER_DESCRIPTIONS,
-        region_map=UKRegionMap(),
+        region_descriptions=REGION_DESCRIPTIONS,
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_descriptions=INCOME_DESCRIPTIONS,

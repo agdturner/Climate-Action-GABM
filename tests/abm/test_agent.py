@@ -3,7 +3,7 @@ import unittest
 from unittest import mock
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation
-from cag.abm.attributes.region import UKRegionMap
+from cag.abm.attributes.region import REGION_DESCRIPTIONS
 from cag.abm.attributes.education import EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import INCOME_DESCRIPTIONS
@@ -42,7 +42,7 @@ from gabm.abm.attributes.trait import Trait, TraitTopicID
 class TestSurveyedCitizen(unittest.TestCase):
     def setUp(self):
         self.gender_descriptions = GENDER_DESCRIPTIONS
-        self.region_map = UKRegionMap()
+        self.region_descriptions = REGION_DESCRIPTIONS
         self.education_descriptions = EDUCATION_DESCRIPTIONS
         self.ethnicity_descriptions = ETHNICITY_DESCRIPTIONS
         self.income_descriptions = INCOME_DESCRIPTIONS
@@ -61,7 +61,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             year=2026,
             place="UK",
             gender_descriptions=self.gender_descriptions,
-            region_map=self.region_map,
+            region_descriptions=self.region_descriptions,
             education_descriptions=self.education_descriptions,
             ethnicity_descriptions=self.ethnicity_descriptions,
             income_descriptions=self.income_descriptions,

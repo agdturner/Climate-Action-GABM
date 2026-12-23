@@ -13,7 +13,7 @@ from cag.abm.attributes.ethnicity import EthnicityID, ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
-from cag.abm.attributes.region import RegionID, UKRegionMap
+from cag.abm.attributes.region import RegionID, REGION_DESCRIPTIONS
 from cag.abm.attributes.trait import (
     ConformTradMap,
     EDOMap,
@@ -34,7 +34,7 @@ def _nation_with_education(education_descriptions):
         year=2026,
         place="UK",
         gender_descriptions=GENDER_DESCRIPTIONS,
-        region_map=UKRegionMap(),
+        region_descriptions=REGION_DESCRIPTIONS,
         education_descriptions=education_descriptions,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_descriptions=INCOME_DESCRIPTIONS,

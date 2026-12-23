@@ -7,9 +7,8 @@ import sys
 
 import pytest
 
-from gabm.abm.attribute import GABMAttributeID, GABMAttributeMap
+from gabm.abm.attribute import GABMAttributeID
 from gabm.abm.attributes.income import IncomeID as GenericIncomeID
-from gabm.abm.attributes.region import RegionID as GenericRegionID
 
 from cag.abm.attributes.education import (
     EDUCATION_DESCRIPTIONS,
@@ -39,7 +38,7 @@ from cag.abm.attributes.politics import (
 from cag.abm.attributes.region import (
     REGION_DESCRIPTIONS,
     RegionID,
-    UKRegionMap,
+    ensure_region_descriptions,
 )
 
 
@@ -118,7 +117,6 @@ def test_income_descriptions_support_custom_mapping():
 @pytest.mark.parametrize(
     ("id_type", "catalog", "map_type"),
     [
-        (RegionID, REGION_DESCRIPTIONS, UKRegionMap),
         (PoliticsID, POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
     ],
 )
@@ -130,34 +128,36 @@ def test_survey_description_catalogs_cover_declared_ids(id_type, catalog, map_ty
     ] == list(catalog.items())
 
 
-@pytest.mark.parametrize(
-    ("id_type", "generic_id_type", "map_type", "size", "fingerprint"),
-    [
-        (RegionID, GenericRegionID, UKRegionMap, 14,
-         "04d7416e607b5265e6bbef79e327ab8ccc62a960a3ac8d6675600e824f089dda"),
-    ],
-)
-def test_survey_codebook_preserves_exact_codes_descriptions_and_order(
-    id_type, generic_id_type, map_type, size, fingerprint,
-):
-    codebook = map_type()
-    assert isinstance(codebook, GABMAttributeMap)
-    assert issubclass(id_type, GABMAttributeID)
-    assert id_type is not generic_id_type
-    entries = [
-        (key.id, attribute.id.id, attribute.description)
-        for key, attribute in codebook.items()
-    ]
-    assert len(entries) == size
-    assert hashlib.sha256(json.dumps(entries, ensure_ascii=True).encode()).hexdigest() == fingerprint
-    for key, attribute in codebook.items():
-        assert type(key) is id_type
-        assert attribute.id is key
-        assert codebook[id_type(key.id)] is attribute
-        assert codebook.get(generic_id_type(key.id)) is None
-        assert key != generic_id_type(key.id)
-        assert generic_id_type(key.id) != key
-        assert str(key) == f"{id_type.__name__}({key.id})"
+def test_survey_region_descriptions_cover_declared_ids():
+    assert list(REGION_DESCRIPTIONS) == list(RegionID)
+    undefined = RegionID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert undefined not in REGION_DESCRIPTIONS
+
+
+def test_region_descriptions_default_to_module_catalog():
+    assert ensure_region_descriptions() is REGION_DESCRIPTIONS
+
+
+def test_region_descriptions_support_custom_mapping():
+    custom = dict(REGION_DESCRIPTIONS)
+    custom[RegionID.LONDON] = "custom region"
+    assert ensure_region_descriptions(custom)[RegionID.LONDON] == "custom region"
+
+
+def test_region_codebook_preserves_exact_codes_descriptions_and_order():
+    assert issubclass(RegionID, GABMAttributeID)
+    entries = [(key.id, description) for key, description in REGION_DESCRIPTIONS.items()]
+    assert len(entries) == 14
+    assert hashlib.sha256(json.dumps(entries, ensure_ascii=True).encode()).hexdigest() == (
+        "bcbec4e82609e9c0f1cfbb5de0dc0f8dc95b222ad95958cceb23254d14ce96ce"
+    )
+    for key in REGION_DESCRIPTIONS:
+        assert type(key) is RegionID
+        assert RegionID(key.id) is key
+        assert REGION_DESCRIPTIONS[RegionID(key.id)] == REGION_DESCRIPTIONS[key]
+        assert str(key) == f"{RegionID.__name__}({key.id})"
 
 
 def test_income_codebook_preserves_exact_codes_descriptions_and_order():
@@ -205,7 +205,6 @@ def snapshot(module, id_name, source_name, source_kind):
 specs = [
     ("education", "EducationID", "EDUCATION_DESCRIPTIONS", "descriptions"),
     ("income", "IncomeID", "INCOME_DESCRIPTIONS", "descriptions"),
-    ("region", "RegionID", "RegionMap", "map"),
 ]
 mode = sys.argv[1]
 before = {}

@@ -32,7 +32,7 @@ from cag.abm.attributes.opinion import (
     PRO_CLIMATE_INDEX_COLUMN,
 )
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
-from cag.abm.attributes.region import RegionID, UKRegionMap
+from cag.abm.attributes.region import RegionID, REGION_DESCRIPTIONS
 from cag.abm.democracy.elections.brexit import BrexitVoteID, BrexitVoteMap
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
 from cag.abm.environment import SurveyedNation
@@ -64,7 +64,7 @@ def _digest(value):
 def _make_nation():
     nation = SurveyedNation(
         year=2026, place="UK",
-        gender_descriptions=GENDER_DESCRIPTIONS, region_map=UKRegionMap(),
+        gender_descriptions=GENDER_DESCRIPTIONS, region_descriptions=REGION_DESCRIPTIONS,
         education_descriptions=EDUCATION_DESCRIPTIONS, ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_descriptions=INCOME_DESCRIPTIONS, politics_map=SurveyPoliticsMap(),
         family_descriptions=FAMILY_DESCRIPTIONS,

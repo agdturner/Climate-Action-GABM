@@ -348,6 +348,27 @@ Breaking-change policy for gender mappings:
   in every mapping. If a caller omits an ID that is later rendered, direct
   lookup raises `KeyError` clearly.
 
+For CAG region specifically, the intended runtime representation is a typed
+`Mapping[RegionID, str]` (custom mappings supported), exposed as
+`SurveyedNation.region_descriptions`. This is now the sole supported public
+region mapping field in CAG.
+
+Breaking-change policy for region mappings:
+- `SurveyedNation` no longer accepts `region_map=` as a constructor
+  parameter.
+- Pass `region_descriptions=` when constructing `SurveyedNation`.
+- Persona/rendering code looks up descriptions directly by `RegionID`;
+  missing IDs raise `KeyError` (no silent fallback text).
+- This replaces the previous unmapped-region `AttributeError`
+  (`None.description`) with an explicit `KeyError` when the region ID is
+  absent from the mapping.
+- Survey filtering/eligibility remains unchanged (no region filter added).
+- Exposure scoring and network defaults remain unchanged (still use
+  `SurveyedCitizen.region_id` IDs, not description text).
+- There is no separate runtime invariant that any specific key must be present
+  in every mapping. If a caller omits an ID that is later rendered, direct
+  lookup raises `KeyError` clearly.
+
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;

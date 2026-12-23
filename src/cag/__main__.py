@@ -67,7 +67,7 @@ from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation
 from cag.abm.population import citizen_from_survey_row
 from cag.abm.attributes.opinion import ALL_CLIMATE_POLICIES, ClimatePolicyID
-from cag.abm.attributes.region import UKRegionMap, RegionID
+from cag.abm.attributes.region import REGION_DESCRIPTIONS, RegionID
 from cag.abm.attributes.education import (
     EDUCATION_DESCRIPTIONS,
     EducationID,
@@ -231,7 +231,7 @@ def build_nation(data, year=2026):
     sn = SurveyedNation(
         year=year, place="UK",
         gender_descriptions=GENDER_DESCRIPTIONS,
-        region_map=UKRegionMap(),
+        region_descriptions=REGION_DESCRIPTIONS,
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         income_descriptions=INCOME_DESCRIPTIONS,

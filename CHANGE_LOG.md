@@ -53,6 +53,18 @@ A summary of changes are documented in this file.
   its constructor; callers must pass `gender_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
 
+- **Region mapping simplification (breaking, CAG + local GABM integration).**
+  CAG now uses a single canonical region codebook interface:
+  `SurveyedNation.region_descriptions: Mapping[RegionID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs.
+  **Migration note:** `SurveyedNation` no longer accepts `region_map=` in
+  its constructor; callers must pass `region_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+  This also changes the unmapped-region runtime failure in persona rendering
+  from an attribute dereference `AttributeError` (`None.description`) to
+  `KeyError` on missing region IDs.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,

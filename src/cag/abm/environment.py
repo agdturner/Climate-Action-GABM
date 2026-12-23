@@ -18,7 +18,10 @@ from gabm.abm.attributes.opinion import OpinionTopicID, Opinion
 from cag.abm.agent import PoliticalAgent, NEUTRAL_PERSONA_TEXT
 from cag.abm.democracy.elections.brexit import BrexitVoteID
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID
-from cag.abm.attributes.region import RegionID, UKRegionMap
+from cag.abm.attributes.region import (
+    RegionID,
+    ensure_region_descriptions,
+)
 from cag.abm.attributes.education import (
     EducationID,
     ensure_education_descriptions,
@@ -269,8 +272,8 @@ class SurveyedNation(Nation):
             Inherits all attributes from :class:`Nation`.
 
     Attributes:
-        region_map (UKRegionMap):
-            A UKRegionMap instance for region attribute lookups.
+        region_descriptions (Mapping[RegionID, str]):
+            Region description mapping used for persona rendering.
         education_descriptions (Mapping[EducationID, str]):
             Education description mapping used for persona rendering.
         ethnicity_descriptions (Mapping[EthnicityID, str]):
@@ -303,7 +306,7 @@ class SurveyedNation(Nation):
     def __init__(self, year: int = 2026, place: str = "UK", 
         gender_descriptions: Mapping[GenderID, str] | None = None,
         opinions: Dict[OpinionTopicID, Opinion] = None,
-        region_map: UKRegionMap = None,
+        region_descriptions: Mapping[RegionID, str] | None = None,
         education_descriptions: Mapping[EducationID, str] | None = None,
         ethnicity_descriptions: Mapping[EthnicityID, str] | None = None,
         income_descriptions: Mapping[IncomeID, str] | None = None,
@@ -330,8 +333,8 @@ class SurveyedNation(Nation):
             opinions (Dict[OpinionTopicID, Opinion]):
                 A dictionary of opinions, where the key is an OpinionTopicID and the value is an Opinion object.
                 This allows the environment to have an overview of opinions of Persons and OpinionatedGroups.
-            region_map (UKRegionMap):
-                A UKRegionMap instance for region attribute lookups.
+            region_descriptions (Mapping[RegionID, str]):
+                Region description mapping used by CAG persona rendering.
             education_descriptions (Mapping[EducationID, str]):
                 Education description mapping used by CAG persona rendering.
             ethnicity_descriptions (Mapping[EthnicityID, str]):
@@ -361,6 +364,9 @@ class SurveyedNation(Nation):
             rwa_map (TraitLevelMap):
                 A trait-level map for right-wing authoritarianism lookups.
         """
+        region_descriptions = ensure_region_descriptions(
+            region_descriptions,
+        )
         education_descriptions = ensure_education_descriptions(
             education_descriptions,
         )
@@ -374,8 +380,9 @@ class SurveyedNation(Nation):
             family_descriptions,
         )
         super().__init__(year=year, name=place, gender_descriptions=gender_descriptions, opinions=opinions,
-            region_map=region_map, education_descriptions=education_descriptions,
+            education_descriptions=education_descriptions,
             income_descriptions=income_descriptions)
+        self.region_descriptions = region_descriptions
         self.education_descriptions = education_descriptions
         self.ethnicity_descriptions = ethnicity_descriptions
         self.income_descriptions = income_descriptions
