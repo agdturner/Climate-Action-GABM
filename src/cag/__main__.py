@@ -78,7 +78,10 @@ from cag.abm.attributes.ethnicity import (
 )
 from cag.abm.attributes.income import SurveyIncomeMap, IncomeID
 from cag.abm.attributes.politics import SurveyPoliticsMap, PoliticsID
-from cag.abm.attributes.family import SurveyFamilyMap, FamilyID
+from cag.abm.attributes.family import (
+    FAMILY_DESCRIPTIONS,
+    FamilyID,
+)
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap, UKGE2019VoteID
 from cag.abm.democracy.elections.brexit import BrexitVoteMap, BrexitVoteID
 from cag.abm.attributes.trait import (
@@ -233,7 +236,7 @@ def build_nation(data, year=2026):
         ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
-        family_map=SurveyFamilyMap(),
+        family_descriptions=FAMILY_DESCRIPTIONS,
         ukge2019_vote_map=UKGE2019VoteMap(UKGE2019_ELECTION_ID),
         brexit_vote_map=BrexitVoteMap(BREXIT_REFERENDUM_ID),
         selftransc_map=SelfTranscMap,

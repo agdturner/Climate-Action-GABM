@@ -39,6 +39,7 @@ from cag.abm.survey import (
 from cag.abm.attributes.trait import build_trait_profile
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.ethnicity import EthnicityID
+from cag.abm.attributes.family import FamilyID
 
 # ── Debias prompt templates (Condition B from NB 13) ────────────────────────
 
@@ -220,7 +221,7 @@ class SurveyedCitizen():
         r += f", ethnicity={sn.ethnicity_descriptions[self.ethnicity_id]}"
         r += f", income={sn.income_map.get(self.income_id).description}"
         r += f", politics={sn.politics_map.get(self.politics_id).description}"
-        r += f", family={sn.family_map.get(self.family_id).description}"
+        r += f", family={sn.family_descriptions[self.family_id]}"
         try:
             ukge2019_vote = sn.ukge2019_vote_map.get(self.ukge2019_vote_id)
             ukge2019_vote_str = getattr(ukge2019_vote, 'description', str(ukge2019_vote)) if ukge2019_vote else 'Unknown'
@@ -276,7 +277,7 @@ class SurveyedCitizen():
         education = sn.education_descriptions[self.education_id]
         income = sn.income_map.get(self.income_id).description
         politics = sn.politics_map.get(self.politics_id).description
-        family = sn.family_map.get(self.family_id).description
+        family = sn.family_descriptions[self.family_id]
         try:
             ukge2019_vote_obj = sn.ukge2019_vote_map.get(self.ukge2019_vote_id)
             ukge2019_vote = getattr(ukge2019_vote_obj, 'description', str(ukge2019_vote_obj)) if ukge2019_vote_obj else 'Unknown'
@@ -294,7 +295,7 @@ class SurveyedCitizen():
             r += f"I have a {education}. "
         if income != "unknown":
             r += f"My gross household income is {income}. "
-        if family != "unknown":
+        if self.family_id != FamilyID.UNKNOWN:
             r += f"I am {family}. "
         if politics != "unknown" and politics != "don't know":
             r += f"I position myself {politics} of the political spectrum. "

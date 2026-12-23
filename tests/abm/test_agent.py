@@ -8,7 +8,7 @@ from cag.abm.attributes.education import SURVEY_EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import SURVEY_ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
-from cag.abm.attributes.family import SurveyFamilyMap
+from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteID, BrexitVoteMap
 from gabm.abm.attributes.gender import GenderID, GenderMap
@@ -47,7 +47,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.ethnicity_descriptions = SURVEY_ETHNICITY_DESCRIPTIONS
         self.income_map = SurveyIncomeMap()
         self.politics_map = SurveyPoliticsMap()
-        self.family_map = SurveyFamilyMap()
+        self.family_descriptions = FAMILY_DESCRIPTIONS
         self.ukge2019_vote_map = UKGE2019VoteMap(0)
         self.brexit_vote_map = BrexitVoteMap(1)
         self.selftransc_map = SelfTranscMap
@@ -66,7 +66,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             ethnicity_descriptions=self.ethnicity_descriptions,
             income_map=self.income_map,
             politics_map=self.politics_map,
-            family_map=self.family_map,
+            family_descriptions=self.family_descriptions,
             ukge2019_vote_map=self.ukge2019_vote_map,
             brexit_vote_map=self.brexit_vote_map,
             selftransc_map=self.selftransc_map,

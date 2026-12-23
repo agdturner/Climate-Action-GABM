@@ -26,7 +26,7 @@ from cag.abm.attributes.education import (
 from cag.abm.attributes.ethnicity import EthnicityID, ensure_ethnicity_descriptions
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
-from cag.abm.attributes.family import SurveyFamilyMap
+from cag.abm.attributes.family import FamilyID, ensure_family_descriptions
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteMap
 from cag.abm.attributes.trait import TraitLevelMap
@@ -279,8 +279,8 @@ class SurveyedNation(Nation):
             A SurveyIncomeMap instance for income attribute lookups.
         politics_map (SurveyPoliticsMap):
             A SurveyPoliticsMap instance for politics attribute lookups.
-        family_map (SurveyFamilyMap):
-            A SurveyFamilyMap instance for family attribute lookups.
+        family_descriptions (Mapping[FamilyID, str]):
+            Family description mapping used for persona rendering.
         ukge2019_vote_map (UKGE2019VoteMap):
             A UKGE2019VoteMap instance for UK General Election 2019 vote attribute lookups.
         brexit_vote_map (BrexitVoteMap):
@@ -308,7 +308,7 @@ class SurveyedNation(Nation):
         ethnicity_descriptions: Mapping[EthnicityID, str] | None = None,
         income_map: SurveyIncomeMap = None,
         politics_map: SurveyPoliticsMap = None,
-        family_map: SurveyFamilyMap = None,
+        family_descriptions: Mapping[FamilyID, str] | None = None,
         ukge2019_vote_map: UKGE2019VoteMap = None,
         brexit_vote_map: BrexitVoteMap = None,
         selftransc_map: TraitLevelMap = None,
@@ -340,8 +340,8 @@ class SurveyedNation(Nation):
                 A SurveyIncomeMap instance for income attribute lookups.
             politics_map (SurveyPoliticsMap):
                 A SurveyPoliticsMap instance for politics attribute lookups.
-            family_map (SurveyFamilyMap):
-                A SurveyFamilyMap instance for family attribute lookups.
+            family_descriptions (Mapping[FamilyID, str]):
+                Family description mapping used by CAG persona rendering.
             ukge2019_vote_map (UKGE2019VoteMap):
                 A UKGE2019VoteMap instance for UK General Election 2019 vote attribute lookups.
             brexit_vote_map (BrexitVoteMap):
@@ -367,13 +367,16 @@ class SurveyedNation(Nation):
         ethnicity_descriptions = ensure_ethnicity_descriptions(
             ethnicity_descriptions,
         )
+        family_descriptions = ensure_family_descriptions(
+            family_descriptions,
+        )
         super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
             region_map=region_map, education_descriptions=education_descriptions,
             income_map=income_map)
         self.education_descriptions = education_descriptions
         self.ethnicity_descriptions = ethnicity_descriptions
         self.politics_map = politics_map
-        self.family_map = family_map
+        self.family_descriptions = family_descriptions
         self.ukge2019_vote_map = ukge2019_vote_map
         self.brexit_vote_map = brexit_vote_map
         self.selftransc_map = selftransc_map

@@ -24,6 +24,16 @@ A summary of changes are documented in this file.
   its constructor; callers must pass `ethnicity_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
 
+- **Family mapping simplification (breaking, CAG-only).** CAG now uses a
+  single canonical family codebook interface:
+  `SurveyedNation.family_descriptions: Mapping[FamilyID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs. Family suppression is now ID-based (`FamilyID.UNKNOWN`), not
+  description-text based.
+  **Migration note:** `SurveyedNation` no longer accepts `family_map=` in
+  its constructor; callers must pass `family_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,

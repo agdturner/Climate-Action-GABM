@@ -19,7 +19,7 @@ from cag.abm.attributes.education import SURVEY_EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import SURVEY_ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
-from cag.abm.attributes.family import SurveyFamilyMap
+from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteID, BrexitVoteMap
 from gabm.abm.attributes.gender import GenderID, GenderMap
@@ -64,7 +64,7 @@ def _make_env():
         ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
-        family_map=SurveyFamilyMap(),
+        family_descriptions=FAMILY_DESCRIPTIONS,
         ukge2019_vote_map=UKGE2019VoteMap(0),
         brexit_vote_map=BrexitVoteMap(1),
         selftransc_map=SelfTranscMap,

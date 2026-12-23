@@ -295,6 +295,23 @@ Breaking-change policy for ethnicity mappings:
   in every mapping. If a caller omits an ID that is later rendered, direct
   lookup raises `KeyError` clearly.
 
+For CAG family specifically, the intended runtime representation is a typed
+`Mapping[FamilyID, str]` (custom mappings supported), exposed as
+`SurveyedNation.family_descriptions`. This is now the sole supported public
+family mapping field in CAG.
+
+Breaking-change policy for family mappings:
+- `SurveyedNation` no longer accepts `family_map=` as a constructor
+  parameter.
+- Pass `family_descriptions=` when constructing `SurveyedNation`.
+- Persona/rendering code looks up descriptions directly by `FamilyID`;
+  missing IDs raise `KeyError` (no silent fallback text).
+- Family suppression in persona text is ID-based (`FamilyID.UNKNOWN`), not
+  description-text based.
+- There is no separate runtime invariant that any specific key must be present
+  in every mapping. If a caller omits an ID that is later rendered, direct
+  lookup raises `KeyError` clearly.
+
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;

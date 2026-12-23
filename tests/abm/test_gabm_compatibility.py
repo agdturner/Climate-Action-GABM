@@ -9,14 +9,13 @@ from cag.abm.attributes.ethnicity import (
     EthnicityID,
     SURVEY_ETHNICITY_DESCRIPTIONS,
 )
-from cag.abm.attributes.family import Family, FamilyID, SurveyFamilyMap
+from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.politics import Politics, PoliticsID, SurveyPoliticsMap
 from cag.abm.environment import SurveyedNation
 
 
 @pytest.mark.parametrize("id_type,attribute_type,map_type,size", [
     (PoliticsID, Politics, SurveyPoliticsMap, 9),
-    (FamilyID, Family, SurveyFamilyMap, 3),
 ])
 def test_survey_attribute_contract(id_type, attribute_type, map_type, size):
     mapping = map_type()
@@ -53,9 +52,6 @@ def test_attribute_ids_use_positional_enum_construction():
     assert Politics(
         politics_id=PoliticsID.CENTRE, description="centre",
     ).id == PoliticsID.CENTRE
-    assert Family(
-        family_id=FamilyID.PARENT, description="a parent",
-    ).id == FamilyID.PARENT
 
 
 def test_place_remains_an_alias_for_framework_name():
@@ -71,16 +67,16 @@ def test_place_remains_an_alias_for_framework_name():
 
 def test_nation_preserves_supplied_survey_mappings():
     ethnicity_descriptions = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    family_descriptions = dict(FAMILY_DESCRIPTIONS)
     politics = SurveyPoliticsMap()
-    family = SurveyFamilyMap()
     nation = SurveyedNation(
         ethnicity_descriptions=ethnicity_descriptions,
+        family_descriptions=family_descriptions,
         politics_map=politics,
-        family_map=family,
     )
     assert nation.ethnicity_descriptions is ethnicity_descriptions
+    assert nation.family_descriptions is family_descriptions
     assert nation.politics_map is politics
-    assert nation.family_map is family
     assert nation.ethnicity_descriptions[EthnicityID.ASIAN] == "asian"
 
 
@@ -88,3 +84,9 @@ def test_default_ethnicity_descriptions_use_cag_survey_categories():
     nation = SurveyedNation()
     assert nation.ethnicity_descriptions[EthnicityID.WHITE] == "white"
     assert nation.ethnicity_descriptions[EthnicityID.BLACK] == "black"
+
+
+def test_default_family_descriptions_use_cag_survey_categories():
+    nation = SurveyedNation()
+    assert nation.family_descriptions[FamilyID.NOT_PARENT] == "not a parent"
+    assert nation.family_descriptions[FamilyID.PARENT] == "a parent"

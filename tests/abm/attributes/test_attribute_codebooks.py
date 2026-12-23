@@ -22,9 +22,9 @@ from cag.abm.attributes.ethnicity import (
     ensure_ethnicity_descriptions,
 )
 from cag.abm.attributes.family import (
-    SURVEY_FAMILY_DESCRIPTIONS,
+    FAMILY_DESCRIPTIONS,
     FamilyID,
-    SurveyFamilyMap,
+    ensure_family_descriptions,
 )
 from cag.abm.attributes.income import (
     SURVEY_INCOME_DESCRIPTIONS,
@@ -79,12 +79,29 @@ def test_ethnicity_descriptions_support_custom_mapping():
     assert ensure_ethnicity_descriptions(custom)[EthnicityID.WHITE] == "custom ethnicity"
 
 
+def test_survey_family_descriptions_cover_declared_ids():
+    assert list(FAMILY_DESCRIPTIONS) == list(FamilyID)
+    undefined = FamilyID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert undefined not in FAMILY_DESCRIPTIONS
+
+
+def test_family_descriptions_default_to_module_catalog():
+    assert ensure_family_descriptions() is FAMILY_DESCRIPTIONS
+
+
+def test_family_descriptions_support_custom_mapping():
+    custom = dict(FAMILY_DESCRIPTIONS)
+    custom[FamilyID.PARENT] = "custom family"
+    assert ensure_family_descriptions(custom)[FamilyID.PARENT] == "custom family"
+
+
 @pytest.mark.parametrize(
     ("id_type", "catalog", "map_type"),
     [
         (IncomeID, SURVEY_INCOME_DESCRIPTIONS, SurveyIncomeMap),
         (RegionID, SURVEY_REGION_DESCRIPTIONS, UKRegionMap),
-        (FamilyID, SURVEY_FAMILY_DESCRIPTIONS, SurveyFamilyMap),
         (PoliticsID, SURVEY_POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
     ],
 )

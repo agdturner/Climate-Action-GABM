@@ -21,7 +21,7 @@ from gabm.abm.attributes.gender import GenderID, GenderMap
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.education import EducationID, SURVEY_EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS
-from cag.abm.attributes.family import FamilyID, SurveyFamilyMap
+from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.trait import (
     HIGH, LOW, MODERATE, ConformTradMap, EDOMap, OpennessMap, RWAMap,
@@ -67,7 +67,7 @@ def _make_nation():
         gender_map=GenderMap(), region_map=UKRegionMap(),
         education_descriptions=SURVEY_EDUCATION_DESCRIPTIONS, ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(), politics_map=SurveyPoliticsMap(),
-        family_map=SurveyFamilyMap(),
+        family_descriptions=FAMILY_DESCRIPTIONS,
         ukge2019_vote_map=UKGE2019VoteMap(0), brexit_vote_map=BrexitVoteMap(1),
         selftransc_map=SelfTranscMap, selfenh_map=SelfEnhMap,
         openness_map=OpennessMap, conformtrad_map=ConformTradMap,
