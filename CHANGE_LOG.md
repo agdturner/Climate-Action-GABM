@@ -34,6 +34,16 @@ A summary of changes are documented in this file.
   its constructor; callers must pass `family_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
 
+- **Income mapping simplification (breaking, CAG + local GABM integration).**
+  CAG now uses a single canonical income codebook interface:
+  `SurveyedNation.income_descriptions: Mapping[IncomeID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs. Income suppression is now ID-based (`IncomeID.UNKNOWN`), not
+  description-text based.
+  **Migration note:** `SurveyedNation` no longer accepts `income_map=` in
+  its constructor; callers must pass `income_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,

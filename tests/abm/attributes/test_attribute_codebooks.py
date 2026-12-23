@@ -29,7 +29,7 @@ from cag.abm.attributes.family import (
 from cag.abm.attributes.income import (
     INCOME_DESCRIPTIONS,
     IncomeID,
-    SurveyIncomeMap,
+    ensure_income_descriptions,
 )
 from cag.abm.attributes.politics import (
     POLITICS_DESCRIPTIONS,
@@ -97,10 +97,27 @@ def test_family_descriptions_support_custom_mapping():
     assert ensure_family_descriptions(custom)[FamilyID.PARENT] == "custom family"
 
 
+def test_survey_income_descriptions_cover_declared_ids():
+    assert list(INCOME_DESCRIPTIONS) == list(IncomeID)
+    undefined = IncomeID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert undefined not in INCOME_DESCRIPTIONS
+
+
+def test_income_descriptions_default_to_module_catalog():
+    assert ensure_income_descriptions() is INCOME_DESCRIPTIONS
+
+
+def test_income_descriptions_support_custom_mapping():
+    custom = dict(INCOME_DESCRIPTIONS)
+    custom[IncomeID.UNDER_5000] = "custom income"
+    assert ensure_income_descriptions(custom)[IncomeID.UNDER_5000] == "custom income"
+
+
 @pytest.mark.parametrize(
     ("id_type", "catalog", "map_type"),
     [
-        (IncomeID, INCOME_DESCRIPTIONS, SurveyIncomeMap),
         (RegionID, REGION_DESCRIPTIONS, UKRegionMap),
         (PoliticsID, POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
     ],
@@ -116,8 +133,6 @@ def test_survey_description_catalogs_cover_declared_ids(id_type, catalog, map_ty
 @pytest.mark.parametrize(
     ("id_type", "generic_id_type", "map_type", "size", "fingerprint"),
     [
-        (IncomeID, GenericIncomeID, SurveyIncomeMap, 16,
-         "db539f1192abfd2d422f84a05c7ceec9791bbf1f09d168308e0f6bbac17993d6"),
         (RegionID, GenericRegionID, UKRegionMap, 14,
          "04d7416e607b5265e6bbef79e327ab8ccc62a960a3ac8d6675600e824f089dda"),
     ],
@@ -143,6 +158,20 @@ def test_survey_codebook_preserves_exact_codes_descriptions_and_order(
         assert key != generic_id_type(key.id)
         assert generic_id_type(key.id) != key
         assert str(key) == f"{id_type.__name__}({key.id})"
+
+
+def test_income_codebook_preserves_exact_codes_descriptions_and_order():
+    assert issubclass(IncomeID, GABMAttributeID)
+    assert IncomeID is not GenericIncomeID
+    entries = [(key.id, description) for key, description in INCOME_DESCRIPTIONS.items()]
+    assert len(entries) == 16
+    for key in INCOME_DESCRIPTIONS:
+        assert type(key) is IncomeID
+        assert IncomeID(key.id) is key
+        assert INCOME_DESCRIPTIONS[IncomeID(key.id)] == INCOME_DESCRIPTIONS[key]
+        assert GenericIncomeID(key.id) != key
+        assert key != GenericIncomeID(key.id)
+        assert str(key) == f"{IncomeID.__name__}({key.id})"
 
 
 @pytest.mark.parametrize("cag_first", [False, True])
@@ -175,7 +204,7 @@ def snapshot(module, id_name, source_name, source_kind):
 
 specs = [
     ("education", "EducationID", "EDUCATION_DESCRIPTIONS", "descriptions"),
-    ("income", "IncomeID", "IncomeMap", "map"),
+    ("income", "IncomeID", "INCOME_DESCRIPTIONS", "descriptions"),
     ("region", "RegionID", "RegionMap", "map"),
 ]
 mode = sys.argv[1]

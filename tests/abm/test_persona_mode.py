@@ -17,7 +17,7 @@ from cag.abm.environment import SurveyedNation, VALID_PERSONA_MODES
 from cag.abm.attributes.region import UKRegionMap
 from cag.abm.attributes.education import EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import ETHNICITY_DESCRIPTIONS
-from cag.abm.attributes.income import SurveyIncomeMap
+from cag.abm.attributes.income import INCOME_DESCRIPTIONS
 from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
@@ -62,7 +62,7 @@ def _make_env():
         region_map=UKRegionMap(),
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
-        income_map=SurveyIncomeMap(),
+        income_descriptions=INCOME_DESCRIPTIONS,
         politics_map=SurveyPoliticsMap(),
         family_descriptions=FAMILY_DESCRIPTIONS,
         ukge2019_vote_map=UKGE2019VoteMap(0),

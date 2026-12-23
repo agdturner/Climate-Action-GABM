@@ -40,6 +40,7 @@ from cag.abm.attributes.trait import build_trait_profile
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.ethnicity import EthnicityID
 from cag.abm.attributes.family import FamilyID
+from cag.abm.attributes.income import IncomeID
 
 # ── Debias prompt templates (Condition B from NB 13) ────────────────────────
 
@@ -219,7 +220,7 @@ class SurveyedCitizen():
         r += f", region={sn.region_map.get(self.region_id).description}"
         r += f", education={sn.education_descriptions[self.education_id]}"
         r += f", ethnicity={sn.ethnicity_descriptions[self.ethnicity_id]}"
-        r += f", income={sn.income_map.get(self.income_id).description}"
+        r += f", income={sn.income_descriptions[self.income_id]}"
         r += f", politics={sn.politics_map.get(self.politics_id).description}"
         r += f", family={sn.family_descriptions[self.family_id]}"
         try:
@@ -275,7 +276,7 @@ class SurveyedCitizen():
         region = sn.region_map.get(self.region_id).description
         ethnicity = sn.ethnicity_descriptions[self.ethnicity_id]
         education = sn.education_descriptions[self.education_id]
-        income = sn.income_map.get(self.income_id).description
+        income = sn.income_descriptions[self.income_id]
         politics = sn.politics_map.get(self.politics_id).description
         family = sn.family_descriptions[self.family_id]
         try:
@@ -293,7 +294,7 @@ class SurveyedCitizen():
             r += f"My ethnicity is {ethnicity}. "
         if self.education_id != EducationID.UNKNOWN:
             r += f"I have a {education}. "
-        if income != "unknown":
+        if self.income_id != IncomeID.UNKNOWN:
             r += f"My gross household income is {income}. "
         if self.family_id != FamilyID.UNKNOWN:
             r += f"I am {family}. "

@@ -8,7 +8,7 @@ from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.education import EducationID, EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import EthnicityID, ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
-from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
+from cag.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
 from cag.abm.attributes.region import RegionID, UKRegionMap
 from cag.abm.attributes.trait import (
@@ -35,7 +35,7 @@ def _nation_with_family(family_descriptions):
         education_descriptions=EDUCATION_DESCRIPTIONS,
         ethnicity_descriptions=ETHNICITY_DESCRIPTIONS,
         family_descriptions=family_descriptions,
-        income_map=SurveyIncomeMap(),
+        income_descriptions=INCOME_DESCRIPTIONS,
         politics_map=SurveyPoliticsMap(),
         ukge2019_vote_map=UKGE2019VoteMap(0),
         brexit_vote_map=BrexitVoteMap(1),

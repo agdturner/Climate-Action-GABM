@@ -10,6 +10,7 @@ from cag.abm.attributes.ethnicity import (
     ETHNICITY_DESCRIPTIONS,
 )
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
+from cag.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from cag.abm.attributes.politics import Politics, PoliticsID, SurveyPoliticsMap
 from cag.abm.environment import SurveyedNation
 
@@ -68,16 +69,20 @@ def test_place_remains_an_alias_for_framework_name():
 def test_nation_preserves_supplied_survey_mappings():
     ethnicity_descriptions = dict(ETHNICITY_DESCRIPTIONS)
     family_descriptions = dict(FAMILY_DESCRIPTIONS)
+    income_descriptions = dict(INCOME_DESCRIPTIONS)
     politics = SurveyPoliticsMap()
     nation = SurveyedNation(
         ethnicity_descriptions=ethnicity_descriptions,
         family_descriptions=family_descriptions,
+        income_descriptions=income_descriptions,
         politics_map=politics,
     )
     assert nation.ethnicity_descriptions is ethnicity_descriptions
     assert nation.family_descriptions is family_descriptions
+    assert nation.income_descriptions is income_descriptions
     assert nation.politics_map is politics
     assert nation.ethnicity_descriptions[EthnicityID.ASIAN] == "asian"
+    assert nation.income_descriptions[IncomeID.UNDER_5000] == "under £5,000 per year"
 
 
 def test_default_ethnicity_descriptions_use_cag_survey_categories():
@@ -90,3 +95,9 @@ def test_default_family_descriptions_use_cag_survey_categories():
     nation = SurveyedNation()
     assert nation.family_descriptions[FamilyID.NOT_PARENT] == "not a parent"
     assert nation.family_descriptions[FamilyID.PARENT] == "a parent"
+
+
+def test_default_income_descriptions_use_cag_survey_categories():
+    nation = SurveyedNation()
+    assert nation.income_descriptions[IncomeID.UNDER_5000] == "under £5,000 per year"
+    assert nation.income_descriptions[IncomeID.OVER_150000] == "£150,000 and over"

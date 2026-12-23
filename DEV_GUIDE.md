@@ -312,6 +312,23 @@ Breaking-change policy for family mappings:
   in every mapping. If a caller omits an ID that is later rendered, direct
   lookup raises `KeyError` clearly.
 
+For CAG income specifically, the intended runtime representation is a typed
+`Mapping[IncomeID, str]` (custom mappings supported), exposed as
+`SurveyedNation.income_descriptions`. This is now the sole supported public
+income mapping field in CAG.
+
+Breaking-change policy for income mappings:
+- `SurveyedNation` no longer accepts `income_map=` as a constructor
+  parameter.
+- Pass `income_descriptions=` when constructing `SurveyedNation`.
+- Persona/rendering code looks up descriptions directly by `IncomeID`;
+  missing IDs raise `KeyError` (no silent fallback text).
+- Income suppression in persona text is ID-based (`IncomeID.UNKNOWN`), not
+  description-text based.
+- There is no separate runtime invariant that any specific key must be present
+  in every mapping. If a caller omits an ID that is later rendered, direct
+  lookup raises `KeyError` clearly.
+
 Update the [refactor plan](documentation/planning/GABM_Refactor_Plan.md) after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;

@@ -6,7 +6,7 @@ from cag.abm.environment import SurveyedNation
 from cag.abm.attributes.region import UKRegionMap
 from cag.abm.attributes.education import EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import ETHNICITY_DESCRIPTIONS
-from cag.abm.attributes.income import SurveyIncomeMap
+from cag.abm.attributes.income import INCOME_DESCRIPTIONS
 from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FAMILY_DESCRIPTIONS
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID, UKGE2019VoteMap
@@ -45,7 +45,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.region_map = UKRegionMap()
         self.education_descriptions = EDUCATION_DESCRIPTIONS
         self.ethnicity_descriptions = ETHNICITY_DESCRIPTIONS
-        self.income_map = SurveyIncomeMap()
+        self.income_descriptions = INCOME_DESCRIPTIONS
         self.politics_map = SurveyPoliticsMap()
         self.family_descriptions = FAMILY_DESCRIPTIONS
         self.ukge2019_vote_map = UKGE2019VoteMap(0)
@@ -64,7 +64,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             region_map=self.region_map,
             education_descriptions=self.education_descriptions,
             ethnicity_descriptions=self.ethnicity_descriptions,
-            income_map=self.income_map,
+            income_descriptions=self.income_descriptions,
             politics_map=self.politics_map,
             family_descriptions=self.family_descriptions,
             ukge2019_vote_map=self.ukge2019_vote_map,

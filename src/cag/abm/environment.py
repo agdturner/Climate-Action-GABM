@@ -24,7 +24,7 @@ from cag.abm.attributes.education import (
     ensure_education_descriptions,
 )
 from cag.abm.attributes.ethnicity import EthnicityID, ensure_ethnicity_descriptions
-from cag.abm.attributes.income import SurveyIncomeMap
+from cag.abm.attributes.income import IncomeID, ensure_income_descriptions
 from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import FamilyID, ensure_family_descriptions
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap
@@ -275,8 +275,8 @@ class SurveyedNation(Nation):
             Education description mapping used for persona rendering.
         ethnicity_descriptions (Mapping[EthnicityID, str]):
             Ethnicity description mapping used for persona rendering.
-        income_map (SurveyIncomeMap):
-            A SurveyIncomeMap instance for income attribute lookups.
+        income_descriptions (Mapping[IncomeID, str]):
+            Income description mapping used for persona rendering.
         politics_map (SurveyPoliticsMap):
             A SurveyPoliticsMap instance for politics attribute lookups.
         family_descriptions (Mapping[FamilyID, str]):
@@ -306,7 +306,7 @@ class SurveyedNation(Nation):
         region_map: UKRegionMap = None,
         education_descriptions: Mapping[EducationID, str] | None = None,
         ethnicity_descriptions: Mapping[EthnicityID, str] | None = None,
-        income_map: SurveyIncomeMap = None,
+        income_descriptions: Mapping[IncomeID, str] | None = None,
         politics_map: SurveyPoliticsMap = None,
         family_descriptions: Mapping[FamilyID, str] | None = None,
         ukge2019_vote_map: UKGE2019VoteMap = None,
@@ -336,8 +336,8 @@ class SurveyedNation(Nation):
                 Education description mapping used by CAG persona rendering.
             ethnicity_descriptions (Mapping[EthnicityID, str]):
                 Ethnicity description mapping used by CAG persona rendering.
-            income_map (SurveyIncomeMap):
-                A SurveyIncomeMap instance for income attribute lookups.
+            income_descriptions (Mapping[IncomeID, str]):
+                Income description mapping used by CAG persona rendering.
             politics_map (SurveyPoliticsMap):
                 A SurveyPoliticsMap instance for politics attribute lookups.
             family_descriptions (Mapping[FamilyID, str]):
@@ -367,14 +367,18 @@ class SurveyedNation(Nation):
         ethnicity_descriptions = ensure_ethnicity_descriptions(
             ethnicity_descriptions,
         )
+        income_descriptions = ensure_income_descriptions(
+            income_descriptions,
+        )
         family_descriptions = ensure_family_descriptions(
             family_descriptions,
         )
         super().__init__(year=year, name=place, gender_map=gender_map, opinions=opinions,
             region_map=region_map, education_descriptions=education_descriptions,
-            income_map=income_map)
+            income_descriptions=income_descriptions)
         self.education_descriptions = education_descriptions
         self.ethnicity_descriptions = ethnicity_descriptions
+        self.income_descriptions = income_descriptions
         self.politics_map = politics_map
         self.family_descriptions = family_descriptions
         self.ukge2019_vote_map = ukge2019_vote_map
