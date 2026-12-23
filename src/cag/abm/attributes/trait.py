@@ -1,4 +1,4 @@
-"""Trait vocabulary for Climate-Action-GABM persona/value attributes."""
+"""Trait vocabulary for persona/value attributes."""
 
 from enum import Enum
 
