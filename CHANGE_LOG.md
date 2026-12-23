@@ -4,6 +4,20 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Trait adapter alignment with simplified GABM trait state (breaking
+  profile-description contract).** CAG now adapts trait levels to
+  `Trait(topic_id, value)` and no longer embeds level descriptions inside
+  trait profile objects. Trait descriptions remain external CAG mappings
+  (`selftransc_map`, `selfenh_map`, `openness_map`, `conformtrad_map`,
+  `sdo_map`, `edo_map`, `rwa_map`) used by persona rendering.
+  **Migration note:** code that previously relied on
+  `agent.get_trait_profile()[topic_id].get_description()` without an explicit
+  description mapping must switch to the CAG level-description maps.
+  **Validation note:** targeted trait and integration checks passed as
+  **106 passed, 2 subtests passed** against local editable CAG and GABM
+  checkouts with unrelated uncommitted edits present (dirty working trees),
+  not clean committed snapshots.
+
 - **Opinion module responsibility split (breaking import-path change).**
   Opinion concerns are now split into:
   `cag.abm.attributes.opinion_policy` (policy IDs/order/scope/short labels),

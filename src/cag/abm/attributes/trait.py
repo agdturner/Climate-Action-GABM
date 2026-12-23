@@ -4,7 +4,7 @@ from enum import Enum
 
 # Local imports
 from gabm.abm.attribute import GABMAttributeID, GABMAttribute, GABMAttributeMap
-from gabm.abm.attributes.trait import TraitTopicID, TraitValue, TraitValueMap, Trait
+from gabm.abm.attributes.trait import TraitTopicID, Trait
 
 class TraitLevelID(GABMAttributeID, Enum):
     """
@@ -165,19 +165,10 @@ def level_to_trait(
     *,
     trait_topic_id: TraitTopicID,
     level_id: TraitLevelID | int | None,
-    level_map: TraitLevelMap,
 ) -> Trait:
     """Adapt one CAG trait level to a GABM Trait object."""
     value = _level_as_int(level_id)
-    level_key = TraitLevelID(value)
-    level_attr = level_map.get(level_key) or level_map.get(UNKNOWN)
-    description = level_attr.description if level_attr is not None else "unknown"
-    trait_value = TraitValue(trait_topic_id, value, description)
-    return Trait(
-        trait_topic_id,
-        TraitValueMap({trait_topic_id: trait_value}),
-        value,
-    )
+    return Trait(trait_topic_id, value)
 
 
 def build_trait_profile(
@@ -195,37 +186,30 @@ def build_trait_profile(
         SELFTRANSC_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
             level_id=selftransc_id,
-            level_map=SelfTranscMap,
         ),
         SELFENH_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SELFENH_TRAIT_TOPIC_ID,
             level_id=selfenh_id,
-            level_map=SelfEnhMap,
         ),
         OPENNESS_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=OPENNESS_TRAIT_TOPIC_ID,
             level_id=openness_id,
-            level_map=OpennessMap,
         ),
         CONFORMTRAD_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=CONFORMTRAD_TRAIT_TOPIC_ID,
             level_id=conformtrad_id,
-            level_map=ConformTradMap,
         ),
         SDO_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=SDO_TRAIT_TOPIC_ID,
             level_id=sdo_id,
-            level_map=SDOMap,
         ),
         EDO_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=EDO_TRAIT_TOPIC_ID,
             level_id=edo_id,
-            level_map=EDOMap,
         ),
         RWA_TRAIT_TOPIC_ID: level_to_trait(
             trait_topic_id=RWA_TRAIT_TOPIC_ID,
             level_id=rwa_id,
-            level_map=RWAMap,
         ),
     }
 

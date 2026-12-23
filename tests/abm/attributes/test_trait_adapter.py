@@ -13,33 +13,29 @@ from cag.abm.attributes.trait import (
     HIGH,
     LOW,
     MODERATE,
-    UNKNOWN,
     build_trait_profile,
     level_to_trait,
-    SelfTranscMap,
 )
 
 
-def test_level_to_trait_maps_value_and_description():
+def test_level_to_trait_maps_value_without_embedded_description():
     trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=HIGH,
-        level_map=SelfTranscMap,
     )
     assert isinstance(trait, Trait)
     assert trait.id == SELFTRANSC_TRAIT_TOPIC_ID
     assert trait.value == HIGH.id
-    assert trait.get_description() == SelfTranscMap.get(HIGH).description
+    assert trait.get_description() is None
 
 
-def test_level_to_trait_falls_back_to_unknown_for_unmapped_level():
+def test_level_to_trait_preserves_unmapped_numeric_level():
     trait = level_to_trait(
         trait_topic_id=SELFTRANSC_TRAIT_TOPIC_ID,
         level_id=999,
-        level_map=SelfTranscMap,
     )
     assert trait.value == 999
-    assert trait.get_description() == SelfTranscMap.get(UNKNOWN).description
+    assert trait.get_description() is None
 
 
 def test_build_trait_profile_emits_all_expected_topics():

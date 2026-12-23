@@ -336,7 +336,11 @@ class SurveyedCitizen():
         return "When it comes to my core values and worldview: " + " ".join(descriptions)
 
     def get_trait_profile(self):
-        """Return this agent's value-profile as GABM-style traits."""
+        """Return this agent's value-profile as numeric GABM-style traits.
+
+        Trait descriptions remain in the environment's CAG level-description
+        maps used by persona rendering.
+        """
         return build_trait_profile(
             selftransc_id=self.selftransc_id,
             selfenh_id=self.selfenh_id,

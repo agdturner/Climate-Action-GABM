@@ -36,6 +36,9 @@ from cag.abm.attributes.trait import (
     SDO_TRAIT_TOPIC_ID,
     EDO_TRAIT_TOPIC_ID,
     RWA_TRAIT_TOPIC_ID,
+    TraitLevel,
+    TraitLevelMap,
+    UNKNOWN,
 )
 from gabm.abm.attributes.trait import Trait, TraitTopicID
 
@@ -77,6 +80,14 @@ class TestSurveyedCitizen(unittest.TestCase):
             edo_map=self.edo_map,
             rwa_map=self.rwa_map
         )
+
+    def _make_trait_map(self, unknown: str, low: str, moderate: str, high: str):
+        return TraitLevelMap({
+            UNKNOWN: TraitLevel(UNKNOWN, unknown),
+            LOW: TraitLevel(LOW, low),
+            MODERATE: TraitLevel(MODERATE, moderate),
+            HIGH: TraitLevel(HIGH, high),
+        })
 
     def test_agent_str_and_persona(self):
         agent = SurveyedCitizen(
@@ -176,8 +187,100 @@ class TestSurveyedCitizen(unittest.TestCase):
             assert isinstance(topic_id, TraitTopicID)
             assert isinstance(trait, Trait)
             assert trait.id == topic_id
+            assert trait.get_description() is None
         assert profile[SELFTRANSC_TRAIT_TOPIC_ID].value == LOW.id
         assert profile[SELFENH_TRAIT_TOPIC_ID].value == HIGH.id
+        assert profile[OPENNESS_TRAIT_TOPIC_ID].value == MODERATE.id
+        assert profile[CONFORMTRAD_TRAIT_TOPIC_ID].value == LOW.id
+        assert profile[SDO_TRAIT_TOPIC_ID].value == HIGH.id
+        assert profile[EDO_TRAIT_TOPIC_ID].value == MODERATE.id
+        assert profile[RWA_TRAIT_TOPIC_ID].value == LOW.id
+
+    def test_custom_trait_descriptions_appear_in_persona_with_exact_values_order(self):
+        self.env.selftransc_map = self._make_trait_map(
+            unknown="unknown",
+            low="selftransc-low custom",
+            moderate="selftransc-moderate custom",
+            high="selftransc-high custom",
+        )
+        self.env.selfenh_map = self._make_trait_map(
+            unknown="unknown",
+            low="selfenh-low custom",
+            moderate="selfenh-moderate custom",
+            high="selfenh-high custom",
+        )
+        self.env.openness_map = self._make_trait_map(
+            unknown="unknown",
+            low="openness-low custom",
+            moderate="openness-moderate custom",
+            high="openness-high custom",
+        )
+        self.env.conformtrad_map = self._make_trait_map(
+            unknown="unknown",
+            low="conformtrad-low custom",
+            moderate="conformtrad-moderate custom",
+            high="conformtrad-high custom",
+        )
+        self.env.sdo_map = self._make_trait_map(
+            unknown="unknown",
+            low="sdo-low custom",
+            moderate="sdo-moderate custom",
+            high="sdo-high custom",
+        )
+        self.env.edo_map = self._make_trait_map(
+            unknown="unknown",
+            low="edo-low custom",
+            moderate="edo-moderate custom",
+            high="edo-high custom",
+        )
+        self.env.rwa_map = self._make_trait_map(
+            unknown="unknown",
+            low="rwa-low custom",
+            moderate="rwa-moderate custom",
+            high="rwa-high custom",
+        )
+
+        agent = SurveyedCitizen(
+            agent_id=4,
+            environment=self.env,
+            year_of_birth=2000,
+            gender_id=GenderID.FEMALE,
+            region_id=RegionID.LONDON,
+            ethnicity_id=EthnicityID.WHITE,
+            income_id=IncomeID.BETWEEN_40000_AND_44999,
+            education_id=EducationID.NO_FORMAL_QUALIFICATIONS,
+            politics_id=PoliticsID.CENTRE,
+            family_id=FamilyID.NOT_PARENT,
+            ukge2019_vote_id=UKGE2019VoteID.CONSERVATIVE,
+            brexit_vote_id=BrexitVoteID.LEAVE,
+            selftransc_id=LOW,
+            selfenh_id=HIGH,
+            openness_id=MODERATE,
+            conformtrad_id=LOW,
+            sdo_id=HIGH,
+            edo_id=MODERATE,
+            rwa_id=LOW,
+        )
+
+        persona = agent.get_persona()
+        expected_values_section = (
+            "When it comes to my core values and worldview: "
+            "selftransc-low custom "
+            "selfenh-high custom "
+            "openness-moderate custom "
+            "conformtrad-low custom "
+            "sdo-high custom "
+            "edo-moderate custom "
+            "rwa-low custom"
+        )
+        self.assertIn("selftransc-low custom", persona)
+        self.assertIn("selfenh-high custom", persona)
+        self.assertIn("openness-moderate custom", persona)
+        self.assertIn("conformtrad-low custom", persona)
+        self.assertIn("sdo-high custom", persona)
+        self.assertIn("edo-moderate custom", persona)
+        self.assertIn("rwa-low custom", persona)
+        self.assertEqual(persona.split("\n")[-1], expected_values_section)
 
 
 class TestDebiasedSurvey(unittest.TestCase):

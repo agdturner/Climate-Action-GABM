@@ -170,6 +170,17 @@ Imports from the old `cag.abm.attributes.opinion` path are no longer supported.
 Externally created pickle artifacts that persisted `ClimatePolicyID` objects
 from the old module path may require migration before deserialization.
 
+### Trait adapter contract
+
+CAG trait profile adapters now return numeric GABM trait state only
+(`Trait(topic_id, value)`), with trait descriptions kept in CAG's nation
+level-description mappings (`selftransc_map`, `selfenh_map`, `openness_map`,
+`conformtrad_map`, `sdo_map`, `edo_map`, `rwa_map`).
+
+Imports that depended on removed GABM classes (`TraitTopic`, `TraitValue`,
+`TraitValueMap`) must be updated. Callers must not assume
+`get_trait_profile()` includes embedded description text.
+
 For work that moves reusable CAG capabilities into GABM, follow the
 [CAG to GABM Refactor Plan](documentation/planning/GABM_Refactor_Plan.md). It records the published
 dependency audit, ownership boundaries, implementation sequence, and validation
