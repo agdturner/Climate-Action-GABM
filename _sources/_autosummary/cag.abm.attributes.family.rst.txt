@@ -1,14 +1,7 @@
-cag.abm.attributes.family
-=========================
+cag.abm.attributes.family module
+================================
 
 .. automodule:: cag.abm.attributes.family
-
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Family
-      FamilyID
-      SurveyFamilyMap
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

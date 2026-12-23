@@ -1,14 +1,7 @@
-cag.abm.attributes.politics
-===========================
+cag.abm.attributes.politics module
+==================================
 
 .. automodule:: cag.abm.attributes.politics
-
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Politics
-      PoliticsID
-      SurveyPoliticsMap
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

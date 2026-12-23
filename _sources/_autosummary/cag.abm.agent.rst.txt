@@ -1,5 +1,5 @@
-﻿cag.abm.agent
-=============
+﻿cag.abm.agent module
+====================
 
 .. automodule:: cag.abm.agent
 

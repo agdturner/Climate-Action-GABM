@@ -1,15 +1,7 @@
-cag.abm.democracy.elections.brexit
-==================================
+cag.abm.democracy.elections.brexit module
+=========================================
 
 .. automodule:: cag.abm.democracy.elections.brexit
-
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Brexit
-      BrexitVote
-      BrexitVoteID
-      BrexitVoteMap
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

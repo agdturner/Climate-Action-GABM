@@ -1,13 +1,7 @@
-cag.abm.attributes.region
-=========================
+cag.abm.attributes.region module
+================================
 
 .. automodule:: cag.abm.attributes.region
-
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      RegionID
-      UKRegionMap
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

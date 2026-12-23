@@ -1,13 +1,7 @@
-cag.io.survey
-=============
+cag.io.survey module
+====================
 
 .. automodule:: cag.io.survey
-
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      get_narrative
-      load
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

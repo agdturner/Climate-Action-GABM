@@ -1,23 +1,7 @@
-cag.abm.attributes.trait
-========================
+cag.abm.attributes.trait module
+===============================
 
 .. automodule:: cag.abm.attributes.trait
-
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      build_trait_profile
-      level_to_trait
-      rescale_1_6
-      rescale_1_7
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      TraitLevel
-      TraitLevelID
-      TraitLevelMap
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

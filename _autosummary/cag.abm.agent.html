@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cag.abm.agent &mdash; Climate-Action-GABM  documentation</title>
+  <title>cag.abm.agent module &mdash; Climate-Action-GABM  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -19,8 +19,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="cag.abm.attributes" href="cag.abm.attributes.html" />
-    <link rel="prev" title="cag.abm" href="cag.abm.html" /> 
+    <link rel="next" title="cag.abm.environment module" href="cag.abm.environment.html" />
+    <link rel="prev" title="cag.abm.democracy.elections.ukge2019 module" href="cag.abm.democracy.elections.ukge2019.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -80,64 +80,21 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="cag.abm.html">cag.abm</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">cag.abm.agent</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.get_persona"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_persona()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.get_trait_profile"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_trait_profile()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.get_system_prompt"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_system_prompt()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.assemble_context"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.assemble_context()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.compress_memories"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.compress_memories()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.compress_daily_memory"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.compress_daily_memory()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.manage_memory"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.manage_memory()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.administer_survey"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.administer_survey()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.run_baseline"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.run_baseline()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.receive_political_message"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.receive_political_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.generate_peer_message"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.generate_peer_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.receive_peer_messages"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.receive_peer_messages()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.get_real_survey_response"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_real_survey_response()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.get_real_package_index"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_real_package_index()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.seed_opinion_from_ground_truth"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.seed_opinion_from_ground_truth()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.seed_opinion_with_rationale"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.seed_opinion_with_rationale()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.receive_package_political_message"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.receive_package_political_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.generate_package_peer_message"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.generate_package_peer_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen.receive_package_peer_messages"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.receive_package_peer_messages()</span></code></a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="cag.abm.html">cag.abm package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="cag.abm.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">cag.abm.agent module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.SurveyedCitizen"><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.PoliticalAgent"><code class="docutils literal notranslate"><span class="pre">PoliticalAgent</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#cag.abm.agent.PoliticalAgent"><code class="docutils literal notranslate"><span class="pre">PoliticalAgent</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.PoliticalAgent.generate_message"><code class="docutils literal notranslate"><span class="pre">PoliticalAgent.generate_message()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#cag.abm.agent.PoliticalAgent.generate_package_message"><code class="docutils literal notranslate"><span class="pre">PoliticalAgent.generate_package_message()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.environment.html">cag.abm.environment module</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#module-cag.abm">Module contents</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.html">cag.abm.attributes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.education.html">cag.abm.attributes.education</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.ethnicity.html">cag.abm.attributes.ethnicity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.family.html">cag.abm.attributes.family</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.income.html">cag.abm.attributes.income</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.opinion.html">cag.abm.attributes.opinion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.politics.html">cag.abm.attributes.politics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.region.html">cag.abm.attributes.region</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.attributes.trait.html">cag.abm.attributes.trait</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.config.html">cag.abm.config</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.config.exposure.html">cag.abm.config.exposure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.config.memory.html">cag.abm.config.memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.democracy.html">cag.abm.democracy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.democracy.elections.html">cag.abm.democracy.elections</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.democracy.elections.brexit.html">cag.abm.democracy.elections.brexit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.democracy.elections.ukge2019.html">cag.abm.democracy.elections.ukge2019</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.environment.html">cag.abm.environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.memory.html">cag.abm.memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.network_repair.html">cag.abm.network_repair</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.networks.html">cag.abm.networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.political_messages.html">cag.abm.political_messages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.population.html">cag.abm.population</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.sim.html">cag.abm.sim</a></li>
-<li class="toctree-l2"><a class="reference internal" href="cag.abm.survey.html">cag.abm.survey</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io package</a></li>
 </ul>
 
         </div>
@@ -154,8 +111,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm</a></li>
-      <li class="breadcrumb-item active">cag.abm.agent</li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm package</a></li>
+      <li class="breadcrumb-item active">cag.abm.agent module</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/_autosummary/cag.abm.agent.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -166,7 +123,7 @@
            <div itemprop="articleBody">
              
   <section id="module-cag.abm.agent">
-<span id="cag-abm-agent"></span><h1>cag.abm.agent<a class="headerlink" href="#module-cag.abm.agent" title="Link to this heading"></a></h1>
+<span id="cag-abm-agent-module"></span><h1>cag.abm.agent module<a class="headerlink" href="#module-cag.abm.agent" title="Link to this heading"></a></h1>
 <p class="rubric">Classes</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
@@ -210,7 +167,7 @@ position in recent days” section, and the within-day section). When
 omitted, it defaults to <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> unless <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> is
 <code class="docutils literal notranslate"><span class="pre">PACKAGE_SCOPE</span></code> (in which case there is no per-policy target).</p>
 <p><code class="docutils literal notranslate"><span class="pre">stage</span></code> selects which per-stage memory overrides (if any) apply;
-see <a class="reference internal" href="cag.abm.config.memory.html#module-cag.abm.config.memory" title="cag.abm.config.memory"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config.memory</span></code></a>.</p>
+see <code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config.memory</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -230,7 +187,7 @@ see <a class="reference internal" href="cag.abm.config.memory.html#module-cag.ab
 </dl>
 <p>Which sections appear, and the shared verbatim window driving 3/4/5,
 are governed by <code class="docutils literal notranslate"><span class="pre">self.memory_cfg</span></code> resolved for <code class="docutils literal notranslate"><span class="pre">stage</span></code> (see
-<a class="reference internal" href="cag.abm.config.memory.html#module-cag.abm.config.memory" title="cag.abm.config.memory"><code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config.memory</span></code></a>). <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> controls the context
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">cag.abm.config.memory</span></code>). <code class="docutils literal notranslate"><span class="pre">policy_id</span></code> controls the context
 scope filter for reflections / summaries (single-policy id, or
 <code class="docutils literal notranslate"><span class="pre">PACKAGE_SCOPE</span></code> to keep all package-scoped entries).
 <code class="docutils literal notranslate"><span class="pre">target_policy_id</span></code> controls the target-scoped sections (2, 5, 6).</p>
@@ -361,8 +318,8 @@ so Day 1 memory can reference it.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="cag.abm.html" class="btn btn-neutral float-left" title="cag.abm" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="cag.abm.attributes.html" class="btn btn-neutral float-right" title="cag.abm.attributes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="cag.abm.democracy.elections.ukge2019.html" class="btn btn-neutral float-left" title="cag.abm.democracy.elections.ukge2019 module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.environment.html" class="btn btn-neutral float-right" title="cag.abm.environment module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

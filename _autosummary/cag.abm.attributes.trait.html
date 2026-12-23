@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cag.abm.attributes.trait &mdash; Climate-Action-GABM  documentation</title>
+  <title>cag.abm.attributes.trait module &mdash; Climate-Action-GABM  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -18,7 +18,9 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" /> 
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.abm.democracy package" href="cag.abm.democracy.html" />
+    <link rel="prev" title="cag.abm.attributes.region module" href="cag.abm.attributes.region.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -77,9 +79,22 @@
 <li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="cag.abm.html">cag.abm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io</a></li>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="cag.abm.html">cag.abm package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="cag.abm.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="cag.abm.attributes.html">cag.abm.attributes package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="cag.abm.attributes.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cag.abm.attributes.html#module-cag.abm.attributes">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.democracy.html">cag.abm.democracy package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#module-cag.abm">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io package</a></li>
 </ul>
 
         </div>
@@ -96,7 +111,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">cag.abm.attributes.trait</li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm package</a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.attributes.html">cag.abm.attributes package</a></li>
+      <li class="breadcrumb-item active">cag.abm.attributes.trait module</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/_autosummary/cag.abm.attributes.trait.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -107,39 +124,8 @@
            <div itemprop="articleBody">
              
   <section id="module-cag.abm.attributes.trait">
-<span id="cag-abm-attributes-trait"></span><h1>cag.abm.attributes.trait<a class="headerlink" href="#module-cag.abm.attributes.trait" title="Link to this heading"></a></h1>
+<span id="cag-abm-attributes-trait-module"></span><h1>cag.abm.attributes.trait module<a class="headerlink" href="#module-cag.abm.attributes.trait" title="Link to this heading"></a></h1>
 <p>Trait vocabulary for Climate-Action-GABM persona/value attributes.</p>
-<p class="rubric">Functions</p>
-<table class="autosummary longtable docutils align-default">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.build_trait_profile" title="cag.abm.attributes.trait.build_trait_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_trait_profile</span></code></a>(*[, selftransc_id, ...])</p></td>
-<td><p>Build a GABM-style Trait profile from existing CAG trait levels.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.level_to_trait" title="cag.abm.attributes.trait.level_to_trait"><code class="xref py py-obj docutils literal notranslate"><span class="pre">level_to_trait</span></code></a>(*, trait_topic_id, level_id, ...)</p></td>
-<td><p>Adapt one CAG trait level to a GABM Trait object.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.rescale_1_6" title="cag.abm.attributes.trait.rescale_1_6"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rescale_1_6</span></code></a>(val)</p></td>
-<td><p>Utility function to rescale 1-6 to 1-3 (1-2 -&gt; 1, 3-4 -&gt; 2, 5-6 -&gt; 3)</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.rescale_1_7" title="cag.abm.attributes.trait.rescale_1_7"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rescale_1_7</span></code></a>(val)</p></td>
-<td><p>Utility function to rescale 1-7 to 1-3 (1-3 -&gt; 1, 4-5 -&gt; 2, 6-7 -&gt; 3)</p></td>
-</tr>
-</tbody>
-</table>
-<p class="rubric">Classes</p>
-<table class="autosummary longtable docutils align-default">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevel" title="cag.abm.attributes.trait.TraitLevel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TraitLevel</span></code></a>(trait_level_id, description)</p></td>
-<td><p>Represents one trait-level descriptor.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelID" title="cag.abm.attributes.trait.TraitLevelID"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TraitLevelID</span></code></a>(*values)</p></td>
-<td><p>Identifier for trait-level attributes.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#cag.abm.attributes.trait.TraitLevelMap" title="cag.abm.attributes.trait.TraitLevelMap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TraitLevelMap</span></code></a>(items)</p></td>
-<td><p></p></td>
-</tr>
-</tbody>
-</table>
 <dl class="py class">
 <dt class="sig sig-object py" id="cag.abm.attributes.trait.TraitLevelID">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.trait.</span></span><span class="sig-name descname"><span class="pre">TraitLevelID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.trait.TraitLevelID" title="Link to this definition"></a></dt>
@@ -237,7 +223,10 @@
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.abm.attributes.region.html" class="btn btn-neutral float-left" title="cag.abm.attributes.region module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.democracy.html" class="btn btn-neutral float-right" title="cag.abm.democracy package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

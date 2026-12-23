@@ -18,7 +18,9 @@
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" /> 
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="cag.abm.survey" href="cag.abm.survey.html" />
+    <link rel="prev" title="cag.abm.population" href="cag.abm.population.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -77,9 +79,51 @@
 <li class="toctree-l1"><a class="reference internal" href="../supplementary_docs/Climate%20Policy%20Research%20for%20Agent-Based%20Model.html"><strong>Ideological Polarization in United Kingdom Climate Policy: Empirical Parameterization for Agent-Based Modeling</strong></a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="cag.abm.html">cag.abm</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io</a></li>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="cag.abm.html">cag.abm package</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#subpackages">Subpackages</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="cag.abm.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.agent.html">cag.abm.agent module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.environment.html">cag.abm.environment module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.memory.html">cag.abm.memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.network_repair.html">cag.abm.network_repair</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.networks.html">cag.abm.networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.political_messages.html">cag.abm.political_messages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.population.html">cag.abm.population</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">cag.abm.sim</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.make_phases"><code class="docutils literal notranslate"><span class="pre">make_phases()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.run_simulation"><code class="docutils literal notranslate"><span class="pre">run_simulation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.save_results"><code class="docutils literal notranslate"><span class="pre">save_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.save_result_plots"><code class="docutils literal notranslate"><span class="pre">save_result_plots()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.collect_agent_attributes"><code class="docutils literal notranslate"><span class="pre">collect_agent_attributes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.collect_ground_truth"><code class="docutils literal notranslate"><span class="pre">collect_ground_truth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.collect_package_ground_truth"><code class="docutils literal notranslate"><span class="pre">collect_package_ground_truth()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_agent_timeline"><code class="docutils literal notranslate"><span class="pre">build_agent_timeline()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_calibration_table"><code class="docutils literal notranslate"><span class="pre">build_calibration_table()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_day0_vs_dayN_shifts"><code class="docutils literal notranslate"><span class="pre">build_day0_vs_dayN_shifts()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_message_flow"><code class="docutils literal notranslate"><span class="pre">build_message_flow()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_opinion_shares"><code class="docutils literal notranslate"><span class="pre">build_opinion_shares()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_opinion_shares_by_bucket"><code class="docutils literal notranslate"><span class="pre">build_opinion_shares_by_bucket()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_package_index_by_bucket"><code class="docutils literal notranslate"><span class="pre">build_package_index_by_bucket()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.build_package_index_shares"><code class="docutils literal notranslate"><span class="pre">build_package_index_shares()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_calibration_by_policy"><code class="docutils literal notranslate"><span class="pre">plot_calibration_by_policy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_gap_widening"><code class="docutils literal notranslate"><span class="pre">plot_gap_widening()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_network_graph"><code class="docutils literal notranslate"><span class="pre">plot_network_graph()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_opinion_shares"><code class="docutils literal notranslate"><span class="pre">plot_opinion_shares()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_opinion_shares_by_bucket"><code class="docutils literal notranslate"><span class="pre">plot_opinion_shares_by_bucket()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_opinion_trajectories"><code class="docutils literal notranslate"><span class="pre">plot_opinion_trajectories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_package_index_by_bucket"><code class="docutils literal notranslate"><span class="pre">plot_package_index_by_bucket()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_package_index_shares"><code class="docutils literal notranslate"><span class="pre">plot_package_index_shares()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cag.abm.sim.plot_package_index_trajectories"><code class="docutils literal notranslate"><span class="pre">plot_package_index_trajectories()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cag.abm.survey.html">cag.abm.survey</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cag.abm.html#module-cag.abm">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cag.io.html">cag.io package</a></li>
 </ul>
 
         </div>
@@ -96,6 +140,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="cag.abm.html">cag.abm package</a></li>
       <li class="breadcrumb-item active">cag.abm.sim</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/_autosummary/cag.abm.sim.rst.txt" rel="nofollow"> View page source</a>
@@ -380,7 +425,10 @@ flagged the k_peers=0 wasted-LLM case before it shipped.</p>
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cag.abm.population.html" class="btn btn-neutral float-left" title="cag.abm.population" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cag.abm.survey.html" class="btn btn-neutral float-right" title="cag.abm.survey" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 

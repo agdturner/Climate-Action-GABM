@@ -1,22 +1,7 @@
-cag.abm.attributes.opinion
-==========================
+cag.abm.attributes.opinion module
+=================================
 
 .. automodule:: cag.abm.attributes.opinion
-
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      clamp_opinion_shift
-      compute_package_index
-      numeric_to_survey
-      ordinal_score
-      survey_to_numeric
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      ClimatePolicyID
-   
+   :members:
+   :show-inheritance:
+   :undoc-members:

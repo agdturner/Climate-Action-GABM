@@ -1,18 +1,18 @@
-﻿cag.io
-======
+﻿cag.io package
+==============
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   cag.io.survey
+
+Module contents
+---------------
 
 .. automodule:: cag.io
-
-   
-.. rubric:: Modules
-
-.. autosummary::
-   :toctree:
-   :recursive:
-
-   aggregators
-   checkpoint
-   llm
-   plots
-   results
-   survey
+   :members:
+   :show-inheritance:
+   :undoc-members:
