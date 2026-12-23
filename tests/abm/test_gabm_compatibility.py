@@ -5,7 +5,10 @@ import pytest
 from gabm.abm.attribute import GABMAttribute, GABMAttributeID, GABMAttributeMap
 from gabm.abm.environment import Nation
 
-from cag.abm.attributes.ethnicity import Ethnicity, EthnicityID, SurveyEthnicityMap
+from cag.abm.attributes.ethnicity import (
+    EthnicityID,
+    SURVEY_ETHNICITY_DESCRIPTIONS,
+)
 from cag.abm.attributes.family import Family, FamilyID, SurveyFamilyMap
 from cag.abm.attributes.politics import Politics, PoliticsID, SurveyPoliticsMap
 from cag.abm.environment import SurveyedNation
@@ -13,7 +16,6 @@ from cag.abm.environment import SurveyedNation
 
 @pytest.mark.parametrize("id_type,attribute_type,map_type,size", [
     (PoliticsID, Politics, SurveyPoliticsMap, 9),
-    (EthnicityID, Ethnicity, SurveyEthnicityMap, 6),
     (FamilyID, Family, SurveyFamilyMap, 3),
 ])
 def test_survey_attribute_contract(id_type, attribute_type, map_type, size):
@@ -51,9 +53,6 @@ def test_attribute_ids_use_positional_enum_construction():
     assert Politics(
         politics_id=PoliticsID.CENTRE, description="centre",
     ).id == PoliticsID.CENTRE
-    assert Ethnicity(
-        ethnicity_id=EthnicityID.WHITE, description="white",
-    ).id == EthnicityID.WHITE
     assert Family(
         family_id=FamilyID.PARENT, description="a parent",
     ).id == FamilyID.PARENT
@@ -70,21 +69,22 @@ def test_place_remains_an_alias_for_framework_name():
     assert nation.place == "Britain"
 
 
-def test_nation_preserves_supplied_survey_maps():
-    ethnicity = SurveyEthnicityMap()
+def test_nation_preserves_supplied_survey_mappings():
+    ethnicity_descriptions = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
     politics = SurveyPoliticsMap()
     family = SurveyFamilyMap()
     nation = SurveyedNation(
-        ethnicity_map=ethnicity, politics_map=politics, family_map=family,
+        ethnicity_descriptions=ethnicity_descriptions,
+        politics_map=politics,
+        family_map=family,
     )
-    assert nation.ethnicity_map is ethnicity
+    assert nation.ethnicity_descriptions is ethnicity_descriptions
     assert nation.politics_map is politics
     assert nation.family_map is family
-    assert nation.ethnicity_map.get(EthnicityID.ASIAN).description == "asian"
+    assert nation.ethnicity_descriptions[EthnicityID.ASIAN] == "asian"
 
 
-def test_default_ethnicity_map_uses_cag_survey_categories():
+def test_default_ethnicity_descriptions_use_cag_survey_categories():
     nation = SurveyedNation()
-    assert isinstance(nation.ethnicity_map, SurveyEthnicityMap)
-    assert nation.ethnicity_map.get(EthnicityID.WHITE).description == "white"
-    assert nation.ethnicity_map.get(EthnicityID.BLACK).description == "black"
+    assert nation.ethnicity_descriptions[EthnicityID.WHITE] == "white"
+    assert nation.ethnicity_descriptions[EthnicityID.BLACK] == "black"

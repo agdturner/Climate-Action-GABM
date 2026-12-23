@@ -5,7 +5,7 @@ from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation
 from cag.abm.attributes.region import UKRegionMap
 from cag.abm.attributes.education import SURVEY_EDUCATION_DESCRIPTIONS
-from cag.abm.attributes.ethnicity import SurveyEthnicityMap
+from cag.abm.attributes.ethnicity import SURVEY_ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.income import SurveyIncomeMap
 from cag.abm.attributes.politics import SurveyPoliticsMap
 from cag.abm.attributes.family import SurveyFamilyMap
@@ -44,7 +44,7 @@ class TestSurveyedCitizen(unittest.TestCase):
         self.gender_map = GenderMap()
         self.region_map = UKRegionMap()
         self.education_descriptions = SURVEY_EDUCATION_DESCRIPTIONS
-        self.ethnicity_map = SurveyEthnicityMap()
+        self.ethnicity_descriptions = SURVEY_ETHNICITY_DESCRIPTIONS
         self.income_map = SurveyIncomeMap()
         self.politics_map = SurveyPoliticsMap()
         self.family_map = SurveyFamilyMap()
@@ -63,7 +63,7 @@ class TestSurveyedCitizen(unittest.TestCase):
             gender_map=self.gender_map,
             region_map=self.region_map,
             education_descriptions=self.education_descriptions,
-            ethnicity_map=self.ethnicity_map,
+            ethnicity_descriptions=self.ethnicity_descriptions,
             income_map=self.income_map,
             politics_map=self.politics_map,
             family_map=self.family_map,

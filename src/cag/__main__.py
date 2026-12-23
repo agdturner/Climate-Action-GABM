@@ -72,7 +72,10 @@ from cag.abm.attributes.education import (
     SURVEY_EDUCATION_DESCRIPTIONS,
     EducationID,
 )
-from cag.abm.attributes.ethnicity import SurveyEthnicityMap, EthnicityID
+from cag.abm.attributes.ethnicity import (
+    SURVEY_ETHNICITY_DESCRIPTIONS,
+    EthnicityID,
+)
 from cag.abm.attributes.income import SurveyIncomeMap, IncomeID
 from cag.abm.attributes.politics import SurveyPoliticsMap, PoliticsID
 from cag.abm.attributes.family import SurveyFamilyMap, FamilyID
@@ -227,7 +230,7 @@ def build_nation(data, year=2026):
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
         education_descriptions=SURVEY_EDUCATION_DESCRIPTIONS,
-        ethnicity_map=SurveyEthnicityMap(),
+        ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
         family_map=SurveyFamilyMap(),

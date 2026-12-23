@@ -9,7 +9,7 @@ from cag.abm.attributes.education import (
     EducationID,
     SURVEY_EDUCATION_DESCRIPTIONS,
 )
-from cag.abm.attributes.ethnicity import EthnicityID, SurveyEthnicityMap
+from cag.abm.attributes.ethnicity import EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, SurveyFamilyMap
 from cag.abm.attributes.income import IncomeID, SurveyIncomeMap
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
@@ -36,7 +36,7 @@ def _nation_with_education(education_descriptions):
         gender_map=GenderMap(),
         region_map=UKRegionMap(),
         education_descriptions=education_descriptions,
-        ethnicity_map=SurveyEthnicityMap(),
+        ethnicity_descriptions=SURVEY_ETHNICITY_DESCRIPTIONS,
         income_map=SurveyIncomeMap(),
         politics_map=SurveyPoliticsMap(),
         family_map=SurveyFamilyMap(),

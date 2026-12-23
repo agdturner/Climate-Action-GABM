@@ -19,7 +19,7 @@ from cag.abm.attributes.education import (
 from cag.abm.attributes.ethnicity import (
     SURVEY_ETHNICITY_DESCRIPTIONS,
     EthnicityID,
-    SurveyEthnicityMap,
+    ensure_ethnicity_descriptions,
 )
 from cag.abm.attributes.family import (
     SURVEY_FAMILY_DESCRIPTIONS,
@@ -61,12 +61,29 @@ def test_education_descriptions_support_custom_mapping():
     assert ensure_education_descriptions(custom)[EducationID.NO_FORMAL_QUALIFICATIONS] == "custom value"
 
 
+def test_survey_ethnicity_descriptions_cover_declared_ids():
+    assert list(SURVEY_ETHNICITY_DESCRIPTIONS) == list(EthnicityID)
+    undefined = EthnicityID(999)
+    assert undefined.id == 999
+    assert undefined.name is None
+    assert undefined not in SURVEY_ETHNICITY_DESCRIPTIONS
+
+
+def test_ethnicity_descriptions_default_to_module_catalog():
+    assert ensure_ethnicity_descriptions() is SURVEY_ETHNICITY_DESCRIPTIONS
+
+
+def test_ethnicity_descriptions_support_custom_mapping():
+    custom = dict(SURVEY_ETHNICITY_DESCRIPTIONS)
+    custom[EthnicityID.WHITE] = "custom ethnicity"
+    assert ensure_ethnicity_descriptions(custom)[EthnicityID.WHITE] == "custom ethnicity"
+
+
 @pytest.mark.parametrize(
     ("id_type", "catalog", "map_type"),
     [
         (IncomeID, SURVEY_INCOME_DESCRIPTIONS, SurveyIncomeMap),
         (RegionID, SURVEY_REGION_DESCRIPTIONS, UKRegionMap),
-        (EthnicityID, SURVEY_ETHNICITY_DESCRIPTIONS, SurveyEthnicityMap),
         (FamilyID, SURVEY_FAMILY_DESCRIPTIONS, SurveyFamilyMap),
         (PoliticsID, SURVEY_POLITICS_DESCRIPTIONS, SurveyPoliticsMap),
     ],

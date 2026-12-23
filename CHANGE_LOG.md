@@ -14,6 +14,16 @@ A summary of changes are documented in this file.
   its constructor; callers must pass `education_descriptions=` and update any
   legacy `.description` object-map usage to direct string mapping access.
 
+- **Ethnicity mapping simplification (breaking, CAG-only).** CAG now uses a
+  single canonical ethnicity codebook interface:
+  `SurveyedNation.ethnicity_descriptions: Mapping[EthnicityID, str]`.
+  Persona/rendering code performs direct ID lookup and raises `KeyError` for
+  unmapped IDs. Ethnicity suppression is now ID-based
+  (`EthnicityID.UNKNOWN` and `EthnicityID.OTHER`), not description-text based.
+  **Migration note:** `SurveyedNation` no longer accepts `ethnicity_map=` in
+  its constructor; callers must pass `ethnicity_descriptions=` and update any
+  legacy `.description` object-map usage to direct string mapping access.
+
 ## [v0.11.0]
 
 - **Prepared CAG for published GABM 0.8.0.** Updated runtime, development,
