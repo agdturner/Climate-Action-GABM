@@ -141,8 +141,7 @@ These files build the rendered docs site and are not meant to be read as prose.
 | File / folder | Role |
 |---|---|
 | [index.md](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/index.md) | MyST entry point and table of contents for the rendered site. |
-| [index.rst](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/index.rst) | Placeholder kept for Sphinx compatibility; navigation lives in `index.md`. |
-| [api.rst](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/api.rst) | Auto-generated API reference (Sphinx `automodule`) for the `cag` package. |
+| `docs/api/*.rst` | Maintained API module pages used by the API Reference toctree in `index.md`. |
 | [conf.py](https://github.com/compolis/Climate-Action-GABM/blob/main/docs/conf.py) | Sphinx configuration. |
 | [cag_handover_deck.html](presentations/cag_handover_deck.html) | Authored standalone HTML handover deck; published verbatim by Sphinx. Uses external Google Fonts when available. |
 | `docs/_autosummary/` | Generated API-summary stubs. Do not edit by hand. |
