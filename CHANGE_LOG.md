@@ -4,6 +4,21 @@ A summary of changes are documented in this file.
 
 ## [Unreleased]
 
+- **Opinion module responsibility split (breaking import-path change).**
+  Opinion concerns are now split into:
+  `cag.abm.attributes.opinion_policy` (policy IDs/order/scope/short labels),
+  `cag.abm.attributes.opinion_survey` (question text, survey columns,
+  response scale, and numeric conversions), and
+  `cag.abm.attributes.opinion_metrics` (package index and scoring helpers).
+  **Migration note:** imports from `cag.abm.attributes.opinion` must be
+  updated to one or more of the new modules. Runtime behavior is preserved:
+  policy IDs/order, wording, conversions, outputs, deterministic policy-order
+  shuffle, and the active end-of-day path still does not apply clamping.
+  External pickle artifacts that persisted `ClimatePolicyID` objects from the
+  old module path (`cag.abm.attributes.opinion`) may not deserialize without
+  migration because the enum class now lives in
+  `cag.abm.attributes.opinion_policy`.
+
 - **Education mapping simplification (breaking, CAG-only).** CAG now uses a
   single canonical education codebook interface:
   `SurveyedNation.education_descriptions: Mapping[EducationID, str]`.

@@ -66,7 +66,7 @@ from cag.io.survey import load
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.environment import SurveyedNation
 from cag.abm.population import citizen_from_survey_row
-from cag.abm.attributes.opinion import ALL_CLIMATE_POLICIES, ClimatePolicyID
+from cag.abm.attributes.opinion_policy import ALL_CLIMATE_POLICIES, ClimatePolicyID
 from cag.abm.attributes.region import REGION_DESCRIPTIONS, RegionID
 from cag.abm.attributes.education import (
     EDUCATION_DESCRIPTIONS,

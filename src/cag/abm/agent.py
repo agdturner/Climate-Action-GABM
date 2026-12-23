@@ -14,14 +14,16 @@ from cag.abm.memory import (
     render_recent_reflections,
     render_recent_own_reasoning,
 )
-from cag.abm.attributes.opinion import (
+from cag.abm.attributes.opinion_policy import (
     PACKAGE_SCOPE,
+    SURVEY_SHORT_LABELS,
+)
+from cag.abm.attributes.opinion_survey import (
     PRO_CLIMATE_INDEX_COLUMN,
     RESPONSE_LABELS,
     RESPONSE_SCALE,
     SURVEY_COLUMN_MAP,
     SURVEY_QUESTIONS,
-    SURVEY_SHORT_LABELS,
     survey_to_numeric,
 )
 from cag.abm.config.memory import (

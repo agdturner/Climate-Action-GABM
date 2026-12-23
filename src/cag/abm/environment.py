@@ -33,7 +33,8 @@ from cag.abm.attributes.family import FamilyID, ensure_family_descriptions
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap
 from cag.abm.democracy.elections.brexit import BrexitVoteMap
 from cag.abm.attributes.trait import TraitLevelMap
-from cag.abm.attributes.opinion import PACKAGE_SCOPE, ordinal_score
+from cag.abm.attributes.opinion_metrics import ordinal_score
+from cag.abm.attributes.opinion_policy import PACKAGE_SCOPE
 # Political-exposure vocabularies (target marginals + affinity weights) and
 # their resolvers now live in cag.abm.config.exposure. They are imported
 # here and re-exported so the affinity scoring / assignment logic below and

@@ -159,6 +159,17 @@ execution paths.
 
 ## Cross-Repository Refactoring
 
+### Opinion attribute modules
+
+Opinion concerns are split by responsibility:
+- `cag.abm.attributes.opinion_policy`: policy identity/order/scope and short labels.
+- `cag.abm.attributes.opinion_survey`: survey questions, source columns, response scale, and numeric conversions.
+- `cag.abm.attributes.opinion_metrics`: package index and scoring helpers.
+
+Imports from the old `cag.abm.attributes.opinion` path are no longer supported.
+Externally created pickle artifacts that persisted `ClimatePolicyID` objects
+from the old module path may require migration before deserialization.
+
 For work that moves reusable CAG capabilities into GABM, follow the
 [CAG to GABM Refactor Plan](documentation/planning/GABM_Refactor_Plan.md). It records the published
 dependency audit, ownership boundaries, implementation sequence, and validation

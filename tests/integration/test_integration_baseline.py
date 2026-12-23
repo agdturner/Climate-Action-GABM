@@ -27,9 +27,10 @@ from cag.abm.attributes.trait import (
     HIGH, LOW, MODERATE, ConformTradMap, EDOMap, OpennessMap, RWAMap,
     SDOMap, SelfEnhMap, SelfTranscMap,
 )
-from cag.abm.attributes.opinion import (
-    ALL_CLIMATE_POLICIES, ClimatePolicyID, SURVEY_COLUMN_MAP,
+from cag.abm.attributes.opinion_policy import ALL_CLIMATE_POLICIES, ClimatePolicyID
+from cag.abm.attributes.opinion_survey import (
     PRO_CLIMATE_INDEX_COLUMN,
+    SURVEY_COLUMN_MAP,
 )
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
 from cag.abm.attributes.region import RegionID, REGION_DESCRIPTIONS

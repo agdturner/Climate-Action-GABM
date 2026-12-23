@@ -195,7 +195,7 @@ class TestDebiasedSurvey(unittest.TestCase):
 
     def test_exact_survey_requests_options_and_recording_order(self):
         from cag.abm import agent as agent_module
-        from cag.abm.attributes.opinion import ClimatePolicyID, PACKAGE_SCOPE
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID, PACKAGE_SCOPE
 
         citizen = self._make_citizen()
         citizen._capture_prompts = True
@@ -271,7 +271,7 @@ class TestDebiasedSurvey(unittest.TestCase):
             )
 
     def test_transport_failure_preserves_only_completed_survey_state(self):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
 
         policy = ClimatePolicyID.BAN_PETROL_CARS
         for failure_call in (1, 2):
@@ -302,14 +302,14 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Some reasoning about factors.", "D"])
     def test_debias_true_two_calls(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         citizen.administer_survey(ClimatePolicyID.BAN_PETROL_CARS, day=0)
         self.assertEqual(mock_send.call_count, 2)
 
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Reasoning text.", "E"])
     def test_debias_step1_has_anti_sycophancy(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         citizen.administer_survey(ClimatePolicyID.BAN_PETROL_CARS, day=0)
         step1_user_prompt = mock_send.call_args_list[0][1].get("user_prompt",
                             mock_send.call_args_list[0][0][1] if len(mock_send.call_args_list[0][0]) > 1 else "")
@@ -319,7 +319,7 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Agent reasoning about policy.", "F"])
     def test_debias_step2_has_reasoning(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         citizen.administer_survey(ClimatePolicyID.BAN_PETROL_CARS, day=0)
         step2_system_prompt = mock_send.call_args_list[1][0][0]
         self.assertIn("Agent reasoning about policy.", step2_system_prompt)
@@ -328,7 +328,7 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Reasoning.", "C"])
     def test_debias_returns_same_type(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         result = citizen.administer_survey(ClimatePolicyID.BAN_PETROL_CARS, day=0)
         self.assertIsInstance(result, tuple)
         self.assertEqual(len(result), 2)
@@ -340,7 +340,7 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Reasoning.", "B"])
     def test_debias_appends_history(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen.administer_survey(policy, day=0)
         self.assertIn(policy, citizen.opinion_history)
@@ -349,7 +349,7 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["My reasoning text.", "G"])
     def test_debias_stores_reasoning(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen.administer_survey(policy, day=0)
         self.assertIn(policy, citizen.survey_reasoning)
@@ -359,7 +359,7 @@ class TestDebiasedSurvey(unittest.TestCase):
     @mock.patch("cag.abm.agent.send_chat", side_effect=["Some reasoning.", "G. Strongly support"])
     def test_debias_stores_raw_response(self, mock_send):
         citizen = self._make_citizen()
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen.administer_survey(policy, day=2)
         self.assertIn(policy, citizen.survey_raw_response)
@@ -381,21 +381,21 @@ class TestDay0Seeding(unittest.TestCase):
 
     @mock.patch("cag.abm.agent.send_chat")
     def test_seed_from_ground_truth_no_llm_call(self, mock_send):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         citizen = self._make_citizen(raw_value=6.0)
         gt = citizen.seed_opinion_from_ground_truth(ClimatePolicyID.BAN_PETROL_CARS, day=0)
         self.assertEqual(mock_send.call_count, 0)
         self.assertEqual(gt, 2)
 
     def test_seed_from_ground_truth_writes_history(self):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen = self._make_citizen(raw_value=2.0)
         citizen.seed_opinion_from_ground_truth(policy, day=0)
         self.assertEqual(citizen.opinion_history[policy], [(0, -2)])
 
     def test_seed_from_ground_truth_appends_no_overwrite(self):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen = self._make_citizen(raw_value=5.0)
         citizen.opinion_history[policy] = [(-1, 0)]  # pretend prior entry
@@ -404,7 +404,7 @@ class TestDay0Seeding(unittest.TestCase):
 
     @mock.patch("cag.abm.agent.send_chat", return_value="My reasoning.")
     def test_seed_with_rationale_one_llm_call(self, mock_send):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         citizen = self._make_citizen(raw_value=6.0)
         gt, rationale = citizen.seed_opinion_with_rationale(
             ClimatePolicyID.BAN_PETROL_CARS, day=0,
@@ -415,7 +415,7 @@ class TestDay0Seeding(unittest.TestCase):
 
     @mock.patch("cag.abm.agent.send_chat", return_value="My reasoning.")
     def test_seed_with_rationale_writes_history_and_reasoning(self, mock_send):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen = self._make_citizen(raw_value=7.0)
         citizen.seed_opinion_with_rationale(policy, day=0)
@@ -424,7 +424,7 @@ class TestDay0Seeding(unittest.TestCase):
 
     @mock.patch("cag.abm.agent.send_chat", return_value="Reasoning text.")
     def test_seed_with_rationale_prompt_mentions_response_label(self, mock_send):
-        from cag.abm.attributes.opinion import ClimatePolicyID
+        from cag.abm.attributes.opinion_policy import ClimatePolicyID
         policy = ClimatePolicyID.BAN_PETROL_CARS
         citizen = self._make_citizen(raw_value=6.0)  # numeric +2 → "Somewhat support"
         citizen.seed_opinion_with_rationale(policy, day=0)
