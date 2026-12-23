@@ -7,7 +7,7 @@ A reader-friendly tour of every prompt the simulation sends to the LLM and of th
 
 **Supersedes:** [Prompts_and_Personas_Guide.md](https://github.com/compolis/Climate-Action-GABM/blob/main/documentation/archive/Prompts_and_Personas_Guide.md). The V1 guide is preserved with a banner for historical reference of the earliest prompts.
 
-**Every quoted prompt below exactly matches the template in code** ([src/cag/abm/agent.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py), [src/cag/abm/attributes/opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py) as of this commit). Nothing is paraphrased.
+**Every quoted prompt below exactly matches the template in code** ([src/cag/abm/agent.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py), [src/cag/abm/attributes/opinion.py](../../src/cag/abm/attributes/opinion.py) as of this commit). Nothing is paraphrased.
 
 ---
 
@@ -66,7 +66,7 @@ The prompt is built from up to **six** sections, in this order (empty ones are s
 5. **Your considered position in recent days** — the agent's own end-of-day survey reasoning for the *question-scope* policy on `d-1` and `d`, bulleted as `- Day k — <short label>: <text>`. This is the "what did I decide about *this* policy yesterday and today" companion to the cross-policy summaries above. Built by `_section_recent_own_reasoning()`.
 6. **Your answers so far in today's survey** (package mode only) — when the model is part-way through today's six-policy survey, the positions it has already given today on the *other* policies, as `- <short label>: <phrase>. (Why: <today's reasoning>)`. This lets the model keep its package internally consistent. Built by `_section_today_so_far()`.
 
-The short policy labels in sections 2, 5 and 6 come from `SURVEY_SHORT_LABELS` in [`opinion.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py) (≤ 5 words per policy), which replaced the old `SURVEY_QUESTIONS[pid][:60]` truncation — that produced six identical-looking labels, because every policy question starts with the same 84-character preamble.
+The short policy labels in sections 2, 5 and 6 come from `SURVEY_SHORT_LABELS` in [`opinion.py`](../../src/cag/abm/attributes/opinion.py) (≤ 5 words per policy), which replaced the old `SURVEY_QUESTIONS[pid][:60]` truncation — that produced six identical-looking labels, because every policy question starts with the same 84-character preamble.
 
 > **What changed from the earlier version of this guide.** The old layer had five sections and ended with a separate `"Remember who you are: …"` reminder line; it also crammed *all six* Day-0 rationales into one block regardless of which policy was being asked. The reminder line is gone and the persona now appears once at the top. The Day-0 anchor (section 2) now has the two-form behaviour described above: focused on the asked policy at survey time, package-wide during peer messaging / reflection. For the deeper "why" of this design, see [Code_Tour.md](Code_Tour.md) §5.1 and Appendix B, and §20 of [Model_Design.md](Model_Design.md).
 
@@ -386,7 +386,7 @@ Three things to notice:
 | Day-0 anchoring | [`src/cag/abm/agent.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py) | `seed_opinion_from_ground_truth`, `seed_opinion_with_rationale` |
 | Political-agent briefs + broadcast prompts | [`src/cag/abm/agent.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py) | `_DEFAULT_PRO_CLIMATE_PROMPT`, `_DEFAULT_ANTI_CLIMATE_PROMPT`, `PoliticalAgent.generate_message`, `PoliticalAgent.generate_package_message` |
 | Memory compression | [`src/cag/abm/agent.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py) | `compress_memories`, `compress_daily_memory`, `manage_memory` |
-| Policy text + response scale + short labels | [`src/cag/abm/attributes/opinion.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py) | `SURVEY_QUESTIONS`, `SURVEY_SHORT_LABELS`, `RESPONSE_LABELS`, `RESPONSE_SCALE` |
+| Policy text + response scale + short labels | [`src/cag/abm/attributes/opinion.py`](../../src/cag/abm/attributes/opinion.py) | `SURVEY_QUESTIONS`, `SURVEY_SHORT_LABELS`, `RESPONSE_LABELS`, `RESPONSE_SCALE` |
 
 ---
 

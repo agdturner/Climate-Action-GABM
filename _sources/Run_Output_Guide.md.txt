@@ -49,7 +49,7 @@ Day 0 is special: **`day0_anchor = "ground_truth_with_rationale"`**. Day-0 opini
 
 ## 3. The 6 climate policies & the opinion scale
 
-Throughout the CSVs, policies appear as the string `ClimatePolicyID(N)` where `N` is 1–6. Mapping (from [`src/cag/abm/attributes/opinion.py`](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py)):
+Throughout the CSVs, policies appear as the string `ClimatePolicyID(N)` where `N` is 1–6. Mapping (from [`src/cag/abm/attributes/opinion.py`](../../src/cag/abm/attributes/opinion.py)):
 
 | ID | Short name | Survey question (paraphrased) |
 |---|---|---|

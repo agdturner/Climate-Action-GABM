@@ -152,9 +152,13 @@ returned verbatim, bypassing the real attributes entirely.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="cag.abm.agent.SurveyedCitizen.get_trait_profile">
-<span class="sig-name descname"><span class="pre">get_trait_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.agent.SurveyedCitizen.get_trait_profile" title="Link to this definition"></a></dt>
-<dd><p>Return this agent’s value-profile as GABM-style traits.</p>
+<dt class="sig sig-object py" id="cag.abm.agent.SurveyedCitizen.get_survey_profile">
+<span class="sig-name descname"><span class="pre">get_survey_profile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#cag.abm.agent.SurveyedCitizen.get_survey_profile" title="Link to this definition"></a></dt>
+<dd><p>Return a snapshot of stored survey-construct ordinal levels.</p>
+<p>The exported values are the citizen’s currently stored ordinal-level
+fields and are returned unchanged (for example: enum members, integers,
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, or arbitrary numeric values). They are not transformed from
+original continuous survey scores.</p>
 </dd></dl>
 
 <dl class="py method">

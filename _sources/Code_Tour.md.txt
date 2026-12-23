@@ -142,10 +142,10 @@ delegate while preserving their existing signatures and exact output.
 
 These are small, mostly-static, and you'll rarely touch them unless you add a policy or a demographic.
 
-> **[src/cag/abm/attributes/opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py)** *(~190 ln)* — the six policies, the A–G (−3…+3) scale, the package index.
+> **[src/cag/abm/attributes/opinion.py](../../src/cag/abm/attributes/opinion.py)** *(~190 ln)* — the six policies, the A–G (−3…+3) scale, the package index.
 >   **Staying?** `ClimatePolicyID` is the six-value enum; `PACKAGE_SCOPE` is the sentinel string for "the bundle, not one policy"; `survey_to_numeric` converts YouGov's 1–7 to the centred scale; `compute_package_index` averages the six. `SURVEY_QUESTIONS` / `SURVEY_COLUMN_MAP` / `SURVEY_SHORT_LABELS` are the four add-points for a new policy. **Heads-up:** `clamp_opinion_shift` is defined here but **never called** anywhere — dead code (see [§5.5](#55-the-cruft-and-the-gotchas)).
 
-> **[src/cag/abm/attributes/trait.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/trait.py)** *(~270 ln)* — value-scale maps (Schwartz, SDO, RWA) → the sentences describing a citizen's worldview, plus trait-level adapters (`level_to_trait`, `build_trait_profile`) for GABM alignment. (Earlier revisions used `narratives.py` for this vocabulary.)
+> **[src/cag/abm/attributes/trait.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/trait.py)** *(~170 ln)* — value-scale maps (Schwartz, SDO, RWA) and ordinal rescaling helpers (`rescale_1_6`, `rescale_1_7`) used during survey ingestion. Affinity scoring then consumes the stored ordinal levels on each citizen. Persona wording comes from these level-description maps, while [SurveyedCitizen.get_survey_profile()](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/agent.py) now exports a seven-key snapshot of stored ordinal levels (not original continuous scores). (Earlier revisions used `narratives.py` for this vocabulary.)
 
 > **[src/cag/abm/attributes/](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes) — the demographic maps** — `politics.py`, `region.py`, `education.py`, `income.py`, `family.py`, `ethnicity.py`: one small ID→string table each, used to write persona text.
 
@@ -213,7 +213,7 @@ The default `communication_mode="package"` means all six policies are broadcast 
 
 The most valuable thing this doc can tell you is what to *ignore*:
 
-- **`clamp_opinion_shift` is dead.** It's defined in [opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py) but called nowhere. Opinions shift freely — the model moves each citizen as far as its own answer implies. (The earlier design clamped to ±1/day; that's gone.)
+- **`clamp_opinion_shift` is dead.** It's defined in [opinion.py](../../src/cag/abm/attributes/opinion.py) but called nowhere. Opinions shift freely — the model moves each citizen as far as its own answer implies. (The earlier design clamped to ±1/day; that's gone.)
 - **`environment.py` is secretly two files** — the nation *and* the affinity-scoring/exposure machinery. When it feels like two unrelated things, that's because it is.
 - **`day0_anchor` (the SIM_CONFIG key) ≠ the §2 anchor section.** The config key chooses how Day 0 is *seeded* (`llm_survey` / `ground_truth` / `ground_truth_with_rationale`); §2 in `assemble_context` is the text that seeding produces. Same word, two jobs.
 - **Peer messaging is simultaneous** — all messages are generated, *then* delivered — so don't look for a within-phase ordering effect; there isn't one.
@@ -225,7 +225,7 @@ The most valuable thing this doc can tell you is what to *ignore*:
 
 A reverse index for common tasks.
 
-- **Add a 7th policy** → [opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py): four add-points (the `ClimatePolicyID` enum, `SURVEY_COLUMN_MAP`, `SURVEY_QUESTIONS`, `SURVEY_SHORT_LABELS`), then add at least one message per `(side, new-policy)` to the message CSV. Everything downstream picks it up via `ALL_CLIMATE_POLICIES`.
+- **Add a 7th policy** → [opinion.py](../../src/cag/abm/attributes/opinion.py): four add-points (the `ClimatePolicyID` enum, `SURVEY_COLUMN_MAP`, `SURVEY_QUESTIONS`, `SURVEY_SHORT_LABELS`), then add at least one message per `(side, new-policy)` to the message CSV. Everything downstream picks it up via `ALL_CLIMATE_POLICIES`.
 - **Swap LLM provider** → set `llm_provider` and `llm_model` (and `local_base_url` for `local`). Per-backend quirks live in `_resolve_model_profile` in [io/llm.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/io/llm.py).
 - **Change who hears whom** → tune the exposure targets/weights in [environment.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/environment.py), or pass `--exposure-targets` / `--affinity-weights` (a preset name or a literal JSON dict).
 - **Trace one agent end to end** → find its ID in `agent_attributes.csv`, filter `agent_timeline.csv` to it (sorted by `sim_step` in true order), and cross-reference `survey_assembled_context.csv` for the exact prompt of any survey.

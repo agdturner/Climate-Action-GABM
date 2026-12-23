@@ -137,6 +137,106 @@
 <p>A summary of changes are documented in this file.</p>
 <section id="unreleased">
 <h2>[Unreleased]<a class="headerlink" href="#unreleased" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Prepared CAG for published GABM 0.9.0.</strong> Updated runtime, development,
+packaging, and environment manifests from <code class="docutils literal notranslate"><span class="pre">gabm~=0.8.0</span></code> to <code class="docutils literal notranslate"><span class="pre">gabm~=0.9.0</span></code>,
+including quickstart/developer guidance for validating against the published
+PyPI artifact in a clean non-editable environment.</p></li>
+<li><p><strong>Survey-profile API replacement (breaking API change).</strong> CAG now exposes
+survey construct levels through <code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_survey_profile()</span></code>,
+returning a new dictionary snapshot with keys <code class="docutils literal notranslate"><span class="pre">selftransc</span></code>, <code class="docutils literal notranslate"><span class="pre">selfenh</span></code>,
+<code class="docutils literal notranslate"><span class="pre">openness</span></code>, <code class="docutils literal notranslate"><span class="pre">conformtrad</span></code>, <code class="docutils literal notranslate"><span class="pre">sdo</span></code>, <code class="docutils literal notranslate"><span class="pre">edo</span></code>, and <code class="docutils literal notranslate"><span class="pre">rwa</span></code>. Values are exported
+exactly as stored ordinal-level fields (including enum members, integers,
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, and arbitrary numerics). Trait descriptions remain external CAG
+mappings (<code class="docutils literal notranslate"><span class="pre">selftransc_map</span></code>, <code class="docutils literal notranslate"><span class="pre">selfenh_map</span></code>, <code class="docutils literal notranslate"><span class="pre">openness_map</span></code>, <code class="docutils literal notranslate"><span class="pre">conformtrad_map</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sdo_map</span></code>, <code class="docutils literal notranslate"><span class="pre">edo_map</span></code>, <code class="docutils literal notranslate"><span class="pre">rwa_map</span></code>) used by persona rendering.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_trait_profile()</span></code> and bridge-only
+trait-topic IDs/functions were removed; callers must switch to
+<code class="docutils literal notranslate"><span class="pre">get_survey_profile()</span></code> and, where needed, consume level-description maps
+explicitly.
+<strong>Compatibility note:</strong> this release documents an API break; it does not
+guarantee compatibility for externally serialized bridge-return structures or
+for all external pickle workflows.
+<strong>RWA documentation note:</strong> processed survey documentation labels the derived
+RWA index as continuous 1–6, but item-level derivation is not independently
+verified here.
+<strong>Validation note:</strong> this survey-profile change most recently passed targeted
+and integration checks as <strong>110 passed, 2 subtests passed</strong> against local
+editable CAG and GABM checkouts with unrelated uncommitted edits present
+(dirty working trees), not clean committed snapshots. This is distinct from
+the earlier survey-profile validation run (<strong>108 passed, 2 subtests passed</strong>)
+and from the prior trait-migration validation result (<strong>106 passed, 2
+subtests passed</strong>).</p></li>
+<li><p><strong>Opinion module responsibility split (breaking import-path change).</strong>
+Opinion concerns are now split into:
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_policy</span></code> (policy IDs/order/scope/short labels),
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_survey</span></code> (question text, survey columns,
+response scale, and numeric conversions), and
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_metrics</span></code> (package index and scoring helpers).
+<strong>Migration note:</strong> imports from <code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion</span></code> must be
+updated to one or more of the new modules. Runtime behavior is preserved:
+policy IDs/order, wording, conversions, outputs, deterministic policy-order
+shuffle, and the active end-of-day path still does not apply clamping.
+External pickle artifacts that persisted <code class="docutils literal notranslate"><span class="pre">ClimatePolicyID</span></code> objects from the
+old module path (<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion</span></code>) may not deserialize without
+migration because the enum class now lives in
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_policy</span></code>.</p></li>
+<li><p><strong>Education mapping simplification (breaking, CAG-only).</strong> CAG now uses a
+single canonical education codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.education_descriptions:</span> <span class="pre">Mapping[EducationID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs. Unknown-education suppression is now ID-based
+(<code class="docutils literal notranslate"><span class="pre">EducationID.UNKNOWN</span></code>), not description-text based.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">education_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">education_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.</p></li>
+<li><p><strong>Ethnicity mapping simplification (breaking, CAG-only).</strong> CAG now uses a
+single canonical ethnicity codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.ethnicity_descriptions:</span> <span class="pre">Mapping[EthnicityID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs. Ethnicity suppression is now ID-based
+(<code class="docutils literal notranslate"><span class="pre">EthnicityID.UNKNOWN</span></code> and <code class="docutils literal notranslate"><span class="pre">EthnicityID.OTHER</span></code>), not description-text based.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">ethnicity_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">ethnicity_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.</p></li>
+<li><p><strong>Family mapping simplification (breaking, CAG-only).</strong> CAG now uses a
+single canonical family codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.family_descriptions:</span> <span class="pre">Mapping[FamilyID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs. Family suppression is now ID-based (<code class="docutils literal notranslate"><span class="pre">FamilyID.UNKNOWN</span></code>), not
+description-text based.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">family_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">family_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.</p></li>
+<li><p><strong>Income mapping simplification (breaking, CAG + local GABM integration).</strong>
+CAG now uses a single canonical income codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.income_descriptions:</span> <span class="pre">Mapping[IncomeID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs. Income suppression is now ID-based (<code class="docutils literal notranslate"><span class="pre">IncomeID.UNKNOWN</span></code>), not
+description-text based.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">income_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">income_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.</p></li>
+<li><p><strong>Gender mapping simplification (breaking, CAG + local GABM integration).</strong>
+CAG now uses a single canonical gender codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.gender_descriptions:</span> <span class="pre">Mapping[GenderID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">gender_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">gender_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.</p></li>
+<li><p><strong>Region mapping simplification (breaking, CAG + local GABM integration).</strong>
+CAG now uses a single canonical region codebook interface:
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.region_descriptions:</span> <span class="pre">Mapping[RegionID,</span> <span class="pre">str]</span></code>.
+Persona/rendering code performs direct ID lookup and raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> for
+unmapped IDs.
+<strong>Migration note:</strong> <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">region_map=</span></code> in
+its constructor; callers must pass <code class="docutils literal notranslate"><span class="pre">region_descriptions=</span></code> and update any
+legacy <code class="docutils literal notranslate"><span class="pre">.description</span></code> object-map usage to direct string mapping access.
+This also changes the unmapped-region runtime failure in persona rendering
+from an attribute dereference <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> (<code class="docutils literal notranslate"><span class="pre">None.description</span></code>) to
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> on missing region IDs.</p></li>
+</ul>
 </section>
 <section id="v0-11-0">
 <span id="v0110"></span><h2>[v0.11.0]<a class="headerlink" href="#v0-11-0" title="Link to this heading"></a></h2>
@@ -167,7 +267,7 @@ attribute identifier types in
 <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/ethnicity.py">ethnicity.py</a>,
 <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/politics.py">politics.py</a>,
 <a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/trait.py">trait.py</a>, and
-<a class="reference external" href="https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py">opinion.py</a> to Enum-backed IDs. Removed
+<a class="reference external" href="src/cag/abm/attributes/opinion.py"><span class="xref myst">opinion.py</span></a> to Enum-backed IDs. Removed
 the temporary keyword-constructor compatibility shim and now require
 positional Enum construction (for example <code class="docutils literal notranslate"><span class="pre">PoliticsID(4)</span></code>); as a pre-1.0
 package this intentional API break is accepted. This keeps CAG codebooks and

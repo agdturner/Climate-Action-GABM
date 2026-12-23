@@ -168,6 +168,20 @@ Keep <code class="docutils literal notranslate"><span class="pre">src/cag/io/sur
 generic runtime helpers (for example response normalization/mapping) as
 potential future GABM extraction candidates only after this boundary is
 validated.</p></li>
+<li><p>Resume plan for the next bounded refactor slice:</p>
+<ol class="arabic simple">
+<li><p>Reassess module placement for survey-runtime concerns currently under
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes</span></code> (notably opinion survey/metrics responsibilities),
+while preserving policy identity boundaries.</p></li>
+<li><p>Reconsider naming/structure around <code class="docutils literal notranslate"><span class="pre">trait.py</span></code> so survey-derived
+values/worldview constructs are not conflated with GABM “trait” semantics.</p></li>
+<li><p>Treat each move as behaviour-preserving unless separately approved:
+preserve survey conversions, custom descriptions, persona wording/order,
+and affinity scoring behaviour.</p></li>
+<li><p>Gate each step with the focused parity suite plus affinity tests, and
+record whether evidence was gathered from clean or dirty checkouts.</p></li>
+</ol>
+</li>
 <li><p>Evaluate reusable memory, checkpoint, and experiment infrastructure only
 after the preceding bounded slices demonstrate a useful API boundary.</p></li>
 <li><p>Checkpoint continuation now persists offline message-pool cursors and

@@ -125,12 +125,11 @@
              
   <section id="module-cag.abm.attributes.family">
 <span id="cag-abm-attributes-family-module"></span><h1>cag.abm.attributes.family module<a class="headerlink" href="#module-cag.abm.attributes.family" title="Link to this heading"></a></h1>
-<p>Family module for Climate-Action-GABM.</p>
+<p>Family attribute definitions.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">FamilyID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
-<p>Identifier for the survey’s parenthood categories.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cag.abm.attributes.family.FamilyID.UNKNOWN">
 <span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.family.FamilyID.UNKNOWN" title="Link to this definition"></a></dt>
@@ -148,18 +147,10 @@
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="cag.abm.attributes.family.Family">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">Family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#cag.abm.attributes.family.FamilyID" title="cag.abm.attributes.family.FamilyID"><span class="pre">FamilyID</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.family.Family" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttribute</span></code></p>
-<p>A parenthood category and its persona description.</p>
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="cag.abm.attributes.family.SurveyFamilyMap">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">SurveyFamilyMap</span></span><a class="headerlink" href="#cag.abm.attributes.family.SurveyFamilyMap" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
-<p>A mapping of survey family IDs to Family attributes.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.family.ensure_family_descriptions">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.family.</span></span><span class="sig-name descname"><span class="pre">ensure_family_descriptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">descriptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#cag.abm.attributes.family.FamilyID" title="cag.abm.attributes.family.FamilyID"><span class="pre">FamilyID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#cag.abm.attributes.family.FamilyID" title="cag.abm.attributes.family.FamilyID"><span class="pre">FamilyID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#cag.abm.attributes.family.ensure_family_descriptions" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical family description mapping.</p>
 </dd></dl>
 
 </section>

@@ -2099,7 +2099,7 @@ The bug was silent. Per-day inertia metrics looked plausible (the LLM is anchore
 
 ### 23.3 Fix
 
-Both `administer_survey()` and `run_end_of_day_survey()` now branch on `communication_mode`. In package mode they pass `PACKAGE_SCOPE` (the canonical union key from [src/cag/abm/attributes/opinion.py](https://github.com/compolis/Climate-Action-GABM/blob/main/src/cag/abm/attributes/opinion.py)) to `assemble_context()`. In single-policy mode the call is unchanged.
+Both `administer_survey()` and `run_end_of_day_survey()` now branch on `communication_mode`. In package mode they pass `PACKAGE_SCOPE` (the canonical union key from [src/cag/abm/attributes/opinion.py](../../src/cag/abm/attributes/opinion.py)) to `assemble_context()`. In single-policy mode the call is unchanged.
 
 ### 23.4 Validation
 

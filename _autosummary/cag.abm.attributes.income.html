@@ -19,7 +19,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="cag.abm.attributes.opinion module" href="cag.abm.attributes.opinion.html" />
+    <link rel="next" title="cag.abm.attributes.opinion_metrics module" href="cag.abm.attributes.opinion_metrics.html" />
     <link rel="prev" title="cag.abm.attributes.family module" href="cag.abm.attributes.family.html" /> 
 </head>
 
@@ -125,12 +125,11 @@
              
   <section id="module-cag.abm.attributes.income">
 <span id="cag-abm-attributes-income-module"></span><h1>cag.abm.attributes.income module<a class="headerlink" href="#module-cag.abm.attributes.income" title="Link to this heading"></a></h1>
-<p>Income module for Climate-Action-GABM.</p>
+<p>Income attribute definitions.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">IncomeID</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeID</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
-<p>Identifier for CAG’s survey income categories, not GABM’s codebook.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="cag.abm.attributes.income.IncomeID.UNKNOWN">
 <span class="sig-name descname"><span class="pre">UNKNOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#cag.abm.attributes.income.IncomeID.UNKNOWN" title="Link to this definition"></a></dt>
@@ -213,11 +212,10 @@
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="cag.abm.attributes.income.SurveyIncomeMap">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">SurveyIncomeMap</span></span><a class="headerlink" href="#cag.abm.attributes.income.SurveyIncomeMap" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">GABMAttributeMap</span></code></p>
-<p>A mapping of survey Income IDs to Income attributes.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="cag.abm.attributes.income.ensure_income_descriptions">
+<span class="sig-prename descclassname"><span class="pre">cag.abm.attributes.income.</span></span><span class="sig-name descname"><span class="pre">ensure_income_descriptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">descriptions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#cag.abm.attributes.income.IncomeID" title="cag.abm.attributes.income.IncomeID"><span class="pre">IncomeID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#cag.abm.attributes.income.IncomeID" title="cag.abm.attributes.income.IncomeID"><span class="pre">IncomeID</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#cag.abm.attributes.income.ensure_income_descriptions" title="Link to this definition"></a></dt>
+<dd><p>Return the canonical income description mapping.</p>
 </dd></dl>
 
 </section>
@@ -227,7 +225,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="cag.abm.attributes.family.html" class="btn btn-neutral float-left" title="cag.abm.attributes.family module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="cag.abm.attributes.opinion.html" class="btn btn-neutral float-right" title="cag.abm.attributes.opinion module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="cag.abm.attributes.opinion_metrics.html" class="btn btn-neutral float-right" title="cag.abm.attributes.opinion_metrics module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

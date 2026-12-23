@@ -63,11 +63,14 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#operator-run-ladder">Operator Run Ladder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#cross-repository-refactoring">Cross-Repository Refactoring</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opinion-attribute-modules">Opinion attribute modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#survey-profile-contract">Survey profile contract</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#local-development-loop">Local development loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#reproducible-integration-outside-the-workspace">Reproducible integration outside the workspace</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#packaging-milestones-and-batched-releases">Packaging milestones and batched releases</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#refactor-restart-checklist">Refactor Restart Checklist</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#python-package-entry-point">Python Package Entry Point</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#makefile-targets">Makefile Targets</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#target-chaining-dry-and-consistency">Target Chaining, DRY, and Consistency</a></li>
@@ -166,6 +169,7 @@
 <li><p><a class="reference internal" href="#testing">Testing</a></p></li>
 <li><p><a class="reference internal" href="#operator-run-ladder">Operator Run Ladder</a></p></li>
 <li><p><a class="reference internal" href="#cross-repository-refactoring">Cross-Repository Refactoring</a></p></li>
+<li><p><a class="reference internal" href="#refactor-restart-checklist">Refactor Restart Checklist</a></p></li>
 <li><p><a class="reference internal" href="#python-package-entry-point">Python Package Entry Point</a></p></li>
 <li><p><a class="reference internal" href="#makefile-targets">Makefile Targets</a></p></li>
 <li><p><a class="reference internal" href="#developing-documentation">Developing Documentation</a></p></li>
@@ -329,6 +333,29 @@ execution paths.</p>
 </section>
 <section id="cross-repository-refactoring">
 <h2>Cross-Repository Refactoring<a class="headerlink" href="#cross-repository-refactoring" title="Link to this heading"></a></h2>
+<section id="opinion-attribute-modules">
+<h3>Opinion attribute modules<a class="headerlink" href="#opinion-attribute-modules" title="Link to this heading"></a></h3>
+<p>Opinion concerns are split by responsibility:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_policy</span></code>: policy identity/order/scope and short labels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_survey</span></code>: survey questions, source columns, response scale, and numeric conversions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion_metrics</span></code>: package index and scoring helpers.</p></li>
+</ul>
+<p>Imports from the old <code class="docutils literal notranslate"><span class="pre">cag.abm.attributes.opinion</span></code> path are no longer supported.
+Externally created pickle artifacts that persisted <code class="docutils literal notranslate"><span class="pre">ClimatePolicyID</span></code> objects
+from the old module path may require migration before deserialization.</p>
+</section>
+<section id="survey-profile-contract">
+<h3>Survey profile contract<a class="headerlink" href="#survey-profile-contract" title="Link to this heading"></a></h3>
+<p>CAG now exposes survey-construct levels via
+<code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_survey_profile()</span></code>, which returns a new dictionary
+snapshot with seven string keys:
+<code class="docutils literal notranslate"><span class="pre">selftransc</span></code>, <code class="docutils literal notranslate"><span class="pre">selfenh</span></code>, <code class="docutils literal notranslate"><span class="pre">openness</span></code>, <code class="docutils literal notranslate"><span class="pre">conformtrad</span></code>, <code class="docutils literal notranslate"><span class="pre">sdo</span></code>, <code class="docutils literal notranslate"><span class="pre">edo</span></code>, <code class="docutils literal notranslate"><span class="pre">rwa</span></code>.</p>
+<p>Each exported value is the stored ordinal-level field value unchanged
+(including enum members, integers, <code class="docutils literal notranslate"><span class="pre">None</span></code>, and arbitrary numerics). These are
+stored ordinal levels, not original continuous survey scores.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.get_trait_profile()</span></code> and bridge-only topic IDs/functions were
+removed. Update imports and callers accordingly.</p>
 <p>For work that moves reusable CAG capabilities into GABM, follow the
 <a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">CAG to GABM Refactor Plan</span></a>. It records the published
 dependency audit, ownership boundaries, implementation sequence, and validation
@@ -341,6 +368,7 @@ loop from packaging validation and release: a small extraction does not require
 an immediate PyPI release.
 Do not change prompts, random-number usage, cache policy, output schemas, or
 checkpoint/resume behaviour incidentally during extraction.</p>
+</section>
 <section id="local-development-loop">
 <h3>Local development loop<a class="headerlink" href="#local-development-loop" title="Link to this heading"></a></h3>
 <p>Use adjacent CAG and GABM checkouts on focused feature branches. From the CAG
@@ -409,19 +437,184 @@ change. Then update all CAG production manifests, validate the actual PyPI
 artifact without source overrides, and merge the dependent CAG integration.
 Keep the original golden fixtures unless an intentional behaviour change is
 separately approved.</p>
-<p>For the planned GABM 0.8.0 upgrade, note that the current <code class="docutils literal notranslate"><span class="pre">gabm~=0.7.2</span></code>
-constraint does not allow 0.8.0. A Git tag alone does not establish that the
-package is available on PyPI: verify the intended artifact is published before
-making CAG depend on it. Update the relevant runtime, development, packaging,
-and environment manifests together, then check the resolved GABM version and
-import path in a clean environment without an editable install or source
-override. Run focused attribute/codebook tests and the relevant CAG regression
-suite, preserving survey IDs and descriptions unless a change is intentional.</p>
+<p>For published-dependency upgrades (for example to GABM 0.9.0), verify the
+intended artifact is available on PyPI before changing CAG constraints. Update
+the relevant runtime, development, packaging, and environment manifests
+together, then check the resolved GABM version and import path in a clean
+environment without an editable install or source override. Run focused
+attribute/codebook tests and the relevant CAG regression suite, preserving
+survey IDs and descriptions unless a change is intentional.
+For CAG education specifically, the intended runtime representation is now a
+typed <code class="docutils literal notranslate"><span class="pre">Mapping[EducationID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.education_descriptions</span></code>. This is now the sole supported public
+education mapping field in CAG.</p>
+<p>Breaking-change policy for education mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">education_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">education_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">EducationID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>Unknown-education suppression is ID-based (<code class="docutils literal notranslate"><span class="pre">EducationID.UNKNOWN</span></code>), not
+description-text based.</p></li>
+<li><p>There is no separate runtime invariant that <code class="docutils literal notranslate"><span class="pre">EducationID.UNKNOWN</span></code> must be
+present in every mapping. If a caller omits it and then renders a citizen
+with <code class="docutils literal notranslate"><span class="pre">education_id</span> <span class="pre">==</span> <span class="pre">EducationID.UNKNOWN</span></code>, the direct lookup raises
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
+<p>For CAG ethnicity specifically, the intended runtime representation is a typed
+<code class="docutils literal notranslate"><span class="pre">Mapping[EthnicityID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.ethnicity_descriptions</span></code>. This is now the sole supported public
+ethnicity mapping field in CAG.</p>
+</section>
+</section>
+<section id="refactor-restart-checklist">
+<h2>Refactor Restart Checklist<a class="headerlink" href="#refactor-restart-checklist" title="Link to this heading"></a></h2>
+<p>Use this quick checklist when resuming after a pause, before making further
+module moves or API changes.</p>
+<ol class="arabic">
+<li><p><strong>Confirm environment and dependency source</strong></p>
+<ul>
+<li><p>Use a clean published-package environment (currently <code class="docutils literal notranslate"><span class="pre">cag-pypi-090</span></code>).</p></li>
+<li><p>Verify <code class="docutils literal notranslate"><span class="pre">gabm</span></code> import path and version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import gabm, importlib.metadata as md; print(gabm.__file__); print(md.version('gabm'))"</span>
+</pre></div>
+</div>
+</li>
+<li><p>Expected: <code class="docutils literal notranslate"><span class="pre">site-packages/.../gabm</span></code> and version <code class="docutils literal notranslate"><span class="pre">0.9.0</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Preserve active behaviour invariants</strong></p>
+<ul class="simple">
+<li><p>Keep survey conversion rules unchanged (<code class="docutils literal notranslate"><span class="pre">rescale_1_6</span></code>, <code class="docutils literal notranslate"><span class="pre">rescale_1_7</span></code>).</p></li>
+<li><p>Keep persona values wording and ordering unchanged.</p></li>
+<li><p>Keep affinity scoring inputs/weight application unchanged.</p></li>
+<li><p>Keep survey-profile export semantics unchanged (snapshot dictionary;
+stored ordinal-level values passed through unchanged).</p></li>
+</ul>
+</li>
+<li><p><strong>Run bounded parity checks before broad edits</strong></p>
+<ul>
+<li><p>Focused survey/agent/population/integration/affinity suite:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/abm/attributes/test_trait_adapter.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/abm/test_agent.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/abm/test_survey_population.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/integration/test_integration_baseline.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>tests/abm/test_exposure.py
+</pre></div>
+</div>
+</li>
+<li><p>Record checkout state (clean/dirty) with results.</p></li>
+</ul>
+</li>
+<li><p><strong>Apply one boundary change at a time</strong></p>
+<ul class="simple">
+<li><p>Prefer a package move or naming clarification per step.</p></li>
+<li><p>Avoid combining module relocation, API redesign, and behaviour changes.</p></li>
+<li><p>Update migration notes immediately in <code class="docutils literal notranslate"><span class="pre">CHANGE_LOG.md</span></code> and this guide.</p></li>
+</ul>
+</li>
+<li><p><strong>Current next-slice target</strong></p>
+<ul class="simple">
+<li><p>Reassess placement of survey-runtime modules currently under
+<code class="docutils literal notranslate"><span class="pre">cag.abm.attributes</span></code> (for example opinion survey/metrics concerns) versus
+survey-runtime modules used during simulation administration.</p></li>
+<li><p>Keep survey-data ingestion responsibilities in <code class="docutils literal notranslate"><span class="pre">cag.io.survey</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+<p>Breaking-change policy for ethnicity mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">ethnicity_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">ethnicity_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">EthnicityID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>Ethnicity suppression in persona text is ID-based (<code class="docutils literal notranslate"><span class="pre">EthnicityID.UNKNOWN</span></code> and
+<code class="docutils literal notranslate"><span class="pre">EthnicityID.OTHER</span></code>), not description-text based.</p></li>
+<li><p>There is no separate runtime invariant that any specific key must be present
+in every mapping. If a caller omits an ID that is later rendered, direct
+lookup raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
+<p>For CAG family specifically, the intended runtime representation is a typed
+<code class="docutils literal notranslate"><span class="pre">Mapping[FamilyID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.family_descriptions</span></code>. This is now the sole supported public
+family mapping field in CAG.</p>
+<p>Breaking-change policy for family mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">family_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">family_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">FamilyID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>Family suppression in persona text is ID-based (<code class="docutils literal notranslate"><span class="pre">FamilyID.UNKNOWN</span></code>), not
+description-text based.</p></li>
+<li><p>There is no separate runtime invariant that any specific key must be present
+in every mapping. If a caller omits an ID that is later rendered, direct
+lookup raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
+<p>For CAG income specifically, the intended runtime representation is a typed
+<code class="docutils literal notranslate"><span class="pre">Mapping[IncomeID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.income_descriptions</span></code>. This is now the sole supported public
+income mapping field in CAG.</p>
+<p>Breaking-change policy for income mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">income_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">income_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">IncomeID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>Income suppression in persona text is ID-based (<code class="docutils literal notranslate"><span class="pre">IncomeID.UNKNOWN</span></code>), not
+description-text based.</p></li>
+<li><p>There is no separate runtime invariant that any specific key must be present
+in every mapping. If a caller omits an ID that is later rendered, direct
+lookup raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
+<p>For CAG gender specifically, the intended runtime representation is a typed
+<code class="docutils literal notranslate"><span class="pre">Mapping[GenderID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.gender_descriptions</span></code>. This is now the sole supported public
+gender mapping field in CAG.</p>
+<p>Breaking-change policy for gender mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">gender_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">gender_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">GenderID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>Survey decoding remains unchanged in CAG (<code class="docutils literal notranslate"><span class="pre">male_dummy</span> <span class="pre">==</span> <span class="pre">1</span></code> maps to
+<code class="docutils literal notranslate"><span class="pre">GenderID.MALE</span></code>; all other values map to <code class="docutils literal notranslate"><span class="pre">GenderID.FEMALE</span></code>).</p></li>
+<li><p>Network defaults remain unchanged (<code class="docutils literal notranslate"><span class="pre">DEFAULT_HOMOPHILY_ATTRIBUTES</span></code> does not
+include gender).</p></li>
+<li><p>There is no separate runtime invariant that any specific key must be present
+in every mapping. If a caller omits an ID that is later rendered, direct
+lookup raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
+<p>For CAG region specifically, the intended runtime representation is a typed
+<code class="docutils literal notranslate"><span class="pre">Mapping[RegionID,</span> <span class="pre">str]</span></code> (custom mappings supported), exposed as
+<code class="docutils literal notranslate"><span class="pre">SurveyedNation.region_descriptions</span></code>. This is now the sole supported public
+region mapping field in CAG.</p>
+<p>Breaking-change policy for region mappings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code> no longer accepts <code class="docutils literal notranslate"><span class="pre">region_map=</span></code> as a constructor
+parameter.</p></li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">region_descriptions=</span></code> when constructing <code class="docutils literal notranslate"><span class="pre">SurveyedNation</span></code>.</p></li>
+<li><p>Persona/rendering code looks up descriptions directly by <code class="docutils literal notranslate"><span class="pre">RegionID</span></code>;
+missing IDs raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (no silent fallback text).</p></li>
+<li><p>This replaces the previous unmapped-region <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>
+(<code class="docutils literal notranslate"><span class="pre">None.description</span></code>) with an explicit <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the region ID is
+absent from the mapping.</p></li>
+<li><p>Survey filtering/eligibility remains unchanged (no region filter added).</p></li>
+<li><p>Exposure scoring and network defaults remain unchanged (still use
+<code class="docutils literal notranslate"><span class="pre">SurveyedCitizen.region_id</span></code> IDs, not description text).</p></li>
+<li><p>There is no separate runtime invariant that any specific key must be present
+in every mapping. If a caller omits an ID that is later rendered, direct
+lookup raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> clearly.</p></li>
+</ul>
 <p>Update the <a class="reference internal" href="GABM_Refactor_Plan.html"><span class="std std-doc">refactor plan</span></a> after each slice with commits,
 test/comparison evidence, and whether validation used editable source, an exact
 Git revision, a local wheel, or a published artifact. These are distinct gates;
 development success is not published-package acceptance.</p>
-</section>
 </section>
 <section id="python-package-entry-point">
 <h2>Python Package Entry Point<a class="headerlink" href="#python-package-entry-point" title="Link to this heading"></a></h2>
