@@ -9,6 +9,7 @@
 - [Testing](#testing)
 - [Operator Run Ladder](#operator-run-ladder)
 - [Cross-Repository Refactoring](#cross-repository-refactoring)
+- [Refactor Restart Checklist](#refactor-restart-checklist)
 - [Python Package Entry Point](#python-package-entry-point)
 - [Makefile Targets](#makefile-targets)
 - [Developing Documentation](#developing-documentation)
@@ -306,6 +307,49 @@ For CAG ethnicity specifically, the intended runtime representation is a typed
 `Mapping[EthnicityID, str]` (custom mappings supported), exposed as
 `SurveyedNation.ethnicity_descriptions`. This is now the sole supported public
 ethnicity mapping field in CAG.
+
+## Refactor Restart Checklist
+
+Use this quick checklist when resuming after a pause, before making further
+module moves or API changes.
+
+1. **Confirm environment and dependency source**
+   - Use a clean published-package environment (currently `cag-pypi-090`).
+   - Verify `gabm` import path and version:
+     ```bash
+     python -c "import gabm, importlib.metadata as md; print(gabm.__file__); print(md.version('gabm'))"
+     ```
+   - Expected: `site-packages/.../gabm` and version `0.9.0`.
+
+2. **Preserve active behaviour invariants**
+   - Keep survey conversion rules unchanged (`rescale_1_6`, `rescale_1_7`).
+   - Keep persona values wording and ordering unchanged.
+   - Keep affinity scoring inputs/weight application unchanged.
+   - Keep survey-profile export semantics unchanged (snapshot dictionary;
+     stored ordinal-level values passed through unchanged).
+
+3. **Run bounded parity checks before broad edits**
+   - Focused survey/agent/population/integration/affinity suite:
+     ```bash
+     PYTHONPATH=src python -m pytest -q \
+       tests/abm/attributes/test_trait_adapter.py \
+       tests/abm/test_agent.py \
+       tests/abm/test_survey_population.py \
+       tests/integration/test_integration_baseline.py \
+       tests/abm/test_exposure.py
+     ```
+   - Record checkout state (clean/dirty) with results.
+
+4. **Apply one boundary change at a time**
+   - Prefer a package move or naming clarification per step.
+   - Avoid combining module relocation, API redesign, and behaviour changes.
+   - Update migration notes immediately in `CHANGE_LOG.md` and this guide.
+
+5. **Current next-slice target**
+   - Reassess placement of survey-runtime modules currently under
+     `cag.abm.attributes` (for example opinion survey/metrics concerns) versus
+     survey-runtime modules used during simulation administration.
+   - Keep survey-data ingestion responsibilities in `cag.io.survey`.
 
 Breaking-change policy for ethnicity mappings:
 - `SurveyedNation` no longer accepts `ethnicity_map=` as a constructor
