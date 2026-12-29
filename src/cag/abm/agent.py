@@ -1143,28 +1143,36 @@ class PoliticalAgent:
 
     def generate_message(self, policy_id, api_key=None, model="gpt-5-mini",
                          provider="openai", temperature=0.5, thinking=False) -> str:
-        user_prompt = (
-            f"Generate a persuasive message (150\u2013200 words) "
-            f"{'supporting' if self.side == 'pro_climate' else 'opposing'} "
-            f"the following policy: {SURVEY_QUESTIONS[policy_id]}"
+        return send_chat(
+            self.system_prompt,
+            (
+                f"Generate a persuasive message (150\u2013200 words) "
+                f"{'supporting' if self.side == 'pro_climate' else 'opposing'} "
+                f"the following policy: {SURVEY_QUESTIONS[policy_id]}"
+            ),
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        return send_chat(self.system_prompt, user_prompt, api_key=api_key,
-                         model=model, provider=provider, temperature=temperature,
-                         thinking=thinking)
 
     def generate_package_message(self, policy_ids, api_key=None,
                                  model="gpt-5-mini", provider="openai",
                                  temperature=0.5, thinking=False) -> str:
-        user_prompt = (
-            f"Generate a persuasive message (180-240 words) "
-            f"{'supporting' if self.side == 'pro_climate' else 'opposing'} the "
-            "following package of climate policies as one coherent political "
-            f"platform:\n{_format_policy_package(policy_ids)}\n\n"
-            "Make the message feel like one joined-up argument rather than six "
-            "separate mini-messages."
-        )
         return send_chat(
-            self.system_prompt, user_prompt, api_key=api_key,
-            model=model, provider=provider, temperature=temperature,
+            self.system_prompt,
+            (
+                f"Generate a persuasive message (180-240 words) "
+                f"{'supporting' if self.side == 'pro_climate' else 'opposing'} the "
+                "following package of climate policies as one coherent political "
+                f"platform:\n{_format_policy_package(policy_ids)}\n\n"
+                "Make the message feel like one joined-up argument rather than six "
+                "separate mini-messages."
+            ),
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
             thinking=thinking,
         )
