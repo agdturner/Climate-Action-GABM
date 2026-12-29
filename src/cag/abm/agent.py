@@ -824,21 +824,25 @@ class SurveyedCitizen():
         # reasoning appended to the system prompt.
         # Step 1: Elicit reasoning with anti-sycophancy preamble
         policy_question = SURVEY_QUESTIONS.get(policy_id)
-        def send(system, user, stage):
-            return self._chat(
-                system, user, stage=f"survey_{stage}",
-                day=day, phase="survey", policy_id=policy_id,
-                api_key=api_key, model=model, provider=provider,
-                temperature=temperature, thinking=thinking,
-            )
-
         result = execute_two_stage_question(
             system_prompt=system_prompt,
             reasoning_prompt=_render_debias_step1_prompt(policy_question),
             answer_prompt=_render_debias_step2_prompt(
                 policy_question, response_options_block(),
             ),
-            send=send,
+            send=lambda system, user, stage: self._chat(
+                system,
+                user,
+                stage=f"survey_{stage}",
+                day=day,
+                phase="survey",
+                policy_id=policy_id,
+                api_key=api_key,
+                model=model,
+                provider=provider,
+                temperature=temperature,
+                thinking=thinking,
+            ),
             build_answer_system=_build_answer_system_prompt,
             on_reasoning=lambda reasoning: self._append_policy_payload_with_step(
                 self.survey_reasoning,
