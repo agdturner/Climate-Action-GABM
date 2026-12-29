@@ -1124,12 +1124,15 @@ class PoliticalAgent:
             raise ValueError(f"side must be one of {_VALID_SIDES}, got '{side}'")
         self.id = agent_id
         self.side = side
-        if system_prompt is not None:
-            self.system_prompt = system_prompt
-        elif side == "pro_climate":
-            self.system_prompt = _DEFAULT_PRO_CLIMATE_PROMPT
-        else:
-            self.system_prompt = _DEFAULT_ANTI_CLIMATE_PROMPT
+        self.system_prompt = (
+            system_prompt
+            if system_prompt is not None
+            else (
+                _DEFAULT_PRO_CLIMATE_PROMPT
+                if side == "pro_climate"
+                else _DEFAULT_ANTI_CLIMATE_PROMPT
+            )
+        )
         self.connected_citizens: list = []
 
     def generate_message(self, policy_id, api_key=None, model="gpt-5-mini",
