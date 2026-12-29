@@ -836,7 +836,6 @@ class SurveyedCitizen():
         # reasoning appended to the system prompt.
         # Step 1: Elicit reasoning with anti-sycophancy preamble
         policy_question = SURVEY_QUESTIONS.get(policy_id)
-        step1_prompt = _render_debias_step1_prompt(policy_question)
         def send(system, user, stage):
             return self._chat(
                 system, user, stage=f"survey_{stage}",
@@ -847,7 +846,7 @@ class SurveyedCitizen():
 
         result = execute_two_stage_question(
             system_prompt=system_prompt,
-            reasoning_prompt=step1_prompt,
+            reasoning_prompt=_render_debias_step1_prompt(policy_question),
             answer_prompt=_render_debias_step2_prompt(
                 policy_question, response_options_block(),
             ),
