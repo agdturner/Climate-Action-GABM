@@ -18,6 +18,8 @@ Submodules
 
    cag.abm.agent
    cag.abm.environment
+   cag.abm.survey
+   cag.abm.survey_metrics
 
 Module contents
 ---------------

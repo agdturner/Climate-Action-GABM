@@ -48,6 +48,19 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
   generic runtime helpers (for example response normalization/mapping) as
   potential future GABM extraction candidates only after this boundary is
   validated.
+- Recent bounded refactor slices completed:
+  1. Survey runtime concerns previously under `cag.abm.attributes`
+     (opinion survey/metrics responsibilities) were moved to
+     `cag.abm.survey` and `cag.abm.survey_metrics`, preserving policy
+     identity boundaries.
+  2. `trait.py` was renamed to
+     `cag.abm.attributes.survey_constructs` so survey-derived
+     values/worldview constructs are not conflated with GABM trait semantics.
+  3. Treat each move as behaviour-preserving unless separately approved:
+     preserve survey conversions, custom descriptions, persona wording/order,
+     and affinity scoring behaviour.
+  4. Gate each step with the focused parity suite plus affinity tests, and
+     record whether evidence was gathered from clean or dirty checkouts.
 - Evaluate reusable memory, checkpoint, and experiment infrastructure only
   after the preceding bounded slices demonstrate a useful API boundary.
 - Checkpoint continuation now persists offline message-pool cursors and
