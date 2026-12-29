@@ -856,7 +856,6 @@ class SurveyedCitizen():
                 policy_id, day, reasoning,
             ),
         )
-        llm_response = result.answer
 
         # Store raw Step-2 text for post-hoc parser audit.
         self._append_policy_payload_with_step(
@@ -864,10 +863,10 @@ class SurveyedCitizen():
             self._survey_raw_response_steps,
             policy_id,
             day,
-            llm_response,
+            result.answer,
         )
 
-        letter_response = parse_letter_response(llm_response)
+        letter_response = parse_letter_response(result.answer)
         opinion_value = RESPONSE_SCALE.get(letter_response)
 
         # Store in opinion_history (append, don't overwrite)
