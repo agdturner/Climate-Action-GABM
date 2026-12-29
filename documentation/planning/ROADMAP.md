@@ -109,6 +109,9 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
   navigation entries, and historical code-block highlighting. Preserve
   historical content and validate each slice with a fresh build rather than
   globally suppressing warnings.
+- Defer prompt-text punctuation normalization (for example Unicode en dash vs
+  ASCII hyphen) to a single explicit cleanup pass with full parity validation,
+  rather than piecemeal edits during behaviour-preserving refactors.
 - Inventory data embedded in source files. Extract one coherent resource at
   a time into versioned data, with documented schema/provenance, validated
   loading, packaging coverage where required, and characterization tests.

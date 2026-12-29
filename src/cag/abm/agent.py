@@ -333,9 +333,7 @@ class SurveyedCitizen():
         )
 
     def _append_opinion_history(self, policy_id, day, opinion_value):
-        if policy_id not in self.opinion_history:
-            self.opinion_history[policy_id] = []
-        self.opinion_history[policy_id].append((day, opinion_value))
+        self.opinion_history.setdefault(policy_id, []).append((day, opinion_value))
 
     def _run_reflection_stage(
         self,
