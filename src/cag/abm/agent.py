@@ -307,6 +307,9 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
+    def _render_policy_package(self, policy_ids):
+        return _format_policy_package(policy_ids)
+
     def _send_survey_stage(
         self,
         *,
@@ -1068,12 +1071,13 @@ class SurveyedCitizen():
                                           api_key=None, model="gpt-5-mini",
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
+        policy_package = self._render_policy_package(policy_ids)
         return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=PACKAGE_SCOPE,
             user_prompt=_render_package_broadcast_reflection_prompt(
-                message, _format_policy_package(policy_ids),
+                message, policy_package,
             ),
             stage="reflection_broadcast",
             messages_received=[message],
@@ -1088,7 +1092,7 @@ class SurveyedCitizen():
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
-        policy_package = _format_policy_package(policy_ids)
+        policy_package = self._render_policy_package(policy_ids)
         reflection_texts = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         return self._chat(
             self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message"),
@@ -1111,12 +1115,13 @@ class SurveyedCitizen():
                                       api_key=None, model="gpt-5-mini",
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
+        policy_package = self._render_policy_package(policy_ids)
         return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=PACKAGE_SCOPE,
             user_prompt=_render_package_peer_reflection_prompt(
-                messages, _format_policy_package(policy_ids),
+                messages, policy_package,
             ),
             stage="reflection_peer",
             messages_received=messages,
