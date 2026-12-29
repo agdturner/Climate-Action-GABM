@@ -825,10 +825,10 @@ class SurveyedCitizen():
         result = execute_two_stage_question(
             system_prompt=system_prompt,
             reasoning_prompt=_render_debias_step1_prompt(
-                SURVEY_QUESTIONS.get(policy_id),
+                policy_question := SURVEY_QUESTIONS.get(policy_id),
             ),
             answer_prompt=_render_debias_step2_prompt(
-                SURVEY_QUESTIONS.get(policy_id), response_options_block(),
+                policy_question, response_options_block(),
             ),
             send=lambda system, user, stage: self._chat(
                 system,
