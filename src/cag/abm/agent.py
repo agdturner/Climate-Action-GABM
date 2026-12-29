@@ -317,29 +317,36 @@ class SurveyedCitizen():
         thinking,
     ):
         """Run a reflection stage call and append the reflection payload."""
+        system_prompt = self.get_system_prompt(
+            day=day,
+            policy_id=policy_id,
+            stage="reflection",
+        )
+        reflection_text = self._chat(
+            system_prompt,
+            user_prompt,
+            stage=stage,
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
         payload = {
             "day": day,
             "phase": phase,
             "policy_id": policy_id,
-            "text": self._chat(
-                self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection"),
-                user_prompt,
-                stage=stage,
-                day=day,
-                phase=phase,
-                policy_id=policy_id,
-                api_key=api_key,
-                model=model,
-                provider=provider,
-                temperature=temperature,
-                thinking=thinking,
-            ),
+            "text": reflection_text,
             "messages_received": list(messages_received),
             "sim_step": self._sim_step(),
-            **({"policy_ids": list(policy_ids)} if policy_ids is not None else {}),
         }
+        if policy_ids is not None:
+            payload["policy_ids"] = list(policy_ids)
         self.reflections.append(payload)
-        return payload["text"]
+        return reflection_text
 
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
@@ -891,12 +898,13 @@ class SurveyedCitizen():
                                     api_key=None, model="gpt-5-mini",
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
+        policy_question = SURVEY_QUESTIONS[policy_id]
         return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=policy_id,
             user_prompt=_render_policy_broadcast_reflection_prompt(
-                message, SURVEY_QUESTIONS[policy_id],
+                message, policy_question,
             ),
             stage="reflection_broadcast",
             messages_received=[message],
@@ -935,12 +943,13 @@ class SurveyedCitizen():
                               api_key=None, model="gpt-5-mini",
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
+        policy_question = SURVEY_QUESTIONS[policy_id]
         return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=policy_id,
             user_prompt=_render_policy_peer_reflection_prompt(
-                messages, SURVEY_QUESTIONS[policy_id],
+                messages, policy_question,
             ),
             stage="reflection_peer",
             messages_received=messages,
