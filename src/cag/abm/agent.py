@@ -352,30 +352,29 @@ class SurveyedCitizen():
         thinking,
     ):
         """Run a reflection stage call and append the reflection payload."""
-        reflection_text = self._chat(
-            self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection"),
-            user_prompt,
-            stage=stage,
-            day=day,
-            phase=phase,
-            policy_id=policy_id,
-            api_key=api_key,
-            model=model,
-            provider=provider,
-            temperature=temperature,
-            thinking=thinking,
-        )
         payload = {
             "day": day,
             "phase": phase,
             "policy_id": policy_id,
-            "text": reflection_text,
+            "text": self._chat(
+                self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection"),
+                user_prompt,
+                stage=stage,
+                day=day,
+                phase=phase,
+                policy_id=policy_id,
+                api_key=api_key,
+                model=model,
+                provider=provider,
+                temperature=temperature,
+                thinking=thinking,
+            ),
             "messages_received": list(messages_received),
             "sim_step": self._sim_step(),
             **({"policy_ids": list(policy_ids)} if policy_ids is not None else {}),
         }
         self.reflections.append(payload)
-        return reflection_text
+        return payload["text"]
 
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
