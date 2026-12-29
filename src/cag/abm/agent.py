@@ -915,14 +915,13 @@ class SurveyedCitizen():
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
         policy_question = SURVEY_QUESTIONS[policy_id]
-        user_prompt = _render_policy_broadcast_reflection_prompt(
-            message, policy_question,
-        )
         return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=policy_id,
-            user_prompt=user_prompt,
+            user_prompt=_render_policy_broadcast_reflection_prompt(
+                message, policy_question,
+            ),
             stage="reflection_broadcast",
             messages_received=[message],
             api_key=api_key,
@@ -963,14 +962,13 @@ class SurveyedCitizen():
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
         policy_question = SURVEY_QUESTIONS[policy_id]
-        user_prompt = _render_policy_peer_reflection_prompt(
-            messages, policy_question,
-        )
         return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=policy_id,
-            user_prompt=user_prompt,
+            user_prompt=_render_policy_peer_reflection_prompt(
+                messages, policy_question,
+            ),
             stage="reflection_peer",
             messages_received=messages,
             api_key=api_key,
@@ -1032,14 +1030,13 @@ class SurveyedCitizen():
                                           api_key=None, model="gpt-5-mini",
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
-        user_prompt = _render_package_broadcast_reflection_prompt(
-            message, _format_policy_package(policy_ids),
-        )
         return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=PACKAGE_SCOPE,
-            user_prompt=user_prompt,
+            user_prompt=_render_package_broadcast_reflection_prompt(
+                message, _format_policy_package(policy_ids),
+            ),
             stage="reflection_broadcast",
             messages_received=[message],
             policy_ids=policy_ids,
@@ -1080,14 +1077,13 @@ class SurveyedCitizen():
                                       api_key=None, model="gpt-5-mini",
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
-        user_prompt = _render_package_peer_reflection_prompt(
-            messages, _format_policy_package(policy_ids),
-        )
         return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=PACKAGE_SCOPE,
-            user_prompt=user_prompt,
+            user_prompt=_render_package_peer_reflection_prompt(
+                messages, _format_policy_package(policy_ids),
+            ),
             stage="reflection_peer",
             messages_received=messages,
             policy_ids=policy_ids,
