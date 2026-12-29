@@ -345,6 +345,10 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
+    def _stage_system_prompt(self, day, policy_id, stage):
+        """Return the system prompt for a specific interaction stage."""
+        return self.get_system_prompt(day=day, policy_id=policy_id, stage=stage)
+
     def _append_reflection(
         self,
         *,
@@ -897,7 +901,7 @@ class SurveyedCitizen():
                                     api_key=None, model="gpt-5-mini",
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
+        system_prompt = self._stage_system_prompt(day, policy_id, "reflection")
         policy_question = SURVEY_QUESTIONS[policy_id]
         user_prompt = _render_policy_broadcast_reflection_prompt(
             message, policy_question,
@@ -920,7 +924,7 @@ class SurveyedCitizen():
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message")
+        system_prompt = self._stage_system_prompt(day, policy_id, "peer_message")
         policy_question = SURVEY_QUESTIONS[policy_id]
         today_reflections = self._reflection_texts_for_day(day, policy_id)
         user_prompt = _render_policy_peer_message_prompt(
@@ -936,7 +940,7 @@ class SurveyedCitizen():
                               api_key=None, model="gpt-5-mini",
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
+        system_prompt = self._stage_system_prompt(day, policy_id, "reflection")
         policy_question = SURVEY_QUESTIONS[policy_id]
         user_prompt = _render_policy_peer_reflection_prompt(
             messages, policy_question,
@@ -1012,7 +1016,7 @@ class SurveyedCitizen():
                                           api_key=None, model="gpt-5-mini",
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
+        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "reflection")
         user_prompt = _render_package_broadcast_reflection_prompt(
             message, _format_policy_package(policy_ids),
         )
@@ -1035,7 +1039,7 @@ class SurveyedCitizen():
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message")
+        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "peer_message")
         today_reflections = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         user_prompt = _render_package_peer_message_prompt(
             _format_policy_package(policy_ids), today_reflections,
@@ -1052,7 +1056,7 @@ class SurveyedCitizen():
                                       api_key=None, model="gpt-5-mini",
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
+        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "reflection")
         user_prompt = _render_package_peer_reflection_prompt(
             messages, _format_policy_package(policy_ids),
         )
