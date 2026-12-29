@@ -906,12 +906,17 @@ class SurveyedCitizen():
         return letter_response, opinion_value
 
     def run_baseline(self, api_key=None, model="gpt-5-mini", provider="openai", thinking=False) -> dict:
-
-        results = {}
-        for policy_id in SURVEY_QUESTIONS.keys():
-            letter_response, opinion_value = self.administer_survey(policy_id, day=0, model=model, provider=provider, api_key=api_key, thinking=thinking)
-            results[policy_id] = (letter_response, opinion_value)
-        return results
+        return {
+            policy_id: self.administer_survey(
+                policy_id,
+                day=0,
+                model=model,
+                provider=provider,
+                api_key=api_key,
+                thinking=thinking,
+            )
+            for policy_id in SURVEY_QUESTIONS
+        }
     
     def receive_political_message(self, message, policy_id, phase, day,
                                     api_key=None, model="gpt-5-mini",
@@ -980,14 +985,10 @@ class SurveyedCitizen():
         )
 
     def get_real_survey_response(self, policy_id=None) -> int:
-        
-        column_name = SURVEY_COLUMN_MAP.get(policy_id)
-        raw_value = int(self.original_survey_data.get(column_name))
-        return raw_value - 4
+        return int(self.original_survey_data.get(SURVEY_COLUMN_MAP.get(policy_id))) - 4
 
     def get_real_package_index(self) -> float:
-        raw_value = self.original_survey_data.get(PRO_CLIMATE_INDEX_COLUMN)
-        return survey_to_numeric(float(raw_value))
+        return survey_to_numeric(float(self.original_survey_data.get(PRO_CLIMATE_INDEX_COLUMN)))
 
     def seed_opinion_from_ground_truth(self, policy_id, day=0) -> int:
         """Seed Day 0 opinion from real survey ground truth (no LLM call).
