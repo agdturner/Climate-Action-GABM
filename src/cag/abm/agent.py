@@ -646,17 +646,19 @@ class SurveyedCitizen():
             self.reflections, day=day, policy_id=policy_id, window=window,
         )
 
+    def _reasoning_text_for_day(self, policy_id, day):
+        for entry_day, entry_text in self.survey_reasoning.get(policy_id, []):
+            if entry_day == day:
+                return entry_text
+        return None
+
     def _section_day0_anchor(self, target_policy_id):
         """Target-scoped Day-0 anchor block: the agent's verbatim Day-0
         rationale for ``target_policy_id`` from ``survey_reasoning``.
         """
         if target_policy_id is None or target_policy_id == PACKAGE_SCOPE:
             return ""
-        text = None
-        for d, rationale in self.survey_reasoning.get(target_policy_id, []):
-            if d == 0:
-                text = rationale
-                break
+        text = self._reasoning_text_for_day(target_policy_id, day=0)
         if not text:
             return ""
         label = SURVEY_SHORT_LABELS.get(target_policy_id, str(target_policy_id))
@@ -673,11 +675,10 @@ class SurveyedCitizen():
         """
         lines = []
         for pid in SURVEY_QUESTIONS.keys():
-            for d, rationale in self.survey_reasoning.get(pid, []):
-                if d == 0:
-                    label = SURVEY_SHORT_LABELS.get(pid, str(pid))
-                    lines.append(f"- {label}: {rationale.strip()}")
-                    break
+            rationale = self._reasoning_text_for_day(pid, day=0)
+            if rationale:
+                label = SURVEY_SHORT_LABELS.get(pid, str(pid))
+                lines.append(f"- {label}: {rationale.strip()}")
         if not lines:
             return ""
         return "Original prior positions:\n" + "\n".join(lines)
