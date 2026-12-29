@@ -291,9 +291,7 @@ class SurveyedCitizen():
         when the agent is detached (tests build agents in isolation).
         """
         env = getattr(self, "environment", None)
-        if env is None or not hasattr(env, "_next_sim_step"):
-            return 0
-        return env._next_sim_step()
+        return env._next_sim_step() if env is not None and hasattr(env, "_next_sim_step") else 0
 
     def _append_policy_payload_with_step(
         self, payload_store, step_store, policy_id, day, payload,
