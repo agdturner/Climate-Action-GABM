@@ -372,6 +372,36 @@ class SurveyedCitizen():
             payload["policy_ids"] = list(policy_ids)
         self.reflections.append(payload)
 
+    def _chat_for_stage(
+        self,
+        system_prompt,
+        user_prompt,
+        *,
+        stage,
+        day,
+        phase,
+        policy_id,
+        api_key,
+        model,
+        provider,
+        temperature,
+        thinking,
+    ):
+        """Call chat with standard stage/day/phase/policy runtime fields."""
+        return self._chat(
+            system_prompt,
+            user_prompt,
+            stage=stage,
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
+
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
         """Call :func:`send_chat` and, for sampled agents, log the full prompt.
@@ -906,12 +936,19 @@ class SurveyedCitizen():
         user_prompt = _render_policy_broadcast_reflection_prompt(
             message, policy_question,
         )
-        reflection_text = self._chat(system_prompt, user_prompt,
-                                    stage="reflection_broadcast", day=day,
-                                    phase=phase, policy_id=policy_id,
-                                    api_key=api_key,
-                                    model=model, provider=provider,
-                                    temperature=temperature, thinking=thinking)
+        reflection_text = self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="reflection_broadcast",
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
         self._append_reflection(
             day=day,
             phase=phase,
@@ -930,11 +967,19 @@ class SurveyedCitizen():
         user_prompt = _render_policy_peer_message_prompt(
             policy_question, today_reflections,
         )
-        return self._chat(system_prompt, user_prompt, stage="peer_message",
-                         day=day, phase="C", policy_id=policy_id,
-                         api_key=api_key,
-                         model=model, provider=provider,
-                         temperature=temperature, thinking=thinking)
+        return self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="peer_message",
+            day=day,
+            phase="C",
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
 
     def receive_peer_messages(self, messages, policy_id, day,
                               api_key=None, model="gpt-5-mini",
@@ -945,12 +990,19 @@ class SurveyedCitizen():
         user_prompt = _render_policy_peer_reflection_prompt(
             messages, policy_question,
         )
-        reflection_text = self._chat(system_prompt, user_prompt,
-                                    stage="reflection_peer", day=day,
-                                    phase="C", policy_id=policy_id,
-                                    api_key=api_key,
-                                    model=model, provider=provider,
-                                    temperature=temperature, thinking=thinking)
+        reflection_text = self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="reflection_peer",
+            day=day,
+            phase="C",
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
         self._append_reflection(
             day=day,
             phase="C",
@@ -1020,11 +1072,18 @@ class SurveyedCitizen():
         user_prompt = _render_package_broadcast_reflection_prompt(
             message, _format_policy_package(policy_ids),
         )
-        reflection_text = self._chat(
-            system_prompt, user_prompt, stage="reflection_broadcast",
-            day=day, phase=phase, policy_id=PACKAGE_SCOPE,
-            api_key=api_key, model=model,
-            provider=provider, temperature=temperature, thinking=thinking,
+        reflection_text = self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="reflection_broadcast",
+            day=day,
+            phase=phase,
+            policy_id=PACKAGE_SCOPE,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
         self._append_reflection(
             day=day,
@@ -1044,12 +1103,18 @@ class SurveyedCitizen():
         user_prompt = _render_package_peer_message_prompt(
             _format_policy_package(policy_ids), today_reflections,
         )
-        return self._chat(
-            system_prompt, user_prompt, stage="peer_message",
-            day=day, phase="C", policy_id=PACKAGE_SCOPE,
+        return self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="peer_message",
+            day=day,
+            phase="C",
+            policy_id=PACKAGE_SCOPE,
             api_key=api_key,
-            model=model, provider=provider,
-            temperature=temperature, thinking=thinking,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
 
     def receive_package_peer_messages(self, messages, policy_ids, day,
@@ -1060,12 +1125,18 @@ class SurveyedCitizen():
         user_prompt = _render_package_peer_reflection_prompt(
             messages, _format_policy_package(policy_ids),
         )
-        reflection_text = self._chat(
-            system_prompt, user_prompt, stage="reflection_peer",
-            day=day, phase="C", policy_id=PACKAGE_SCOPE,
+        reflection_text = self._chat_for_stage(
+            system_prompt,
+            user_prompt,
+            stage="reflection_peer",
+            day=day,
+            phase="C",
+            policy_id=PACKAGE_SCOPE,
             api_key=api_key,
-            model=model, provider=provider,
-            temperature=temperature, thinking=thinking,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
         self._append_reflection(
             day=day,
