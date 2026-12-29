@@ -38,3 +38,12 @@ SURVEY_SHORT_LABELS: dict[ClimatePolicyID, str] = {
     ClimatePolicyID.CARBON_TAX: "Carbon fee and dividend",
     ClimatePolicyID.CLIMATE_COMPENSATION: "Climate compensation for poorer countries",
 }
+
+SURVEY_LONG_LABELS: dict[ClimatePolicyID, str] = {
+    ClimatePolicyID.RENEWABLE_ENERGY: "Accelerate the roll-out of renewable energy production, (e.g. more offshore and onshore wind parks)",
+    ClimatePolicyID.BAN_FOSSIL_FUEL: "Ban new oil/gas/coal licenses",
+    ClimatePolicyID.BAN_PETROL_CARS: "Ban the sale of new petrol cars by no later than 2030",
+    ClimatePolicyID.GREEN_HOUSING: "Mandate that all new housing developments should have non-fossil fuel heating systems, roof-top solar panels, high-level of insulation",
+    ClimatePolicyID.CARBON_TAX: "Impose a carbon tax on fossil fuel sale and distribute the tax revenues to the public (i.e. carbon fee and dividend)",
+    ClimatePolicyID.CLIMATE_COMPENSATION: "Compensate people in other countries, who are impacted by climate change",
+}

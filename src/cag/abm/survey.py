@@ -7,7 +7,7 @@ concerns from survey-data ingestion in ``cag.io.survey``.
 
 from gabm.abm.survey import execute_two_stage_question
 
-from cag.abm.attributes.opinion_policy import ClimatePolicyID
+from cag.abm.attributes.opinion_policy import ClimatePolicyID, SURVEY_LONG_LABELS
 
 
 PRO_CLIMATE_INDEX_COLUMN = "ProClimatePolSupp"
@@ -21,32 +21,26 @@ SURVEY_COLUMN_MAP: dict[ClimatePolicyID, str] = {
     ClimatePolicyID.CLIMATE_COMPENSATION: "page5posttreatment6_11",
 }
 
+SURVEY_INTRO = "Please say how much you support or oppose government policies that do the following: "
+
 SURVEY_QUESTIONS: dict[ClimatePolicyID, str] = {
     ClimatePolicyID.RENEWABLE_ENERGY: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Accelerate the roll-out of renewable energy production, (e.g. more offshore and onshore wind parks)"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.RENEWABLE_ENERGY]
     ),
     ClimatePolicyID.BAN_FOSSIL_FUEL: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Ban new oil/gas/coal licenses"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.BAN_FOSSIL_FUEL]
     ),
     ClimatePolicyID.BAN_PETROL_CARS: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Ban the sale of new petrol cars by no later than 2030"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.BAN_PETROL_CARS]
     ),
     ClimatePolicyID.GREEN_HOUSING: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Mandate that all new housing developments should have non-fossil fuel heating systems, "
-        "roof-top solar panels, high-level of insulation"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.GREEN_HOUSING]
     ),
     ClimatePolicyID.CARBON_TAX: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Impose a carbon tax on fossil fuel sale and distribute the tax revenues to the public "
-        "(i.e. carbon fee and dividend)"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.CARBON_TAX]
     ),
     ClimatePolicyID.CLIMATE_COMPENSATION: (
-        "Please say how much you support or oppose government policies that do the following: "
-        "Compensate people in other countries, who are impacted by climate change"
+        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.CLIMATE_COMPENSATION]
     ),
 }
 
