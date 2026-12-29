@@ -914,13 +914,12 @@ class SurveyedCitizen():
                                     api_key=None, model="gpt-5-mini",
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
-        policy_question = SURVEY_QUESTIONS[policy_id]
         return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=policy_id,
             user_prompt=_render_policy_broadcast_reflection_prompt(
-                message, policy_question,
+                message, SURVEY_QUESTIONS[policy_id],
             ),
             stage="reflection_broadcast",
             messages_received=[message],
@@ -934,14 +933,13 @@ class SurveyedCitizen():
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
-        policy_question = SURVEY_QUESTIONS[policy_id]
         today_reflections = [
             reflection["text"]
             for reflection in self.reflections
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
         user_prompt = _render_policy_peer_message_prompt(
-            policy_question, today_reflections,
+            SURVEY_QUESTIONS[policy_id], today_reflections,
         )
         return self._chat(
             self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message"),
@@ -961,13 +959,12 @@ class SurveyedCitizen():
                               api_key=None, model="gpt-5-mini",
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
-        policy_question = SURVEY_QUESTIONS[policy_id]
         return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=policy_id,
             user_prompt=_render_policy_peer_reflection_prompt(
-                messages, policy_question,
+                messages, SURVEY_QUESTIONS[policy_id],
             ),
             stage="reflection_peer",
             messages_received=messages,
