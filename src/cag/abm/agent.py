@@ -300,6 +300,13 @@ class SurveyedCitizen():
         payload_store.setdefault(policy_id, []).append((day, payload))
         step_store.setdefault(policy_id, []).append(self._sim_step())
 
+    def _reflection_texts_for_day(self, day, policy_id):
+        return [
+            reflection["text"]
+            for reflection in self.reflections
+            if reflection["day"] == day and reflection.get("policy_id") == policy_id
+        ]
+
     def _run_reflection_stage(
         self,
         *,
@@ -918,15 +925,13 @@ class SurveyedCitizen():
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        reflection_texts = self._reflection_texts_for_day(day, policy_id)
         return self._chat(
             self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message"),
             _render_policy_peer_message_prompt(
-                SURVEY_QUESTIONS[policy_id],
-                [
-                    reflection["text"]
-                    for reflection in self.reflections
-                    if reflection["day"] == day and reflection.get("policy_id") == policy_id
-                ],
+                policy_question,
+                reflection_texts,
             ),
             stage="peer_message",
             day=day,
@@ -1035,16 +1040,13 @@ class SurveyedCitizen():
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
+        policy_package = _format_policy_package(policy_ids)
+        reflection_texts = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         return self._chat(
             self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message"),
             _render_package_peer_message_prompt(
-                _format_policy_package(policy_ids),
-                [
-                    reflection["text"]
-                    for reflection in self.reflections
-                    if reflection["day"] == day
-                    and reflection.get("policy_id") == PACKAGE_SCOPE
-                ],
+                policy_package,
+                reflection_texts,
             ),
             stage="peer_message",
             day=day,
