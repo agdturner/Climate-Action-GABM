@@ -845,9 +845,8 @@ class SurveyedCitizen():
                 temperature=temperature, thinking=thinking,
             )
 
-        response_options = response_options_block()
         step2_prompt = _render_debias_step2_prompt(
-            policy_question, response_options,
+            policy_question, response_options_block(),
         )
         result = execute_two_stage_question(
             system_prompt=system_prompt,
