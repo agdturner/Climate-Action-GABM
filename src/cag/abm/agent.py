@@ -299,11 +299,8 @@ class SurveyedCitizen():
         self, payload_store, step_store, policy_id, day, payload,
     ):
         """Append one policy/day payload and record the aligned sim_step."""
-        if policy_id not in payload_store:
-            payload_store[policy_id] = []
-            step_store[policy_id] = []
-        payload_store[policy_id].append((day, payload))
-        step_store[policy_id].append(self._sim_step())
+        payload_store.setdefault(policy_id, []).append((day, payload))
+        step_store.setdefault(policy_id, []).append(self._sim_step())
 
     def _append_survey_assembled_context(self, policy_id, day, context_text):
         self._append_policy_payload_with_step(
