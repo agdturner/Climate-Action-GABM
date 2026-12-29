@@ -337,6 +337,14 @@ class SurveyedCitizen():
             self.opinion_history[policy_id] = []
         self.opinion_history[policy_id].append((day, opinion_value))
 
+    def _reflection_texts_for_day(self, day, policy_id) -> list[str]:
+        """Return reflection texts for a given day and policy scope."""
+        return [
+            reflection["text"]
+            for reflection in self.reflections
+            if reflection["day"] == day and reflection.get("policy_id") == policy_id
+        ]
+
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
         """Call :func:`send_chat` and, for sampled agents, log the full prompt.
@@ -892,10 +900,7 @@ class SurveyedCitizen():
                               temperature=0.5, thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message")
         policy_question = SURVEY_QUESTIONS[policy_id]
-        today_reflections = [
-            r["text"] for r in self.reflections
-            if r["day"] == day and r.get("policy_id") == policy_id
-        ]
+        today_reflections = self._reflection_texts_for_day(day, policy_id)
         user_prompt = _render_policy_peer_message_prompt(
             policy_question, today_reflections,
         )
@@ -987,9 +992,8 @@ class SurveyedCitizen():
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
-        package_description = _format_policy_package(policy_ids)
         user_prompt = _render_package_broadcast_reflection_prompt(
-            message, package_description,
+            message, _format_policy_package(policy_ids),
         )
         reflection_text = self._chat(
             system_prompt, user_prompt, stage="reflection_broadcast",
@@ -1012,13 +1016,9 @@ class SurveyedCitizen():
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message")
-        package_description = _format_policy_package(policy_ids)
-        today_reflections = [
-            r["text"] for r in self.reflections
-            if r["day"] == day and r.get("policy_id") == PACKAGE_SCOPE
-        ]
+        today_reflections = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         user_prompt = _render_package_peer_message_prompt(
-            package_description, today_reflections,
+            _format_policy_package(policy_ids), today_reflections,
         )
         return self._chat(
             system_prompt, user_prompt, stage="peer_message",
@@ -1033,9 +1033,8 @@ class SurveyedCitizen():
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
-        package_description = _format_policy_package(policy_ids)
         user_prompt = _render_package_peer_reflection_prompt(
-            messages, package_description,
+            messages, _format_policy_package(policy_ids),
         )
         reflection_text = self._chat(
             system_prompt, user_prompt, stage="reflection_peer",
@@ -1123,11 +1122,10 @@ class PoliticalAgent:
                                  model="gpt-5-mini", provider="openai",
                                  temperature=0.5, thinking=False) -> str:
         verb = "supporting" if self.side == "pro_climate" else "opposing"
-        package_description = _format_policy_package(policy_ids)
         user_prompt = (
             f"Generate a persuasive message (180-240 words) {verb} the "
             "following package of climate policies as one coherent political "
-            f"platform:\n{package_description}\n\n"
+            f"platform:\n{_format_policy_package(policy_ids)}\n\n"
             "Make the message feel like one joined-up argument rather than six "
             "separate mini-messages."
         )
