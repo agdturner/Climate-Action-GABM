@@ -1,8 +1,11 @@
 # CAG to GABM Refactor Plan
 
-**Status:** generic network and survey-execution integrations are merged;
-CAG pins the published GABM 0.6.0. Checkpoint continuation, audit sampling,
-opt-in prompt history, and atomic checkpoint generations are merged in CAG.
+**Status:** generic network and survey-execution integrations are merged.
+CAG now tracks the published `gabm~=0.9.0` dependency line. Checkpoint
+continuation, audit sampling, opt-in prompt history, and atomic checkpoint
+generations are merged in CAG. Runtime survey boundaries are centralized in
+`cag.abm.survey` and `cag.abm.survey_metrics`; survey-derived construct
+vocabularies are in `cag.abm.attributes.survey_constructs`.
 
 ## Resume here: checkpoint (2026-11-16)
 
@@ -41,14 +44,11 @@ opt-in prompt history, and atomic checkpoint generations are merged in CAG.
   original integration golden fixture unless an intentional behaviour change
   is explicitly approved. Broad notebook maintenance remains deferred;
   do not run notebooks with live LLM calls without prior discussion.
-- **Bounded next slice (survey-module boundary):** create
-  `src/cag/abm/survey.py` to hold CAG runtime survey helpers currently mixed
-  into `agent.py` (for example numeric/letter mapping and response
-  normalization). Keep `src/cag/io/survey.py` scoped to ingestion. Treat this
-  as a behaviour-preserving internal refactor with no approved runtime-policy
-  change; keep the original integration golden fixture unchanged unless a
-  deliberate behaviour change is explicitly approved. After the boundary is
-  in place, reassess which helpers are truly generic enough to move into GABM.
+- **Bounded next slice (survey-module boundary):** completed. Runtime survey
+  helpers are now centralized in `src/cag/abm/survey.py`, with metrics in
+  `src/cag/abm/survey_metrics.py`, and `src/cag/io/survey.py` remains scoped
+  to ingestion. This was delivered as behaviour-preserving refactors, with
+  prompt-text contract guardrails added to prevent question/column drift.
 
 The following 2026-11-15 checkpoint is retained as historical evidence; its
 branch status and pending-work statements are superseded by the handoff above.
