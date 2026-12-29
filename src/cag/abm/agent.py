@@ -717,29 +717,32 @@ class SurveyedCitizen():
         if available. Iterates ``opinion_history`` keys in sorted order for
         determinism.
         """
-        if policy_id != PACKAGE_SCOPE:
-            return ""
-        if target_policy_id is None or target_policy_id == PACKAGE_SCOPE:
+        if (
+            policy_id != PACKAGE_SCOPE
+            or target_policy_id is None
+            or target_policy_id == PACKAGE_SCOPE
+        ):
             return ""
         lines = []
         for pid in sorted(self.opinion_history.keys(), key=str):
             if pid == target_policy_id or pid == PACKAGE_SCOPE:
                 continue
-            today_numerics = [n for d, n in self.opinion_history[pid] if d == day]
-            if not today_numerics:
+            numeric = None
+            for entry_day, entry_numeric in reversed(self.opinion_history[pid]):
+                if entry_day == day:
+                    numeric = entry_numeric
+                    break
+            if numeric is None:
                 continue
-            numeric = today_numerics[-1]
             phrase = numeric_to_phrase(numeric)
             label = SURVEY_SHORT_LABELS.get(pid, str(pid))
-            todays_reasoning = [
-                t for d, t in self.survey_reasoning.get(pid, []) if d == day
-            ]
-            if todays_reasoning:
-                lines.append(
-                    f"- {label}: {phrase}. (Why: {todays_reasoning[-1].strip()})"
-                )
-            else:
-                lines.append(f"- {label}: {phrase}.")
+            reasoning_text = None
+            for entry_day, entry_text in reversed(self.survey_reasoning.get(pid, [])):
+                if entry_day == day:
+                    reasoning_text = entry_text
+                    break
+            why_clause = f" (Why: {reasoning_text.strip()})" if reasoning_text else ""
+            lines.append(f"- {label}: {phrase}.{why_clause}")
         if not lines:
             return ""
         return "Your answers so far in today's survey:\n" + "\n".join(lines)
