@@ -822,13 +822,13 @@ class SurveyedCitizen():
         # Two-step Condition B survey (research canon since v0.3). Step 1
         # elicits anti-sycophancy reasoning; Step 2 answers with that
         # reasoning appended to the system prompt.
-        # Step 1: Elicit reasoning with anti-sycophancy preamble
-        policy_question = SURVEY_QUESTIONS.get(policy_id)
         result = execute_two_stage_question(
             system_prompt=system_prompt,
-            reasoning_prompt=_render_debias_step1_prompt(policy_question),
+            reasoning_prompt=_render_debias_step1_prompt(
+                SURVEY_QUESTIONS.get(policy_id),
+            ),
             answer_prompt=_render_debias_step2_prompt(
-                policy_question, response_options_block(),
+                SURVEY_QUESTIONS.get(policy_id), response_options_block(),
             ),
             send=lambda system, user, stage: self._chat(
                 system,
