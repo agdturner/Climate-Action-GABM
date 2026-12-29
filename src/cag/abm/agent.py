@@ -205,6 +205,48 @@ class SurveyedCitizen():
             return 0
         return env._next_sim_step()
 
+    def _append_policy_payload_with_step(
+        self, payload_store, step_store, policy_id, day, payload,
+    ):
+        """Append one policy/day payload and record the aligned sim_step."""
+        if policy_id not in payload_store:
+            payload_store[policy_id] = []
+            step_store[policy_id] = []
+        payload_store[policy_id].append((day, payload))
+        step_store[policy_id].append(self._sim_step())
+
+    def _append_survey_assembled_context(self, policy_id, day, context_text):
+        self._append_policy_payload_with_step(
+            self.survey_assembled_context,
+            self._survey_assembled_context_steps,
+            policy_id,
+            day,
+            context_text,
+        )
+
+    def _append_survey_reasoning(self, policy_id, day, reasoning_text):
+        self._append_policy_payload_with_step(
+            self.survey_reasoning,
+            self._survey_reasoning_steps,
+            policy_id,
+            day,
+            reasoning_text,
+        )
+
+    def _append_survey_raw_response(self, policy_id, day, raw_response_text):
+        self._append_policy_payload_with_step(
+            self.survey_raw_response,
+            self._survey_raw_response_steps,
+            policy_id,
+            day,
+            raw_response_text,
+        )
+
+    def _append_opinion_history(self, policy_id, day, opinion_value):
+        if policy_id not in self.opinion_history:
+            self.opinion_history[policy_id] = []
+        self.opinion_history[policy_id].append((day, opinion_value))
+
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
         """Call :func:`send_chat` and, for sampled agents, log the full prompt.
@@ -675,11 +717,7 @@ class SurveyedCitizen():
         system_prompt = self.get_system_prompt(day=day, policy_id=ctx_policy, target_policy_id=policy_id)
         # Capture the exact assembled context the LLM will see for this
         # survey call. Diagnostic ground truth for context-staleness bugs.
-        if policy_id not in self.survey_assembled_context:
-            self.survey_assembled_context[policy_id] = []
-            self._survey_assembled_context_steps[policy_id] = []
-        self.survey_assembled_context[policy_id].append((day, system_prompt))
-        self._survey_assembled_context_steps[policy_id].append(self._sim_step())
+        self._append_survey_assembled_context(policy_id, day, system_prompt)
 
         # Two-step Condition B survey (research canon since v0.3). Step 1
         # elicits anti-sycophancy reasoning; Step 2 answers with that
@@ -696,11 +734,7 @@ class SurveyedCitizen():
             )
 
         def record_reasoning(reasoning):
-            if policy_id not in self.survey_reasoning:
-                self.survey_reasoning[policy_id] = []
-                self._survey_reasoning_steps[policy_id] = []
-            self.survey_reasoning[policy_id].append((day, reasoning))
-            self._survey_reasoning_steps[policy_id].append(self._sim_step())
+            self._append_survey_reasoning(policy_id, day, reasoning)
 
         def build_answer_system(system, reasoning):
             return _build_answer_system_prompt(system, reasoning)
@@ -720,19 +754,13 @@ class SurveyedCitizen():
         llm_response = result.answer
 
         # Store raw Step-2 text for post-hoc parser audit.
-        if policy_id not in self.survey_raw_response:
-            self.survey_raw_response[policy_id] = []
-            self._survey_raw_response_steps[policy_id] = []
-        self.survey_raw_response[policy_id].append((day, llm_response))
-        self._survey_raw_response_steps[policy_id].append(self._sim_step())
+        self._append_survey_raw_response(policy_id, day, llm_response)
 
         letter_response = parse_letter_response(llm_response)
         opinion_value = RESPONSE_SCALE.get(letter_response)
 
         # Store in opinion_history (append, don't overwrite)
-        if policy_id not in self.opinion_history:
-            self.opinion_history[policy_id] = []
-        self.opinion_history[policy_id].append((day, opinion_value))
+        self._append_opinion_history(policy_id, day, opinion_value)
 
         return letter_response, opinion_value
 
@@ -851,9 +879,7 @@ class SurveyedCitizen():
         ``day0_anchor="ground_truth"`` simulation mode.
         """
         gt_value = self.get_real_survey_response(policy_id)
-        if policy_id not in self.opinion_history:
-            self.opinion_history[policy_id] = []
-        self.opinion_history[policy_id].append((day, gt_value))
+        self._append_opinion_history(policy_id, day, gt_value)
         return gt_value
 
     def seed_opinion_with_rationale(self, policy_id, day=0,
@@ -884,11 +910,7 @@ class SurveyedCitizen():
             day=day, policy_id=policy_id, api_key=api_key, model=model,
             provider=provider, temperature=temperature, thinking=thinking,
         )
-        if policy_id not in self.survey_reasoning:
-            self.survey_reasoning[policy_id] = []
-            self._survey_reasoning_steps[policy_id] = []
-        self.survey_reasoning[policy_id].append((day, rationale))
-        self._survey_reasoning_steps[policy_id].append(self._sim_step())
+        self._append_survey_reasoning(policy_id, day, rationale)
         return gt_value, rationale
 
     def receive_package_political_message(self, message, policy_ids, phase, day,
