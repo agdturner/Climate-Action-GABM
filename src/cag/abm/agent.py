@@ -372,9 +372,8 @@ class SurveyedCitizen():
             "text": reflection_text,
             "messages_received": list(messages_received),
             "sim_step": self._sim_step(),
+            **({"policy_ids": list(policy_ids)} if policy_ids is not None else {}),
         }
-        if policy_ids is not None:
-            payload["policy_ids"] = list(policy_ids)
         self.reflections.append(payload)
         return reflection_text
 
