@@ -818,17 +818,17 @@ class SurveyedCitizen():
             day,
             system_prompt,
         )
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        response_options = response_options_block()
 
         # Two-step Condition B survey (research canon since v0.3). Step 1
         # elicits anti-sycophancy reasoning; Step 2 answers with that
         # reasoning appended to the system prompt.
         result = execute_two_stage_question(
             system_prompt=system_prompt,
-            reasoning_prompt=_render_debias_step1_prompt(
-                policy_question := SURVEY_QUESTIONS.get(policy_id),
-            ),
+            reasoning_prompt=_render_debias_step1_prompt(policy_question),
             answer_prompt=_render_debias_step2_prompt(
-                policy_question, response_options_block(),
+                policy_question, response_options,
             ),
             send=lambda system, user, stage: self._chat(
                 system,
@@ -852,6 +852,7 @@ class SurveyedCitizen():
                 reasoning,
             ),
         )
+        answer_text = result.answer
 
         # Store raw Step-2 text for post-hoc parser audit.
         self._append_policy_payload_with_step(
@@ -859,10 +860,10 @@ class SurveyedCitizen():
             self._survey_raw_response_steps,
             policy_id,
             day,
-            result.answer,
+            answer_text,
         )
 
-        letter_response = parse_letter_response(result.answer)
+        letter_response = parse_letter_response(answer_text)
         opinion_value = RESPONSE_SCALE.get(letter_response)
 
         # Store in opinion_history (append, don't overwrite)
