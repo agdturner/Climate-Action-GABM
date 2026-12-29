@@ -109,6 +109,48 @@ def _build_answer_system_prompt(system_prompt: str, reasoning: str) -> str:
     """Append reasoning to the system prompt for the answer stage."""
     return system_prompt + "\n\nYour reasoning about this policy:\n" + reasoning
 
+
+def _render_policy_broadcast_reflection_prompt(message: str, policy_question: str) -> str:
+    """Render the single-policy reflection prompt after a broadcast message."""
+    return (
+        f'You just received the following message:\n'
+        f'"{message}"\n\n'
+        f'In a few sentences, reflect on how this affects your thinking about {policy_question}.\n'
+        f'Do not state a final position — just think out loud.'
+    )
+
+
+def _render_policy_peer_message_prompt(policy_question: str, reflections: list[str]) -> str:
+    """Render the single-policy peer-to-peer outward message prompt."""
+    refl_block = (
+        "\n\nYour recent reflections on this:\n"
+        + "\n".join(f"- {text}" for text in reflections)
+        if reflections else ""
+    )
+    return (
+        f"A peer asks what you think about: {policy_question}"
+        f"{refl_block}\n\n"
+        f"In 2–3 sentences, share your current thinking with them — "
+        f"drawing on any messages you've heard recently and your own "
+        f"reflections on them. Be genuine and conversational."
+    )
+
+
+def _render_policy_peer_reflection_prompt(messages: list[str], policy_question: str) -> str:
+    """Render the single-policy reflection prompt after peer messages."""
+    numbered = "\n".join(
+        f'{index + 1}. "{message}"' for index, message in enumerate(messages)
+    )
+    return (
+        f"You just received peer messages from some of your peers about "
+        f"{policy_question}.\n"
+        f"Here is what they said:\n\n"
+        f"{numbered}\n\n"
+        f"In a few sentences, reflect on how these peer messages affect "
+        f"your thinking about {policy_question}.\n"
+        f"Do not state a final position — just think out loud."
+    )
+
 class SurveyedCitizen():
     
     def __init__(
@@ -777,12 +819,9 @@ class SurveyedCitizen():
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
-        policy_description = SURVEY_QUESTIONS[policy_id]
-        user_prompt = (
-            f'You just received the following message:\n'
-            f'"{message}"\n\n'
-            f'In a few sentences, reflect on how this affects your thinking about {policy_description}.\n'
-            f'Do not state a final position \u2014 just think out loud.'
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        user_prompt = _render_policy_broadcast_reflection_prompt(
+            message, policy_question,
         )
         reflection_text = self._chat(system_prompt, user_prompt,
                                     stage="reflection_broadcast", day=day,
@@ -804,22 +843,13 @@ class SurveyedCitizen():
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message")
-        policy_description = SURVEY_QUESTIONS[policy_id]
+        policy_question = SURVEY_QUESTIONS[policy_id]
         today_reflections = [
             r["text"] for r in self.reflections
             if r["day"] == day and r.get("policy_id") == policy_id
         ]
-        refl_block = (
-            "\n\nYour recent reflections on this:\n"
-            + "\n".join(f"- {t}" for t in today_reflections)
-            if today_reflections else ""
-        )
-        user_prompt = (
-            f"A peer asks what you think about: {policy_description}"
-            f"{refl_block}\n\n"
-            f"In 2\u20133 sentences, share your current thinking with them — "
-            f"drawing on any messages you've heard recently and your own "
-            f"reflections on them. Be genuine and conversational."
+        user_prompt = _render_policy_peer_message_prompt(
+            policy_question, today_reflections,
         )
         return self._chat(system_prompt, user_prompt, stage="peer_message",
                          day=day, phase="C", policy_id=policy_id,
@@ -832,18 +862,9 @@ class SurveyedCitizen():
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
-        policy_description = SURVEY_QUESTIONS[policy_id]
-        numbered = "\n".join(
-            f'{i+1}. "{m}"' for i, m in enumerate(messages)
-        )
-        user_prompt = (
-            f"You just received peer messages from some of your peers about "
-            f"{policy_description}.\n"
-            f"Here is what they said:\n\n"
-            f"{numbered}\n\n"
-            f"In a few sentences, reflect on how these peer messages affect "
-            f"your thinking about {policy_description}.\n"
-            f"Do not state a final position — just think out loud."
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        user_prompt = _render_policy_peer_reflection_prompt(
+            messages, policy_question,
         )
         reflection_text = self._chat(system_prompt, user_prompt,
                                     stage="reflection_peer", day=day,
