@@ -933,13 +933,13 @@ class SurveyedCitizen():
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
-        today_reflections = [
-            reflection["text"]
-            for reflection in self.reflections
-            if reflection["day"] == day and reflection.get("policy_id") == policy_id
-        ]
         user_prompt = _render_policy_peer_message_prompt(
-            SURVEY_QUESTIONS[policy_id], today_reflections,
+            SURVEY_QUESTIONS[policy_id],
+            [
+                reflection["text"]
+                for reflection in self.reflections
+                if reflection["day"] == day and reflection.get("policy_id") == policy_id
+            ],
         )
         return self._chat(
             self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message"),
@@ -1047,14 +1047,14 @@ class SurveyedCitizen():
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
-        today_reflections = [
-            reflection["text"]
-            for reflection in self.reflections
-            if reflection["day"] == day
-            and reflection.get("policy_id") == PACKAGE_SCOPE
-        ]
         user_prompt = _render_package_peer_message_prompt(
-            _format_policy_package(policy_ids), today_reflections,
+            _format_policy_package(policy_ids),
+            [
+                reflection["text"]
+                for reflection in self.reflections
+                if reflection["day"] == day
+                and reflection.get("policy_id") == PACKAGE_SCOPE
+            ],
         )
         return self._chat(
             self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message"),
