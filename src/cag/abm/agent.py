@@ -845,9 +845,6 @@ class SurveyedCitizen():
                 temperature=temperature, thinking=thinking,
             )
 
-        def record_reasoning(reasoning):
-            self._append_survey_reasoning(policy_id, day, reasoning)
-
         response_options = response_options_block()
         step2_prompt = _render_debias_step2_prompt(
             policy_question, response_options,
@@ -858,7 +855,9 @@ class SurveyedCitizen():
             answer_prompt=step2_prompt,
             send=send,
             build_answer_system=_build_answer_system_prompt,
-            on_reasoning=record_reasoning,
+            on_reasoning=lambda reasoning: self._append_survey_reasoning(
+                policy_id, day, reasoning,
+            ),
         )
         llm_response = result.answer
 
