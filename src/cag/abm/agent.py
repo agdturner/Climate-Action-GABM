@@ -307,6 +307,43 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
+    def _send_survey_stage(
+        self,
+        *,
+        system_prompt,
+        user_prompt,
+        stage,
+        day,
+        policy_id,
+        api_key,
+        model,
+        provider,
+        temperature,
+        thinking,
+    ):
+        return self._chat(
+            system_prompt,
+            user_prompt,
+            stage=f"survey_{stage}",
+            day=day,
+            phase="survey",
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
+
+    def _append_survey_reasoning(self, policy_id, day, reasoning):
+        self._append_policy_payload_with_step(
+            self.survey_reasoning,
+            self._survey_reasoning_steps,
+            policy_id,
+            day,
+            reasoning,
+        )
+
     def _run_reflection_stage(
         self,
         *,
@@ -860,12 +897,11 @@ class SurveyedCitizen():
             answer_prompt=_render_debias_step2_prompt(
                 policy_question, response_options,
             ),
-            send=lambda system, user, stage: self._chat(
-                system,
-                user,
-                stage=f"survey_{stage}",
+            send=lambda system, user, stage: self._send_survey_stage(
+                system_prompt=system,
+                user_prompt=user,
+                stage=stage,
                 day=day,
-                phase="survey",
                 policy_id=policy_id,
                 api_key=api_key,
                 model=model,
@@ -874,12 +910,8 @@ class SurveyedCitizen():
                 thinking=thinking,
             ),
             build_answer_system=_build_answer_system_prompt,
-            on_reasoning=lambda reasoning: self._append_policy_payload_with_step(
-                self.survey_reasoning,
-                self._survey_reasoning_steps,
-                policy_id,
-                day,
-                reasoning,
+            on_reasoning=lambda reasoning: self._append_survey_reasoning(
+                policy_id, day, reasoning,
             ),
         )
         answer_text = result.answer
