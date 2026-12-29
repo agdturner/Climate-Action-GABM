@@ -1004,14 +1004,11 @@ class SurveyedCitizen():
         so Day 1 memory can reference it.
         """
         gt_value = self.seed_opinion_from_ground_truth(policy_id, day=day)
-        letter = numeric_to_letter(gt_value)
-        response_label = RESPONSE_LABELS[letter]
-        policy_question = SURVEY_QUESTIONS.get(policy_id)
-
         system_prompt = self.get_system_prompt(day=day, policy_id=policy_id)
         user_prompt = (
             f"Your considered position on the following policy is "
-            f"\"{response_label}\":\n\n{policy_question}\n\n"
+            f"\"{RESPONSE_LABELS[numeric_to_letter(gt_value)]}\":\n\n"
+            f"{SURVEY_QUESTIONS.get(policy_id)}\n\n"
             "In 2-3 sentences, explain why, given your background and "
             "values, you genuinely hold this position."
         )
