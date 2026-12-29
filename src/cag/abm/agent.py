@@ -345,10 +345,6 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
-    def _stage_system_prompt(self, day, policy_id, stage):
-        """Return the system prompt for a specific interaction stage."""
-        return self.get_system_prompt(day=day, policy_id=policy_id, stage=stage)
-
     def _append_reflection(
         self,
         *,
@@ -374,9 +370,9 @@ class SurveyedCitizen():
 
     def _chat_for_stage(
         self,
-        system_prompt,
         user_prompt,
         *,
+        prompt_stage,
         stage,
         day,
         phase,
@@ -389,7 +385,7 @@ class SurveyedCitizen():
     ):
         """Call chat with standard stage/day/phase/policy runtime fields."""
         return self._chat(
-            system_prompt,
+            self.get_system_prompt(day=day, policy_id=policy_id, stage=prompt_stage),
             user_prompt,
             stage=stage,
             day=day,
@@ -420,8 +416,8 @@ class SurveyedCitizen():
     ):
         """Run a reflection stage call and append the reflection payload."""
         reflection_text = self._chat_for_stage(
-            self._stage_system_prompt(day, policy_id, "reflection"),
             user_prompt,
+            prompt_stage="reflection",
             stage=stage_name,
             day=day,
             phase=phase,
@@ -993,15 +989,14 @@ class SurveyedCitizen():
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, policy_id, "peer_message")
         policy_question = SURVEY_QUESTIONS[policy_id]
         today_reflections = self._reflection_texts_for_day(day, policy_id)
         user_prompt = _render_policy_peer_message_prompt(
             policy_question, today_reflections,
         )
         return self._chat_for_stage(
-            system_prompt,
             user_prompt,
+            prompt_stage="peer_message",
             stage="peer_message",
             day=day,
             phase="C",
@@ -1113,14 +1108,13 @@ class SurveyedCitizen():
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "peer_message")
         today_reflections = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         user_prompt = _render_package_peer_message_prompt(
             _format_policy_package(policy_ids), today_reflections,
         )
         return self._chat_for_stage(
-            system_prompt,
             user_prompt,
+            prompt_stage="peer_message",
             stage="peer_message",
             day=day,
             phase="C",
