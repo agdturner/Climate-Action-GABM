@@ -1004,7 +1004,6 @@ class SurveyedCitizen():
         so Day 1 memory can reference it.
         """
         gt_value = self.seed_opinion_from_ground_truth(policy_id, day=day)
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id)
         user_prompt = (
             f"Your considered position on the following policy is "
             f"\"{RESPONSE_LABELS[numeric_to_letter(gt_value)]}\":\n\n"
@@ -1013,7 +1012,8 @@ class SurveyedCitizen():
             "values, you genuinely hold this position."
         )
         rationale = self._chat(
-            system_prompt, user_prompt, stage="seed_rationale",
+            self.get_system_prompt(day=day, policy_id=policy_id),
+            user_prompt, stage="seed_rationale",
             day=day, policy_id=policy_id, api_key=api_key, model=model,
             provider=provider, temperature=temperature, thinking=thinking,
         )
