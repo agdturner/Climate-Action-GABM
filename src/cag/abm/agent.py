@@ -88,6 +88,27 @@ def _format_policy_package(policy_ids) -> str:
         f"- {SURVEY_QUESTIONS[policy_id]}" for policy_id in policy_ids
     )
 
+
+def _render_debias_step1_prompt(policy_question: str) -> str:
+    """Render the canonical anti-sycophancy reasoning prompt for one policy."""
+    return _DEBIAS_STEP1_TEMPLATE.format(
+        anti_sycophancy=_ANTI_SYCOPHANCY,
+        policy_question=policy_question,
+    )
+
+
+def _render_debias_step2_prompt(policy_question: str, response_options: str) -> str:
+    """Render the canonical answer-selection prompt for one policy."""
+    return _DEBIAS_STEP2_TEMPLATE.format(
+        policy_question=policy_question,
+        response_options=response_options,
+    )
+
+
+def _build_answer_system_prompt(system_prompt: str, reasoning: str) -> str:
+    """Append reasoning to the system prompt for the answer stage."""
+    return system_prompt + "\n\nYour reasoning about this policy:\n" + reasoning
+
 class SurveyedCitizen():
     
     def __init__(
@@ -665,10 +686,7 @@ class SurveyedCitizen():
         # reasoning appended to the system prompt.
         # Step 1: Elicit reasoning with anti-sycophancy preamble
         policy_question = SURVEY_QUESTIONS.get(policy_id)
-        step1_prompt = _DEBIAS_STEP1_TEMPLATE.format(
-            anti_sycophancy=_ANTI_SYCOPHANCY,
-            policy_question=policy_question,
-        )
+        step1_prompt = _render_debias_step1_prompt(policy_question)
         def send(system, user, stage):
             return self._chat(
                 system, user, stage=f"survey_{stage}",
@@ -685,12 +703,11 @@ class SurveyedCitizen():
             self._survey_reasoning_steps[policy_id].append(self._sim_step())
 
         def build_answer_system(system, reasoning):
-            return system + "\n\nYour reasoning about this policy:\n" + reasoning
+            return _build_answer_system_prompt(system, reasoning)
 
         response_options = response_options_block()
-        step2_prompt = _DEBIAS_STEP2_TEMPLATE.format(
-            policy_question=policy_question,
-            response_options=response_options,
+        step2_prompt = _render_debias_step2_prompt(
+            policy_question, response_options,
         )
         result = execute_two_stage_question(
             system_prompt=system_prompt,
