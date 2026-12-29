@@ -368,36 +368,6 @@ class SurveyedCitizen():
             payload["policy_ids"] = list(policy_ids)
         self.reflections.append(payload)
 
-    def _chat_for_stage(
-        self,
-        user_prompt,
-        *,
-        prompt_stage,
-        stage,
-        day,
-        phase,
-        policy_id,
-        api_key,
-        model,
-        provider,
-        temperature,
-        thinking,
-    ):
-        """Call chat with standard stage/day/phase/policy runtime fields."""
-        return self._chat(
-            self.get_system_prompt(day=day, policy_id=policy_id, stage=prompt_stage),
-            user_prompt,
-            stage=stage,
-            day=day,
-            phase=phase,
-            policy_id=policy_id,
-            api_key=api_key,
-            model=model,
-            provider=provider,
-            temperature=temperature,
-            thinking=thinking,
-        )
-
     def _run_reflection_stage(
         self,
         *,
@@ -415,9 +385,9 @@ class SurveyedCitizen():
         thinking,
     ):
         """Run a reflection stage call and append the reflection payload."""
-        reflection_text = self._chat_for_stage(
+        reflection_text = self._chat(
+            self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection"),
             user_prompt,
-            prompt_stage="reflection",
             stage=stage_name,
             day=day,
             phase=phase,
@@ -994,9 +964,9 @@ class SurveyedCitizen():
         user_prompt = _render_policy_peer_message_prompt(
             policy_question, today_reflections,
         )
-        return self._chat_for_stage(
+        return self._chat(
+            self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message"),
             user_prompt,
-            prompt_stage="peer_message",
             stage="peer_message",
             day=day,
             phase="C",
@@ -1112,9 +1082,9 @@ class SurveyedCitizen():
         user_prompt = _render_package_peer_message_prompt(
             _format_policy_package(policy_ids), today_reflections,
         )
-        return self._chat_for_stage(
+        return self._chat(
+            self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message"),
             user_prompt,
-            prompt_stage="peer_message",
             stage="peer_message",
             day=day,
             phase="C",
