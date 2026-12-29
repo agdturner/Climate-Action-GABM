@@ -345,6 +345,29 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
+    def _append_reflection(
+        self,
+        *,
+        day,
+        phase,
+        policy_id,
+        text,
+        messages_received,
+        policy_ids=None,
+    ):
+        """Append a reflection payload with simulation step metadata."""
+        payload = {
+            "day": day,
+            "phase": phase,
+            "policy_id": policy_id,
+            "text": text,
+            "messages_received": messages_received,
+            "sim_step": self._sim_step(),
+        }
+        if policy_ids is not None:
+            payload["policy_ids"] = list(policy_ids)
+        self.reflections.append(payload)
+
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
         """Call :func:`send_chat` and, for sampled agents, log the full prompt.
@@ -885,14 +908,13 @@ class SurveyedCitizen():
                                     api_key=api_key,
                                     model=model, provider=provider,
                                     temperature=temperature, thinking=thinking)
-        self.reflections.append({
-            "day": day,
-            "phase": phase,
-            "policy_id": policy_id,
-            "text": reflection_text,
-            "messages_received": [message],
-            "sim_step": self._sim_step(),
-        })
+        self._append_reflection(
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            text=reflection_text,
+            messages_received=[message],
+        )
         return reflection_text
 
     def generate_peer_message(self, policy_id, day=0, api_key=None,
@@ -925,14 +947,13 @@ class SurveyedCitizen():
                                     api_key=api_key,
                                     model=model, provider=provider,
                                     temperature=temperature, thinking=thinking)
-        self.reflections.append({
-            "day": day,
-            "phase": "C",
-            "policy_id": policy_id,
-            "text": reflection_text,
-            "messages_received": list(messages),
-            "sim_step": self._sim_step(),
-        })
+        self._append_reflection(
+            day=day,
+            phase="C",
+            policy_id=policy_id,
+            text=reflection_text,
+            messages_received=list(messages),
+        )
         return reflection_text
 
     def get_real_survey_response(self, policy_id=None) -> int:
@@ -1001,15 +1022,14 @@ class SurveyedCitizen():
             api_key=api_key, model=model,
             provider=provider, temperature=temperature, thinking=thinking,
         )
-        self.reflections.append({
-            "day": day,
-            "phase": phase,
-            "policy_id": PACKAGE_SCOPE,
-            "policy_ids": list(policy_ids),
-            "text": reflection_text,
-            "messages_received": [message],
-            "sim_step": self._sim_step(),
-        })
+        self._append_reflection(
+            day=day,
+            phase=phase,
+            policy_id=PACKAGE_SCOPE,
+            policy_ids=policy_ids,
+            text=reflection_text,
+            messages_received=[message],
+        )
         return reflection_text
 
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
@@ -1043,15 +1063,14 @@ class SurveyedCitizen():
             model=model, provider=provider,
             temperature=temperature, thinking=thinking,
         )
-        self.reflections.append({
-            "day": day,
-            "phase": "C",
-            "policy_id": PACKAGE_SCOPE,
-            "policy_ids": list(policy_ids),
-            "text": reflection_text,
-            "messages_received": list(messages),
-            "sim_step": self._sim_step(),
-        })
+        self._append_reflection(
+            day=day,
+            phase="C",
+            policy_id=PACKAGE_SCOPE,
+            policy_ids=policy_ids,
+            text=reflection_text,
+            messages_received=list(messages),
+        )
         return reflection_text
 
 _DEFAULT_PRO_CLIMATE_PROMPT = """
