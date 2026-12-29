@@ -17,6 +17,32 @@ from cag.abm.democracy.elections.brexit import BrexitVoteID
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteID
 
 
+_ENUM_FIELD_SPECS = (
+    ("region_id", "tprofile_GOR", RegionID),
+    ("education_id", "profile_education_level", EducationID),
+    ("income_id", "tprofile_gross_household", IncomeID),
+    ("ethnicity_id", "ethnicity_R", EthnicityID),
+    ("ukge2019_vote_id", "Vote2019R", UKGE2019VoteID),
+    ("brexit_vote_id", "pastvote_EURef", BrexitVoteID),
+    ("politics_id", "Political_Left_Right", PoliticsID),
+)
+
+_SURVEY_CONSTRUCT_SPECS = (
+    ("selftransc_id", "Selftransc_Val", rescale_1_6),
+    ("selfenh_id", "Selfenh_Values", rescale_1_6),
+    ("openness_id", "Openness", rescale_1_6),
+    ("conformtrad_id", "ConformTrad", rescale_1_6),
+    ("sdo_id", "SDO", rescale_1_7),
+    ("edo_id", "EDO", rescale_1_7),
+    ("rwa_id", "RWA", rescale_1_6),
+)
+
+
+def _row_int(row: pd.Series, column: str, default: int = 0) -> int:
+    """Read one row value and coerce to int using existing defaults/rules."""
+    return int(row.get(column, default))
+
+
 def citizen_from_survey_row(
     row: pd.Series, *, environment: SurveyedNation, year: int,
 ) -> SurveyedCitizen:
@@ -25,25 +51,24 @@ def citizen_from_survey_row(
     Retains the supplied Series as original survey data. Missing columns use
     the historical defaults; invalid present values propagate conversion errors.
     """
-    return SurveyedCitizen(
-        agent_id=row.get("ID", None),
-        environment=environment,
-        year_of_birth=year - int(row.get("age", 0)),
-        gender_id=GenderID.MALE if int(row.get("male_dummy", 0)) == 1 else GenderID.FEMALE,
-        region_id=RegionID(int(row.get("tprofile_GOR", 0))),
-        education_id=EducationID(int(row.get("profile_education_level", 0))),
-        income_id=IncomeID(int(row.get("tprofile_gross_household", 0))),
-        ethnicity_id=EthnicityID(int(row.get("ethnicity_R", 0))),
-        family_id=FamilyID.PARENT if int(row.get("parent_dummy", 0)) == 1 else FamilyID.NOT_PARENT,
-        ukge2019_vote_id=UKGE2019VoteID(int(row.get("Vote2019R", 0))),
-        brexit_vote_id=BrexitVoteID(int(row.get("pastvote_EURef", 0))),
-        politics_id=PoliticsID(int(row.get("Political_Left_Right", 0))),
-        selftransc_id=rescale_1_6(int(row.get("Selftransc_Val", 0))),
-        selfenh_id=rescale_1_6(int(row.get("Selfenh_Values", 0))),
-        openness_id=rescale_1_6(int(row.get("Openness", 0))),
-        conformtrad_id=rescale_1_6(int(row.get("ConformTrad", 0))),
-        sdo_id=rescale_1_7(int(row.get("SDO", 0))),
-        edo_id=rescale_1_7(int(row.get("EDO", 0))),
-        rwa_id=rescale_1_6(int(row.get("RWA", 0))),
-        original_survey_data=row,
-    )
+    survey_citizen_kwargs = {
+        "agent_id": row.get("ID", None),
+        "environment": environment,
+        "year_of_birth": year - _row_int(row, "age"),
+        "gender_id": (
+            GenderID.MALE if _row_int(row, "male_dummy") == 1 else GenderID.FEMALE
+        ),
+        "family_id": (
+            FamilyID.PARENT
+            if _row_int(row, "parent_dummy") == 1
+            else FamilyID.NOT_PARENT
+        ),
+        "original_survey_data": row,
+    }
+
+    for field_name, column_name, enum_type in _ENUM_FIELD_SPECS:
+        survey_citizen_kwargs[field_name] = enum_type(_row_int(row, column_name))
+    for field_name, column_name, converter in _SURVEY_CONSTRUCT_SPECS:
+        survey_citizen_kwargs[field_name] = converter(_row_int(row, column_name))
+
+    return SurveyedCitizen(**survey_citizen_kwargs)
