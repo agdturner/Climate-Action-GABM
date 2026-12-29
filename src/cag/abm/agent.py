@@ -151,6 +151,54 @@ def _render_policy_peer_reflection_prompt(messages: list[str], policy_question: 
         f"Do not state a final position — just think out loud."
     )
 
+
+def _render_package_broadcast_reflection_prompt(message: str, package_description: str) -> str:
+    """Render the package-level reflection prompt after a broadcast message."""
+    return (
+        "You just received the following political message about a package "
+        f'of climate policies:\n"{message}"\n\n'
+        "The package includes:\n"
+        f"{package_description}\n\n"
+        "In a few sentences, reflect on how this affects your thinking "
+        "about the overall package. You may mention which parts feel more "
+        "or less convincing. Do not state a final position — just think "
+        "out loud."
+    )
+
+
+def _render_package_peer_message_prompt(package_description: str, reflections: list[str]) -> str:
+    """Render the package-level peer-to-peer outward message prompt."""
+    refl_block = (
+        "\n\nYour recent reflections on this package:\n"
+        + "\n".join(f"- {text}" for text in reflections)
+        if reflections else ""
+    )
+    return (
+        "A peer asks what you think about the following climate-policy "
+        f"package:\n{package_description}"
+        f"{refl_block}\n\n"
+        "In 2-3 sentences, share your current thinking with them — "
+        "drawing on any messages you've heard recently and your own "
+        "reflections on them. Be genuine and conversational, and feel "
+        "free to mention if some parts appeal to you more than others."
+    )
+
+
+def _render_package_peer_reflection_prompt(messages: list[str], package_description: str) -> str:
+    """Render the package-level reflection prompt after peer messages."""
+    numbered = "\n".join(
+        f'{index + 1}. "{message}"' for index, message in enumerate(messages)
+    )
+    return (
+        "You just received peer messages about a package of climate "
+        f"policies. The package includes:\n{package_description}\n\n"
+        "Here is what they said:\n\n"
+        f"{numbered}\n\n"
+        "In a few sentences, reflect on how these peer messages affect "
+        "your thinking about the overall package. Do not state a final "
+        "position — just think out loud."
+    )
+
 class SurveyedCitizen():
     
     def __init__(
@@ -940,15 +988,8 @@ class SurveyedCitizen():
                                           thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
         package_description = _format_policy_package(policy_ids)
-        user_prompt = (
-            "You just received the following political message about a package "
-            f"of climate policies:\n\"{message}\"\n\n"
-            "The package includes:\n"
-            f"{package_description}\n\n"
-            "In a few sentences, reflect on how this affects your thinking "
-            "about the overall package. You may mention which parts feel more "
-            "or less convincing. Do not state a final position — just think "
-            "out loud."
+        user_prompt = _render_package_broadcast_reflection_prompt(
+            message, package_description,
         )
         reflection_text = self._chat(
             system_prompt, user_prompt, stage="reflection_broadcast",
@@ -976,19 +1017,8 @@ class SurveyedCitizen():
             r["text"] for r in self.reflections
             if r["day"] == day and r.get("policy_id") == PACKAGE_SCOPE
         ]
-        refl_block = (
-            "\n\nYour recent reflections on this package:\n"
-            + "\n".join(f"- {t}" for t in today_reflections)
-            if today_reflections else ""
-        )
-        user_prompt = (
-            "A peer asks what you think about the following climate-policy "
-            f"package:\n{package_description}"
-            f"{refl_block}\n\n"
-            "In 2-3 sentences, share your current thinking with them — "
-            "drawing on any messages you've heard recently and your own "
-            "reflections on them. Be genuine and conversational, and feel "
-            "free to mention if some parts appeal to you more than others."
+        user_prompt = _render_package_peer_message_prompt(
+            package_description, today_reflections,
         )
         return self._chat(
             system_prompt, user_prompt, stage="peer_message",
@@ -1004,17 +1034,8 @@ class SurveyedCitizen():
                                       thinking=False) -> str:
         system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
         package_description = _format_policy_package(policy_ids)
-        numbered = "\n".join(
-            f'{i+1}. "{message}"' for i, message in enumerate(messages)
-        )
-        user_prompt = (
-            "You just received peer messages about a package of climate "
-            f"policies. The package includes:\n{package_description}\n\n"
-            "Here is what they said:\n\n"
-            f"{numbered}\n\n"
-            "In a few sentences, reflect on how these peer messages affect "
-            "your thinking about the overall package. Do not state a final "
-            "position — just think out loud."
+        user_prompt = _render_package_peer_reflection_prompt(
+            messages, package_description,
         )
         reflection_text = self._chat(
             system_prompt, user_prompt, stage="reflection_peer",
