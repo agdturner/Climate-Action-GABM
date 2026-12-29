@@ -848,9 +848,6 @@ class SurveyedCitizen():
         def record_reasoning(reasoning):
             self._append_survey_reasoning(policy_id, day, reasoning)
 
-        def build_answer_system(system, reasoning):
-            return _build_answer_system_prompt(system, reasoning)
-
         response_options = response_options_block()
         step2_prompt = _render_debias_step2_prompt(
             policy_question, response_options,
@@ -860,7 +857,7 @@ class SurveyedCitizen():
             reasoning_prompt=step1_prompt,
             answer_prompt=step2_prompt,
             send=send,
-            build_answer_system=build_answer_system,
+            build_answer_system=_build_answer_system_prompt,
             on_reasoning=record_reasoning,
         )
         llm_response = result.answer
