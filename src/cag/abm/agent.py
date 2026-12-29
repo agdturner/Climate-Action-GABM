@@ -300,15 +300,6 @@ class SurveyedCitizen():
         payload_store.setdefault(policy_id, []).append((day, payload))
         step_store.setdefault(policy_id, []).append(self._sim_step())
 
-    def _append_survey_assembled_context(self, policy_id, day, context_text):
-        self._append_policy_payload_with_step(
-            self.survey_assembled_context,
-            self._survey_assembled_context_steps,
-            policy_id,
-            day,
-            context_text,
-        )
-
     def _append_survey_reasoning(self, policy_id, day, reasoning_text):
         self._append_policy_payload_with_step(
             self.survey_reasoning,
@@ -316,15 +307,6 @@ class SurveyedCitizen():
             policy_id,
             day,
             reasoning_text,
-        )
-
-    def _append_survey_raw_response(self, policy_id, day, raw_response_text):
-        self._append_policy_payload_with_step(
-            self.survey_raw_response,
-            self._survey_raw_response_steps,
-            policy_id,
-            day,
-            raw_response_text,
         )
 
     def _append_opinion_history(self, policy_id, day, opinion_value):
@@ -841,7 +823,13 @@ class SurveyedCitizen():
         system_prompt = self.get_system_prompt(day=day, policy_id=ctx_policy, target_policy_id=policy_id)
         # Capture the exact assembled context the LLM will see for this
         # survey call. Diagnostic ground truth for context-staleness bugs.
-        self._append_survey_assembled_context(policy_id, day, system_prompt)
+        self._append_policy_payload_with_step(
+            self.survey_assembled_context,
+            self._survey_assembled_context_steps,
+            policy_id,
+            day,
+            system_prompt,
+        )
 
         # Two-step Condition B survey (research canon since v0.3). Step 1
         # elicits anti-sycophancy reasoning; Step 2 answers with that
@@ -878,7 +866,13 @@ class SurveyedCitizen():
         llm_response = result.answer
 
         # Store raw Step-2 text for post-hoc parser audit.
-        self._append_survey_raw_response(policy_id, day, llm_response)
+        self._append_policy_payload_with_step(
+            self.survey_raw_response,
+            self._survey_raw_response_steps,
+            policy_id,
+            day,
+            llm_response,
+        )
 
         letter_response = parse_letter_response(llm_response)
         opinion_value = RESPONSE_SCALE.get(letter_response)
