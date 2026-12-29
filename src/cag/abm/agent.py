@@ -300,15 +300,6 @@ class SurveyedCitizen():
         payload_store.setdefault(policy_id, []).append((day, payload))
         step_store.setdefault(policy_id, []).append(self._sim_step())
 
-    def _append_survey_reasoning(self, policy_id, day, reasoning_text):
-        self._append_policy_payload_with_step(
-            self.survey_reasoning,
-            self._survey_reasoning_steps,
-            policy_id,
-            day,
-            reasoning_text,
-        )
-
     def _run_reflection_stage(
         self,
         *,
@@ -849,8 +840,12 @@ class SurveyedCitizen():
             ),
             send=send,
             build_answer_system=_build_answer_system_prompt,
-            on_reasoning=lambda reasoning: self._append_survey_reasoning(
-                policy_id, day, reasoning,
+            on_reasoning=lambda reasoning: self._append_policy_payload_with_step(
+                self.survey_reasoning,
+                self._survey_reasoning_steps,
+                policy_id,
+                day,
+                reasoning,
             ),
         )
 
@@ -990,7 +985,13 @@ class SurveyedCitizen():
             day=day, policy_id=policy_id, api_key=api_key, model=model,
             provider=provider, temperature=temperature, thinking=thinking,
         )
-        self._append_survey_reasoning(policy_id, day, rationale)
+        self._append_policy_payload_with_step(
+            self.survey_reasoning,
+            self._survey_reasoning_steps,
+            policy_id,
+            day,
+            rationale,
+        )
         return gt_value, rationale
 
     def receive_package_political_message(self, message, policy_ids, phase, day,
