@@ -1,8 +1,5 @@
 """Focused tests for cag.abm.survey runtime helpers."""
 
-from types import SimpleNamespace
-from unittest import mock
-
 from cag.abm.survey import (
     NUMERIC_TO_LETTER,
     RESPONSE_LABELS,
@@ -10,7 +7,6 @@ from cag.abm.survey import (
     numeric_to_letter,
     numeric_to_phrase,
     response_options_block,
-    run_two_stage_question,
 )
 
 
@@ -35,23 +31,3 @@ class TestSurveyMappings:
         for letter, label in RESPONSE_LABELS.items():
             assert f"{letter}. {label}" in lines
 
-
-class TestTwoStageAdapter:
-
-    @mock.patch("cag.abm.survey.execute_two_stage_question")
-    def test_run_two_stage_question_forwards_named_arguments(self, mock_exec):
-        expected = SimpleNamespace(answer="D")
-        mock_exec.return_value = expected
-
-        payload = dict(
-            system_prompt="sys",
-            reasoning_prompt="r",
-            answer_prompt="a",
-            send=mock.Mock(),
-            build_answer_system=mock.Mock(),
-            on_reasoning=mock.Mock(),
-        )
-        result = run_two_stage_question(**payload)
-
-        assert result is expected
-        mock_exec.assert_called_once_with(**payload)

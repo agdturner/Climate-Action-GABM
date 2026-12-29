@@ -5,8 +5,6 @@ This module intentionally separates runtime survey orchestration/mapping
 concerns from survey-data ingestion in ``cag.io.survey``.
 """
 
-from gabm.abm.survey import execute_two_stage_question
-
 from cag.abm.attributes.opinion_policy import (
     ALL_CLIMATE_POLICIES,
     ClimatePolicyID,
@@ -82,15 +80,3 @@ def response_options_block():
     """Return canonical survey response options as newline-separated text."""
     return "\n".join(f"{letter}. {label}" for letter, label in RESPONSE_LABELS.items())
 
-
-def run_two_stage_question(*, system_prompt, reasoning_prompt, answer_prompt, send,
-                           build_answer_system, on_reasoning):
-    """CAG adapter around GABM's generic two-stage survey execution."""
-    return execute_two_stage_question(
-        system_prompt=system_prompt,
-        reasoning_prompt=reasoning_prompt,
-        answer_prompt=answer_prompt,
-        send=send,
-        build_answer_system=build_answer_system,
-        on_reasoning=on_reasoning,
-    )
