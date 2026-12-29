@@ -402,6 +402,46 @@ class SurveyedCitizen():
             thinking=thinking,
         )
 
+    def _run_reflection_stage(
+        self,
+        *,
+        day,
+        phase,
+        policy_id,
+        user_prompt,
+        stage_name,
+        messages_received,
+        policy_ids,
+        api_key,
+        model,
+        provider,
+        temperature,
+        thinking,
+    ):
+        """Run a reflection stage call and append the reflection payload."""
+        reflection_text = self._chat_for_stage(
+            self._stage_system_prompt(day, policy_id, "reflection"),
+            user_prompt,
+            stage=stage_name,
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
+        self._append_reflection(
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            policy_ids=policy_ids,
+            text=reflection_text,
+            messages_received=messages_received,
+        )
+        return reflection_text
+
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
         """Call :func:`send_chat` and, for sampled agents, log the full prompt.
@@ -931,32 +971,24 @@ class SurveyedCitizen():
                                     api_key=None, model="gpt-5-mini",
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, policy_id, "reflection")
         policy_question = SURVEY_QUESTIONS[policy_id]
         user_prompt = _render_policy_broadcast_reflection_prompt(
             message, policy_question,
         )
-        reflection_text = self._chat_for_stage(
-            system_prompt,
-            user_prompt,
-            stage="reflection_broadcast",
+        return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=policy_id,
+            user_prompt=user_prompt,
+            stage_name="reflection_broadcast",
+            messages_received=[message],
+            policy_ids=None,
             api_key=api_key,
             model=model,
             provider=provider,
             temperature=temperature,
             thinking=thinking,
         )
-        self._append_reflection(
-            day=day,
-            phase=phase,
-            policy_id=policy_id,
-            text=reflection_text,
-            messages_received=[message],
-        )
-        return reflection_text
 
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
@@ -985,32 +1017,24 @@ class SurveyedCitizen():
                               api_key=None, model="gpt-5-mini",
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, policy_id, "reflection")
         policy_question = SURVEY_QUESTIONS[policy_id]
         user_prompt = _render_policy_peer_reflection_prompt(
             messages, policy_question,
         )
-        reflection_text = self._chat_for_stage(
-            system_prompt,
-            user_prompt,
-            stage="reflection_peer",
+        return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=policy_id,
+            user_prompt=user_prompt,
+            stage_name="reflection_peer",
+            messages_received=list(messages),
+            policy_ids=None,
             api_key=api_key,
             model=model,
             provider=provider,
             temperature=temperature,
             thinking=thinking,
         )
-        self._append_reflection(
-            day=day,
-            phase="C",
-            policy_id=policy_id,
-            text=reflection_text,
-            messages_received=list(messages),
-        )
-        return reflection_text
 
     def get_real_survey_response(self, policy_id=None) -> int:
         
@@ -1068,32 +1092,23 @@ class SurveyedCitizen():
                                           api_key=None, model="gpt-5-mini",
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "reflection")
         user_prompt = _render_package_broadcast_reflection_prompt(
             message, _format_policy_package(policy_ids),
         )
-        reflection_text = self._chat_for_stage(
-            system_prompt,
-            user_prompt,
-            stage="reflection_broadcast",
+        return self._run_reflection_stage(
             day=day,
             phase=phase,
             policy_id=PACKAGE_SCOPE,
+            user_prompt=user_prompt,
+            stage_name="reflection_broadcast",
+            messages_received=[message],
+            policy_ids=policy_ids,
             api_key=api_key,
             model=model,
             provider=provider,
             temperature=temperature,
             thinking=thinking,
         )
-        self._append_reflection(
-            day=day,
-            phase=phase,
-            policy_id=PACKAGE_SCOPE,
-            policy_ids=policy_ids,
-            text=reflection_text,
-            messages_received=[message],
-        )
-        return reflection_text
 
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
@@ -1121,32 +1136,23 @@ class SurveyedCitizen():
                                       api_key=None, model="gpt-5-mini",
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
-        system_prompt = self._stage_system_prompt(day, PACKAGE_SCOPE, "reflection")
         user_prompt = _render_package_peer_reflection_prompt(
             messages, _format_policy_package(policy_ids),
         )
-        reflection_text = self._chat_for_stage(
-            system_prompt,
-            user_prompt,
-            stage="reflection_peer",
+        return self._run_reflection_stage(
             day=day,
             phase="C",
             policy_id=PACKAGE_SCOPE,
+            user_prompt=user_prompt,
+            stage_name="reflection_peer",
+            messages_received=list(messages),
+            policy_ids=policy_ids,
             api_key=api_key,
             model=model,
             provider=provider,
             temperature=temperature,
             thinking=thinking,
         )
-        self._append_reflection(
-            day=day,
-            phase="C",
-            policy_id=PACKAGE_SCOPE,
-            policy_ids=policy_ids,
-            text=reflection_text,
-            messages_received=list(messages),
-        )
-        return reflection_text
 
 _DEFAULT_PRO_CLIMATE_PROMPT = """
 You are a political agent campaigning for ambitious climate action and a fair, green transition. You view the climate crisis and the cost-of-living crisis as inseparable — both caused by a system that prioritises corporate profit over people and planet.
