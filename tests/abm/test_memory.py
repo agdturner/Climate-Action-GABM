@@ -13,7 +13,7 @@ from cag.abm.attributes.opinion_policy import (
     PACKAGE_SCOPE,
     SURVEY_SHORT_LABELS,
 )
-from cag.abm.attributes.opinion_survey import RESPONSE_SCALE
+from cag.abm.survey import RESPONSE_SCALE
 from cag.abm.config.memory import resolve_memory_config
 
 
@@ -605,7 +605,7 @@ class TestNumericToLetter:
             assert num in NUMERIC_TO_LETTER
 
     def test_matches_response_scale_inverse(self):
-        from cag.abm.attributes.opinion_survey import RESPONSE_SCALE
+        from cag.abm.survey import RESPONSE_SCALE
         for letter, num in RESPONSE_SCALE.items():
             assert NUMERIC_TO_LETTER[num] == letter
 

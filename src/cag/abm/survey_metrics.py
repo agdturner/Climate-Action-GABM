@@ -1,6 +1,6 @@
-"""Opinion calculations for CAG climate-policy simulations."""
+"""Runtime opinion-metric helpers for CAG survey administration."""
 
-from cag.abm.attributes.opinion_survey import numeric_to_survey
+from cag.abm.survey import numeric_to_survey
 
 
 def compute_package_index(numeric_values: list[int], centered: bool = True) -> float:

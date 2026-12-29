@@ -164,8 +164,8 @@ execution paths.
 
 Opinion concerns are split by responsibility:
 - `cag.abm.attributes.opinion_policy`: policy identity/order/scope and short labels.
-- `cag.abm.attributes.opinion_survey`: survey questions, source columns, response scale, and numeric conversions.
-- `cag.abm.attributes.opinion_metrics`: package index and scoring helpers.
+- `cag.abm.survey`: survey questions, source columns, response scale, runtime answer mapping helpers, and numeric conversions.
+- `cag.abm.survey_metrics`: package index and scoring helpers.
 
 Imports from the old `cag.abm.attributes.opinion` path are no longer supported.
 Externally created pickle artifacts that persisted `ClimatePolicyID` objects
@@ -332,7 +332,7 @@ module moves or API changes.
    - Focused survey/agent/population/integration/affinity suite:
      ```bash
      PYTHONPATH=src python -m pytest -q \
-       tests/abm/attributes/test_trait_adapter.py \
+       tests/abm/attributes/test_survey_constructs_adapter.py \
        tests/abm/test_agent.py \
        tests/abm/test_survey_population.py \
        tests/integration/test_integration_baseline.py \
@@ -346,10 +346,12 @@ module moves or API changes.
    - Update migration notes immediately in `CHANGE_LOG.md` and this guide.
 
 5. **Current next-slice target**
-   - Reassess placement of survey-runtime modules currently under
-     `cag.abm.attributes` (for example opinion survey/metrics concerns) versus
-     survey-runtime modules used during simulation administration.
+   - Survey runtime boundaries are now centralized in `cag.abm.survey` and
+     `cag.abm.survey_metrics`; survey-construct mappings are in
+     `cag.abm.attributes.survey_constructs`.
    - Keep survey-data ingestion responsibilities in `cag.io.survey`.
+   - Reassess only genuinely reusable generic helpers for potential GABM
+     extraction after preserving CAG behaviour with the focused parity suite.
 
 Breaking-change policy for ethnicity mappings:
 - `SurveyedNation` no longer accepts `ethnicity_map=` as a constructor

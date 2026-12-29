@@ -18,7 +18,7 @@ from cag.abm.attributes.politics import PoliticsID
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.region import RegionID
 from cag.abm.attributes.family import FamilyID
-from cag.abm.attributes.trait import (
+from cag.abm.attributes.survey_constructs import (
     SelfTranscMap,
     SelfEnhMap,
     OpennessMap,

@@ -8,7 +8,7 @@ import pandas as pd
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.opinion_policy import ClimatePolicyID
-from cag.abm.attributes.opinion_survey import RESPONSE_SCALE, SURVEY_QUESTIONS
+from cag.abm.survey import RESPONSE_SCALE, SURVEY_QUESTIONS
 
 
 # ===================================================================

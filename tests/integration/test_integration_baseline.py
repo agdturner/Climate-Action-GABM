@@ -23,12 +23,12 @@ from cag.abm.attributes.education import EducationID, EDUCATION_DESCRIPTIONS
 from cag.abm.attributes.ethnicity import EthnicityID, ETHNICITY_DESCRIPTIONS
 from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
-from cag.abm.attributes.trait import (
+from cag.abm.attributes.survey_constructs import (
     HIGH, LOW, MODERATE, ConformTradMap, EDOMap, OpennessMap, RWAMap,
     SDOMap, SelfEnhMap, SelfTranscMap,
 )
 from cag.abm.attributes.opinion_policy import ALL_CLIMATE_POLICIES, ClimatePolicyID
-from cag.abm.attributes.opinion_survey import (
+from cag.abm.survey import (
     PRO_CLIMATE_INDEX_COLUMN,
     SURVEY_COLUMN_MAP,
 )

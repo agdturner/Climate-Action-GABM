@@ -84,7 +84,7 @@ from cag.abm.attributes.family import (
 )
 from cag.abm.democracy.elections.ukge2019 import UKGE2019VoteMap, UKGE2019VoteID
 from cag.abm.democracy.elections.brexit import BrexitVoteMap, BrexitVoteID
-from cag.abm.attributes.trait import (
+from cag.abm.attributes.survey_constructs import (
     SelfTranscMap, SelfEnhMap, OpennessMap, ConformTradMap,
     SDOMap, EDOMap, RWAMap, rescale_1_6, rescale_1_7,
 )

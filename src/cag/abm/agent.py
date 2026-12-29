@@ -18,14 +18,6 @@ from cag.abm.attributes.opinion_policy import (
     PACKAGE_SCOPE,
     SURVEY_SHORT_LABELS,
 )
-from cag.abm.attributes.opinion_survey import (
-    PRO_CLIMATE_INDEX_COLUMN,
-    RESPONSE_LABELS,
-    RESPONSE_SCALE,
-    SURVEY_COLUMN_MAP,
-    SURVEY_QUESTIONS,
-    survey_to_numeric,
-)
 from cag.abm.config.memory import (
     DEFAULT_MEMORY_CONFIG,
     resolve_stage_memory,
@@ -33,10 +25,16 @@ from cag.abm.config.memory import (
     compression_target_day,
 )
 from cag.abm.survey import (
+    PRO_CLIMATE_INDEX_COLUMN,
+    RESPONSE_LABELS,
+    RESPONSE_SCALE,
+    SURVEY_COLUMN_MAP,
+    SURVEY_QUESTIONS,
     numeric_to_letter,
     numeric_to_phrase,
     response_options_block,
     run_two_stage_question,
+    survey_to_numeric,
 )
 from cag.abm.attributes.education import EducationID
 from cag.abm.attributes.ethnicity import EthnicityID

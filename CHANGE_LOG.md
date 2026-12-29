@@ -38,13 +38,28 @@ A summary of changes are documented in this file.
 - **Opinion module responsibility split (breaking import-path change).**
   Opinion concerns are now split into:
   `cag.abm.attributes.opinion_policy` (policy IDs/order/scope/short labels),
-  `cag.abm.attributes.opinion_survey` (question text, survey columns,
-  response scale, and numeric conversions), and
-  `cag.abm.attributes.opinion_metrics` (package index and scoring helpers).
+  `cag.abm.survey` (question text, survey columns, response scale, runtime
+  answer mapping helpers, and numeric conversions), and
+  `cag.abm.survey_metrics` (package index and scoring helpers).
   **Migration note:** imports from `cag.abm.attributes.opinion` must be
-  updated to one or more of the new modules. Runtime behavior is preserved:
+  updated to one or more of the new modules. Imports from
+  `cag.abm.attributes.opinion_survey` must be updated to `cag.abm.survey`.
+  Imports from
+  `cag.abm.attributes.opinion_metrics` must be updated to
+  `cag.abm.survey_metrics`. Runtime behavior is preserved:
   policy IDs/order, wording, conversions, outputs, deterministic policy-order
   shuffle, and the active end-of-day path still does not apply clamping.
+
+- **Survey-construct module rename (breaking import-path change).** CAG moved
+  survey-derived worldview/value level maps and rescale helpers from
+  `cag.abm.attributes.trait` to
+  `cag.abm.attributes.survey_constructs` to avoid conflating CAG
+  survey constructs with generic GABM trait semantics.
+  **Migration note:** update imports of `TraitLevelID`, `TraitLevel`,
+  `TraitLevelMap`, `SelfTranscMap`, `SelfEnhMap`, `OpennessMap`,
+  `ConformTradMap`, `SDOMap`, `EDOMap`, `RWAMap`, `LOW`, `MODERATE`,
+  `HIGH`, `UNKNOWN`, `rescale_1_6`, and `rescale_1_7` to the new module
+  path. Runtime behavior and value mappings are unchanged.
   External pickle artifacts that persisted `ClimatePolicyID` objects from the
   old module path (`cag.abm.attributes.opinion`) may not deserialize without
   migration because the enum class now lives in
@@ -141,7 +156,7 @@ A summary of changes are documented in this file.
   [family.py](src/cag/abm/attributes/family.py),
   [ethnicity.py](src/cag/abm/attributes/ethnicity.py),
   [politics.py](src/cag/abm/attributes/politics.py),
-  [trait.py](src/cag/abm/attributes/trait.py), and
+  [survey_constructs.py](src/cag/abm/attributes/survey_constructs.py), and
   [opinion.py](src/cag/abm/attributes/opinion.py) to Enum-backed IDs. Removed
   the temporary keyword-constructor compatibility shim and now require
   positional Enum construction (for example `PoliticsID(4)`); as a pre-1.0

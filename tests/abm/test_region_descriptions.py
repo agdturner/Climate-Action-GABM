@@ -11,7 +11,7 @@ from cag.abm.attributes.family import FamilyID, FAMILY_DESCRIPTIONS
 from cag.abm.attributes.income import INCOME_DESCRIPTIONS, IncomeID
 from cag.abm.attributes.politics import PoliticsID, SurveyPoliticsMap
 from cag.abm.attributes.region import REGION_DESCRIPTIONS, RegionID
-from cag.abm.attributes.trait import (
+from cag.abm.attributes.survey_constructs import (
     ConformTradMap,
     EDOMap,
     OpennessMap,

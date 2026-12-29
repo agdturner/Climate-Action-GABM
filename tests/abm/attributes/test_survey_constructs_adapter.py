@@ -1,6 +1,6 @@
-"""Tests for CAG survey-ordinal trait-level conversions."""
+"""Tests for CAG survey-ordinal survey-construct level conversions."""
 
-from cag.abm.attributes.trait import (
+from cag.abm.attributes.survey_constructs import (
     HIGH,
     LOW,
     MODERATE,

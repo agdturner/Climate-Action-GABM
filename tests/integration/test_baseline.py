@@ -8,7 +8,7 @@ import pytest
 
 from cag.abm.agent import SurveyedCitizen
 from cag.abm.attributes.opinion_policy import ALL_CLIMATE_POLICIES, ClimatePolicyID
-from cag.abm.attributes.opinion_survey import (
+from cag.abm.survey import (
     RESPONSE_SCALE,
     SURVEY_COLUMN_MAP,
     SURVEY_QUESTIONS,
