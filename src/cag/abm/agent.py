@@ -775,11 +775,14 @@ class SurveyedCitizen():
             "any aspect of the policy.\n\n"
             "Day's reflections and your own reasoning:\n{}"
         ).format(memories)
-        system_prompt = "You are a concise summariser."
-
-        summary = send_chat(system_prompt, user_prompt, api_key=api_key, model=model, provider=provider, temperature=temperature)
-
-        return summary
+        return send_chat(
+            "You are a concise summariser.",
+            user_prompt,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+        )
 
     def compress_daily_memory(self, day, policy_id, api_key=None, model="gpt-5-mini", provider="openai", temperature=0.5):
         """Unified per-day compression of reflections AND own survey reasoning.
@@ -813,9 +816,18 @@ class SurveyedCitizen():
         """
         window = self.memory_cfg["verbatim_window_days"]
         compress_day = compression_target_day(window, day)
-        if compress_day is not None and compress_day >= 1:
-            if (compress_day, policy_id) not in self.daily_summaries:
-                self.compress_daily_memory(compress_day, policy_id, api_key=api_key, model=model, provider=provider, temperature=temperature)
+        if compress_day is None or compress_day < 1:
+            return
+        if (compress_day, policy_id) in self.daily_summaries:
+            return
+        self.compress_daily_memory(
+            compress_day,
+            policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+        )
 
     def administer_survey(self, policy_id, day=0, model="gpt-5-mini", provider="openai", api_key=None, temperature=0.5, thinking=False, context_policy_id=None) -> tuple[str, int]:
         # context_policy_id selects which slice of memory the system prompt sees;
