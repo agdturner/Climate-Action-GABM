@@ -345,29 +345,6 @@ class SurveyedCitizen():
             if reflection["day"] == day and reflection.get("policy_id") == policy_id
         ]
 
-    def _append_reflection(
-        self,
-        *,
-        day,
-        phase,
-        policy_id,
-        text,
-        messages_received,
-        policy_ids=None,
-    ):
-        """Append a reflection payload with simulation step metadata."""
-        payload = {
-            "day": day,
-            "phase": phase,
-            "policy_id": policy_id,
-            "text": text,
-            "messages_received": messages_received,
-            "sim_step": self._sim_step(),
-        }
-        if policy_ids is not None:
-            payload["policy_ids"] = list(policy_ids)
-        self.reflections.append(payload)
-
     def _run_reflection_stage(
         self,
         *,
@@ -398,14 +375,17 @@ class SurveyedCitizen():
             temperature=temperature,
             thinking=thinking,
         )
-        self._append_reflection(
-            day=day,
-            phase=phase,
-            policy_id=policy_id,
-            policy_ids=policy_ids,
-            text=reflection_text,
-            messages_received=messages_received,
-        )
+        payload = {
+            "day": day,
+            "phase": phase,
+            "policy_id": policy_id,
+            "text": reflection_text,
+            "messages_received": messages_received,
+            "sim_step": self._sim_step(),
+        }
+        if policy_ids is not None:
+            payload["policy_ids"] = list(policy_ids)
+        self.reflections.append(payload)
         return reflection_text
 
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
