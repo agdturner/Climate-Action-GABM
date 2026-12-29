@@ -845,13 +845,12 @@ class SurveyedCitizen():
                 temperature=temperature, thinking=thinking,
             )
 
-        step2_prompt = _render_debias_step2_prompt(
-            policy_question, response_options_block(),
-        )
         result = execute_two_stage_question(
             system_prompt=system_prompt,
             reasoning_prompt=step1_prompt,
-            answer_prompt=step2_prompt,
+            answer_prompt=_render_debias_step2_prompt(
+                policy_question, response_options_block(),
+            ),
             send=send,
             build_answer_system=_build_answer_system_prompt,
             on_reasoning=lambda reasoning: self._append_survey_reasoning(
