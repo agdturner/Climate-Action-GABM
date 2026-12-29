@@ -5,10 +5,15 @@ import unittest
 
 
 from cag.abm.survey_metrics import clamp_opinion_shift, ordinal_score
-from cag.abm.attributes.opinion_policy import ALL_CLIMATE_POLICIES, ClimatePolicyID
+from cag.abm.attributes.opinion_policy import (
+    ALL_CLIMATE_POLICIES,
+    ClimatePolicyID,
+    SURVEY_LONG_LABELS,
+)
 from cag.abm.survey import (
     RESPONSE_LABELS,
     RESPONSE_SCALE,
+    SURVEY_INTRO,
     SURVEY_COLUMN_MAP,
     SURVEY_QUESTIONS,
 )
@@ -42,6 +47,16 @@ class TestSurveyQuestions(unittest.TestCase):
         preamble = "Please say how much you support or oppose"
         for policy, text in SURVEY_QUESTIONS.items():
             self.assertTrue(text.startswith(preamble), f"{policy} missing preamble")
+
+    def test_questions_cover_policies_in_declared_order(self):
+        self.assertEqual(list(SURVEY_QUESTIONS), ALL_CLIMATE_POLICIES)
+
+    def test_questions_match_intro_plus_long_labels(self):
+        expected = {
+            policy_id: SURVEY_INTRO + SURVEY_LONG_LABELS[policy_id]
+            for policy_id in ALL_CLIMATE_POLICIES
+        }
+        self.assertEqual(SURVEY_QUESTIONS, expected)
 
 
 class TestResponseScale(unittest.TestCase):
@@ -87,6 +102,14 @@ class TestSurveyColumnMap(unittest.TestCase):
     def test_all_columns_start_with_prefix(self):
         for col in SURVEY_COLUMN_MAP.values():
             self.assertTrue(col.startswith("page5posttreatment6_"))
+
+    def test_column_map_order_matches_declared_policy_order(self):
+        self.assertEqual(list(SURVEY_COLUMN_MAP), ALL_CLIMATE_POLICIES)
+
+    def test_column_suffixes_match_canonical_contract(self):
+        expected = [1, 4, 5, 7, 9, 11]
+        actual = [int(column.rsplit("_", 1)[1]) for column in SURVEY_COLUMN_MAP.values()]
+        self.assertEqual(actual, expected)
 
 
 class TestClampOpinionShift(unittest.TestCase):

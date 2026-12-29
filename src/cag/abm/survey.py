@@ -5,43 +5,30 @@ This module intentionally separates runtime survey orchestration/mapping
 concerns from survey-data ingestion in ``cag.io.survey``.
 """
 
-from gabm.abm.survey import execute_two_stage_question
-
-from cag.abm.attributes.opinion_policy import ClimatePolicyID, SURVEY_LONG_LABELS
+from cag.abm.attributes.opinion_policy import (
+    ALL_CLIMATE_POLICIES,
+    ClimatePolicyID,
+    SURVEY_LONG_LABELS,
+)
 
 
 PRO_CLIMATE_INDEX_COLUMN = "ProClimatePolSupp"
 
+_SURVEY_COLUMN_SUFFIX_BY_POLICY = (1, 4, 5, 7, 9, 11)
+if len(_SURVEY_COLUMN_SUFFIX_BY_POLICY) != len(ALL_CLIMATE_POLICIES):
+    raise ValueError(
+        "Survey column suffix map must match ALL_CLIMATE_POLICIES length",
+    )
 SURVEY_COLUMN_MAP: dict[ClimatePolicyID, str] = {
-    ClimatePolicyID.RENEWABLE_ENERGY: "page5posttreatment6_1",
-    ClimatePolicyID.BAN_FOSSIL_FUEL: "page5posttreatment6_4",
-    ClimatePolicyID.BAN_PETROL_CARS: "page5posttreatment6_5",
-    ClimatePolicyID.GREEN_HOUSING: "page5posttreatment6_7",
-    ClimatePolicyID.CARBON_TAX: "page5posttreatment6_9",
-    ClimatePolicyID.CLIMATE_COMPENSATION: "page5posttreatment6_11",
+    policy_id: f"page5posttreatment6_{suffix}"
+    for policy_id, suffix in zip(ALL_CLIMATE_POLICIES, _SURVEY_COLUMN_SUFFIX_BY_POLICY)
 }
 
 SURVEY_INTRO = "Please say how much you support or oppose government policies that do the following: "
 
 SURVEY_QUESTIONS: dict[ClimatePolicyID, str] = {
-    ClimatePolicyID.RENEWABLE_ENERGY: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.RENEWABLE_ENERGY]
-    ),
-    ClimatePolicyID.BAN_FOSSIL_FUEL: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.BAN_FOSSIL_FUEL]
-    ),
-    ClimatePolicyID.BAN_PETROL_CARS: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.BAN_PETROL_CARS]
-    ),
-    ClimatePolicyID.GREEN_HOUSING: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.GREEN_HOUSING]
-    ),
-    ClimatePolicyID.CARBON_TAX: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.CARBON_TAX]
-    ),
-    ClimatePolicyID.CLIMATE_COMPENSATION: (
-        SURVEY_INTRO + SURVEY_LONG_LABELS[ClimatePolicyID.CLIMATE_COMPENSATION]
-    ),
+    policy_id: SURVEY_INTRO + SURVEY_LONG_LABELS[policy_id]
+    for policy_id in ALL_CLIMATE_POLICIES
 }
 
 RESPONSE_SCALE: dict[str, int] = {
@@ -93,15 +80,3 @@ def response_options_block():
     """Return canonical survey response options as newline-separated text."""
     return "\n".join(f"{letter}. {label}" for letter, label in RESPONSE_LABELS.items())
 
-
-def run_two_stage_question(*, system_prompt, reasoning_prompt, answer_prompt, send,
-                           build_answer_system, on_reasoning):
-    """CAG adapter around GABM's generic two-stage survey execution."""
-    return execute_two_stage_question(
-        system_prompt=system_prompt,
-        reasoning_prompt=reasoning_prompt,
-        answer_prompt=answer_prompt,
-        send=send,
-        build_answer_system=build_answer_system,
-        on_reasoning=on_reasoning,
-    )

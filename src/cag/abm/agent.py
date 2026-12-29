@@ -7,6 +7,7 @@ Agent module for Climate-Action-GABM.
 
 from copy import deepcopy
 from datetime import date
+from gabm.abm.survey import execute_two_stage_question
 
 from cag.io.llm import send_chat, parse_letter_response
 from cag.abm.memory import (
@@ -33,7 +34,6 @@ from cag.abm.survey import (
     numeric_to_letter,
     numeric_to_phrase,
     response_options_block,
-    run_two_stage_question,
     survey_to_numeric,
 )
 from cag.abm.attributes.education import EducationID
@@ -692,7 +692,7 @@ class SurveyedCitizen():
             policy_question=policy_question,
             response_options=response_options,
         )
-        result = run_two_stage_question(
+        result = execute_two_stage_question(
             system_prompt=system_prompt,
             reasoning_prompt=step1_prompt,
             answer_prompt=step2_prompt,

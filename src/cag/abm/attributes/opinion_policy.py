@@ -19,14 +19,7 @@ class ClimatePolicyID(OpinionTopicID, Enum):
         super().__init__(policy_id)
 
 
-ALL_CLIMATE_POLICIES = [
-    ClimatePolicyID.RENEWABLE_ENERGY,
-    ClimatePolicyID.BAN_FOSSIL_FUEL,
-    ClimatePolicyID.BAN_PETROL_CARS,
-    ClimatePolicyID.GREEN_HOUSING,
-    ClimatePolicyID.CARBON_TAX,
-    ClimatePolicyID.CLIMATE_COMPENSATION,
-]
+ALL_CLIMATE_POLICIES = list(ClimatePolicyID)
 
 PACKAGE_SCOPE = "climate_policy_package"
 
