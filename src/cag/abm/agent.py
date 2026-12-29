@@ -309,9 +309,6 @@ class SurveyedCitizen():
             reasoning_text,
         )
 
-    def _append_opinion_history(self, policy_id, day, opinion_value):
-        self.opinion_history.setdefault(policy_id, []).append((day, opinion_value))
-
     def _run_reflection_stage(
         self,
         *,
@@ -870,7 +867,7 @@ class SurveyedCitizen():
         opinion_value = RESPONSE_SCALE.get(letter_response)
 
         # Store in opinion_history (append, don't overwrite)
-        self._append_opinion_history(policy_id, day, opinion_value)
+        self.opinion_history.setdefault(policy_id, []).append((day, opinion_value))
 
         return letter_response, opinion_value
 
@@ -965,7 +962,7 @@ class SurveyedCitizen():
         ``day0_anchor="ground_truth"`` simulation mode.
         """
         gt_value = self.get_real_survey_response(policy_id)
-        self._append_opinion_history(policy_id, day, gt_value)
+        self.opinion_history.setdefault(policy_id, []).append((day, gt_value))
         return gt_value
 
     def seed_opinion_with_rationale(self, policy_id, day=0,
