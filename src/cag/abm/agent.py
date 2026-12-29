@@ -947,7 +947,7 @@ class SurveyedCitizen():
             thinking=thinking,
         )
 
-    def get_real_survey_response(self, policy_id=None) -> int:
+    def get_real_survey_response(self, policy_id) -> int:
         return int(self.original_survey_data.get(SURVEY_COLUMN_MAP.get(policy_id))) - 4
 
     def get_real_package_index(self) -> float:
