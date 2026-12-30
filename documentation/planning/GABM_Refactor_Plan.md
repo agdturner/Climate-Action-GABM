@@ -7,6 +7,37 @@ generations are merged in CAG. Runtime survey boundaries are centralized in
 `cag.abm.survey` and `cag.abm.survey_metrics`; survey-derived construct
 vocabularies are in `cag.abm.attributes.survey_constructs`.
 
+## Resume here: checkpoint (2026-12-30)
+
+- **Current branch/head:** `main` with behaviour-preserving `agent.py`
+  simplification slices through commit `e00d511`.
+- **Recent simplification commits:** `c30871a`, `1b5e496`, `56b5fb2`,
+  `a3b4d75`, `d6764aa`, `fc48f34`, `b830d98`, `477aee7`, `a198306`,
+  `7eb19e5`, `66dae9d`, `e00d511`.
+- **Latest validation evidence:** repeated focused gate
+  (`tests/integration/test_baseline.py`, `tests/abm/test_agent.py`,
+  `tests/integration/test_integration_baseline.py`) stayed green at
+  **100 passed, 2 subtests passed**; repeated parity gate
+  (`tests/abm/attributes/test_survey_constructs_adapter.py`,
+  `tests/abm/test_agent.py`, `tests/abm/test_survey_population.py`,
+  `tests/integration/test_integration_baseline.py`,
+  `tests/abm/test_exposure.py`) stayed green at
+  **141 passed, 9 subtests passed**.
+- **What landed in this batch:** duplication reduction and control-flow
+  simplification in survey-stage wiring, reflection payload flow, Day-0
+  rationale lookup, package-policy prompt formatting, memory compression
+  branching, and context section appending.
+- **Next recommended bounded slices (stop when no material clarity gain):**
+  1. Optional: one final light readability pass in `SurveyedCitizen.__init__`
+     to group related stores/comments without changing initialization order.
+  2. Run focused + parity gates once more after any further edit batch.
+  3. If green, stop `agent.py` simplification work and shift effort to the
+     next higher-leverage boundary (documentation cleanup, extraction targets,
+     or explicit behaviour-change experiments).
+- **Guardrails unchanged:** do not normalize prompt punctuation piecemeal;
+  preserve canonical prompt strings unless an explicit behaviour-change pass
+  is approved with full parity validation.
+
 ## Resume here: checkpoint (2026-11-16)
 
 - **Baselines at handoff:** CAG `main` at `cf7103d`, including PR #121;

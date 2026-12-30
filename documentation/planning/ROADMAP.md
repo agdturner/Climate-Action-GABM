@@ -69,6 +69,10 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
      and affinity scoring behaviour.
   6. Gate each step with the focused parity suite plus affinity tests, and
      record whether evidence was gathered from clean or dirty checkouts.
+  7. Recent `agent.py` simplification slices (late 2026) reduced duplicated
+     survey/reflection/context assembly plumbing while preserving behaviour and
+     keeping the focused and parity gates green. Remaining work should be
+     treated as optional and stop once edits are mostly cosmetic.
 - Evaluate reusable memory, checkpoint, and experiment infrastructure only
   after the preceding bounded slices demonstrate a useful API boundary.
 - Checkpoint continuation now persists offline message-pool cursors and
