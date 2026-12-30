@@ -600,10 +600,11 @@ class SurveyedCitizen():
         cfg = resolve_stage_memory(self.memory_cfg, stage)
         window = cfg["verbatim_window_days"]
         sections = []
+        append_section = lambda text: sections.append(text) if text else None
 
         # 1. Persona + values.
         if cfg["persona"]["enabled"]:
-            sections.append(self.get_persona())
+            append_section(self.get_persona())
 
         # 2. Day-0 identity anchor. With a single target policy (e.g. the
         # end-of-day survey) the focused single-policy anchor is used. When
@@ -621,38 +622,27 @@ class SurveyedCitizen():
                     anchor = self._section_day0_anchor_all()
                 else:
                     anchor = ""
-                if anchor:
-                    sections.append(anchor)
+                append_section(anchor)
 
         # 3. Compressed summary of older days (outside the verbatim window).
         if cfg["daily_summaries"]["enabled"]:
-            summ = self._section_daily_summaries(day, policy_id, window)
-            if summ:
-                sections.append(summ)
+            append_section(self._section_daily_summaries(day, policy_id, window))
 
         # 4. Verbatim reflections inside the window.
         if cfg["recent_reflections"]["enabled"]:
-            refl = self._section_recent_reflections(day, policy_id, window)
-            if refl:
-                sections.append(refl)
+            append_section(self._section_recent_reflections(day, policy_id, window))
 
         # 5. Verbatim own survey reasoning inside the window (target-scoped).
         if cfg["own_reasoning"]["enabled"]:
-            own = self._section_recent_own_reasoning(day, target_policy_id, window)
-            if own:
-                sections.append(own)
+            append_section(self._section_recent_own_reasoning(day, target_policy_id, window))
 
         # 5b. Optional numeric opinion trajectory (off by default).
         if cfg["opinion_trajectory"]["enabled"]:
-            traj = self._section_opinion_trajectory(day, target_policy_id)
-            if traj:
-                sections.append(traj)
+            append_section(self._section_opinion_trajectory(day, target_policy_id))
 
         # 6. Within-day answers already given for other policies today.
         if cfg["today_so_far"]["enabled"]:
-            today = self._section_today_so_far(day, policy_id, target_policy_id)
-            if today:
-                sections.append(today)
+            append_section(self._section_today_so_far(day, policy_id, target_policy_id))
 
         return "\n\n".join(sections)
 
