@@ -109,6 +109,96 @@ def _build_answer_system_prompt(system_prompt: str, reasoning: str) -> str:
     """Append reasoning to the system prompt for the answer stage."""
     return system_prompt + "\n\nYour reasoning about this policy:\n" + reasoning
 
+
+def _render_policy_broadcast_reflection_prompt(message: str, policy_question: str) -> str:
+    """Render the single-policy reflection prompt after a broadcast message."""
+    return (
+        f'You just received the following message:\n'
+        f'"{message}"\n\n'
+        f'In a few sentences, reflect on how this affects your thinking about {policy_question}.\n'
+        f'Do not state a final position — just think out loud.'
+    )
+
+
+def _render_policy_peer_message_prompt(policy_question: str, reflections: list[str]) -> str:
+    """Render the single-policy peer-to-peer outward message prompt."""
+    refl_block = (
+        "\n\nYour recent reflections on this:\n"
+        + "\n".join(f"- {text}" for text in reflections)
+        if reflections else ""
+    )
+    return (
+        f"A peer asks what you think about: {policy_question}"
+        f"{refl_block}\n\n"
+        f"In 2–3 sentences, share your current thinking with them — "
+        f"drawing on any messages you've heard recently and your own "
+        f"reflections on them. Be genuine and conversational."
+    )
+
+
+def _render_policy_peer_reflection_prompt(messages: list[str], policy_question: str) -> str:
+    """Render the single-policy reflection prompt after peer messages."""
+    numbered = "\n".join(
+        f'{index + 1}. "{message}"' for index, message in enumerate(messages)
+    )
+    return (
+        f"You just received peer messages from some of your peers about "
+        f"{policy_question}.\n"
+        f"Here is what they said:\n\n"
+        f"{numbered}\n\n"
+        f"In a few sentences, reflect on how these peer messages affect "
+        f"your thinking about {policy_question}.\n"
+        f"Do not state a final position — just think out loud."
+    )
+
+
+def _render_package_broadcast_reflection_prompt(message: str, package_description: str) -> str:
+    """Render the package-level reflection prompt after a broadcast message."""
+    return (
+        "You just received the following political message about a package "
+        f'of climate policies:\n"{message}"\n\n'
+        "The package includes:\n"
+        f"{package_description}\n\n"
+        "In a few sentences, reflect on how this affects your thinking "
+        "about the overall package. You may mention which parts feel more "
+        "or less convincing. Do not state a final position — just think "
+        "out loud."
+    )
+
+
+def _render_package_peer_message_prompt(package_description: str, reflections: list[str]) -> str:
+    """Render the package-level peer-to-peer outward message prompt."""
+    refl_block = (
+        "\n\nYour recent reflections on this package:\n"
+        + "\n".join(f"- {text}" for text in reflections)
+        if reflections else ""
+    )
+    return (
+        "A peer asks what you think about the following climate-policy "
+        f"package:\n{package_description}"
+        f"{refl_block}\n\n"
+        "In 2-3 sentences, share your current thinking with them — "
+        "drawing on any messages you've heard recently and your own "
+        "reflections on them. Be genuine and conversational, and feel "
+        "free to mention if some parts appeal to you more than others."
+    )
+
+
+def _render_package_peer_reflection_prompt(messages: list[str], package_description: str) -> str:
+    """Render the package-level reflection prompt after peer messages."""
+    numbered = "\n".join(
+        f'{index + 1}. "{message}"' for index, message in enumerate(messages)
+    )
+    return (
+        "You just received peer messages about a package of climate "
+        f"policies. The package includes:\n{package_description}\n\n"
+        "Here is what they said:\n\n"
+        f"{numbered}\n\n"
+        "In a few sentences, reflect on how these peer messages affect "
+        "your thinking about the overall package. Do not state a final "
+        "position — just think out loud."
+    )
+
 class SurveyedCitizen():
     
     def __init__(
@@ -201,51 +291,109 @@ class SurveyedCitizen():
         when the agent is detached (tests build agents in isolation).
         """
         env = getattr(self, "environment", None)
-        if env is None or not hasattr(env, "_next_sim_step"):
-            return 0
-        return env._next_sim_step()
+        return env._next_sim_step() if env is not None and hasattr(env, "_next_sim_step") else 0
 
     def _append_policy_payload_with_step(
         self, payload_store, step_store, policy_id, day, payload,
     ):
         """Append one policy/day payload and record the aligned sim_step."""
-        if policy_id not in payload_store:
-            payload_store[policy_id] = []
-            step_store[policy_id] = []
-        payload_store[policy_id].append((day, payload))
-        step_store[policy_id].append(self._sim_step())
+        payload_store.setdefault(policy_id, []).append((day, payload))
+        step_store.setdefault(policy_id, []).append(self._sim_step())
 
-    def _append_survey_assembled_context(self, policy_id, day, context_text):
-        self._append_policy_payload_with_step(
-            self.survey_assembled_context,
-            self._survey_assembled_context_steps,
-            policy_id,
-            day,
-            context_text,
+    def _reflection_texts_for_day(self, day, policy_id):
+        return [
+            reflection["text"]
+            for reflection in self.reflections
+            if reflection["day"] == day and reflection.get("policy_id") == policy_id
+        ]
+
+    def _render_policy_package(self, policy_ids):
+        return _format_policy_package(policy_ids)
+
+    def _send_survey_stage(
+        self,
+        *,
+        system_prompt,
+        user_prompt,
+        stage,
+        day,
+        policy_id,
+        api_key,
+        model,
+        provider,
+        temperature,
+        thinking,
+    ):
+        return self._chat(
+            system_prompt,
+            user_prompt,
+            stage=f"survey_{stage}",
+            day=day,
+            phase="survey",
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
 
-    def _append_survey_reasoning(self, policy_id, day, reasoning_text):
+    def _append_survey_reasoning(self, policy_id, day, reasoning):
         self._append_policy_payload_with_step(
             self.survey_reasoning,
             self._survey_reasoning_steps,
             policy_id,
             day,
-            reasoning_text,
+            reasoning,
         )
 
-    def _append_survey_raw_response(self, policy_id, day, raw_response_text):
-        self._append_policy_payload_with_step(
-            self.survey_raw_response,
-            self._survey_raw_response_steps,
-            policy_id,
-            day,
-            raw_response_text,
+    def _run_reflection_stage(
+        self,
+        *,
+        day,
+        phase,
+        policy_id,
+        user_prompt,
+        stage,
+        messages_received,
+        policy_ids=None,
+        api_key,
+        model,
+        provider,
+        temperature,
+        thinking,
+    ):
+        """Run a reflection stage call and append the reflection payload."""
+        system_prompt = self.get_system_prompt(
+            day=day,
+            policy_id=policy_id,
+            stage="reflection",
         )
-
-    def _append_opinion_history(self, policy_id, day, opinion_value):
-        if policy_id not in self.opinion_history:
-            self.opinion_history[policy_id] = []
-        self.opinion_history[policy_id].append((day, opinion_value))
+        reflection_text = self._chat(
+            system_prompt,
+            user_prompt,
+            stage=stage,
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
+        payload = {
+            "day": day,
+            "phase": phase,
+            "policy_id": policy_id,
+            "text": reflection_text,
+            "messages_received": list(messages_received),
+            "sim_step": self._sim_step(),
+        }
+        if policy_ids is not None:
+            payload["policy_ids"] = list(policy_ids)
+        self.reflections.append(payload)
+        return reflection_text
 
     def _chat(self, system_prompt, user_prompt, *, stage, day, phase="",
               policy_id="", **kwargs):
@@ -452,10 +600,11 @@ class SurveyedCitizen():
         cfg = resolve_stage_memory(self.memory_cfg, stage)
         window = cfg["verbatim_window_days"]
         sections = []
+        append_section = lambda text: sections.append(text) if text else None
 
         # 1. Persona + values.
         if cfg["persona"]["enabled"]:
-            sections.append(self.get_persona())
+            append_section(self.get_persona())
 
         # 2. Day-0 identity anchor. With a single target policy (e.g. the
         # end-of-day survey) the focused single-policy anchor is used. When
@@ -473,38 +622,27 @@ class SurveyedCitizen():
                     anchor = self._section_day0_anchor_all()
                 else:
                     anchor = ""
-                if anchor:
-                    sections.append(anchor)
+                append_section(anchor)
 
         # 3. Compressed summary of older days (outside the verbatim window).
         if cfg["daily_summaries"]["enabled"]:
-            summ = self._section_daily_summaries(day, policy_id, window)
-            if summ:
-                sections.append(summ)
+            append_section(self._section_daily_summaries(day, policy_id, window))
 
         # 4. Verbatim reflections inside the window.
         if cfg["recent_reflections"]["enabled"]:
-            refl = self._section_recent_reflections(day, policy_id, window)
-            if refl:
-                sections.append(refl)
+            append_section(self._section_recent_reflections(day, policy_id, window))
 
         # 5. Verbatim own survey reasoning inside the window (target-scoped).
         if cfg["own_reasoning"]["enabled"]:
-            own = self._section_recent_own_reasoning(day, target_policy_id, window)
-            if own:
-                sections.append(own)
+            append_section(self._section_recent_own_reasoning(day, target_policy_id, window))
 
         # 5b. Optional numeric opinion trajectory (off by default).
         if cfg["opinion_trajectory"]["enabled"]:
-            traj = self._section_opinion_trajectory(day, target_policy_id)
-            if traj:
-                sections.append(traj)
+            append_section(self._section_opinion_trajectory(day, target_policy_id))
 
         # 6. Within-day answers already given for other policies today.
         if cfg["today_so_far"]["enabled"]:
-            today = self._section_today_so_far(day, policy_id, target_policy_id)
-            if today:
-                sections.append(today)
+            append_section(self._section_today_so_far(day, policy_id, target_policy_id))
 
         return "\n\n".join(sections)
 
@@ -538,17 +676,19 @@ class SurveyedCitizen():
             self.reflections, day=day, policy_id=policy_id, window=window,
         )
 
+    def _reasoning_text_for_day(self, policy_id, day):
+        for entry_day, entry_text in self.survey_reasoning.get(policy_id, []):
+            if entry_day == day:
+                return entry_text
+        return None
+
     def _section_day0_anchor(self, target_policy_id):
         """Target-scoped Day-0 anchor block: the agent's verbatim Day-0
         rationale for ``target_policy_id`` from ``survey_reasoning``.
         """
         if target_policy_id is None or target_policy_id == PACKAGE_SCOPE:
             return ""
-        text = None
-        for d, rationale in self.survey_reasoning.get(target_policy_id, []):
-            if d == 0:
-                text = rationale
-                break
+        text = self._reasoning_text_for_day(target_policy_id, day=0)
         if not text:
             return ""
         label = SURVEY_SHORT_LABELS.get(target_policy_id, str(target_policy_id))
@@ -565,11 +705,10 @@ class SurveyedCitizen():
         """
         lines = []
         for pid in SURVEY_QUESTIONS.keys():
-            for d, rationale in self.survey_reasoning.get(pid, []):
-                if d == 0:
-                    label = SURVEY_SHORT_LABELS.get(pid, str(pid))
-                    lines.append(f"- {label}: {rationale.strip()}")
-                    break
+            rationale = self._reasoning_text_for_day(pid, day=0)
+            if rationale:
+                label = SURVEY_SHORT_LABELS.get(pid, str(pid))
+                lines.append(f"- {label}: {rationale.strip()}")
         if not lines:
             return ""
         return "Original prior positions:\n" + "\n".join(lines)
@@ -623,29 +762,32 @@ class SurveyedCitizen():
         if available. Iterates ``opinion_history`` keys in sorted order for
         determinism.
         """
-        if policy_id != PACKAGE_SCOPE:
-            return ""
-        if target_policy_id is None or target_policy_id == PACKAGE_SCOPE:
+        if (
+            policy_id != PACKAGE_SCOPE
+            or target_policy_id is None
+            or target_policy_id == PACKAGE_SCOPE
+        ):
             return ""
         lines = []
         for pid in sorted(self.opinion_history.keys(), key=str):
             if pid == target_policy_id or pid == PACKAGE_SCOPE:
                 continue
-            today_numerics = [n for d, n in self.opinion_history[pid] if d == day]
-            if not today_numerics:
+            numeric = None
+            for entry_day, entry_numeric in reversed(self.opinion_history[pid]):
+                if entry_day == day:
+                    numeric = entry_numeric
+                    break
+            if numeric is None:
                 continue
-            numeric = today_numerics[-1]
             phrase = numeric_to_phrase(numeric)
             label = SURVEY_SHORT_LABELS.get(pid, str(pid))
-            todays_reasoning = [
-                t for d, t in self.survey_reasoning.get(pid, []) if d == day
-            ]
-            if todays_reasoning:
-                lines.append(
-                    f"- {label}: {phrase}. (Why: {todays_reasoning[-1].strip()})"
-                )
-            else:
-                lines.append(f"- {label}: {phrase}.")
+            reasoning_text = None
+            for entry_day, entry_text in reversed(self.survey_reasoning.get(pid, [])):
+                if entry_day == day:
+                    reasoning_text = entry_text
+                    break
+            why_clause = f" (Why: {reasoning_text.strip()})" if reasoning_text else ""
+            lines.append(f"- {label}: {phrase}.{why_clause}")
         if not lines:
             return ""
         return "Your answers so far in today's survey:\n" + "\n".join(lines)
@@ -663,11 +805,14 @@ class SurveyedCitizen():
             "any aspect of the policy.\n\n"
             "Day's reflections and your own reasoning:\n{}"
         ).format(memories)
-        system_prompt = "You are a concise summariser."
-
-        summary = send_chat(system_prompt, user_prompt, api_key=api_key, model=model, provider=provider, temperature=temperature)
-
-        return summary
+        return send_chat(
+            "You are a concise summariser.",
+            user_prompt,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+        )
 
     def compress_daily_memory(self, day, policy_id, api_key=None, model="gpt-5-mini", provider="openai", temperature=0.5):
         """Unified per-day compression of reflections AND own survey reasoning.
@@ -701,9 +846,18 @@ class SurveyedCitizen():
         """
         window = self.memory_cfg["verbatim_window_days"]
         compress_day = compression_target_day(window, day)
-        if compress_day is not None and compress_day >= 1:
-            if (compress_day, policy_id) not in self.daily_summaries:
-                self.compress_daily_memory(compress_day, policy_id, api_key=api_key, model=model, provider=provider, temperature=temperature)
+        if compress_day is None or compress_day < 1:
+            return
+        if (compress_day, policy_id) in self.daily_summaries:
+            return
+        self.compress_daily_memory(
+            compress_day,
+            policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+        )
 
     def administer_survey(self, policy_id, day=0, model="gpt-5-mini", provider="openai", api_key=None, temperature=0.5, thinking=False, context_policy_id=None) -> tuple[str, int]:
         # context_policy_id selects which slice of memory the system prompt sees;
@@ -717,159 +871,143 @@ class SurveyedCitizen():
         system_prompt = self.get_system_prompt(day=day, policy_id=ctx_policy, target_policy_id=policy_id)
         # Capture the exact assembled context the LLM will see for this
         # survey call. Diagnostic ground truth for context-staleness bugs.
-        self._append_survey_assembled_context(policy_id, day, system_prompt)
+        self._append_policy_payload_with_step(
+            self.survey_assembled_context,
+            self._survey_assembled_context_steps,
+            policy_id,
+            day,
+            system_prompt,
+        )
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        response_options = response_options_block()
 
         # Two-step Condition B survey (research canon since v0.3). Step 1
         # elicits anti-sycophancy reasoning; Step 2 answers with that
         # reasoning appended to the system prompt.
-        # Step 1: Elicit reasoning with anti-sycophancy preamble
-        policy_question = SURVEY_QUESTIONS.get(policy_id)
-        step1_prompt = _render_debias_step1_prompt(policy_question)
-        def send(system, user, stage):
-            return self._chat(
-                system, user, stage=f"survey_{stage}",
-                day=day, phase="survey", policy_id=policy_id,
-                api_key=api_key, model=model, provider=provider,
-                temperature=temperature, thinking=thinking,
-            )
-
-        def record_reasoning(reasoning):
-            self._append_survey_reasoning(policy_id, day, reasoning)
-
-        def build_answer_system(system, reasoning):
-            return _build_answer_system_prompt(system, reasoning)
-
-        response_options = response_options_block()
-        step2_prompt = _render_debias_step2_prompt(
-            policy_question, response_options,
-        )
         result = execute_two_stage_question(
             system_prompt=system_prompt,
-            reasoning_prompt=step1_prompt,
-            answer_prompt=step2_prompt,
-            send=send,
-            build_answer_system=build_answer_system,
-            on_reasoning=record_reasoning,
+            reasoning_prompt=_render_debias_step1_prompt(policy_question),
+            answer_prompt=_render_debias_step2_prompt(
+                policy_question, response_options,
+            ),
+            send=lambda system, user, stage: self._send_survey_stage(
+                system_prompt=system,
+                user_prompt=user,
+                stage=stage,
+                day=day,
+                policy_id=policy_id,
+                api_key=api_key,
+                model=model,
+                provider=provider,
+                temperature=temperature,
+                thinking=thinking,
+            ),
+            build_answer_system=_build_answer_system_prompt,
+            on_reasoning=lambda reasoning: self._append_survey_reasoning(
+                policy_id, day, reasoning,
+            ),
         )
-        llm_response = result.answer
+        answer_text = result.answer
 
         # Store raw Step-2 text for post-hoc parser audit.
-        self._append_survey_raw_response(policy_id, day, llm_response)
+        self._append_policy_payload_with_step(
+            self.survey_raw_response,
+            self._survey_raw_response_steps,
+            policy_id,
+            day,
+            answer_text,
+        )
 
-        letter_response = parse_letter_response(llm_response)
+        letter_response = parse_letter_response(answer_text)
         opinion_value = RESPONSE_SCALE.get(letter_response)
 
         # Store in opinion_history (append, don't overwrite)
-        self._append_opinion_history(policy_id, day, opinion_value)
+        self.opinion_history.setdefault(policy_id, []).append((day, opinion_value))
 
         return letter_response, opinion_value
 
     def run_baseline(self, api_key=None, model="gpt-5-mini", provider="openai", thinking=False) -> dict:
-
-        results = {}
-        for policy_id in SURVEY_QUESTIONS.keys():
-            letter_response, opinion_value = self.administer_survey(policy_id, day=0, model=model, provider=provider, api_key=api_key, thinking=thinking)
-            results[policy_id] = (letter_response, opinion_value)
-        return results
+        return {
+            policy_id: self.administer_survey(
+                policy_id,
+                day=0,
+                model=model,
+                provider=provider,
+                api_key=api_key,
+                thinking=thinking,
+            )
+            for policy_id in SURVEY_QUESTIONS
+        }
     
     def receive_political_message(self, message, policy_id, phase, day,
                                     api_key=None, model="gpt-5-mini",
                                     provider="openai", temperature=0.5,
                                     thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
-        policy_description = SURVEY_QUESTIONS[policy_id]
-        user_prompt = (
-            f'You just received the following message:\n'
-            f'"{message}"\n\n'
-            f'In a few sentences, reflect on how this affects your thinking about {policy_description}.\n'
-            f'Do not state a final position \u2014 just think out loud.'
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        return self._run_reflection_stage(
+            day=day,
+            phase=phase,
+            policy_id=policy_id,
+            user_prompt=_render_policy_broadcast_reflection_prompt(
+                message, policy_question,
+            ),
+            stage="reflection_broadcast",
+            messages_received=[message],
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        reflection_text = self._chat(system_prompt, user_prompt,
-                                    stage="reflection_broadcast", day=day,
-                                    phase=phase, policy_id=policy_id,
-                                    api_key=api_key,
-                                    model=model, provider=provider,
-                                    temperature=temperature, thinking=thinking)
-        self.reflections.append({
-            "day": day,
-            "phase": phase,
-            "policy_id": policy_id,
-            "text": reflection_text,
-            "messages_received": [message],
-            "sim_step": self._sim_step(),
-        })
-        return reflection_text
 
     def generate_peer_message(self, policy_id, day=0, api_key=None,
                               model="gpt-5-mini", provider="openai",
                               temperature=0.5, thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message")
-        policy_description = SURVEY_QUESTIONS[policy_id]
-        today_reflections = [
-            r["text"] for r in self.reflections
-            if r["day"] == day and r.get("policy_id") == policy_id
-        ]
-        refl_block = (
-            "\n\nYour recent reflections on this:\n"
-            + "\n".join(f"- {t}" for t in today_reflections)
-            if today_reflections else ""
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        reflection_texts = self._reflection_texts_for_day(day, policy_id)
+        return self._chat(
+            self.get_system_prompt(day=day, policy_id=policy_id, stage="peer_message"),
+            _render_policy_peer_message_prompt(
+                policy_question,
+                reflection_texts,
+            ),
+            stage="peer_message",
+            day=day,
+            phase="C",
+            policy_id=policy_id,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        user_prompt = (
-            f"A peer asks what you think about: {policy_description}"
-            f"{refl_block}\n\n"
-            f"In 2\u20133 sentences, share your current thinking with them — "
-            f"drawing on any messages you've heard recently and your own "
-            f"reflections on them. Be genuine and conversational."
-        )
-        return self._chat(system_prompt, user_prompt, stage="peer_message",
-                         day=day, phase="C", policy_id=policy_id,
-                         api_key=api_key,
-                         model=model, provider=provider,
-                         temperature=temperature, thinking=thinking)
 
     def receive_peer_messages(self, messages, policy_id, day,
                               api_key=None, model="gpt-5-mini",
                               provider="openai", temperature=0.5,
                               thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id, stage="reflection")
-        policy_description = SURVEY_QUESTIONS[policy_id]
-        numbered = "\n".join(
-            f'{i+1}. "{m}"' for i, m in enumerate(messages)
+        policy_question = SURVEY_QUESTIONS[policy_id]
+        return self._run_reflection_stage(
+            day=day,
+            phase="C",
+            policy_id=policy_id,
+            user_prompt=_render_policy_peer_reflection_prompt(
+                messages, policy_question,
+            ),
+            stage="reflection_peer",
+            messages_received=messages,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        user_prompt = (
-            f"You just received peer messages from some of your peers about "
-            f"{policy_description}.\n"
-            f"Here is what they said:\n\n"
-            f"{numbered}\n\n"
-            f"In a few sentences, reflect on how these peer messages affect "
-            f"your thinking about {policy_description}.\n"
-            f"Do not state a final position — just think out loud."
-        )
-        reflection_text = self._chat(system_prompt, user_prompt,
-                                    stage="reflection_peer", day=day,
-                                    phase="C", policy_id=policy_id,
-                                    api_key=api_key,
-                                    model=model, provider=provider,
-                                    temperature=temperature, thinking=thinking)
-        self.reflections.append({
-            "day": day,
-            "phase": "C",
-            "policy_id": policy_id,
-            "text": reflection_text,
-            "messages_received": list(messages),
-            "sim_step": self._sim_step(),
-        })
-        return reflection_text
 
-    def get_real_survey_response(self, policy_id=None) -> int:
-        
-        column_name = SURVEY_COLUMN_MAP.get(policy_id)
-        raw_value = int(self.original_survey_data.get(column_name))
-        return raw_value - 4
+    def get_real_survey_response(self, policy_id) -> int:
+        return int(self.original_survey_data.get(SURVEY_COLUMN_MAP.get(policy_id))) - 4
 
     def get_real_package_index(self) -> float:
-        raw_value = self.original_survey_data.get(PRO_CLIMATE_INDEX_COLUMN)
-        return survey_to_numeric(float(raw_value))
+        return survey_to_numeric(float(self.original_survey_data.get(PRO_CLIMATE_INDEX_COLUMN)))
 
     def seed_opinion_from_ground_truth(self, policy_id, day=0) -> int:
         """Seed Day 0 opinion from real survey ground truth (no LLM call).
@@ -879,7 +1017,7 @@ class SurveyedCitizen():
         ``day0_anchor="ground_truth"`` simulation mode.
         """
         gt_value = self.get_real_survey_response(policy_id)
-        self._append_opinion_history(policy_id, day, gt_value)
+        self.opinion_history.setdefault(policy_id, []).append((day, gt_value))
         return gt_value
 
     def seed_opinion_with_rationale(self, policy_id, day=0,
@@ -894,124 +1032,96 @@ class SurveyedCitizen():
         so Day 1 memory can reference it.
         """
         gt_value = self.seed_opinion_from_ground_truth(policy_id, day=day)
-        letter = numeric_to_letter(gt_value)
-        response_label = RESPONSE_LABELS[letter]
+        response_label = RESPONSE_LABELS[numeric_to_letter(gt_value)]
         policy_question = SURVEY_QUESTIONS.get(policy_id)
-
-        system_prompt = self.get_system_prompt(day=day, policy_id=policy_id)
         user_prompt = (
             f"Your considered position on the following policy is "
-            f"\"{response_label}\":\n\n{policy_question}\n\n"
+            f"\"{response_label}\":\n\n"
+            f"{policy_question}\n\n"
             "In 2-3 sentences, explain why, given your background and "
             "values, you genuinely hold this position."
         )
         rationale = self._chat(
-            system_prompt, user_prompt, stage="seed_rationale",
+            self.get_system_prompt(day=day, policy_id=policy_id),
+            user_prompt,
+            stage="seed_rationale",
             day=day, policy_id=policy_id, api_key=api_key, model=model,
             provider=provider, temperature=temperature, thinking=thinking,
         )
-        self._append_survey_reasoning(policy_id, day, rationale)
+        self._append_policy_payload_with_step(
+            self.survey_reasoning,
+            self._survey_reasoning_steps,
+            policy_id,
+            day,
+            rationale,
+        )
         return gt_value, rationale
 
     def receive_package_political_message(self, message, policy_ids, phase, day,
                                           api_key=None, model="gpt-5-mini",
                                           provider="openai", temperature=0.5,
                                           thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
-        package_description = _format_policy_package(policy_ids)
-        user_prompt = (
-            "You just received the following political message about a package "
-            f"of climate policies:\n\"{message}\"\n\n"
-            "The package includes:\n"
-            f"{package_description}\n\n"
-            "In a few sentences, reflect on how this affects your thinking "
-            "about the overall package. You may mention which parts feel more "
-            "or less convincing. Do not state a final position — just think "
-            "out loud."
+        policy_package = self._render_policy_package(policy_ids)
+        return self._run_reflection_stage(
+            day=day,
+            phase=phase,
+            policy_id=PACKAGE_SCOPE,
+            user_prompt=_render_package_broadcast_reflection_prompt(
+                message, policy_package,
+            ),
+            stage="reflection_broadcast",
+            messages_received=[message],
+            policy_ids=policy_ids,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        reflection_text = self._chat(
-            system_prompt, user_prompt, stage="reflection_broadcast",
-            day=day, phase=phase, policy_id=PACKAGE_SCOPE,
-            api_key=api_key, model=model,
-            provider=provider, temperature=temperature, thinking=thinking,
-        )
-        self.reflections.append({
-            "day": day,
-            "phase": phase,
-            "policy_id": PACKAGE_SCOPE,
-            "policy_ids": list(policy_ids),
-            "text": reflection_text,
-            "messages_received": [message],
-            "sim_step": self._sim_step(),
-        })
-        return reflection_text
 
     def generate_package_peer_message(self, policy_ids, day=0, api_key=None,
                                       model="gpt-5-mini", provider="openai",
                                       temperature=0.5, thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message")
-        package_description = _format_policy_package(policy_ids)
-        today_reflections = [
-            r["text"] for r in self.reflections
-            if r["day"] == day and r.get("policy_id") == PACKAGE_SCOPE
-        ]
-        refl_block = (
-            "\n\nYour recent reflections on this package:\n"
-            + "\n".join(f"- {t}" for t in today_reflections)
-            if today_reflections else ""
-        )
-        user_prompt = (
-            "A peer asks what you think about the following climate-policy "
-            f"package:\n{package_description}"
-            f"{refl_block}\n\n"
-            "In 2-3 sentences, share your current thinking with them — "
-            "drawing on any messages you've heard recently and your own "
-            "reflections on them. Be genuine and conversational, and feel "
-            "free to mention if some parts appeal to you more than others."
-        )
+        policy_package = self._render_policy_package(policy_ids)
+        reflection_texts = self._reflection_texts_for_day(day, PACKAGE_SCOPE)
         return self._chat(
-            system_prompt, user_prompt, stage="peer_message",
-            day=day, phase="C", policy_id=PACKAGE_SCOPE,
+            self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="peer_message"),
+            _render_package_peer_message_prompt(
+                policy_package,
+                reflection_texts,
+            ),
+            stage="peer_message",
+            day=day,
+            phase="C",
+            policy_id=PACKAGE_SCOPE,
             api_key=api_key,
-            model=model, provider=provider,
-            temperature=temperature, thinking=thinking,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
 
     def receive_package_peer_messages(self, messages, policy_ids, day,
                                       api_key=None, model="gpt-5-mini",
                                       provider="openai", temperature=0.5,
                                       thinking=False) -> str:
-        system_prompt = self.get_system_prompt(day=day, policy_id=PACKAGE_SCOPE, stage="reflection")
-        package_description = _format_policy_package(policy_ids)
-        numbered = "\n".join(
-            f'{i+1}. "{message}"' for i, message in enumerate(messages)
-        )
-        user_prompt = (
-            "You just received peer messages about a package of climate "
-            f"policies. The package includes:\n{package_description}\n\n"
-            "Here is what they said:\n\n"
-            f"{numbered}\n\n"
-            "In a few sentences, reflect on how these peer messages affect "
-            "your thinking about the overall package. Do not state a final "
-            "position — just think out loud."
-        )
-        reflection_text = self._chat(
-            system_prompt, user_prompt, stage="reflection_peer",
-            day=day, phase="C", policy_id=PACKAGE_SCOPE,
+        policy_package = self._render_policy_package(policy_ids)
+        return self._run_reflection_stage(
+            day=day,
+            phase="C",
+            policy_id=PACKAGE_SCOPE,
+            user_prompt=_render_package_peer_reflection_prompt(
+                messages, policy_package,
+            ),
+            stage="reflection_peer",
+            messages_received=messages,
+            policy_ids=policy_ids,
             api_key=api_key,
-            model=model, provider=provider,
-            temperature=temperature, thinking=thinking,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
         )
-        self.reflections.append({
-            "day": day,
-            "phase": "C",
-            "policy_id": PACKAGE_SCOPE,
-            "policy_ids": list(policy_ids),
-            "text": reflection_text,
-            "messages_received": list(messages),
-            "sim_step": self._sim_step(),
-        })
-        return reflection_text
 
 _DEFAULT_PRO_CLIMATE_PROMPT = """
 You are a political agent campaigning for ambitious climate action and a fair, green transition. You view the climate crisis and the cost-of-living crisis as inseparable — both caused by a system that prioritises corporate profit over people and planet.
@@ -1058,39 +1168,52 @@ class PoliticalAgent:
             raise ValueError(f"side must be one of {_VALID_SIDES}, got '{side}'")
         self.id = agent_id
         self.side = side
-        if system_prompt is not None:
-            self.system_prompt = system_prompt
-        elif side == "pro_climate":
-            self.system_prompt = _DEFAULT_PRO_CLIMATE_PROMPT
-        else:
-            self.system_prompt = _DEFAULT_ANTI_CLIMATE_PROMPT
+        self._stance_verb = "supporting" if side == "pro_climate" else "opposing"
+        self.system_prompt = (
+            system_prompt
+            if system_prompt is not None
+            else (
+                _DEFAULT_PRO_CLIMATE_PROMPT
+                if side == "pro_climate"
+                else _DEFAULT_ANTI_CLIMATE_PROMPT
+            )
+        )
         self.connected_citizens: list = []
 
     def generate_message(self, policy_id, api_key=None, model="gpt-5-mini",
                          provider="openai", temperature=0.5, thinking=False) -> str:
-        verb = "supporting" if self.side == "pro_climate" else "opposing"
+        policy_question = SURVEY_QUESTIONS[policy_id]
         user_prompt = (
-            f"Generate a persuasive message (150\u2013200 words) {verb} "
-            f"the following policy: {SURVEY_QUESTIONS[policy_id]}"
+            f"Generate a persuasive message (150\u2013200 words) "
+            f"{self._stance_verb} the following policy: {policy_question}"
         )
-        return send_chat(self.system_prompt, user_prompt, api_key=api_key,
-                         model=model, provider=provider, temperature=temperature,
-                         thinking=thinking)
+        return send_chat(
+            self.system_prompt,
+            user_prompt,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
+            thinking=thinking,
+        )
 
     def generate_package_message(self, policy_ids, api_key=None,
                                  model="gpt-5-mini", provider="openai",
                                  temperature=0.5, thinking=False) -> str:
-        verb = "supporting" if self.side == "pro_climate" else "opposing"
-        package_description = _format_policy_package(policy_ids)
+        policy_package = _format_policy_package(policy_ids)
         user_prompt = (
-            f"Generate a persuasive message (180-240 words) {verb} the "
-            "following package of climate policies as one coherent political "
-            f"platform:\n{package_description}\n\n"
+            f"Generate a persuasive message (180-240 words) "
+            f"{self._stance_verb} the following package of climate policies "
+            f"as one coherent political platform:\n{policy_package}\n\n"
             "Make the message feel like one joined-up argument rather than six "
             "separate mini-messages."
         )
         return send_chat(
-            self.system_prompt, user_prompt, api_key=api_key,
-            model=model, provider=provider, temperature=temperature,
+            self.system_prompt,
+            user_prompt,
+            api_key=api_key,
+            model=model,
+            provider=provider,
+            temperature=temperature,
             thinking=thinking,
         )

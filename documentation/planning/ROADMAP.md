@@ -69,6 +69,10 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
      and affinity scoring behaviour.
   6. Gate each step with the focused parity suite plus affinity tests, and
      record whether evidence was gathered from clean or dirty checkouts.
+  7. Recent `agent.py` simplification slices (late 2026) reduced duplicated
+     survey/reflection/context assembly plumbing while preserving behaviour and
+     keeping the focused and parity gates green. Remaining work should be
+     treated as optional and stop once edits are mostly cosmetic.
 - Evaluate reusable memory, checkpoint, and experiment infrastructure only
   after the preceding bounded slices demonstrate a useful API boundary.
 - Checkpoint continuation now persists offline message-pool cursors and
@@ -109,6 +113,9 @@ validation gates in [GABM_Refactor_Plan.md](GABM_Refactor_Plan.md).
   navigation entries, and historical code-block highlighting. Preserve
   historical content and validate each slice with a fresh build rather than
   globally suppressing warnings.
+- Defer prompt-text punctuation normalization (for example Unicode en dash vs
+  ASCII hyphen) to a single explicit cleanup pass with full parity validation,
+  rather than piecemeal edits during behaviour-preserving refactors.
 - Inventory data embedded in source files. Extract one coherent resource at
   a time into versioned data, with documented schema/provenance, validated
   loading, packaging coverage where required, and characterization tests.
